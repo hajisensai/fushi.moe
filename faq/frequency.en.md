@@ -1,6 +1,6 @@
 ---
 title: "What is a frequency dictionary, and how does it tell me whether a word is worth learning?"
-description: "A frequency dictionary tells you how common a word is in novels, anime and web text. Install one and Fushi's lookup popup shows a frequency rank, mined Anki cards carry it in a field, and new cards in Anki or Fushi review can be reordered so common words come first — whether you learn Japanese from anime or flashcards, you start with the most useful words."
+description: "A frequency dictionary tells you how common a word is in novels, anime and web text. Install one and Fushi's lookup popup shows a frequency rank, mined cards carry it in a field, and new cards in Fushi review (or Anki) can come out by frequency, common words first — whether you learn Japanese from anime or flashcards, you start with the most useful words."
 category: "Lookup & dictionaries"
 order: 122
 date: 2026-11-30
@@ -55,7 +55,7 @@ A practical routine:
 
 Sentence cards stick better than bare word cards because you remember "I saw it in this scene"; Fushi's plus brings the original sentence and audio along by default — see [How do I make my first card?](/faq/first-card.en)
 
-## Frequency on Anki cards: two placeholders
+## Frequency on cards: two placeholders
 
 When you mine with the plus, frequency produces two field values:
 
@@ -64,13 +64,19 @@ When you mine with the plus, frequency produces two field values:
 | `{frequencies}` | Each frequency dictionary's value (HTML, good for the back of the card) |
 | `{frequency-harmonic-rank}` | The **single rank** after the harmonic mean; 9999999 when no frequency was found |
 
-With the **Lapis deck** Fushi creates in one tap, the `Frequency` field is mapped to `{frequencies}` and `FreqSort` to `{frequency-harmonic-rank}`. `FreqSort` exists for sorting: a plain number that the "Reorder new cards by frequency" feature below can read directly, without looking anything up again. With your own note type, map fields to these placeholders in **Settings → Card creation → Field mappings**.
+With Fushi review, the default "Fushi Card" note type is already mapped: the `Frequency` field gets `{frequencies}` and `FrequencyRank` gets `{frequency-harmonic-rank}`, nothing to set up.
 
-## Reordering new Anki cards by frequency: common words first
+If you use Anki: in the **Lapis deck** Fushi creates in one tap, the `Frequency` field is mapped to `{frequencies}` and `FreqSort` to `{frequency-harmonic-rank}`. `FreqSort` exists for sorting: a plain number that the "Reorder new cards by frequency" feature below can read directly, without looking anything up again. Either way, with your own note type, map fields to these placeholders in **Settings → Card creation → Field mappings**.
 
-After a mining session Anki shows new cards in the order they were added — a rare word you mined from anime today may come before a common one you mined from a book tomorrow. Fushi can re-queue them by frequency.
+## New cards by frequency: common words first
 
-Look for "**Reorder new cards by frequency**" under **Settings → Card creation**:
+After a mining session new cards come out in the order they were added — a rare word you mined from anime today may come before a common one you mined from a book tomorrow. Fushi can queue them by frequency instead.
+
+With **Fushi review** it's simplest: set the review deck's "**New card order**" to "**By frequency**" and new cards come out by the frequency rank stored on each card at mining time (FreqSort), common words first, no manual reordering needed; "By position" uses the positions written by "Reorder new cards by frequency" below.
+
+### Reordering by hand: "Reorder new cards by frequency" (what Anki users rely on)
+
+Anki itself only shows new cards in the order they were added, so with Anki this is the feature to use. Look for "**Reorder new cards by frequency**" under **Settings → Card creation**:
 
 1. Pick a deck (subdecks included; cards in filtered decks are skipped).
 2. Choose the "**Frequency source**":
@@ -88,9 +94,7 @@ A few rules:
 - Turn on "**Auto-reposition after mining**" and the deck's new cards are reordered by frequency about 30 seconds after the last card is mined, so you don't have to run it by hand.
 - **Supported backends**: AnkiConnect on a computer connected to desktop Anki (the AnkiConnect version must offer the native `scheduling.repositionNewCards` API; older versions show "This AnkiConnect version can't reposition new cards" — update AnkiConnect), and [Fushi review](/faq/srs.en) when it's your mining target. It isn't available when connected to AnkiDroid / AnkiMobile; reorder on the computer after the cards sync.
 
-With **Fushi review** there's an even simpler way: set the review deck's "**New card order**" to "**By frequency**" and new cards come out by the frequency rank stored on each card at mining time (FreqSort), common words first, no manual reordering needed; "By position" uses the positions written by the reorder above.
-
-Recommended Anki settings (FSRS, how to use the buttons) are in [What should I set up in Anki after connecting?](/faq/anki-basics.en)
+Review settings themselves are in [What is Fushi review?](/faq/srs.en); for Anki, recommended settings (FSRS, how to use the buttons) are in [What should I set up in Anki after connecting?](/faq/anki-basics.en)
 
 ## Common problems
 

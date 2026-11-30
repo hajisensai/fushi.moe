@@ -15,11 +15,11 @@ Grouped by topic, a sentence or two each. Linked terms have a whole article.
 - **Comprehensible input / i+1**: content just a little above your current level — mostly understood, a few unknowns — is the most effective input. The yardstick for choosing material.
 - **Active study / passive immersion**: active = looking up, mining, reviewing; passive = anime playing in the background. You need both: the first small and precise, the second in volume.
 - **SRS (spaced repetition)**: reviewing something right before you'd forget it; Fushi's built-in [Fushi review](/faq/srs.en) and Anki are both this kind of software.
-- **Anki**: free SRS software; cards Fushi makes can go there for review (or stay in Fushi review). [What it is, which to install](/faq/anki-intro.en).
+- **Anki**: free SRS software and the alternative to Fushi review: cards Fushi makes go to Fushi review by default, or can be sent to Anki for review instead. [What it is, which to install](/faq/anki-intro.en).
 - **FSRS**: Anki's newer scheduling algorithm, off by default — [turn it on by hand](/faq/anki-basics.en); Fushi review can use FSRS-7 too.
 - **RWKV**: the default scheduler of Fushi review; a neural network that estimates from your whole review history how well you still remember each card right now.
 - **Mining**: turning unknown words from what you're watching into cards for Fushi review or Anki. In Fushi it's the plus in the lookup popup. [What is sentence mining](/faq/sentence-mining.en).
-- **Deck**: a group of cards in Anki; **note type / template**: what fields a card has and how its two sides display. Fushi uses the **Lapis** template by default.
+- **Deck**: a group of cards, in Fushi review and in Anki alike; **note type / template**: what fields a card has and how its two sides display. Fushi review uses "Fushi card" by default; cards sent to Anki use the **Lapis** template by default.
 - **Kaishi 1.5k**: a 1,500-word starter deck for absolute beginners; once you can read simple sentences, start immersing.
 
 ## Japanese

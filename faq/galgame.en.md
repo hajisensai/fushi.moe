@@ -1,5 +1,5 @@
 ---
-title: "How do I hook a galgame into Fushi to look up words and mine Anki cards (Windows)?"
+title: "How do I hook a galgame into Fushi to look up words and mine cards (Windows)?"
 description: "On Windows, drag the game's exe into the game library and press \"Launch and capture\": Fushi hooks the dialogue out of the game and shows it in a floating window — tap characters to look up, tap the plus to mine, and the card automatically carries that line's voice and a screenshot. Games the hook can't reach can use OCR mode to read the dialogue off the screen. It can also switch the locale automatically and upscale old games' windows with Magpie; you can also experimentally stream games to your phone or other devices to play and look things up."
 category: "Games"
 order: 86
@@ -33,7 +33,7 @@ For games the engine doesn't recognise (injected but no text before the timeout)
 Dialogue appears in the **dialogue overlay** floating over the game window:
 
 - **tap a character to look it up**, the same popup as the reader;
-- **plus to mine**: the card carries the line, **its voice**, and a screenshot from that moment, straight into Anki;
+- **plus to mine**: the card carries the line, **its voice**, and a screenshot from that moment, straight into Fushi review (or Anki, if you use Anki);
 - overlay buttons: follow new lines / lock position / stay on top / click-through to the game / toggle backdrop (transparent, desktop-lyrics style) / replay this line's voice / re-record voice (missed it? replay the line in the game) / open the **capture workbench** (review every line of this session and mine from it);
 - font, size, colour, outline and backdrop opacity live in the "Caption overlay" groups under **Settings → Game**;
 - to hear the current line read by speech synthesis (handy for unvoiced lines), bind the global shortcut "Galgame: read current line aloud", which works while the game is in front (under **Settings → Shortcuts → Global (app-external)**).
@@ -50,7 +50,7 @@ The sentence audio on cards is taken from the game's own voice first (its resour
 
 ## Playing PC games on your phone
 
-**Game streaming** (experimental): the game and the hook stay on the Windows PC; picture and sound stream to another device (Android, iOS / iPadOS, macOS, Linux or another Windows PC) along with the dialogue, which you can tap to look up (using the PC's dictionaries) and mine (the PC makes the card and puts it into its Anki), while touch and gamepad input goes back to the game.
+**Game streaming** (experimental): the game and the hook stay on the Windows PC; picture and sound stream to another device (Android, iOS / iPadOS, macOS, Linux or another Windows PC) along with the dialogue, which you can tap to look up (using the PC's dictionaries) and mine (the PC makes the card and puts it into its Fushi review or Anki), while touch and gamepad input goes back to the game.
 
 1. Pair the two with [Fushi Interconnect](/faq/interconnect.en) first, on the same local network;
 2. on the PC, "Launch and capture" as usual and press **Start streaming** in the capture workspace;

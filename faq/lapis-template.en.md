@@ -1,13 +1,13 @@
 ---
 title: "What is the Lapis card template? What goes into each field when Fushi mines a card, and how do I change it?"
-description: "Lapis is the Anki note type Fushi creates in one tap under Settings → Card creation (it bundles Lapis 1.7.0): the word, reading, word audio, source sentence, sentence audio, screenshot or animation, pitch accent, frequency and source each get their own field, and the default card type is \"word + sentence\". Change the field mappings under Settings → Card creation → Field mappings, and restyle cards visually in \"Lapis card style\" without writing CSS."
-category: "Anki & mining"
+description: "Lapis is the Anki note type Fushi creates in one tap under Settings → Card creation when your mining target is Anki (it bundles Lapis 1.7.0; the default Fushi review uses its newer version, the Fushi Card note type): the word, reading, word audio, source sentence, sentence audio, screenshot or animation, pitch accent, frequency and source each get their own field, and the default card type is \"word + sentence\". Change the field mappings under Settings → Card creation → Field mappings, and restyle cards visually in \"Lapis card style\" without writing CSS."
+category: "Review & card creation"
 order: 59.5
 date: 2026-11-30
 lang: en
 ---
 
-When you tap the plus button in Fushi, the card isn't just a blob of text: Fushi fills a set of separate fields defined by an Anki note type (card template) called **Lapis**. Once you know what goes into which field, you know why the card looks the way it does and where to go when you want to change it. For the setup steps (installing Anki and connecting it to Fushi) see [How do I connect Anki?](/faq/anki.en); for making your first card see [How do I mine cards while watching anime?](/faq/first-card.en).
+When you tap the plus button in Fushi, the card isn't just a blob of text: Fushi fills a set of separate fields defined by an Anki note type (card template) called **Lapis**. Once you know what goes into which field, you know why the card looks the way it does and where to go when you want to change it. By default Fushi uses its built-in [Fushi review](/faq/srs.en), whose cards use Fushi Card, the newer version of Lapis (see [the end of this article](#what-about-fushi-review)); this article is mainly for people who chose Anki. For the setup steps (installing Anki and connecting it to Fushi) see [How do I connect Anki?](/faq/anki.en); for making your first card see [How do I mine cards while watching anime?](/faq/first-card.en).
 
 ## What is Lapis?
 
@@ -87,8 +87,8 @@ No. Pick a different deck and note type in **Settings → Card creation**, then 
 - after switching note types, if none of the old mappings belong to the new one, Anki also rejects the card — remap them;
 - the "Lapis card style" editor only understands Lapis; for other templates, restyle them in Anki yourself.
 
-When in doubt, use Lapis: it's Fushi's default, the factory mappings work out of the box, "Reorder new cards by frequency" can use its FreqSort field directly, and the style editor and backup/restore exist only for it.
+When in doubt with Anki, use Lapis: it's Fushi's default template for Anki, the factory mappings work out of the box, "Reorder new cards by frequency" can use its FreqSort field directly, and the style editor and backup/restore exist only for it.
 
 ## What about Fushi review?
 
-When you skip Anki and send cards to Fushi's built-in review ([Can I review without Anki?](/faq/srs.en)), cards use the **Fushi Card** note type — the newer version of the Lapis template, with fields that map to Lapis by meaning and review history that travels with the card. When moving an old Lapis deck from Anki into Fushi review, you can tick "Convert old Lapis notes to Fushi card".
+With the default, Fushi's built-in review ([Can I review without Anki?](/faq/srs.en)), cards use the **Fushi Card** note type — the newer version of the Lapis template, with fields that map to Lapis by meaning and review history that travels with the card. When moving an old Lapis deck from Anki into Fushi review, you can tick "Convert old Lapis notes to Fushi card".

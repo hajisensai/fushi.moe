@@ -1,6 +1,6 @@
 ---
 title: "How do I look words up in the browser? What is Shift lookup?"
-description: "With the Fushi browser extension installed, hold Shift and move the mouse over a word on any web page and Fushi's dictionary pops up, with one-click Anki cards — the same habit as Yomitan. The extension runs in Chromium browsers such as Chrome / Edge on Windows, macOS and Linux, and in Vivaldi on Android; or use Fushi's own built-in Browser, where you tap words on web pages to look them up. Installation steps included."
+description: "With the Fushi browser extension installed, hold Shift and move the mouse over a word on any web page and Fushi's dictionary pops up, with one-click mining into Fushi review (or Anki) — the same habit as Yomitan. The extension runs in Chromium browsers such as Chrome / Edge on Windows, macOS and Linux, and in Vivaldi on Android; or use Fushi's own built-in Browser, where you tap words on web pages to look them up. Installation steps included."
 category: "Browser extension"
 order: 110
 date: 2026-11-30
@@ -45,7 +45,7 @@ To make sure, press **Open the test page**: a page served by Fushi itself; the e
 ### Using it
 
 - **Hold Shift, move the mouse over a word** → the same dictionary popup as in the app (same dictionaries, same layout).
-- Press the **plus** in the popup to mine; the whole sentence is captured and the card goes to the Anki you connected.
+- Press the **plus** in the popup to mine; the whole sentence is captured and the card goes to [Fushi review](/faq/srs.en) (default) or the Anki you connected, according to **Mining target** under **Settings → Card creation**.
 - Another unknown word in the definition? Shift over it — lookups nest.
 - Popup size is under **Settings → Lookup** ("Extension popup max width / height") and can differ from the in-app popup.
 

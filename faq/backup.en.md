@@ -119,7 +119,7 @@ No computer that stays on? Run a [Fushi server](/faq/server.en) on a NAS as that
    - Backup file: **Import backup → Overwrite entire library** (when the new device has no data yet);
    - Cloud sync: pick the same storage backend, sign in to the same account, tap "Sync now", then "Download" your dictionaries and pronunciation databases under "Dictionaries, audio & fonts transfer";
    - Interconnect: after pairing, the Fushi Interconnect source in your bookshelf / video library shows what's on the computer, and progress merges automatically.
-4. Check review and mining: with the built-in [Fushi review](/faq/srs.en), the review library is the "Review" item in the backup and also syncs between devices through a sync location or interconnect; with Anki, your cards live in Anki, not in Fushi's backup — on the new device reconnect Anki under **Settings → Card creation** (see [How do I connect Anki?](/faq/anki.en)), and move the Anki decks with Anki's own sync (AnkiWeb or a self-hosted sync server).
+4. Check review and mining: with the built-in [Fushi review](/faq/srs.en), the review library is the "Review" item in the backup and also syncs between devices through a sync location or interconnect; if you chose Anki instead, your cards live in Anki, not in Fushi's backup — on the new device reconnect Anki under **Settings → Card creation** (see [How do I connect Anki?](/faq/anki.en)), and move the Anki decks with Anki's own sync (AnkiWeb or a self-hosted sync server).
 5. AI provider settings are local to each device and are not included in backups or sync; enter them again under **Settings → AI** on the new device.
 
 ### Coming from another reader

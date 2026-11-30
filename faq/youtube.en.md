@@ -1,6 +1,6 @@
 ---
 title: "Can I learn Japanese from YouTube with Fushi? Can I look up words in online videos?"
-description: "Yes. Paste a YouTube link into Fushi's \"Import video\" and it plays in the built-in player, up to 4K; the video's own Japanese subtitles (auto-generated ones included) can be tapped for word lookup and mined into Anki cards with the line's original audio and clip. Netflix, Bilibili and other web videos play in Fushi's own player by default and can generate subtitles; YouTube live replays can show their chat replay."
+description: "Yes. Paste a YouTube link into Fushi's \"Import video\" and it plays in the built-in player, up to 4K; the video's own Japanese subtitles (auto-generated ones included) can be tapped for word lookup and mined into cards (Fushi review by default, or Anki) with the line's original audio and clip. Netflix, Bilibili and other web videos play in Fushi's own player by default and can generate subtitles; YouTube live replays can show their chat replay."
 category: "Video"
 order: 89
 date: 2026-11-30

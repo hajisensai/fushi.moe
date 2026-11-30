@@ -1,13 +1,13 @@
 ---
 title: "How do I connect my phone and PC with Fushi Interconnect and use my PC library on the phone?"
-description: "Turn on \"Host service\" on the PC, tap the discovered PC under \"Pairing & devices\" on the phone (or scan the PC's pairing QR code), click Allow on the PC — paired, and it keeps working when you're away from home. The phone can then stream the PC's anime, books and manga, look words up with the PC's dictionaries and pronunciation library, send cards to the PC's Anki, and progress syncs both ways."
+description: "Turn on \"Host service\" on the PC, tap the discovered PC under \"Pairing & devices\" on the phone (or scan the PC's pairing QR code), click Allow on the PC — paired, and it keeps working when you're away from home. The phone can then stream the PC's anime, books and manga, look words up with the PC's dictionaries and pronunciation library, send cards to the PC's Fushi review (or Anki), and progress syncs both ways."
 category: "Setup"
 order: 55
 date: 2026-11-30
 lang: en
 ---
 
-Fushi Interconnect is **a direct connection between your own devices** (over the LAN at home, and it can reach back when you're out): one device acts as the **host** (shares its library), the others connect to it as **clients**. The most common setup is the PC as host — the anime, books, manga, the 9.5 GB dictionary pack and Anki all live there — and the phone as client: watch in bed, look things up on the go, cards land in the PC's Anki, progress and statistics move together.
+Fushi Interconnect is **a direct connection between your own devices** (over the LAN at home, and it can reach back when you're out): one device acts as the **host** (shares its library), the others connect to it as **clients**. The most common setup is the PC as host — the anime, books, manga, the 9.5 GB dictionary pack and the review library all live there — and the phone as client: watch in bed, look things up on the go, cards land in the PC's Fushi review (or the PC's Anki if you use Anki), progress and statistics move together.
 
 A device can be host or client at any one time, not both. Interconnect and cloud backup (Google Drive / WebDAV…) are separate channels and can run at the same time.
 
@@ -22,7 +22,7 @@ A device can be host or client at any one time, not both. Interconnect and cloud
 On the PC: **Settings → Fushi Interconnect**
 
 1. Turn on **Enable interconnect**.
-2. Open **Host service** and turn on **Enable sync server**. The default port is **38765**, and a device hosting for the first time turns on **Interconnect encryption (HTTPS/TLS)** by default — leave it on; things like "mine to the host's Anki" and "sync host service config" need it.
+2. Open **Host service** and turn on **Enable sync server**. The default port is **38765**, and a device hosting for the first time turns on **Interconnect encryption (HTTPS/TLS)** by default — leave it on; things like "mine to the host" and "sync host service config" need it.
 3. When the status reads "Running · port 38765" you're done. Windows shows a firewall prompt the first time — allow it on private networks.
 
 The host is the passive side: it never has to press "sync"; the clients drive everything.
@@ -74,9 +74,9 @@ Nothing more to configure on the phone; things simply appear in the right places
 - **Lookup → Dictionary servers**: pick the paired PC, and words the phone can't find locally are looked up on the PC. No 9.5 GB pack on the phone, yet every dictionary installed on the PC is available.
 - **Manage audio sources → Fushi Interconnect**: word pronunciations come from the PC's local pronunciation library.
 
-**Cards go to the PC's Anki**
+**Cards go to the PC**
 
-- Turn on **Mine to Fushi Interconnect server** under the phone's **Fushi Interconnect → Use the host's capabilities** (the same switch also lives in the card creation settings) and set "Save to" to the PC's Anki or its [Fushi review](/faq/srs.en): cards you make on the phone go through the PC and use the PC's deck and field settings. No AnkiDroid / AnkiMobile needed on the phone; if the PC is offline, cards queue on the phone.
+- Turn on **Mine to Fushi Interconnect server** under the phone's **Fushi Interconnect → Use the host's capabilities** (the same switch also lives in the card creation settings) and set "Save to" to the PC's [Fushi review](/faq/srs.en) (or the PC's Anki if you use Anki): cards you make on the phone go through the PC and use the PC's deck and field settings. No AnkiDroid / AnkiMobile needed on the phone; if the PC is offline, cards queue on the phone.
 - The manga OCR engine can also be handed to **the paired Fushi Interconnect server**, so the phone downloads no model at all.
 
 **Let the PC do the work**

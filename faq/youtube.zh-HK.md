@@ -1,6 +1,6 @@
 ---
 title: "能用 Fushi 看 YouTube 學日語嗎？網頁上的線上影片能查詞嗎？"
-description: "能。把 YouTube 連結粘進 Fushi 的「匯入影片」，就在內建播放器裡播放，最高 4K；影片自帶的日語字幕（含自動生成字幕）可以點詞查詞、Anki 制卡，卡上帶這一句的原聲和片段。Netflix、B 站等其它網頁影片預設交給 Fushi 自己的播放器，也能生成字幕；YouTube 直播回放還能看聊天回放。"
+description: "能。把 YouTube 連結粘進 Fushi 的「匯入影片」，就在內建播放器裡播放，最高 4K；影片自帶的日語字幕（含自動生成字幕）可以點詞查詞、制卡（預設進 Fushi 複習，也可發往 Anki），卡上帶這一句的原聲和片段。Netflix、B 站等其它網頁影片預設交給 Fushi 自己的播放器，也能生成字幕；YouTube 直播回放還能看聊天回放。"
 category: "影片"
 order: 89
 date: 2026-11-30

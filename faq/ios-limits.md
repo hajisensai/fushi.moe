@@ -1,6 +1,6 @@
 ---
 title: "iOS 版怎么装？为什么 iPhone 上没有「发现」和在线源？"
-description: "iPhone / iPad 通过 TestFlight 安装 Fushi，需 iOS 15.1 及以上。按 App Store 审核规定，iOS 版没有「浏览」模块：发现页、在线漫画 / 视频 / 小说源和下载中心都不提供；本地导入的轻小说、漫画、番剧照常看，查词、Anki 制卡、媒体服务器、互联都在，游戏页是串流接收端。"
+description: "iPhone / iPad 通过 TestFlight 安装 Fushi，需 iOS 15.1 及以上。按 App Store 审核规定，iOS 版没有「浏览」模块：发现页、在线漫画 / 视频 / 小说源和下载中心都不提供；本地导入的轻小说、漫画、番剧照常看，查词制卡、Fushi 复习、媒体服务器、互联都在，游戏页是串流接收端。"
 category: "安装与配置"
 order: 41.4
 date: 2026-11-30
@@ -13,7 +13,8 @@ iPhone 和 iPad 上的 Fushi 通过 **TestFlight** 安装，系统需要 **iOS 1
 1. 在 App Store 里装苹果官方的 **TestFlight** 应用。
 2. 在 iPhone / iPad 上打开 Fushi 的 TestFlight 公开邀请链接：[testflight.apple.com/join/j88d69jx](https://testflight.apple.com/join/j88d69jx)（[下载页](/zh-cn/download) iOS 一行写的也是「通过 TestFlight 安装」）。
 3. 在 TestFlight 里点「接受」→「安装」，装好后桌面上就有 Fushi 了。
-4. 第一次打开进入新手引导：选语言和主题、勾选功能、装推荐包、连接 AnkiMobile。制卡在 iOS 上连的是 AnkiMobile，见[怎么连接 Anki？](/faq/anki)。
+4. 第一次打开进入新手引导：选语言和主题、勾选功能、装推荐包、选「复习方式」。默认是 **Fushi 复习**，iOS 上同样内置，制的卡直接进入复习，见[不装 Anki 能复习吗？](/faq/srs)。
+   - **如果你想继续用 Anki**：在这一步点「改用 Anki…」，iOS 上连的是 AnkiMobile，见[怎么连接 Anki？](/faq/anki)。
 
 **更新**：新版本经 TestFlight 推送，比其他平台通常晚几天（要走 Apple 的处理流程）。在 Fushi 的 **设置 → 系统与关于** 点「检查更新」，发现新版会给你一个「打开 TestFlight」的按钮，跳过去点更新即可；iOS 不支持应用内直接安装，所以没有「自动安装更新」开关。
 
@@ -47,8 +48,8 @@ iOS 版没有「浏览」模块。具体来说，下面这几类在 iPhone / iPa
 
 - **本地导入和阅读 / 播放**：EPUB 轻小说、漫画、本地视频和番剧、有声书都能导入，阅读器、视频播放器、点词查词、双语字幕都在。
 - **从「文件」App 导入**（3.4.0 起）：在「文件」App 里把文件放进 我的 iPhone（或 iPad）› Fushi 下对应的 Books / Manga / Video 文件夹，回到 Fushi 在导入页点「从『文件』App 导入」就整批导入；用电脑上 iTunes 文件共享拷到 Fushi 文件夹最外层的，导入前会先问你。
-- **Fushi 复习**：内置间隔复习在 iOS 上同样可用，见[不装 Anki 能复习吗？](/faq/srs)。
-- **词典与制卡**：导入词典、推荐包、查词弹窗、连 AnkiMobile 一键制卡（带原句、截图、原声音频），见[装好之后怎么边看番边制卡？](/faq/first-card)。
+- **词典与制卡**：导入词典、推荐包、查词弹窗、一键制卡（带原句、截图、原声音频），见[装好之后怎么边看番边制卡？](/faq/first-card)。
+- **Fushi 复习**：默认的复习方式，内置间隔复习在 iOS 上同样可用，制的卡直接进入复习，见[不装 Anki 能复习吗？](/faq/srs)；想继续用 Anki 的，可以在 **设置 → 制卡** 的「挖词目标」里改成 Anki，连 AnkiMobile 制卡。
 - **媒体服务器**：Jellyfin / Emby / Plex 照常连接、浏览、播放，见[Jellyfin、Emby、Plex 是什么？](/faq/media-servers)。
 - **Fushi 互联**：和电脑或 [Fushi 服务端](/faq/server)配对，浏览对方的媒体库、拉流播放、同步进度和备份。
 - **游戏页是串流接收端**：Galgame 文本 / 语音捕获只在 Windows 上；iPhone / iPad 上的「游戏」页列出已配对 Windows 电脑的游戏库，可以远程启动游戏并把画面串流过来玩，制卡由电脑那边完成。

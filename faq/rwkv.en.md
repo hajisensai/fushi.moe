@@ -1,8 +1,8 @@
 ---
 title: "What makes RWKV scheduling better? Why do cards keep coming back and reviews pile up?"
 description: "RWKV is Fushi review's default scheduler. It predicts recall clearly better than FSRS and SM-2, and it needs no parameter training. Cards looping all day, no room for new cards, thousands of reviews right after switching: almost always the target retention is set too high (for example copying Anki's default 90%). This article explains why and what to change."
-category: "Anki & mining"
-order: 56.6
+category: "Review & card creation"
+order: 55.6
 date: 2026-11-30
 lang: en
 ---

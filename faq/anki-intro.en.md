@@ -1,19 +1,19 @@
 ---
 title: "What is Anki? Which one do I install? What does a card look like and how do I review?"
-description: "Anki is free spaced-repetition (SRS) software: Fushi turns words you look up into cards, Anki schedules the reviews around how you forget (if you'd rather not install Anki, Fushi has its own built-in review). On desktop install the official build from apps.ankiweb.net (outdated third-party downloads break imports), AnkiDroid on Android, the paid AnkiMobile on iOS. Includes what the Lapis card front and back show and the daily review routine."
-category: "Anki & mining"
-order: 56
+description: "Fushi uses its built-in Fushi review by default; Anki is the alternative. Anki is free spaced-repetition (SRS) software: once you choose it, Fushi turns words you look up into cards and Anki schedules the reviews around how you forget. On desktop install the official build from apps.ankiweb.net (outdated third-party downloads break imports), AnkiDroid on Android, the paid AnkiMobile on iOS. Includes what the Lapis card front and back show and the daily review routine."
+category: "Review & card creation"
+order: 56.7
 date: 2026-11-30
 lang: en
 ---
 
 ## What Anki is
 
-**Anki** (from the Japanese 暗記, "memorisation") is free **spaced-repetition** (SRS) software: you turn things you want to remember into cards, and it shows each card again right before you'd forget it — cards you know well come up less and less, cards you keep missing come back often. Maximum retention for minimum review time, and the one piece of "active study" immersion learning can't do without.
+**Anki** (from the Japanese 暗記, "memorisation") is free **spaced-repetition** (SRS) software: you turn things you want to remember into cards, and it shows each card again right before you'd forget it — cards you know well come up less and less, cards you keep missing come back often. Maximum retention for minimum review time — spaced repetition is the one piece of "active study" immersion learning can't do without, and it's what Fushi review (or Anki) does.
 
 How it relates to Fushi: when you use Anki, **Fushi makes cards and Anki reviews them.** While watching or reading, a word you look up becomes — with one tap on the plus — a card with the sentence, the audio and a screenshot, sent to Anki; each day you open Anki and work through what's due.
 
-Anki is optional: since 3.4 Fushi has its own spaced-repetition review (the "Review" tab). Set the mining target to "Fushi review" and you don't need Anki at all; see [Can I review without Anki?](/faq/srs.en). If you're used to Anki and want AnkiWeb and shared decks, install it as below.
+**Fushi's default isn't Anki but its built-in Fushi review**: since 3.4 it comes with Fushi on all five platforms (the "Review" tab), and with "Mining target" set to "Fushi review" you don't need Anki at all; see [Can I review without Anki?](/faq/srs.en). Anki is the alternative, and this article is for people who choose it: if you're used to Anki, want AnkiWeb and shared decks, or simply want to review in AnkiDroid / AnkiMobile / desktop Anki, install it as below.
 
 ## Which one to install
 

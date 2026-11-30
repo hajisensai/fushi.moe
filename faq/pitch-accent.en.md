@@ -1,6 +1,6 @@
 ---
 title: "How does Fushi show Japanese pitch accent? Which dictionary do I need?"
-description: "Pitch accent comes from a pitch dictionary: install a Yomitan-format pitch dictionary and the lookup popup draws high/low lines over the reading plus the accent position such as [0] or [1]. When you mine an Anki card, the pitch and its heiban / atamadaka / nakadaka / odaka category go onto the card, and Lapis cards colour the word by type."
+description: "Pitch accent comes from a pitch dictionary: install a Yomitan-format pitch dictionary and the lookup popup draws high/low lines over the reading plus the accent position such as [0] or [1]. When you mine a card, the pitch and its heiban / atamadaka / nakadaka / odaka category go onto the card, and Lapis cards colour the word by type."
 category: "Lookup & dictionaries"
 order: 121
 date: 2026-11-30
@@ -9,7 +9,7 @@ lang: en
 
 Japanese is a **pitch-accent** language: the same string of kana can be different words depending on where the pitch rises and falls — はし read low-high is "bridge", high-low is "chopsticks". Textbooks rarely teach it systematically, and when you learn from anime and light novels you only have your ears, which is why many learners still sound "foreign" after years.
 
-Fushi can draw each word's pitch accent right in the lookup popup and carry it into Anki when you mine. There is only one prerequisite: **install a pitch dictionary**.
+Fushi can draw each word's pitch accent right in the lookup popup and carry it onto the card when you mine ([Fushi review](/faq/srs.en) or Anki). There is only one prerequisite: **install a pitch dictionary**.
 
 ## A few terms first: accent nucleus, heiban, atamadaka, nakadaka, odaka
 
@@ -50,7 +50,7 @@ With a pitch dictionary installed, each entry gets a "pitch" section under its r
 
 The pitch section's font and colours can be changed separately in **Settings → Lookup → Dictionary styling** (the style editor has a "Pitch accent" part).
 
-## How pitch goes into Anki when you mine
+## How pitch goes onto the card when you mine
 
 When you tap the plus to mine, pitch produces two field values you can use:
 

@@ -63,14 +63,14 @@ date: 2026-11-30
 
 ## Fushi 和 Anki 本身
 
-Anki 是间隔重复复习软件。Fushi 自带一套复习（[Fushi 复习](/faq/srs)），不想装 Anki 可以直接用它；已经习惯 Anki 的，Fushi 照样给它供卡：
+Anki 是间隔重复复习软件。Fushi 自带一套复习（[Fushi 复习](/faq/srs)），这是默认的复习方式，不用装 Anki。如果你想继续用 Anki——已经习惯它，或者就想用 AnkiDroid / AnkiMobile / 桌面版 Anki——Fushi 照样给它供卡：
 
 - 桌面端通过 AnkiConnect 插件连 Anki，Android 连 AnkiDroid，iOS 连 AnkiMobile；还可以不装 Anki，直接同步到 Anki 同步服务器（见[怎么连接 Anki](/faq/anki)）。
 - 查词弹窗里点加号就做成一张卡，带原句、截图 / 视频片段、原声和单词发音；内置的 Lapis 模板可以一键建好。
 - 查词时能认出 Anki 里已经有的词，避免重复做卡。
 - 选 Anki 当挖词目标时，复习、排程、FSRS 都在 Anki 里完成；Fushi 的新手引导会提醒你在 Anki 里打开 FSRS。
 
-所以「Fushi 还是 Anki」不是二选一：Fushi 负责输入和制卡，复习在 Fushi 复习或 Anki 里都行（制卡时二选一，也能用 .apkg 互相搬）。
+所以「Fushi 还是 Anki」不是二选一：Fushi 负责输入和制卡，复习默认在 Fushi 复习里做，也可以改交给 Anki（制卡时二选一，也能用 .apkg 互相搬）。
 
 ## 什么时候 Fushi 不是最合适的
 

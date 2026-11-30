@@ -1,19 +1,19 @@
 ---
 title: "Anki 是什麼？裝哪個？卡片長什麼樣、每天怎麼複習？"
-description: "Anki 是免費的間隔重複（SRS）記憶軟體：Fushi 把查到的詞一鍵做成卡片交給它，它按你的遺忘規律安排複習（不想裝 Anki 也可以用 Fushi 內建的複習）。電腦去 apps.ankiweb.net 裝官方版（第三方站的舊版會匯入報錯），安卓裝 AnkiDroid，iOS 是付費的 AnkiMobile。附 Lapis 卡片正反面說明和每天複習的流程。"
-category: "Anki 與制卡"
-order: 56
+description: "Fushi 預設用內建的 Fushi 複習，Anki 是備選：它是免費的間隔重複（SRS）記憶軟體，選了 Anki 後 Fushi 把查到的詞一鍵做成卡片交給它，它按你的遺忘規律安排複習。電腦去 apps.ankiweb.net 裝官方版（第三方站的舊版會匯入報錯），安卓裝 AnkiDroid，iOS 是付費的 AnkiMobile。附 Lapis 卡片正反面說明和每天複習的流程。"
+category: "複習與制卡"
+order: 56.7
 date: 2026-11-30
 lang: zh-HK
 ---
 
 ## Anki 是什麼
 
-**Anki**（取名自日語「暗記」）是一個免費的**間隔重複**（SRS）記憶軟體：你把想記的東西做成卡片，它算出每張卡快要忘的時候再讓你複習——記得牢的越來越少出現，記不住的反覆出現。用最少的複習時間換最好的記憶效果，是沉浸學習裡唯一必須的"主動學習"工具。
+**Anki**（取名自日語「暗記」）是一個免費的**間隔重複**（SRS）記憶軟體：你把想記的東西做成卡片，它算出每張卡快要忘的時候再讓你複習——記得牢的越來越少出現，記不住的反覆出現。用最少的複習時間換最好的記憶效果——間隔重複是沉浸學習裡唯一必須的"主動學習"，Fushi 複習（或 Anki）做的就是這件事。
 
 Fushi 和它的關係：用 Anki 時，**Fushi 負責產卡，Anki 負責複習**。看番、讀書時點詞查到的東西，點加號就做成一張帶例句、原聲、截圖的卡送進 Anki；每天開啟 Anki 把到期的卡過一遍。
 
-Anki 不是必需的：Fushi 3.4 起自帶間隔複習（底欄「複習」），制卡目標選「Fushi 複習」就不用裝 Anki，見[不裝 Anki 能複習嗎？](/faq/srs.zh-HK)。已經習慣 Anki、想用 AnkiWeb 和現成牌組的，照下面裝。
+**Fushi 預設用的不是 Anki，而是內建的 Fushi 複習**：3.4 起五個平臺都自帶（底欄「複習」），「挖詞目標」是「Fushi 複習」時不用裝 Anki，見[不裝 Anki 能複習嗎？](/faq/srs.zh-HK)。Anki 是備選，這篇是給選 Anki 的人：已經習慣 Anki、想用 AnkiWeb 和現成牌組，或者就想在 AnkiDroid / AnkiMobile / 桌面版 Anki 裡複習的，照下面裝。
 
 ## 裝哪個
 

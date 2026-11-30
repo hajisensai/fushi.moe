@@ -25,7 +25,7 @@ If you're upgrading from Hibiki (Fushi's name before the rename), just run the n
 
 1. On the [download page](/download), choose "Stable" (recommended for everyday use) or "Debug" (newest features land here first; see [Stable vs. beta vs. debug builds](/faq/channels.en)), then click "Download" on the Windows row. The page fetches the file in parallel chunks from several sources inside your browser and checks its SHA-256 afterwards; "SHA-256 verified" means the file is complete. If the download is slow or fails, see [The download is slow or won't open](/faq/download.en).
 2. Double-click `setup.exe`. The setup wizard follows your Windows display language; the pages are, in order: install location → (fresh installs only) **data storage location** → shortcuts and file associations → install.
-3. Leave "Launch Fushi" ticked on the last page. The first launch opens the onboarding wizard: pick your features, install the recommended pack, connect Anki and you're ready. See [I closed the onboarding wizard halfway. How do I reopen it?](/faq/onboarding.en)
+3. Leave "Launch Fushi" ticked on the last page. The first launch opens the onboarding wizard: pick your features, install the recommended pack, choose "How you review" and you're ready (the default is **Fushi review**, nothing else to install; to keep using Anki, click "Use Anki instead…" and connect Anki, see [How do I connect Anki?](/faq/anki.en)). See [I closed the onboarding wizard halfway. How do I reopen it?](/faq/onboarding.en)
 
 ## Where does the program go, and where does my data go?
 

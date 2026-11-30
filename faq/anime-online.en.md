@@ -1,6 +1,6 @@
 ---
 title: "How do I stream anime through a video source?"
-description: "With an Aniyomi video source extension installed, find a show under Browse → Sources and tap an episode: it plays in Fushi's built-in player and auto-continues; when the stream carries Japanese subtitles you can tap words to look them up and make Anki cards. You can also add shows to your library or download them. Windows, macOS, Linux and Android; not on iOS."
+description: "With an Aniyomi video source extension installed, find a show under Browse → Sources and tap an episode: it plays in Fushi's built-in player and auto-continues; when the stream carries Japanese subtitles you can tap words to look them up and mine cards (to Fushi review by default, or to Anki). You can also add shows to your library or download them. Windows, macOS, Linux and Android; not on iOS."
 category: "Video"
 order: 80
 date: 2026-11-30
@@ -32,8 +32,8 @@ The series page also has:
 
 Mining from a stream has to fetch audio and frames on the spot, which is slower than with local files, so after you tap mine the lookup popup closes right away, the video keeps playing and the card is built in the background. "Online video mining" under **Settings → Card creation** decides where it goes:
 
-- **In the background** (default): once the media is ready the card is written straight to Anki; failures are reported and can be retried;
-- **After watching**: cards wait in a pending list and are written to Anki together when you leave the player or hit "Add all" — you can delete mis-taps first.
+- **In the background** (default): once the media is ready the card is written straight to your mining target (Fushi review or Anki); failures are reported and can be retried;
+- **After watching**: cards wait in a pending list and are written to your mining target together when you leave the player or hit "Add all" — you can delete mis-taps first.
 
 ## How it differs from anime downloads
 

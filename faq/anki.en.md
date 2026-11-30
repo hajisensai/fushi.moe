@@ -1,11 +1,15 @@
 ---
 title: "How do I connect Fushi to Anki? What do I install on PC, Android and iPhone?"
-description: "On Windows / macOS / Linux install Anki desktop plus the AnkiConnect add-on, on Android install AnkiDroid, on iOS install AnkiMobile, then press \"Create and use Lapis\" under Settings → Card creation in Fushi. Cards made while Anki is closed wait in Pending cards; you can also sync straight to an Anki server without installing Anki, or skip Anki and use Fushi's built-in review."
-category: "Anki & mining"
+description: "Fushi uses its built-in Fushi review by default, no Anki needed. If you'd rather keep using Anki: on Windows / macOS / Linux install Anki desktop plus the AnkiConnect add-on, on Android install AnkiDroid, on iOS install AnkiMobile, then press \"Create and use Lapis\" under Settings → Card creation in Fushi. Cards made while Anki is closed wait in Pending cards; you can also sync straight to an Anki server without installing Anki."
+category: "Review & card creation"
 order: 57
 date: 2026-11-30
 lang: en
 ---
+
+By default Fushi uses its built-in [Fushi review](/faq/srs.en): cards you mine go straight into its decks, with no Anki to install and nothing to connect. This article is for people who'd rather keep using Anki (AnkiDroid, AnkiMobile or desktop Anki).
+
+## If you'd rather keep using Anki
 
 Fushi sends cards to three Anki clients; install the one for your device:
 
@@ -13,7 +17,7 @@ Fushi sends cards to three Anki clients; install the one for your device:
 - **Android**: install AnkiDroid.
 - **iOS**: install AnkiMobile.
 
-Once connected in the onboarding wizard (pick Anki at the "How you review" step) or under **Settings → Card creation**, "Create and use Lapis" sets up a deck with the built-in Lapis note type in one tap.
+Tap "Use Anki instead…" at the "How you review" step of the onboarding wizard, or set "Mining target" to **Anki** under **Settings → Card creation**; once connected, "Create and use Lapis" sets up a deck with the built-in Lapis note type in one tap.
 
 From then on, whenever you look a word up while watching, reading or gaming, the plus next to the definition makes a card carrying the original sentence, a screenshot / video clip and the original audio.
 
@@ -28,6 +32,6 @@ Two more ways to mine on a device without Anki:
 - **Hand cards to another device**: once your phone is paired through [Fushi Interconnect](/faq/interconnect.en), turn on "Mine to Fushi Interconnect server" and cards go into your computer's Anki; while the computer is off they wait on the phone and are delivered once it's reachable. With cloud sync (Google Drive, WebDAV and so on), you can instead turn on "Receive cards from other devices" on the device that has Anki, and cards mined elsewhere are handed to it through sync.
 - **Sync straight to an Anki server**: **Settings → Card creation → Anki sync (no Anki needed)** — turn on "Sync cards straight to Anki", enter your self-hosted sync server and account, then "Sign in and download collection". Leaving the server empty means AnkiWeb — but AnkiWeb's terms only allow official clients to sync; Fushi identifies itself honestly, so AnkiWeb may refuse the connection or act against your account. A self-hosted sync server has no such restriction.
 
-## What if I don't want to install Anki?
+## How do I switch back to Fushi review?
 
-Fushi has its own spaced-repetition review (the **Review** tab). Pick **Fushi review** as the "Mining target" under **Settings → Card creation** and cards go straight into Fushi's own decks. It works on all five platforms and can import / export Anki `.apkg` files; see [Can I review without Anki?](/faq/srs.en).
+Fushi has its own spaced-repetition review (the **Review** tab). Pick **Fushi review** as the "Mining target" under **Settings → Card creation** and cards go straight into Fushi's own decks. It works on all five platforms, imports Anki `.apkg` / `.colpkg` files and exports `.apkg`; see [Can I review without Anki?](/faq/srs.en).
