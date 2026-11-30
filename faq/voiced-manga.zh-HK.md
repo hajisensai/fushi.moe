@@ -18,7 +18,7 @@ lang: zh-HK
 | **一卷本地漫畫** | 只有**本地卷**能做（匯入方法見[本地漫畫怎麼匯入](/faq/manga-local.zh-HK)）。線上漫畫還沒下載的章節做不了。 |
 | **臺詞文字（OCR）** | 工作臺第一步會跑整卷 OCR，已經識別過的頁會跳過。識別不準的話先看 [OCR 認不準怎麼辦](/faq/manga-ocr-tips.zh-HK)。 |
 | **一個 AI 提供商**（只有走「AI 標註 + 合成」這條路才需要） | 在 **設定 → AI** 裡配好提供商，再把它指派給「漫畫演出標註」這項功能，模型要能看圖。標註時，每一頁有文字的頁面會縮小成 JPEG，連同 OCR 文字一起發給這家服務商，按它的價格計費；第一次用時會彈窗問你同不同意，點開始之前也會顯示大概要發多少次請求。不同意就不會上傳任何東西。 |
-| **TTS 聲音**（只有合成這條路才需要） | 和有聲書朗讀用的是同一套聲音：系統語音、微軟 Edge 等線上服務，以及 VOICEVOX、GPT-SoVITS、Irodori-TTS 這類在本機或區域網跑的服務。電腦上還能在 Fushi 裡一鍵部署 Irodori-TTS（需要 64 位 Windows、Apple 晶片的 Mac 或 64 位 Linux）。 |
+| **TTS 聲音**（只有合成這條路才需要） | 和有聲書朗讀用的是同一套聲音：系統語音、微軟 Edge 等線上服務，以及 VOICEVOX、GPT-SoVITS、Irodori-TTS 這類在本機或區域網跑的服務。電腦上還能在 Fushi 裡一鍵部署 Irodori-TTS（需要 64 位 Windows、Apple 晶片的 Mac 或 64 位 Linux）。各種引擎的區別和安裝方法見[朗讀聲音與本機語音引擎](/faq/tts-voices.zh-HK)。 |
 
 工作臺本身在 Windows、macOS、Linux、Android、iOS 上都能用。能用哪些聲音要看平臺：本機 Irodori-TTS 只有電腦上有，手機上一般用系統語音、線上語音，或者區域網裡另一臺機器上的服務。
 
