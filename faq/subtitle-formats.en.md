@@ -3,7 +3,7 @@ title: "SRT, ASS, VTT — what's the difference between subtitle formats?"
 description: "SRT is just timings and text, the simplest and most universal; ASS adds fonts, colours, positions and effects and is the fansub standard; VTT is the web version of SRT. Fushi reads all of them, and lookups and cards use the plain text with styling stripped."
 category: "Subtitles & video basics"
 order: 210
-date: 2026-10-07
+date: 2026-11-30
 lang: en
 ---
 
@@ -54,7 +54,7 @@ Almost identical to SRT, designed for the browser `<video>` element (a dot inste
 
 ## What's the difference in Fushi?
 
-**None that matters** — Fushi reads all of them, whether as external files or embedded mkv tracks.
+**None that matters** — Fushi reads all four (SRT, ASS, SSA, VTT), whether as external files or embedded mkv tracks. **LRC** (the lyrics format: just timestamps and text) is also supported, for audiobooks and music rather than video subtitles.
 
 The first thing Fushi does with a subtitle is **separate styling from text**: lookups, mining and what's written to Anki are plain text; tags like `{\an8}` never leak into a sentence. Part of the ASS styling is rendered (alignment `\an`, `\pos`, italic and bold, colour, size, line breaks); karaoke, animation and vector drawing are silently dropped — Fushi's subtitles are a layer of tappable characters and can't be painted into the picture the way mpv does, or the tapping would stop working.
 

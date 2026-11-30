@@ -1,13 +1,13 @@
 ---
-title: "How do I connect my phone and PC with Fushi interconnect?"
+title: "How do I connect my phone and PC with Fushi Interconnect and use my PC library on the phone?"
 description: "Turn on \"Host service\" on the PC, tap the discovered PC under \"Pairing & devices\" on the phone (or scan the PC's pairing QR code), click Allow on the PC — paired, and it keeps working when you're away from home. The phone can then stream the PC's anime, books and manga, look words up with the PC's dictionaries and pronunciation library, send cards to the PC's Anki, and progress syncs both ways."
 category: "Setup"
 order: 55
-date: 2026-10-07
+date: 2026-11-30
 lang: en
 ---
 
-Fushi interconnect is **a direct connection between your own devices** (over the LAN at home, and it can reach back when you're out): one device acts as the **host** (shares its library), the others connect to it as **clients**. The most common setup is the PC as host — the anime, books, manga, the 9.5 GB dictionary pack and Anki all live there — and the phone as client: watch in bed, look things up on the go, cards land in the PC's Anki, progress and statistics move together.
+Fushi Interconnect is **a direct connection between your own devices** (over the LAN at home, and it can reach back when you're out): one device acts as the **host** (shares its library), the others connect to it as **clients**. The most common setup is the PC as host — the anime, books, manga, the 9.5 GB dictionary pack and Anki all live there — and the phone as client: watch in bed, look things up on the go, cards land in the PC's Anki, progress and statistics move together.
 
 A device can be host or client at any one time, not both. Interconnect and cloud backup (Google Drive / WebDAV…) are separate channels and can run at the same time.
 
@@ -15,11 +15,11 @@ A device can be host or client at any one time, not both. Interconnect and cloud
 
 - For the first pairing, ideally phone and PC are on the **same Wi-Fi / LAN** (pairing across networks is possible too, see "Not on the same LAN" below).
 - Both running Fushi on the same major version; an old version gets "The other device is too old".
-- Windows / macOS can host; Android / iOS phones connect as clients (iOS can't host).
+- The host is usually a computer that stays on (Windows / macOS / Linux) or a [Fushi server](/faq/server.en); phones and tablets (Android / iOS) connect as clients.
 
 ## Step 1: turn on the host service on the PC
 
-On the PC: **Settings → Fushi interconnect**
+On the PC: **Settings → Fushi Interconnect**
 
 1. Turn on **Enable interconnect**.
 2. Open **Host service** and turn on **Enable sync server**. The default port is **38765**, and a device hosting for the first time turns on **Interconnect encryption (HTTPS/TLS)** by default — leave it on; things like "mine to the host's Anki" and "sync host service config" need it.
@@ -29,7 +29,7 @@ The host is the passive side: it never has to press "sync"; the clients drive ev
 
 ## Step 2: pair the phone
 
-On the phone: **Settings → Fushi interconnect → Enable interconnect → Pairing & devices**
+On the phone: **Settings → Fushi Interconnect → Enable interconnect → Pairing & devices**
 
 - The **LAN devices** list at the bottom discovers PCs on the same network that are hosting — **tap it**;
 - a "Pairing request" pops up on the PC, click **Allow**;
@@ -64,20 +64,20 @@ Nothing more to configure on the phone; things simply appear in the right places
 
 **Use what's on the PC**
 
-- Video, books and manga each gain a **Fushi interconnect** source in their source lists — that's the PC's library: videos stream, books open, manga (including mokuro the PC already OCR'd) reads.
+- Video, books and manga each gain a **Fushi Interconnect** source in their source lists — that's the PC's library: videos stream, books open, manga (including mokuro the PC already OCR'd) reads.
 - Want it offline? **Download to this device**.
 - On a weak connection, turn on **Transcode video for peers** in the PC's interconnect settings: the PC re-encodes to a lower bitrate in real time while the phone plays its videos (needs ffmpeg, uses the PC's CPU).
 - **Show remote entries** in the Sync settings (on by default) shows books and videos the PC has and the phone doesn't as placeholder cards with a cloud badge, right on the shelf — tap to stream or download.
 
 **Use the PC's dictionaries and audio**
 
-- **Lookup → Remote dictionary lookup**: words the phone can't find locally are looked up on the PC. No 9.5 GB pack on the phone, yet every dictionary installed on the PC is available.
-- **Manage audio sources → Fushi interconnect**: word pronunciations come from the PC's local pronunciation library.
+- **Lookup → Dictionary servers**: pick the paired PC, and words the phone can't find locally are looked up on the PC. No 9.5 GB pack on the phone, yet every dictionary installed on the PC is available.
+- **Manage audio sources → Fushi Interconnect**: word pronunciations come from the PC's local pronunciation library.
 
 **Cards go to the PC's Anki**
 
-- Turn on **Mine to Fushi interconnect server** under the phone's **Fushi interconnect → Delegate to the Fushi interconnect server** (the same switch also lives in the mining settings): cards you make on the phone go through the PC, use the PC's deck and field settings and land in that Anki. No AnkiDroid / AnkiMobile needed on the phone.
-- The manga OCR engine can also be set to **Run on the paired Fushi interconnect server**, so the phone downloads no model at all.
+- Turn on **Mine to Fushi Interconnect server** under the phone's **Fushi Interconnect → Use the host's capabilities** (the same switch also lives in the card creation settings) and set "Save to" to the PC's Anki or its [Fushi review](/faq/srs.en): cards you make on the phone go through the PC and use the PC's deck and field settings. No AnkiDroid / AnkiMobile needed on the phone; if the PC is offline, cards queue on the phone.
+- The manga OCR engine can also be handed to **the paired Fushi Interconnect server**, so the phone downloads no model at all.
 
 **Let the PC do the work**
 
@@ -86,11 +86,14 @@ Nothing more to configure on the phone; things simply appear in the right places
 
 **Progress and statistics sync automatically**
 
-- Reading / watching position, reading and watching time, lookup and mining counts, favourited words and sentences are **merged both ways** (the two switches under "Share with paired devices", on by default).
+- Reading / watching position, reading and watching time, lookup and mining counts, favourited words and sentences are **merged both ways** ("Auto sync" on the Fushi Interconnect page does the merging; "Share statistics" and "Share favorites" under "Two-way sharing" are on by default).
+- Since 3.4.0, manga split into chapters (the kind downloaded from online sources) syncs progress per chapter, and PDF books sync along with their reading progress; online-source items and streamed books sync across devices too.
+- If you use Fushi review, the review home shows the deck trees of your paired devices; the review library travels with sync, and after the protocol 4 upgrade every device and the server must be on 3.4 to keep syncing — see [Can I review without Anki?](/faq/srs.en).
+- Your **music library** can be shared with your other devices over interconnect too, so another device can play the songs on the host.
 
 **Phone to PC**
 
-- **Upload to interconnect peer** has four switches — books / dictionaries / audiobooks / videos — **all off by default**: tick the ones you want pushed from the phone to the PC.
+- **Upload to peer** has four switches — upload book / manga / audiobook / video files — **all off by default**: tick the ones you want pushed from the phone to the PC; the dictionaries, local audio databases and fonts rows in the same group are uploaded or downloaded by hand.
 - **Use interconnect as backup backend**: point the cloud-backup channel at the PC instead of a cloud drive.
 
 ## The PC can be a client too
@@ -99,7 +102,7 @@ Roles aren't fixed: desktop as host, laptop as client, and the laptop streams th
 
 ## No PC that's always on? Use the headless server
 
-On a NAS / home server / VPS you can run [fushi_server](https://github.com/hajisensai/Fushi/blob/develop/packages/fushi_server/README.md): a Fushi host without a GUI, with a WebUI; phones and PCs all connect to it as clients. Pairing is the same (Settings → Interconnect → add `<host>:38765`; the PIN shows in its terminal and on the WebUI "Pairing" page), and it can take over whole-volume manga OCR, subtitle transcription, anime downloads and subscriptions, novel / manga / audiobook downloads and AI download, and host an audiobook library.
+On a NAS / home server / VPS you can run [fushi_server](/faq/server.en): a Fushi host without a GUI, with a WebUI; phones and PCs all connect to it as clients. Pairing is the same (Settings → Fushi Interconnect → Pairing & devices → add `<host>:38765` manually; the PIN shows in its terminal and on the WebUI "Pairing" page), and it can take over whole-volume manga OCR, subtitle transcription, anime downloads and subscriptions, novel / manga / audiobook downloads and AI download, and host an audiobook library.
 
 ## Common situations
 

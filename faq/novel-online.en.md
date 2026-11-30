@@ -3,7 +3,7 @@ title: "How do I read web novels online in Fushi with LNReader plugins, and down
 description: "Fushi supports LNReader novel plugins: add a plugin repository yourself, install novel sources, then search and read web novels online with tap-to-look-up and card mining; or download a range of chapters as an EPUB with a table of contents and illustrations to read offline from your bookshelf. Available on Windows, macOS, Android and Linux; iOS doesn't have this feature."
 category: "Books"
 order: 64
-date: 2026-10-18
+date: 2026-11-30
 lang: en
 ---
 
@@ -12,8 +12,8 @@ Want to practise reading with Japanese web novels without copying web pages by h
 ## First, check your platform
 
 - **Windows, macOS, Android**: available.
-- **Linux**: available; plugins run on WPE WebKit (bundled in the Flatpak; a build you compile from source uses the system's WPE, and if that component is missing the novel source page tells you what's missing and what to install).
-- **iOS**: **not available**. Under App Store review rules the iOS version ships with no online sources at all (no manga, video or novel sources); the bookshelf, reading local books, lookups and mining are unaffected. To read web novels on iOS, download them as EPUB on a computer and import them, or read them from the computer through [Fushi interconnect](/faq/interconnect.en).
+- **Linux**: available; plugins run on WPE WebKit (bundled in the Flatpak; the tar.gz build uses the WPE installed on your system, and if that component is missing the novel source page tells you what's missing and what to install).
+- **iOS**: **not available**. Under App Store review rules the iOS version ships with no online sources at all (no manga, video or novel sources); the bookshelf, reading local books, lookups and mining are unaffected. To read web novels on iOS, download them as EPUB on a computer and import them, or read them from the computer through [Fushi Interconnect](/faq/interconnect.en).
 
 ## Step 1: add a plugin repository (Fushi doesn't include any)
 
@@ -27,7 +27,7 @@ Later, tap **Refresh stores** when a repository has updates; if its address chan
 
 A note for long-time users: earlier versions shipped with the official LNReader repository built in. If you installed plugins from it back then, after upgrading it's kept as an ordinary repository entry that you can delete like any you added yourself; if you never used it, it won't appear any more.
 
-Browse missing from the bottom bar? "Browse" is a feature module you can switch on and off; enable it under **Settings → Appearance and interaction → Feature modules**. The "Sources" and "Extensions" sub-tabs on the Books page don't depend on that switch.
+Browse missing from the bottom bar? "Browse" is a feature module you can switch on and off; enable it under **Settings → Navigation and home → Feature modules**. The "Sources" and "Extensions" sub-tabs on the Books page don't depend on that switch.
 
 ## Step 2: install novel sources
 
@@ -66,6 +66,7 @@ The result is a standard EPUB: **every chapter title goes into the table of cont
 ## Common situations
 
 - **Site verification prompt**: the website uses a human check such as Cloudflare and the plugin's requests were blocked. Tap the "Site verification" button that appears and pass the check in the page that opens; subsequent requests carry the result automatically. Fushi never pops up verification pages in the background — only when you tap the button.
+- **The site needs a login**: tap **Log in** in the source list's "⋯" menu or the work page's menu and sign in on the page that opens; the plugin's later requests carry your login automatically. On desktop you can also use "Import from browser" to bring over a session from your system browser through the Fushi browser extension.
 - **The Sources page says there are no novel sources yet**: no plugin is installed; install one under "Extensions" first.
 - **The extension list is empty**: no repository has been added yet — see step 1.
 - **Nothing found / chapters fail to load**: usually the website changed and the plugin hasn't caught up; wait for the repository to update the plugin and tap "Update". You can also use "Open on website" in the detail page's menu to check whether the site itself is working.

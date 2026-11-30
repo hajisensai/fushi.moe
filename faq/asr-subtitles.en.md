@@ -1,9 +1,9 @@
 ---
 title: "My anime / video has no Japanese subtitles — can speech recognition generate them?"
-description: "Yes. \"Generate subtitles with speech recognition\" in Fushi's subtitle menu runs an on-device speech model over the whole episode and produces text subtitles you can tap to look up words and mine Anki cards from. Nothing is uploaded; the first run downloads a model (about 160 MB for the light Japanese one), and it works on all five platforms."
+description: "Yes. Subtitle menu → \"Subtitle workbench\" → \"Generate subtitles\" in Fushi's player runs an on-device speech model over the whole episode and produces text subtitles you can tap to look up words and mine Anki cards from. Nothing is uploaded; the first run downloads a model (about 160 MB for the light Japanese one), and it works on all five platforms — not only on local videos but also on online streams, web videos, DVD / Blu-ray and files outside the library."
 category: "Video"
 order: 83
-date: 2026-10-12
+date: 2026-11-30
 lang: en
 ---
 
@@ -13,9 +13,9 @@ The short answer: **it works, it runs entirely on your device, and no audio is u
 
 ## Generating subtitles from the player
 
-1. Open the video and go to the player's **subtitle** menu (the subtitle-track group).
-2. Tap **Generate subtitles with speech recognition** (its subtitle reads "Create text subtitles for word lookup and flashcards").
-3. In the **On-device transcription** panel that opens:
+1. Open the video, go to the player's **subtitle** menu (the subtitle-track group) and tap **Subtitle workbench**. Since 3.4.0 this is a full-screen page on all five platforms: one side is reference material (the current frame, a line-by-line table of the whole subtitle, other-language subtitles at the same moment), the other side holds the tools.
+2. Under the tools, tap **Generate subtitles** (its subtitle reads that it uses speech recognition to create subtitles for lookup and mining, with optional AI proofreading and saving next to the video).
+3. In the generate panel that opens:
    - **Speech language**: the language spoken in the video — Japanese for anime. Picking the wrong language produces gibberish and is the most common cause of failure;
    - **Model**: each language has a default model; the dropdown says whether it's "Dedicated — most accurate for this language" or multilingual, whether it suits phones or desktops, and how big the download is;
    - **Acceleration**: "Auto (GPU when available)" by default, or "CPU only".
@@ -24,7 +24,17 @@ The short answer: **it works, it runs entirely on your device, and no audio is u
 
 You can **Pause** mid-way; progress is saved at checkpoints, and **Resume transcription** later picks up where it stopped instead of starting over. The generated subtitle is saved per episode, so it's still there the next time you open it.
 
-Where the entry appears: on every local video file, and also when you watch a video from another device over [Fushi interconnect](/faq/interconnect.en) — that host cuts out the episode's full audio track and sends it over, and the transcription runs locally. Pure network streams (direct links, YouTube, online video sources) don't give access to the full audio track, so the entry isn't there.
+The panel also has optional **AI proofreading**: it first builds a glossary of the work's proper names, then fixes misheard words and adds punctuation, keeping the line count and timing. It sends the recognised text to the provider you assigned to "subtitle proofreading" in "Settings › AI", and explains what it sends the first time you turn it on; leave it off and nothing is uploaded.
+
+Which videos work: every local video file; since 3.4.0 also online streams, videos playing in web pages, DVD / Blu-ray discs and files that aren't in the library — Fushi fetches the episode's full audio and transcribes it locally. When you watch a video from another device over [Fushi Interconnect](/faq/interconnect.en), that host cuts out the episode's full audio track and sends it over, and the transcription runs locally.
+
+## Other tools in the subtitle workbench
+
+- **Extract Japanese from bilingual subtitles**: if all you have is a Chinese–Japanese bilingual subtitle, it saves just the Japanese lines as a new subtitle and switches to it, leaving the original alone;
+- **Retime with speech model**: times every line to its audio, see "Retime" below;
+- **Align to embedded subtitles**: aligns an external subtitle to the video's own text subtitle track.
+
+If burned-in Chinese subtitles are in the way, the "Subtitle mask" in the "Burned-in subtitles" group of **Settings → Video → Subtitles** can cover them; with the **Smart** positioning mode it uses on-device OCR to find the burned-in text and covers it only while text is on screen, and Fushi's own subtitles still show above the mask.
 
 ## How big are the models and where do they live
 
@@ -34,7 +44,7 @@ Models are split by language; you only download the ones you use:
 - **English, Mandarin, Cantonese, Korean, Russian, Vietnamese and Thai** each have a dedicated model.
 - **German, Spanish, French, Italian, Dutch, Portuguese, Turkish, Indonesian and Arabic** share one multilingual model (Omnilingual, on the order of 1 GB) — wide coverage, but less accurate per language than a dedicated model; the panel marks it "Large — best on a desktop GPU".
 
-Downloaded models are managed under **Settings → Storage → Speech recognition models**: each language shows whether it's downloaded and how much space it takes, how much it needs, or that it's partially downloaded. Delete the ones you don't use to free space; you'll be prompted to download again the next time you transcribe that language. If a model file got corrupted and can't be read, Fushi removes it automatically and asks you to download it again.
+Downloaded models are managed under **Settings → On-device models → Speech recognition models**: each language shows whether it's downloaded and how much space it takes, how much it needs, or that it's partially downloaded. Delete the ones you don't use to free space; you'll be prompted to download again the next time you transcribe that language. If a model file got corrupted and can't be read, Fushi removes it automatically and asks you to download it again.
 
 If you like tinkering with models, the panel also offers **Add a local model…**: pick a folder containing a sherpa-onnx export (the encoder / decoder / joiner trio, or a single CTC model, plus tokens.txt). The files stay where they are and aren't copied.
 
@@ -69,7 +79,7 @@ Practical tips:
 
 ## Already have a subtitle that's just out of sync? Use "Retime"
 
-If you have a Japanese subtitle whose timing doesn't match this version of the video (BD vs. WEB cuts, or a frame-rate difference that drifts further over time), you don't need to transcribe from scratch. **Retime with speech model** in the subtitle menu listens to the episode and uses the recognition as a reference to correct each line's timing — **without changing a single character of the text or its order** — and saves the result as a new subtitle, leaving the original file untouched. If only a few lines match, it tells you to check the spoken language and whether this subtitle belongs to this episode. More ways to fix timing: [subtitles don't line up with the picture](/faq/subtitle-sync.en).
+If you have a Japanese subtitle whose timing doesn't match this version of the video (BD vs. WEB cuts, or a frame-rate difference that drifts further over time), you don't need to transcribe from scratch. **Retime with speech model** in the subtitle workbench listens to the episode and uses the recognition as a reference to correct each line's timing — **without changing a single character of the text or its order** — and saves the result as a new subtitle, leaving the original file untouched. If only a few lines match, it tells you to check the spoken language and whether this subtitle belongs to this episode. More ways to fix timing: [subtitles don't line up with the picture](/faq/subtitle-sync.en).
 
 ## Audiobooks use the same transcription
 

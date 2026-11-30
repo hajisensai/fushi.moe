@@ -1,31 +1,37 @@
 ---
 title: "Linux 能用 Fushi 吗？有没有 Linux 安装包？"
-description: "有：Linux 桌面版提供官方 Flatpak 包（x86_64），WPE WebKit、mpv 等依赖都在包里，装好后可在应用内更新，在下载页就能拿到；也可以自己从源码构建。想在 Linux 服务器 / NAS 上跑 Fushi，用官方提供 Linux 包的无头服务端 fushi_server。"
+description: "有：Linux 桌面版 3.4.1 起正式出包，主推官方 Flatpak 包（x86_64，WPE WebKit、mpv 等依赖都在包里，可在应用内更新），在官网下载页就能拿到；另有便携的 tar.gz 包放在 GitHub Releases；也可以自己从源码构建。想在 Linux 服务器 / NAS 上跑 Fushi，用官方提供 Linux 包的无头服务端 fushi_server。"
 category: "安装与配置"
 order: 41.5
-date: 2026-10-18
+date: 2026-11-30
 ---
 
 分两种情况回答：
 
-- **Linux 桌面 app**：有官方安装包——**Flatpak（x86_64）**，在[下载页](/zh-cn/download)的 Linux 一行下载。正式版从 3.4.1 起提供，调试版每次构建都出。愿意的话也可以自己从源码构建（见下文）。
+- **Linux 桌面 app**：有官方安装包——主推 **Flatpak（x86_64）**，在[下载页](/zh-cn/download)的 Linux 一行下载；另有便携的 **tar.gz**（给不用 Flatpak 的发行版），只放在 [GitHub Releases](https://github.com/hajisensai/Fushi/releases)。正式版从 3.4.1 起提供，调试版每次构建都出。愿意的话也可以自己从源码构建（见下文）。
 - **Linux 服务器 / NAS**：有官方包。无头服务端 **fushi_server** 提供 Linux x64 版，装在家用服务器、NAS 或 VPS 上，给手机和电脑上的 Fushi 当媒体库主机，见[Fushi 服务端（fushi_server）是什么？](/faq/server)。
 
 ## 怎么安装 Flatpak 版？
 
 1. 系统里要有 Flatpak（多数发行版自带或一条命令装上；Steam Deck 桌面模式自带）。
 2. 从下载页拿到 `fushi-<版本>-linux-x86_64.flatpak`，执行 `flatpak install --user fushi-<版本>-linux-x86_64.flatpak`。它依赖的 GNOME 运行时会从 Flathub 自动拉取。
-3. 或者不下载文件，直接从 Fushi 的 Flatpak 仓库装：`flatpak install --user https://hajisensai.github.io/Fushi/app.fushi.reader.flatpakref`（调试版用 `app.fushi.reader.debug.flatpakref`）。
+3. 或者不下载文件，直接从 Fushi 的 Flatpak 仓库装：`flatpak install --user https://hajisensai.github.io/Fushi/app.fushi.reader.flatpakref`（测试版、调试版分别用 `app.fushi.reader.beta.flatpakref`、`app.fushi.reader.debug.flatpakref`）。
 
-装好后在应用菜单里打开 Fushi。更新：应用内「检查更新」会经 Flatpak 门户拉新版本并重启，也可以直接 `flatpak update`。更新通道跟着你装的分支走（正式版 `stable` / 调试版 `debug`），要换通道就重装另一个分支。
+装好后在应用菜单里打开 Fushi。更新：应用内「检查更新」会经 Flatpak 门户拉新版本并重启，也可以直接 `flatpak update`。更新通道跟着你装的分支走（正式版 `stable` / 测试版 `beta` / 调试版 `debug`），要换通道就重装另一个分支。
 
 Flatpak 包里已经带了 **WPE WebKit**（阅读器、查词弹窗、小说源用的 WebView）和 **mpv**（视频播放），不需要另装这些发行版包。
 
-功能上和 Windows / macOS 桌面版基本一致：读 EPUB 轻小说、看漫画、看本地番剧、查词制卡（连 Anki 桌面版 + AnkiConnect）、Mihon 扩展、互联、云备份都在。**Galgame 文本 / 语音捕获只在 Windows**，Linux 上的「游戏」页是串流接收端，可以从已配对的 Windows 电脑启动游戏并串流过来。Linux 版官方发布前不会在每个发行版上逐版测试，只在 Linux 上出现的问题欢迎反馈或提交修复。
+## 不用 Flatpak：tar.gz 便携包
+
+[GitHub Releases](https://github.com/hajisensai/Fushi/releases) 里的 `fushi-<版本>-linux-x64.tar.gz`（官网下载页不提供）是整个程序目录，解压后直接运行里面的 `fushi`。它没有应用内安装器，「检查更新」发现新版时只会打开发布页，要自己下载新包替换。它在 Debian 13（trixie）上构建，目标机的 glibc 不能比它旧，也就是 Debian 13、Ubuntu 25.04、Fedora 42 及以后，或 Arch / SteamOS 这类滚动发行版；运行库和源码构建时一样要自己装（见下文「其他运行时依赖」和 WPE WebKit 一节）。
+
+## 功能上有什么不同？
+
+功能上和 Windows / macOS 桌面版基本一致：读 EPUB 轻小说、看漫画、看本地番剧、查词制卡（Fushi 内置复习，或连 Anki 桌面版 + AnkiConnect）、应用外查词与截屏识字、Mihon 扩展、互联、云备份都在。**Galgame 文本 / 语音捕获只在 Windows**，Linux 上的「游戏」页是串流接收端，可以从已配对的 Windows 电脑启动游戏并串流过来。Linux 版官方发布前不会在每个发行版上逐版测试，只在 Linux 上出现的问题欢迎反馈或提交修复。
 
 ## 自己从源码构建：阅读器和查词弹窗依赖什么？（WPE WebKit）
 
-以下几节只针对**自己从源码构建**的版本；用 Flatpak 包的话这些依赖都已随包。
+以下几节针对**自己从源码构建**的版本，tar.gz 包也要同样的运行库；用 Flatpak 包的话这些依赖都已随包。
 
 Fushi 的 EPUB 阅读器、查词弹窗、LNReader 小说源这些界面跑在 WebView 里。在 Linux 上，WebView 用的是 **WPE WebKit**，而且是**可选**的运行时依赖：
 
@@ -72,7 +78,7 @@ Fushi 的 EPUB 阅读器、查词弹窗、LNReader 小说源这些界面跑在 W
 
 如果你的 Linux 机器是放在角落里的 NAS 或服务器，不需要桌面 app，直接用 **fushi_server**：
 
-- 从 [hajisensai/fushi-server](https://github.com/hajisensai/fushi-server/releases) 下载 `fushi_server-…-linux-x64.tar.gz`（目前发布的都是测试版 beta），解压即用，内置 BT 引擎和 OCR / 字幕识别用的 onnxruntime 都已随包；
+- 从 [hajisensai/fushi-server](https://github.com/hajisensai/fushi-server/releases) 下载 `fushi_server-…-linux-x64.tar.gz`（正式版 / 测试版 / 调试版三个通道跟着 app 自动发布），解压即用；也有官方 Docker 镜像，内置 BT 引擎和 OCR / 字幕识别用的 onnxruntime 都已随包；
 - 需要 glibc 2.35 及以上（Debian 12 / Ubuntu 22.04 及以后），ffmpeg / ffprobe 要在 PATH 或在配置里写路径；
 - 它带 WebUI，能扫描你的视频 / 书 / 漫画目录入库、整卷漫画 OCR、字幕识别、代下载，手机和电脑上的 Fushi 通过 [Fushi 互联](/faq/interconnect)配对后直接浏览和拉流。
 

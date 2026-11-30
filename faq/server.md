@@ -1,9 +1,9 @@
 ---
 title: "Fushi 服务端（fushi_server）是什么？怎么部署到 NAS / Linux 服务器？"
-description: "fushi_server 是没有界面的 Fushi 主机，带网页管理界面（WebUI），装在 NAS、家用服务器或 VPS 上。手机和电脑用 Fushi 互联配对后，可以流播它上面的番剧、书、漫画，用它的词典查词，并把漫画 OCR、字幕识别（ASR）、番剧代下载交给它跑。附 Linux 部署与 systemd 配置步骤。"
+description: "fushi_server 是没有界面的 Fushi 主机，带网页管理界面（WebUI），装在 NAS、家用服务器或 VPS 上。手机和电脑用 Fushi 互联配对后，可以流播它上面的番剧、书、漫画，用它的词典查词，并把漫画 OCR、字幕识别（ASR）、番剧代下载、Fushi 复习交给它跑。有官方 Docker 镜像，附 Linux 部署与 systemd 配置步骤。"
 category: "安装与配置"
 order: 56
-date: 2026-10-12
+date: 2026-11-30
 ---
 
 [Fushi 互联](/faq/interconnect)的常见用法是「电脑当主机、手机当客户端」。问题是电脑得一直开着：你在外面想看家里电脑上的番，电脑却睡着了。**fushi_server** 就是为这种情况准备的——一个没有图形界面的 Fushi 主机进程，跑在 NAS、家用服务器或 VPS 上，24 小时在线。
@@ -14,16 +14,18 @@ date: 2026-10-12
 
 | 能力 | 说明 |
 |---|---|
-| **媒体库主机** | 扫描服务器上的视频、书、漫画目录入库；客户端浏览、流播、同步进度；也能托管有声书与词典包 |
+| **媒体库主机** | 扫描服务器上的视频、书、漫画、有声书目录入库；客户端浏览、流播、同步进度；也能托管词典包 |
 | **漫画整卷 OCR** | 客户端把漫画卷交给它，服务端跑检测 + 识别，回传 mokuro 结果，手机不用下载任何模型 |
 | **字幕识别（ASR）** | 把音轨或服务器上的视频转录成 SRT 字幕（带逐词时间轴），见[语音转字幕](/faq/asr-subtitles) |
 | **代下载** | 内置 BitTorrent 引擎（也可以外接 qBittorrent），番剧、小说、漫画、有声书下到服务器上后自动入库 |
-| **内容订阅** | 追番订阅建在服务端、由服务端定期检查，手机关机也照样追更 |
+| **内容订阅** | 追番订阅建在服务端、由服务端定期检查（查的是你自己添加的 BT 站 / Torznab，Fushi 不内置任何 BT 站），手机关机也照样追更 |
+| **截屏识字** | 客户端把一帧截图交给它识别，返回逐行文字 |
 | **远程查词** | 带上词典引擎时，客户端查不到的词可以去服务端查 |
+| **Fushi 复习** | 替已配对设备保管 Fushi 复习的收藏：手机可「远程复习」，RWKV 牌组在服务端照样按 RWKV 出卡；可打开 AnkiConnect 兼容接口，让 Yomitan 等直接往复习库加卡（默认关）。在 WebUI「复习」页勾选要提供的配置文件 |
 | **Anki 落地** | 没装 Anki 的手机做的卡，可以经服务端写进 Anki 并同步到 Anki 同步服务器（需要随包的 Anki 同步组件） |
-| **WebUI** | 浏览器里看状态、配对 PIN、管理库目录、上传文件、看任务与下载、拉模型、改设置、看日志 |
+| **WebUI** | 3.4.0 起用 M3E 重做。浏览器里看状态、配对 PIN、管理库目录、上传文件、看任务与下载、拉模型、改设置、看日志 |
 
-它**不做**的事：没有游戏库，也不做游戏串流；不做查词发音（本地发音库只做存储中转，供其它设备拉取）；没有发现页界面——订阅要从客户端的发现页建，或在 WebUI 里按搜索词建。
+它**不做**的事：没有游戏库，也不做游戏串流；不做查词发音（本地发音库只做存储中转，供其它设备拉取）；没有发现页界面——订阅要从客户端的发现页建，或在 WebUI 里按搜索词建；音乐库暂不支持（`kind` 没有 `music`）。
 
 ## 下载与运行环境
 
@@ -32,7 +34,7 @@ date: 2026-10-12
 - `fushi_server-<版本>-<序号>-linux-x64.tar.gz`
 - `fushi_server-<版本>-<序号>-windows-x64.zip`
 
-beta 是预发布（prerelease），正式版标为 Latest。
+版本号与 Fushi app 一致，正式版 / 测试版 / 调试版三个通道都跟着 app 自动发布：正式版标为 Latest，测试版是预发布（prerelease），调试版是滚动的 `debug-rolling`。**app 升到 3.4 后服务端也要一起升**——复习库换成了协议 4，旧服务端不再能和它同步。
 
 目标机要求：
 
@@ -40,7 +42,20 @@ beta 是预发布（prerelease），正式版标为 Latest。
 - **ffmpeg / ffprobe**：视频封面抽帧、ASR 音轨解码、下载后转封装要用。不在 PATH 上时在配置文件里写 `ffmpeg:` / `ffprobe:` 的路径。
 - **可选** `avahi-utils`：有 `avahi-publish` 时会在局域网广播自己，手机能自动发现；没有也能手动填地址配对。
 
-NAS 怎么判断能不能跑：x86-64 的 NAS 只要能提供 glibc ≥ 2.35 的 Linux 环境就行——系统本身满足，或者你在 NAS 上自己建一个 Debian 12 / Ubuntu 22.04 以上的虚拟机 / 容器，把包解压进去跑。目前没有官方 Docker 镜像。**ARM 架构的 NAS 和树莓派没有现成包**，需要用 Dart SDK（≥ 3.8）自己构建：在源码的 `packages/fushi_server` 下执行 `dart pub get` 和 `dart build cli`（注意不能用 `dart compile exe`，那样打不进 sqlite3）。
+NAS 怎么判断能不能跑：x86-64 的 NAS 只要能提供 glibc ≥ 2.35 的 Linux 环境就行——系统本身满足，或者你在 NAS 上自己建一个 Debian 12 / Ubuntu 22.04 以上的虚拟机 / 容器，把包解压进去跑。也可以直接用官方 Docker 镜像（见下一节）。**ARM 架构的 NAS 和树莓派没有现成包，Docker 镜像也只有 amd64**，需要用 Dart SDK（≥ 3.8）自己构建：在源码的 `packages/fushi_server` 下执行 `dart pub get` 和 `dart build cli`（注意不能用 `dart compile exe`，那样打不进 sqlite3）。
+
+## 用 Docker 部署
+
+每次发版都会推送官方镜像 `ghcr.io/hajisensai/fushi-server`（只有 linux/amd64，基于 Debian，已带 ffmpeg / ffprobe / 7z）。标签跟通道走：正式版 `latest`（以及 `x.y.z` / `x.y` / `x`），测试版 `beta`，调试版 `debug`。
+
+源码的 `packages/fushi_server/docker/` 里有 Compose 配置：复制 `.env.example` 为 `.env`，在里面填 `PUID` / `PGID`、端口、配置目录与媒体目录，把 `FUSHI_IMAGE` 设成 `ghcr.io/hajisensai/fushi-server:latest`，再 `docker compose up -d`。要点：
+
+- 全部数据在 `/config` 卷（配置文件和 `data/`），备份这一个目录即可；媒体目录挂到 `/media`，在 WebUI 里按容器内路径添加库（如 `/media/anime`）。
+- 首次启动的 `admin_token` 和配对 PIN 都打在 `docker compose logs fushi-server` 里。
+- 容器里不做局域网自动发现，在 Fushi 里手动填 `<宿主机地址>:38765` 配对。
+- 更新就拉新镜像重建容器；容器内不接受应用内远程更新。新版升级过数据库后不能换回旧镜像，换版前先备份 `/config`。
+
+Unraid、Synology、TrueNAS SCALE 的做法见源码里的 `docker/README.md`。
 
 ## Linux 部署步骤
 
@@ -75,7 +90,7 @@ libraries:
     enabled: true
 ```
 
-`kind` 可以是 `video`、`book`、`manga`。漫画目录目前认 `.mokuro` 卷和纯图片目录，cbz / cbr / pdf 暂时不扫描，这类文件仍在客户端导入。
+`kind` 可以是 `video`、`book`、`manga`、`audiobook`。漫画目录认 `.mokuro` 卷、单文件卷（cbz / zip / cbr / rar / cb7，rar 系需要 7-Zip）和纯图片目录，PDF 暂不支持；有声书目录按「一个含音频的文件夹算一本」入库，可以带 EPUB / 字幕。
 
 番剧刮削（封面、简介、分集信息）和 app 用的是同一套资料源（默认主源 AniDB，TMDB 补充），但服务端**没有 app 内置的 TMDB key**，要用 TMDB 就在配置里填 `tmdb_api_key`。刮削是什么见[番剧刮削](/faq/scraping)。
 
@@ -120,6 +135,7 @@ WantedBy=multi-user.target
 
 - **WebUI**：状态、配对、库根、上传（分块断点续传，默认累计配额 50 GB，防止被当网盘用）、任务、下载、订阅、模型、设置、日志都在这里。端口、TLS、绑定地址、torrent 设置改后要重启 `serve`。
 - **命令行**：`fushi_server status` 看库和配对概况，`fushi_server pair ls` / `pair revoke <peerId>` 管理已配对设备，`fushi_server models pull <语言|ocr>` 预先拉 ASR / OCR 模型。服务运行中想操作它，用 `fushi_server ctl …`（例如 `ctl scan` 重新扫描、`ctl dl` 看下载队列、`ctl logs -f` 跟日志）；直接打开数据库的离线命令在 `serve` 运行时会被拒绝，这是为了防止并发写坏数据库。
+- **备份与还原**：服务停着时 `fushi_server backup create -o <文件>` 打一个整机备份 zip（数据库、复习库、配置、配对与 TLS 身份，默认也带书和下载，`--no-documents` 只留设置与状态）；服务运行中用 `fushi_server ctl backup create`。还原先停服，再 `fushi_server backup restore <文件> --yes`，原数据会挪到旁边留底、不删除。备份里有 `admin_token` 等凭据，要当密钥保管。
 - **GPU 加速**：随包的是 CPU 版 onnxruntime。有 NVIDIA 显卡的话，可以换 GPU 版 onnxruntime（≥ 1.22，配 CUDA 12.x + cuDNN 9），在配置里用 `onnxruntime_library` 指过去，重启后 `fushi_server models status` 会显示 `cuda`；探测失败会自动退回 CPU。
 
 ## 常见问题

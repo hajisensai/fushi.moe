@@ -1,9 +1,9 @@
 ---
 title: "Can I look words up in any app on my computer? Fushi's global lookup, floating ball and clipboard lookup"
-description: "Yes. On Windows and macOS, select a word in any program and press Ctrl+Alt+D (⌘⌥D on macOS): Fushi's lookup card opens next to the pointer, with nested lookups, word audio and one-tap Anki mining. The floating ball adds clipboard lookup and screen OCR outside the app. Android uses the system text menu, and web pages have the browser extension."
+description: "Yes. On Windows, macOS and Linux, select a word in any program and press Ctrl+Alt+D (⌘⌥D on macOS): Fushi's lookup card opens next to the pointer, with nested lookups, word audio and one-tap Anki mining, and it can bring along the whole sentence and the last voice line before the lookup. The floating ball adds clipboard lookup and screen OCR outside the app. Android uses the system text menu, and web pages have the browser extension."
 category: "Lookup & dictionaries"
 order: 124
-date: 2026-10-18
+date: 2026-11-30
 lang: en
 ---
 
@@ -15,11 +15,11 @@ Platforms first:
 |---|---|
 | **Windows** | Global lookup shortcut, floating ball outside the app (clipboard lookup / screen OCR), browser extension |
 | **macOS** | Same as Windows (grant "Accessibility" the first time) |
-| **Linux** | No lookup card or floating ball outside the app yet; the browser extension works for web pages |
-| **Android** | System text menu / Share lookup, floating ball outside the app |
+| **Linux** | Same as Windows (since 3.4.0; needs an X11 session — the Flatpak runs through XWayland on Wayland desktops automatically); screen OCR also works in Steam Deck Game Mode |
+| **Android** | System text menu / Share lookup, floating ball outside the app, browser extension (Vivaldi) |
 | **iOS** | The system doesn't let apps pop up over other apps, so there's no app-external lookup; paste text into Fushi's lookup page instead |
 
-## Windows / macOS: select text, press the shortcut
+## Windows / macOS / Linux: select text, press the shortcut
 
 1. **Highlight a word** in any program and keep it selected.
 2. Press **Ctrl+Alt+D** (**⌘⌥D** on macOS).
@@ -35,18 +35,25 @@ The important bits:
 
 ### Changing the shortcut, using mouse side buttons or a gamepad
 
-**Settings → Keyboard shortcuts → Global (app-external)** has two entries:
+**Settings → General → Keyboard and gamepad → Shortcuts → Global (app-external)** has three entries:
 
 - **App-external lookup shortcut**: the action above, Ctrl+Alt+D by default. Change it to another combination, or bind a **mouse side button** (back / forward) — mouse triggers accept side buttons only, because other buttons keep their normal meaning in other apps and are rejected. Gamepad buttons can be bound too (none by default, because the binding takes priority over in-page gamepad controls).
 - **Bring to front and open lookup page**: Ctrl+Alt+F by default. It grabs no selection; it just brings Fushi's main window to the front on the lookup page so you can type or paste.
+- **Screen OCR (anywhere)**: Ctrl+Alt+O by default — the same thing as "Screen OCR" on the floating ball (see below), without clicking the ball first.
+
+On macOS, Ctrl becomes ⌘ for all three.
 
 The onboarding wizard has a "Look up outside Fushi" step that demonstrates this and shows the key you currently have bound.
 
 ### Bringing the whole sentence along: Capture selection context
 
-By default the shortcut only gets the characters you selected (Fushi simulates a copy to read the selection). Turn on "**Capture selection context**" under **Settings → Lookup → Lookup trigger** and Fushi also reads the text around the selection from the foreground app, shows the current sentence in the lookup card and uses it as the example sentence when you mine (Windows / macOS).
+By default the shortcut only gets the characters you selected (Fushi simulates a copy to read the selection). Turn on "**Capture selection context**" under **Settings → Lookup → Lookup trigger** and Fushi also reads the text around the selection from the foreground app, shows the current sentence in the lookup card and uses it as the example sentence when you mine (Windows / macOS / Linux).
 
 It's off by default: it reads text from other programs' windows, which is privacy-sensitive, so turn it on only if you want it. Programs that don't expose their text through accessibility interfaces automatically fall back to looking up just the selection.
+
+### Bringing the voice along: Capture other apps' audio
+
+When you look something up while watching a stream, playing a mobile game or listening to the radio, you often want that line's audio too. Turn on "**Capture other apps' audio**" in the "Game voice" group of **Settings → Floating ball** (Windows, and Android 10+): Fushi keeps the last 60 seconds of sound in memory, and cards mined from out-of-app lookups (shortcut, floating ball, screen OCR) get the voice line from just before the lookup as sentence audio; before mining you can adjust the sentence audio by dragging both ends around the line you want. Windows records the system mix; Android asks you to approve screen sharing each time you turn it on. Some games block capture and record silence.
 
 ### macOS: grant "Accessibility" first
 
@@ -66,7 +73,7 @@ Some text can't be selected, or you'd rather tap a button. Turn on "**Show over 
 - **Look up**: brings Fushi to the front and opens the lookup page.
 - **Open Fushi**, sync now and so on.
 
-The first three lookup buttons need the "Lookup" module turned on (**Settings → Appearance and interaction → Feature modules**). The ball's buttons are chosen separately per context (book reader, manga reader, video player, other pages, outside the app).
+The first three lookup buttons need the "Lookup" module turned on (**Settings → Navigation and home → Feature modules**). The ball's buttons are chosen separately per context (book reader, manga reader, video player, other pages, outside the app).
 
 Note that Fushi **does not monitor the clipboard in the background**: it reads the clipboard once, only when you tap "Look up clipboard". For a game setup where every copied line shows up automatically, use the text hook described below.
 
@@ -82,17 +89,17 @@ Android has a floating ball outside the app as well: turn on "Show over other ap
 
 ## Browsers, games and other tools
 
-- **Web pages**: hold Shift and move over a word on any page using Fushi's browser extension (Chrome, Edge and other Chromium browsers on a computer); installation steps are in [How do I look words up in the browser?](/faq/browser-lookup.en) It shares its dictionaries with global lookup, and on web pages it's smoother than the shortcut.
+- **Web pages**: hold Shift and move over a word on any page using Fushi's browser extension (Chrome, Edge and other Chromium browsers on a computer, Vivaldi on Android) — or open the page in Fushi's built-in Browser module and just tap words; installation steps are in [How do I look words up in the browser?](/faq/browser-lookup.en) It shares its dictionaries with global lookup, and on web pages it's smoother than the shortcut.
 - **Galgames**: on Windows Fushi can hook the game's dialogue directly and let you tap words and mine in an overlay; see [How do I hook a galgame into Fushi?](/faq/galgame.en)
-- **Text-grabbing tools such as Textractor / LunaTranslator / mpv**: "Texthooker (receive text)" under **Settings → Lookup → External integrations** connects to their WebSocket; lines are pushed into Fushi, where you tap words to look them up.
-- **Tools that speak the yomitan-api protocol, such as GameSentenceMiner**: turn on the "Fushi API server" so they query Fushi's dictionaries instead.
+- **Text-grabbing tools such as Textractor / LunaTranslator / mpv**: "Texthooker (receive text)" in the "Text hooks" group of **Settings → Lookup** connects to their WebSocket; lines are pushed into Fushi, where you tap words to look them up.
+- **Tools that speak the yomitan-api protocol, such as GameSentenceMiner**: turn on the "Fushi API server" under **Settings → Local services** so they query Fushi's dictionaries instead.
 - **Dictionary cross-references on Anki cards**: when mining, Fushi rewrites dictionary-internal links in definitions into `fushi://lookup` links; on Windows and Android, clicking one opens Fushi and looks up that word.
 
 ## Common problems
 
-- **The shortcut does nothing**: make sure Fushi is running and the "Lookup" module isn't turned off; the shortcut may clash with another program — pick another combination under Settings → Keyboard shortcuts → Global (app-external).
+- **The shortcut does nothing**: make sure Fushi is running and the "Lookup" module isn't turned off; the shortcut may clash with another program — pick another combination under Settings → General → Keyboard and gamepad → Shortcuts → Global (app-external).
 - **It looks up some other word / whatever I copied last**: some programs don't respond to the simulated copy, so the selection wasn't captured. Try another program, or copy manually and use the floating ball's "Look up clipboard".
 - **On macOS it only looks up the clipboard**: Accessibility isn't granted; see above.
 - **No example sentence in the card**: "Capture selection context" is off by default; if it's on and there's still nothing, that program doesn't expose the surrounding text.
 - **Screen OCR doesn't recognise the text**: the system's text recognition struggles with tiny text, stylised fonts and low contrast; when the text can be selected, prefer the shortcut.
-- **No shortcut lookup or floating ball on Linux**: Linux currently has in-app lookups and the browser extension only; platform differences are in [Which platforms are supported?](/faq/platforms.en)
+- **The shortcut lookup or floating ball doesn't show up on Linux**: they need an X11 session. For your own build or the tar.gz, start Fushi with `GDK_BACKEND=x11` on a Wayland desktop (the Flatpak already does this); platform differences are in [Which platforms are supported?](/faq/platforms.en)

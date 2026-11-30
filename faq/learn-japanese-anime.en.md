@@ -3,7 +3,7 @@ title: "Can you learn Japanese from anime? How do I start from zero?"
 description: "Yes — but watching with subtitles in your own language won't turn into Japanese by itself. A from-zero route for learning Japanese with anime: set up Fushi and dictionaries, learn hiragana, build basic vocabulary and grammar with Anki decks, and at the same time start watching with Japanese subtitles, tapping words to look them up and mining cards as you go. Plus how much time per day, which shows to pick, and what to do when you understand nothing."
 category: "Learning method"
 order: 401
-date: 2026-10-12
+date: 2026-11-30
 lang: en
 ---
 
@@ -25,11 +25,11 @@ Know its limits too: anime Japanese contains a lot of exaggerated character spee
 
 ## Step 0 from zero: set up your tools
 
-[Download Fushi](/download) and follow the onboarding wizard: dictionaries, the word-audio library, and downloading and connecting Anki. The [recommended pack](/faq/pack.en) in the wizard bundles common Japanese dictionaries, pitch accent, frequency and pronunciation audio, so you don't have to hunt for resources.
+[Download Fushi](/download) and follow the onboarding wizard: dictionaries, the word-audio library, then how you review — the built-in [Fushi review](/faq/srs.en) (no Anki needed), or downloading and connecting Anki. The [recommended pack](/faq/pack.en) in the wizard bundles common Japanese dictionaries, pitch accent, frequency and pronunciation audio, so you don't have to hunt for resources.
 
-Once that's done, tapping a word in the subtitles looks it up, and one more tap on the plus makes an Anki card with the original sentence, a screenshot and the original audio. Connecting Anki is covered in [How do I connect Anki?](/faq/anki.en), and your first card in [How do I mine cards while watching anime?](/faq/first-card.en)
+Once that's done, tapping a word in the subtitles looks it up, and one more tap on the plus makes a card with the original sentence, a screenshot and the original audio. Connecting Anki is covered in [How do I connect Anki?](/faq/anki.en), and your first card in [How do I mine cards while watching anime?](/faq/first-card.en)
 
-Where to get anime: import videos you already have; connect a media server such as Jellyfin / Emby / Plex if you run one (see [Media servers](/faq/media-servers.en)); on every platform except iOS you can also search for a show under **Browse → Discover** and download it inside the app (see [Should I stream anime or download it?](/faq/anime-download.en)). Following App Store rules, the iOS version has no Discover page and no download centre — use local files, a media server, or [Interconnect](/faq/interconnect.en) with another device.
+Where to get anime: import videos you already have; connect a media server such as Jellyfin / Emby / Plex if you run one (see [Media servers](/faq/media-servers.en)); on every platform except iOS you can also add your own BT site, then search for a show under **Browse → Discover** and download it inside the app (see [Should I stream anime or download it?](/faq/anime-download.en)). Following App Store rules, the iOS version has no Discover page and no download centre — use local files, a media server, or [Interconnect](/faq/interconnect.en) with another device.
 
 ## Step 1: learn the kana
 

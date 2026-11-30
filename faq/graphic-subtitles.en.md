@@ -1,9 +1,9 @@
 ---
 title: "Can I look up words in image subtitles like Blu-ray PGS or DVD VobSub?"
-description: "Yes. When you pause, Fushi runs OCR on the subtitle image on screen and lays the text back in place, so you can tap a word to look it up and mine an Anki card that still carries the line's audio and clip. \"Convert to text subtitles (OCR)\" recognizes the whole track once so you can look things up while playing. PGS, VobSub and DVB are supported, for local and remote playback."
+description: "Yes. Once \"Recognize on-screen text when paused\" is on, Fushi runs OCR when you pause on the subtitle image on screen and lays the text back in place, so you can tap a word to look it up and mine an Anki card that still carries the line's audio and clip. \"Convert to text subtitles (OCR)\" recognizes the whole track once so you can look things up while playing. PGS, VobSub and DVB are supported, for local and remote playback."
 category: "Video"
 order: 87
-date: 2026-10-12
+date: 2026-11-30
 lang: en
 ---
 
@@ -19,7 +19,7 @@ Text subtitles (SRT / ASS / WebVTT, text tracks inside an mkv) don't need any of
 
 ## Option 1: pause and tap a word
 
-The simplest way needs no setup at all:
+Pause recognition is off by default (every pause runs OCR, and with the Google Lens engine the frame is uploaded), so turn it on once: the first time you pause on an image subtitle, Fushi shows "Image subtitles need OCR for tap-to-look-up" — tap **Turn on**. Or set "**Recognize on-screen text when paused**" to "Image subtitles only" in the "Burned-in subtitles" group of **Settings → Video → Subtitles** ("All videos" also lets you look up burned-in text and signs this way). Then:
 
 1. Select the image subtitle track and watch normally;
 2. When you want to look something up, **pause**. Fushi captures the current frame together with the subtitle image and runs OCR on it; "Reading subtitle…" appears below the top bar;
@@ -44,13 +44,13 @@ Recognition is fast: each subtitle image is already a cropped line of text, so F
 
 ## Accuracy and recognition engines
 
-The OCR settings are shared with manga OCR (the OCR part of **Settings → Manga**, or tap **OCR settings** on the progress card / start dialog to jump there). Options:
+The OCR settings are shared with manga OCR (**Settings → On-device models → OCR**, or tap **OCR settings** on the progress card / start dialog to jump there). Options:
 
 - **Automatic (never uploads to Lens)**: prefers an offline engine you've already set up;
 - **Local ONNX**: fully offline; the chosen model is downloaded on first use, and speed and accuracy depend on the model and hardware;
 - **Device OCR**: the system's built-in text recognition — no download, fully offline, nothing uploaded;
 - **Google Lens**: needs a connection and uploads the image to Google, no model download;
-- With [Fushi interconnect](/faq/interconnect.en), you can also hand the work to a paired interconnect server.
+- With [Fushi Interconnect](/faq/interconnect.en), you can also hand the work to a paired interconnect server.
 
 Subtitles are printed and neatly laid out, so they're usually easier to read than manga speech bubbles; but stylized lettering with heavy outlines and shadows, effect subtitles and subtitles overlapping busy backgrounds can produce wrong characters, and subtitles with lots of furigana deserve a closer look. You can also turn on **AI recognition** (also in the OCR settings, off by default): after local recognition, the characters it wasn't sure about (or all of them) are sent to the vision model assigned under "Settings › AI" for a re-read. The re-read never holds up the local result — local text appears first, and the re-read replaces it when it comes back. This uploads the cropped subtitle images to the provider you assigned, billed by them; with no provider assigned, nothing is sent.
 
@@ -59,7 +59,7 @@ Before mining, check that the recognized line matches the picture; fix any wrong
 ## Remote playback, obscuring subtitles and other details
 
 - **Supported formats**: all three image subtitle formats — PGS, VobSub and DVB — work both for pause-to-look-up and for whole-track conversion.
-- **Remote playback works too**: when you watch a video on another device over Fushi interconnect, that host extracts the whole subtitle track and sends it back, so your phone doesn't have to read the entire film; when playing from a [media server](/faq/media-servers.en) or a network address, the track is extracted from the stream. Every line has real start and end times, so cards still carry sentence audio. Very old interconnect hosts can't send whole tracks; whole-track conversion then reports a failure, while pause-to-look-up keeps working with the timings recorded during playback.
+- **Remote playback works too**: when you watch a video on another device over Fushi Interconnect, that host extracts the whole subtitle track and sends it back, so your phone doesn't have to read the entire film; when playing from a [media server](/faq/media-servers.en) or a network address, the track is extracted from the stream. Every line has real start and end times, so cards still carry sentence audio. Very old interconnect hosts can't send whole tracks; whole-track conversion then reports a failure, while pause-to-look-up keeps working with the timings recorded during playback.
 - **Obscuring subtitles**: the "Obscure subtitles" option for listening practice (blur / hide) blurs image subtitles exactly where the subtitle image is, rather than blurring the whole bottom of the picture — see [using secondary subtitles as a bridge](/faq/secondary-subtitle.en).
 - **Recognition runs on the CPU**: in testing, GPU acceleration brought no benefit for subtitle images whose widths vary line by line, so subtitle OCR deliberately runs on the CPU; the "Engine: …" line on the progress card shows the engine actually in use.
 - **Earlier conversions have duplicated lines**: early versions of whole-track conversion could repeat the same line several times with furigana fragments mixed in. That's fixed now, but an old converted subtitle keeps the old result — just run "Convert to text subtitles" again.

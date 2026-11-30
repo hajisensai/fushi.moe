@@ -3,7 +3,7 @@ title: "Paginated, scroll or visual novel (VN): what's the difference between Fu
 description: "Paginated turns page by page like a paper book and suits vertical light novels; scroll is one long continuous strip, good for web novels and one-handed phone reading; visual-novel mode shows one paragraph or a few sentences per screen with a typewriter reveal, ideal for intensive reading and audiobooks. All three support tap-to-look-up and card mining, and you can switch any time without losing your place."
 category: "Books"
 order: 62
-date: 2026-10-12
+date: 2026-11-30
 lang: en
 ---
 
@@ -13,17 +13,17 @@ Fushi's novel reader has three ways of presenting a book: **Paginated**, **Scrol
 
 Two entry points change the same setting:
 
-- While reading, open **Reader settings → Layout → Frequently used → Page / scroll**; the three options are "Paginated", "Scroll" and "Visual novel";
-- Outside a book, **Settings → Reading → Mode & orientation → Page / scroll**.
+- While reading, open **Reader settings → Layout → Frequently used → Reading mode**; the three options are "Paginated", "Scroll" and "Visual novel";
+- Outside a book, **Settings → Reading → Mode & direction → Reading mode**.
 
-It's a global reader setting shared by all books. After switching, the current chapter is re-laid out in the new mode and your reading position stays on the same character — it doesn't jump back to the start of the chapter. Writing direction (vertical / horizontal) is a separate option, and any of the three modes can be combined with either direction.
+It's a global reader setting shared by all books. After switching, the current chapter is re-laid out in the new mode and your reading position stays on the same character — it doesn't jump back to the start of the chapter. Writing direction (vertical / horizontal) is a separate option, and any of the three modes can be combined with either direction. "Follow the book's layout" is on by default: when a book declares its writing and page direction (EPUB metadata), that wins, and your settings apply only to what the book leaves undeclared.
 
 ## Paginated: turn page by page like a paper book
 
 Paginated is the default. The text is cut into pages that fit the screen; each turn replaces the whole screen, page boundaries stay fixed, and you always know where a page ends.
 
 - **How to turn**: swipe left / right (on desktop, dragging horizontally with the mouse works too), the mouse wheel, the arrow keys or PageUp / PageDown; on Android you can enable "Volume button page turning". If the direction feels backwards, **Reader settings → Turning & gestures → Page-turn direction** has "Invert swipe page turn direction" and "Reverse keyboard left/right page-turn direction". If the wheel flips pages too fast, raise "Mouse wheel page-turn interval"; if your phone turns pages by accident, adjust "Swipe page-turn sensitivity".
-- **Columns per page**: paginated mode only. The default is "Auto"; on wide screens (a landscape tablet, a full-screen desktop window) you can set 2 or more columns to show two pages side by side like an open book. The option hides itself in scroll and visual-novel modes, because those modes don't use columns at all.
+- **Page spread** (**Reader settings → Layout → Frequently used**): paginated mode only, with three options: "Single", "Two pages" and "Auto". "Auto" lays out two pages side by side like an open book on an unfolded foldable or a wide landscape window; two-page vertical text needs a recent WebView. The option doesn't appear in scroll and visual-novel modes.
 - **Spread mode**: for illustration pages. When on (or "Auto"), two adjacent full-page illustrations that belong together are shown side by side as one spread; "Spread direction" can be right to left (Japanese books) or left to right.
 
 Best for: vertical Japanese light novels and bunkobon. Paginated is closest to the rhythm of a printed book and gives you the clearest sense of "which page I'm on".
@@ -33,7 +33,7 @@ Best for: vertical Japanese light novels and bunkobon. Paginated is closest to t
 Scroll mode lays a chapter out as one continuous strip with no pages; push with a finger and it flows past.
 
 - **Horizontal text scrolls up and down; vertical text scrolls sideways** — vertical scrolling is a horizontal strip you push from right to left.
-- There's some blank space at the end of each chapter, so the last few lines can be scrolled to a comfortable spot instead of sitting against the screen edge; keep scrolling to enter the next chapter.
+- There's some blank space at the end of each chapter, so the last few lines can be scrolled to a comfortable spot instead of sitting against the screen edge; keep scrolling to enter the next chapter. To avoid any pause between chapters, turn on "Seamless chapters", which keeps the previous and next chapters loaded so scrolling flows across chapter boundaries without reloading.
 - When you go on scrolling after a lookup, the popup closes by itself ("Close popup when scrolling" under **Reader settings → Lookup → Closing the popup**, works for both horizontal and vertical text), so you don't have to dismiss it every time.
 
 Best for: horizontal web novels (especially the long-chapter, no-frills books you download through [LNReader plugins](/faq/novel-online.en)), one-handed phone reading, and anyone who likes to inch forward with a touchpad or mouse wheel.
@@ -60,13 +60,17 @@ Best for: chewing through text sentence by sentence, shadowing practice with an 
 | Your situation | Recommended |
 |---|---|
 | Vertical Japanese light novels, want the paper-book feel | Paginated |
-| Landscape tablet or full-screen desktop, very wide screen | Paginated + 2 columns per page |
+| Landscape tablet or full-screen desktop, very wide screen | Paginated + Page spread set to "Two pages" or "Auto" |
 | Horizontal web novels with very long chapters | Scroll |
 | One-handed phone reading in spare moments | Scroll |
 | Intensive reading, sentence-by-sentence lookups, sentence mining | Visual novel (Sentences, 1–2 per screen) |
 | Reading along with an audiobook | Visual novel (with "Keep spoken sentence on one screen") or Paginated |
 
 When you're just starting on native Japanese books, VN mode is the least intimidating: one or two sentences per screen, look up those few words and move on, so the sense of progress comes quickly. Once reading feels smoother, switch back to paginated or scroll for speed. Switching back and forth loses nothing, so pick whatever suits you that day.
+
+## Lyrics mode for audiobooks
+
+Books with an audiobook also have a **Lyrics mode** (its own mode since 3.4.0): like lyrics in a music player, the text is laid out sentence by sentence and scrolls with the narration, highlighting the current line, with illustrations shown as cards in between; reading position and statistics are counted per sentence. It isn't one of the three modes above; you toggle it from the audiobook playback controls (or bind the "Toggle lyrics mode" shortcut), and it has its own "Lyrics font size" on the **Lyrics mode** page of Reader settings. See [How do I use audiobooks?](/faq/audiobook.en).
 
 ## Related settings and articles
 

@@ -3,7 +3,7 @@ title: "How do I install Fushi on Windows? Installer or portable version?"
 description: "On Windows, download the fushi-…-windows-setup.exe installer. It needs no admin rights, installs for the current user, includes Galgame voice mining and desktop text lookup, and updates itself from inside the app. Here are the install steps, where your data lives, what to do about SmartScreen, and what happened to the portable build."
 category: "Setup"
 order: 41.1
-date: 2026-10-12
+date: 2026-11-30
 lang: en
 ---
 
@@ -16,15 +16,15 @@ There is one recommended way to install Fushi on Windows: on the [download page]
 The installer is already lightweight, and it avoids the things people usually worry about:
 
 - **No admin rights needed.** It installs per user (no UAC prompt), puts the program in `%LOCALAPPDATA%\Fushi` by default and only writes to the current user's side of the registry.
-- **It doesn't take over your default player.** The "file association" step only adds Fushi to the right-click "Open with" list for mkv / mp4 and other videos; in the installer's own words, "these options won't change your default player".
+- **It doesn't take over your default player.** The "file association" step has two optional ticks: add Fushi to the right-click "Open with" list for mkv / mp4 and other videos, and for epub / pdf / txt / cbz and other book and manga files. In the installer's own words, "these options won't change your default player".
 - **The desktop shortcut is optional.** "Create a desktop shortcut" is ticked by default; untick it if you don't want one. Later auto-updates won't recreate it, and won't move an icon you've already placed.
 
 If you're upgrading from Hibiki (Fushi's name before the rename), just run the new installer — it upgrades in place and migrates your data automatically.
 
 ## Installation steps
 
-1. On the [download page](/download), choose "Stable" (recommended for everyday use) or "Debug" (newest features land here first; see [Stable vs. debug builds](/faq/channels.en)), then click "Download" on the Windows row. The page fetches the file in parallel chunks from several sources inside your browser and checks its SHA-256 afterwards; "SHA-256 verified" means the file is complete. If the download is slow or fails, see [The download is slow or won't open](/faq/download.en).
-2. Double-click `setup.exe`. The setup wizard's interface is in Simplified Chinese only; the pages are, in order: install location → (fresh installs only) **data storage location** → shortcuts and file associations → install.
+1. On the [download page](/download), choose "Stable" (recommended for everyday use) or "Debug" (newest features land here first; see [Stable vs. beta vs. debug builds](/faq/channels.en)), then click "Download" on the Windows row. The page fetches the file in parallel chunks from several sources inside your browser and checks its SHA-256 afterwards; "SHA-256 verified" means the file is complete. If the download is slow or fails, see [The download is slow or won't open](/faq/download.en).
+2. Double-click `setup.exe`. The setup wizard follows your Windows display language; the pages are, in order: install location → (fresh installs only) **data storage location** → shortcuts and file associations → install.
 3. Leave "Launch Fushi" ticked on the last page. The first launch opens the onboarding wizard: pick your features, install the recommended pack, connect Anki and you're ready. See [I closed the onboarding wizard halfway. How do I reopen it?](/faq/onboarding.en)
 
 ## Where does the program go, and where does my data go?
@@ -50,10 +50,10 @@ Antivirus false positives work the same way: the Galgame capture component (inst
 ## System requirements and common pitfalls
 
 - **64-bit Windows**: the installer is x64; Windows 10 / 11 recommended. The reader, lookup popup and similar screens use the system's Edge WebView2 component, which Windows 10 / 11 normally already have.
-- **Auto-update**: Fushi checks for updates by itself. In **Settings → System and about**, under "Update settings", you can switch the "Update channel", choose a "Preferred download source" and "Check for updates" manually. With "Auto-install updates" on, a new version is downloaded, installed silently and Fushi reopens (your computer does not restart). For picking a channel, see [Stable vs. debug builds](/faq/channels.en).
+- **Auto-update**: Fushi checks for updates by itself. Under **Settings → System and about → App updates** you can switch the "Update channel", choose a "Preferred download source" and "Check for updates" manually. With "Auto-install updates" on, a new version is downloaded, installed silently and Fushi reopens (your computer does not restart). For picking a channel, see [Stable vs. beta vs. debug builds](/faq/channels.en).
 - **"Component in use" while updating**: if a game is running with Galgame capture attached, the update reports that the Galgame capture component is in use — close the game, then update. If the player component `libmpv-2.dll` is held, close the leftover Fushi processes it lists; if that doesn't help, restart Windows once and install again.
-- **Data on a network or removable drive**: you can put the data storage location on an external drive, but if that drive isn't connected at startup, Fushi stalls on the loading screen and tells you so; "Retry" launches this one session with the default location, and the data in the original location is left alone. Only use a drive that's always plugged in.
+- **Data on a network or removable drive**: you can put the data storage location on an external drive, but if that drive isn't connected at startup, Fushi shows "Data location not responding": once the drive is ready, "Retry" goes back to your data, or "Start with default location" starts this one session in the default location; the data in the original location is left alone. Only use a drive that's always plugged in.
 - **New computer**: on the old one, export a backup in **Settings → Sync & backup**, install Fushi on the new one and import it; or turn on cloud backup or [interconnect backup](/faq/interconnect.en) so you don't have to copy files by hand.
-- **Phones and tablets**: to read the same library on your phone, make the Windows PC a host with [Fushi interconnect](/faq/interconnect.en) instead of importing everything again on every device.
+- **Phones and tablets**: to read the same library on your phone, make the Windows PC a host with [Fushi Interconnect](/faq/interconnect.en) instead of importing everything again on every device.
 
 For other platforms, see [How do I install Fushi on Android?](/faq/android-install.en) and [How do I install Fushi on macOS?](/faq/macos-install.en); for an overview of platform differences, see [Which platforms are supported?](/faq/platforms.en)

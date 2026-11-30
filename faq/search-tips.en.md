@@ -1,9 +1,9 @@
 ---
-title: "Can't find an anime or manga? Search in romaji or Japanese"
-description: "On the index sites Fushi uses (Nyaa and friends) release titles are almost always romaji (Sousou no Frieren), then the Japanese original; translated titles rarely match. In Fushi you find the work first and the resource search uses its original title / aliases automatically; when editing the query yourself: romaji > kana / kanji > English, never a local translation."
+title: "Fushi can't find an anime or manga release? Search in romaji or the Japanese title"
+description: "On BT sites and indexers, release titles are almost always romaji (Sousou no Frieren), then the Japanese original; translated titles rarely match. In Fushi you find the work first and the resource search uses its original title / aliases automatically; when editing the \"BT search terms\" yourself, try romaji > kana / kanji > English, never a local translation."
 category: "Downloads"
 order: 97
-date: 2026-10-07
+date: 2026-11-30
 lang: en
 ---
 
@@ -11,7 +11,7 @@ Searching for a translated title and getting nothing doesn't mean there's no rel
 
 ## What release titles look like
 
-The index sites Fushi uses — Nyaa (anime), apibay / Knaben (films and series) — are shared by uploaders worldwide, and the show name in a title is **romaji** first, Japanese second:
+The BT sites and Torznab indexers you add to Fushi (see [the BitTorrent article](/faq/bittorrent.en)) are mostly shared by uploaders worldwide, and the show name in a title is **romaji** first, Japanese second:
 
 ```
 [SubsPlease] Sousou no Frieren - 01 (1080p) [ABCD1234].mkv
@@ -26,7 +26,7 @@ The same show may appear in all three spellings, but **romaji is by far the most
 Downloading anime in Fushi is always two steps: first find the **work**, then the **releases**.
 
 1. The first step searches metadata databases (the search box in **Browse → Discover**, backed by AniList / TMDB and others), which find entries by English, Japanese, romaji or Chinese titles;
-2. on the work's page, "Search resources" queries the index sites with the work's **original title / aliases** (romaji and Japanese) — no query to write. The "Anime download" dialog that opens when you fill in episodes of a collection works the same way: once the show is selected, the **Nyaa search terms** are filled with its original title — just search.
+2. on the work's page, "Search resources" queries the BT sites and indexers you added with the work's **original title / aliases** (romaji and Japanese) — no query to write. The "Anime download" dialog that opens when you fill in episodes of a collection works the same way: once the show is selected, the **BT search terms** are filled with its original title — just search.
 
 If results are too few or too noisy (in the "Anime download" dialog), edit the query yourself. Rules of thumb:
 
@@ -37,7 +37,7 @@ If results are too few or too noisy (in the "Anime download" dialog), edit the q
 - **Leave out season / episode notation**: `Season 2`, `S2`, `第二季` are written differently by every group; search the title and filter in the results.
 - **Translated titles last**: only when you're after a specific local group's subbed release.
 
-Manga on Nyaa uses romaji / Japanese titles the same way; book and audiobook catalogues search in whatever language their source uses (Jimaku's subtitle matching also goes through AniList, so once the show is right the subtitles rarely mismatch).
+Manga releases use romaji / Japanese titles the same way; book and audiobook catalogues search in whatever language their source uses (Jimaku's subtitle matching also goes through AniList, so once the show is right the subtitles rarely mismatch).
 
 ## Writing romaji
 
@@ -50,4 +50,5 @@ No need to learn the rules — two shortcuts:
 
 - **Show found, zero releases**: try a shorter query; very old or obscure shows may have 0 seeders — see [the BT article](/faq/bittorrent.en#common-situations).
 - **Results are all subbed**: pick the "Raw" filter in the "Anime download" dialog, or add `raw` to the query.
-- **Manga only shows serialised chapters, no volumes**: volumes on Nyaa are usually written `第01巻` / `v01`; try the Japanese title plus `巻`.
+- **Manga only shows serialised chapters, no volumes**: volumes are usually written `第01巻` / `v01`; try the Japanese title plus `巻`.
+- **Nothing turns up at all**: check that you have added a BT site or Torznab indexer and that its "Use for" includes the right category (Fushi ships no BT sites); see [the BitTorrent article](/faq/bittorrent.en#common-situations).

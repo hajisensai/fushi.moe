@@ -1,17 +1,19 @@
 ---
-title: "怎麼連線 Anki？"
-description: "桌面端 Anki + AnkiConnect，Android 用 AnkiDroid，iOS 用 AnkiMobile。Anki 沒開時卡片先排隊；不裝 Anki 也能直接同步到 Anki 伺服器。"
+title: "Fushi 怎麼連線 Anki？電腦、安卓、iPhone 各要裝什麼？"
+description: "Windows / macOS / Linux 裝 Anki 桌面版 + AnkiConnect 外掛，Android 裝 AnkiDroid，iOS 裝 AnkiMobile，然後在 Fushi 的「設定 → 制卡」裡點「建立並選用 Lapis」。Anki 沒開時卡片先存進待發卡片；不裝 Anki 也能直接同步到 Anki 伺服器，或者乾脆用 Fushi 內建的複習。"
 category: "Anki 與制卡"
 order: 57
-date: 2026-10-07
+date: 2026-11-30
 lang: zh-HK
 ---
 
-- **Windows / macOS**：裝 Anki，再裝 [AnkiConnect](https://ankiweb.net/shared/info/2055492159) 外掛（Anki 開著時，Fushi 制卡設定裡的「安裝 AnkiConnect」可以替你下載並交給 Anki，按 Anki 的提示確認、重啟即可），制卡時保持 Anki 開著；開啟制卡設定裡的「啟動 Fushi 時自動啟動 Anki」就不用每次自己開。
+Fushi 通過三種 Anki 客戶端送卡，按裝置裝：
+
+- **Windows / macOS / Linux**：裝 Anki，再裝 [AnkiConnect](https://ankiweb.net/shared/info/2055492159) 外掛（Anki 開著時，Fushi 制卡設定裡的「安裝 AnkiConnect」可以替你下載並交給 Anki，按 Anki 的提示確認、重啟即可），制卡時保持 Anki 開著；開啟制卡設定裡的「啟動 Fushi 時自動啟動 Anki」就不用每次自己開。
 - **Android**：裝 AnkiDroid。
 - **iOS**：裝 AnkiMobile。
 
-在新手引導或 **設定 → 制卡** 裡連上之後，點「建立並選用 Lapis」就能一鍵建好內建 Lapis 模板的牌組。
+在新手引導（「複習方式」一步選 Anki）或 **設定 → 制卡** 裡連上之後，點「建立並選用 Lapis」就能一鍵建好內建 Lapis 模板的牌組。
 
 之後看番、讀書、玩遊戲時點詞查釋義，點旁邊的加號就製成一張卡，卡上帶原句、截圖 / 影片片段和原聲音訊。
 
@@ -23,5 +25,9 @@ lang: zh-HK
 
 還有兩種不用在制卡的裝置上裝 Anki 的辦法：
 
-- **交給另一臺裝置**：手機配好 [Fushi 互聯](/faq/interconnect.zh-HK)後開啟「制卡到 Fushi 互聯服務端」，卡進電腦的 Anki；電腦關機時卡先存在手機上，連上再補發。用雲盤同步的話，也可以在裝了 Anki 的那臺裝置上開啟「本機負責落地其他裝置的卡片」。
+- **交給另一臺裝置**：手機配好 [Fushi 互聯](/faq/interconnect.zh-HK)後開啟「制卡到 Fushi 互聯服務端」，卡進電腦的 Anki；電腦關機時卡先存在手機上，連上再補發。用雲盤同步（Google Drive、WebDAV 等）的話，也可以在裝了 Anki 的那臺裝置上開啟「接收其他裝置的卡片」，其他裝置制的卡經同步轉交給它。
 - **直接同步到 Anki 伺服器**：**設定 → 制卡 → Anki 同步（無需安裝 Anki）**，開啟「直接同步到 Anki」，填自建同步伺服器地址和賬號，「登入並下載牌組集合」。留空伺服器地址就是 AnkiWeb——但 AnkiWeb 的服務條款只允許官方客戶端同步，Fushi 會如實表明身份，AnkiWeb 可能拒絕連線或對賬號採取措施；自建同步伺服器沒有這項限制。
+
+## 不想裝 Anki 呢？
+
+Fushi 自帶間隔複習（底欄 **複習**）。在 **設定 → 制卡** 的「挖詞目標」裡選 **Fushi 複習**，制的卡就直接進 Fushi 自己的牌組，五個平臺都能用，也能匯入 / 匯出 Anki 的 `.apkg`，見[不裝 Anki 能複習嗎？](/faq/srs.zh-HK)。

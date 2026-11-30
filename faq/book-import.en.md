@@ -1,9 +1,9 @@
 ---
 title: "Which book formats can Fushi import? How do I get EPUB, PDF and TXT into my bookshelf?"
-description: "Books can import EPUB, PDF and plain text such as TXT, HTML and Markdown (converted to EPUB automatically); you can also build an audiobook from just subtitles + audio, scan whole folders, and migrate from a Hoshi Reader backup. MOBI / AZW3 and DRM-protected e-books are not supported."
+description: "Books can import EPUB, PDF and plain text such as TXT, HTML and Markdown (converted to EPUB automatically); you can also read pasted text directly, import whole 7z / zip / rar archives (encrypted and multi-part included), build an audiobook from just subtitles + audio, scan whole folders, and migrate from a Hoshi Reader backup. MOBI / AZW3 and DRM-protected e-books are not supported."
 category: "Books"
 order: 65
-date: 2026-10-12
+date: 2026-11-30
 lang: en
 ---
 
@@ -33,9 +33,18 @@ In the bottom bar go to **Books → Import** and tap **Import book** (with an em
 3. To use a different cover, **Pick cover image**;
 4. If you just want to read, you can import now. For an audiobook, also **Pick subtitle files** and **Pick audio files**, and Fushi aligns the subtitles with the text.
 
-If a book with the same name is already in your bookshelf, a "Duplicate book" prompt appears: "Yes, add suffix" imports another copy with a numbered suffix, "No, cancel" skips this book.
+If a book with the same name is already in your bookshelf, a "Duplicate book" prompt appears: "Yes, add suffix" imports another copy with a numbered suffix, "No, cancel" skips this book. (Since 3.4.2, if the files of the book already on your shelf have gone missing, importing the original file again refills it in place and keeps reading progress, statistics and collections.)
 
-On desktop (Windows, macOS, Linux) you can also **drag files straight into the bookshelf window**, which opens the same import dialog with the file pre-filled.
+**Whole archives**: since 3.4.0 you can pick a 7z / zip / rar archive under "Pick book file"; Fushi unpacks it, imports every EPUB / PDF / TXT inside in one batch, and ends with one summary (how many imported, already on the shelf, failed). Encrypted archives ask for the password (you can tick "Remember password"), and for multi-part archives you pick the first part (`.001`) with the other parts in the same folder. An archive that turns out to contain only page images is handed over to manga import. zip and 7z unpack on all five platforms; rar needs 7-Zip (bundled with the Windows installer; on macOS / Linux `7z` or `7za` must be on your PATH).
+
+On desktop (Windows, macOS, Linux) you can also **drag files straight into the bookshelf window**, which opens the same import dialog with the file pre-filled. Phones have shortcuts too:
+
+- **Android**: in a file manager, browser, chat app or any other app, use "Open with" Fushi or "Share" to Fushi on an EPUB / PDF / TXT (or a CBZ / CBR / CB7 manga), and it is imported and opened right away;
+- **iOS**: put books in the Files app under On My iPhone (or iPad) › Fushi › Books, then tap "Import from Files app" back in Fushi; see [How do I install Fushi on iOS?](/faq/ios-limits.en).
+
+## No file at all: read pasted text
+
+When all you have is some text (a web article, a chat log, lyrics), go to **Books → Import → Paste text**: paste or type the text, give it a title and tap "Read". The text is saved in your library as a book with its reading position kept, and lookups and mining work just as in any other book.
 
 ## Entry point 2: Import folder (in bulk)
 
@@ -55,7 +64,7 @@ If you've used Hoshi Reader, your books, reading positions and reading statistic
 Two more routes that don't involve importing files:
 
 - **Online web novels**: read them online with LNReader plugins, or download a range of chapters as an EPUB straight into the bookshelf — see [How do I read web novels online with LNReader plugins?](/faq/novel-online.en) (not available on iOS);
-- **Books on another device**: once [Fushi interconnect](/faq/interconnect.en) is set up, books in a computer's or server's library can be read directly on your phone.
+- **Books on another device**: once [Fushi Interconnect](/faq/interconnect.en) is set up, books in a computer's or server's library can be read directly on your phone.
 
 ## How the formats differ once imported
 
@@ -65,12 +74,13 @@ Two more routes that don't involve importing files:
 
 **TXT and other plain text** is turned into a simple EPUB: paragraphs are split at blank lines and a new chapter starts roughly every 30,000 characters (chapters are named "Chapter 1", "Chapter 2"… — headings like 「第一章」 in the original are not detected); Markdown `#` headings become headings in the text. Once imported, the layout is entirely up to your reader settings — see [Typography settings](/faq/reader-typography.en).
 
-Watch the encoding: UTF-8 / UTF-16 text is recognised correctly on every platform, but **legacy encodings such as Shift-JIS, GBK and Big5 are only detected automatically on Android and iOS**; on Windows, macOS and Linux they come out garbled. Before importing old Japanese TXT files on a computer, re-save them as UTF-8 in a text editor.
+You don't have to pick an encoding: besides UTF-8 / UTF-16, **legacy encodings such as Shift-JIS, EUC-JP, GBK, Big5 and EUC-KR are detected automatically on all five platforms** (Android and iOS try the system's charset detection first and, if that can't tell, fall back to Fushi's built-in detection like the desktop builds). The rare file that still can't be identified is decoded as UTF-8 and comes out garbled; re-save it as UTF-8 in a text editor and import it again.
 
 ## Common situations
 
 - **"Unsupported file format"**: the extension isn't in the table above — MOBI, AZW3 or DOCX, for example.
 - **An imported book won't open**: most likely it has DRM, or the EPUB itself is broken.
+- **An imported TXT is garbled**: its encoding wasn't recognised; re-save it as UTF-8 in a text editor and import it again.
 - **TXT files in a folder weren't picked up**: folder scanning only recognises EPUB and PDF; use "Import book" for TXT.
 - **Adding an audiobook to a book you've already imported**: long-press the book in Books and choose "Import audiobook" — see [How do I use audiobooks?](/faq/audiobook.en).
 - **Where are books and data stored**: on import the book's content is copied into Fushi's own folder, so a book imported on its own keeps working even if you delete the original file; details in [Where is my data stored?](/faq/data.en).

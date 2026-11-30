@@ -3,7 +3,7 @@ title: "Which engines does Fushi's galgame text hook support? How does it work, 
 description: "On Windows, Fushi captures galgame dialogue with an isolated injection helper and bundled LunaHook, then uses per-engine adapters for per-line voice and in-game lookup cards. Support status follows the engine support manifest: SiglusEngine and Unity IL2CPP are verified, KiriKiri, TyranoScript and others are partial, the rest are implemented but unverified."
 category: "Games"
 order: 87.6
-date: 2026-10-12
+date: 2026-11-30
 lang: en
 ---
 
@@ -51,7 +51,9 @@ The manifest grades each engine on four levels:
 - **CatSystem2 (KIF / INT)**: verified with Ogg in unencrypted `pcm_*.int` using the official "CatSystem2 入門セット" and a locally generated voice; encrypted commercial archives with `__key__.dat` are deliberately rejected, and no voice claim is made for commercial titles.
 - **QLIE (FilePack)**: on the "美少女万華鏡 -理と迷宮の少女-" trial (x86), decoded PCM separated per audio source was verified; only that measured version is covered.
 
-**Implemented, unverified** ("implemented_unverified" — the code exists but the evidence doesn't, so it isn't support): elf AI6, RealLive / old VisualArt's, CMVS (Purple Software), Ren'Py / FFmpeg, BGI / Ethornell, Malie System (LIBP), Leaf / AQUAPLUS (a single exact WHITE ALBUM2 profile, not the whole brand), HUNEX GGE, smash / fzmedia (TYPE-MOON), M2 wind3d11 (STEINS;GATE RE:BOOT), Unreal Engine (IoStore), AOS / SFA, Unity (Mono), YU-RIS, FVP, Kogado's Hy engine, LucaSystem.
+**Implemented, unverified** ("implemented_unverified" — the code exists but the evidence doesn't, so it isn't support): elf AI6, RealLive / old VisualArt's, CMVS (Purple Software), Ren'Py / FFmpeg, BGI / Ethornell, Malie System (LIBP), Leaf / AQUAPLUS (a single exact WHITE ALBUM2 profile, not the whole brand), HUNEX GGE, smash / fzmedia (TYPE-MOON), M2 wind3d11 (STEINS;GATE RE:BOOT), Unreal Engine (IoStore), AOS / SFA, Unity (Mono), YU-RIS, FVP, Kogado's Hy engine, SoftPal ADV System, AliceSoft System 4 (new in 3.4.0; only the 32-bit SACT2 generation, no voice pairing), Nitroplus N2System (new in 3.4.0; only the 2011 Kikokugai has been measured, no in-game lookup), LucaSystem, knife (the PC port of Tsukihime -A piece of blue glass moon-), EntisGLS (text only). The TyranoScript adapter also reached stable releases with 3.4.0 (status under "Partial" above).
+
+**When the hook can't get in**: online games, emulators, and games outside the manifest that produce no text can use **OCR mode** (since 3.4.0) — no injection, it keeps recognising the dialogue area you marked on the screen; see [How do I hook a galgame into Fushi?](/faq/galgame.en).
 
 **Engines not in the manifest**: LunaHook's generic text capture still tries, and plenty of games produce text that way — they just have no dedicated voice or lookup adapter, so voice falls back to generic capture or the system mix. If no text comes out, try a **special code** (H-code); see [How do I hook a galgame into Fushi?](/faq/galgame.en).
 

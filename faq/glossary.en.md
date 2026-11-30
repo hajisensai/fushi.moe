@@ -1,9 +1,9 @@
 ---
-title: "Glossary: what do the words in these articles mean?"
+title: "Glossary: what do SRS, mining, raw, furigana, pitch accent and hook mean?"
 description: "Immersion, SRS, mining, raw, furigana, pitch accent, frequency, monolingual dictionary, OCR, transcription, hook, scraping, seeding, extension / source / repository, interconnect, debug build… grouped by topic, one line each. Come back here whenever another article uses a word you don't know."
 category: "About Fushi"
 order: 35
-date: 2026-10-07
+date: 2026-11-30
 lang: en
 ---
 
@@ -14,10 +14,11 @@ Grouped by topic, a sentence or two each. Linked terms have a whole article.
 - **Immersion**: acquiring a language by watching, listening to and reading large amounts of content you enjoy in that language, instead of memorising rules and doing exercises. The whole app is built for this; the theory is in the [immersion guide](/immersion).
 - **Comprehensible input / i+1**: content just a little above your current level — mostly understood, a few unknowns — is the most effective input. The yardstick for choosing material.
 - **Active study / passive immersion**: active = looking up, mining, reviewing; passive = anime playing in the background. You need both: the first small and precise, the second in volume.
-- **SRS (spaced repetition)**: reviewing something right before you'd forget it; the software that does it is Anki.
-- **Anki**: free SRS software; every card Fushi makes goes there for review. [What it is, which to install](/faq/anki-intro.en).
-- **FSRS**: Anki's newer scheduling algorithm, off by default — [turn it on by hand](/faq/anki-basics.en).
-- **Mining**: turning unknown words from what you're watching into Anki cards. In Fushi it's the plus in the lookup popup.
+- **SRS (spaced repetition)**: reviewing something right before you'd forget it; Fushi's built-in [Fushi review](/faq/srs.en) and Anki are both this kind of software.
+- **Anki**: free SRS software; cards Fushi makes can go there for review (or stay in Fushi review). [What it is, which to install](/faq/anki-intro.en).
+- **FSRS**: Anki's newer scheduling algorithm, off by default — [turn it on by hand](/faq/anki-basics.en); Fushi review can use FSRS-7 too.
+- **RWKV**: the default scheduler of Fushi review; a neural network that estimates from your whole review history how well you still remember each card right now.
+- **Mining**: turning unknown words from what you're watching into cards for Fushi review or Anki. In Fushi it's the plus in the lookup popup. [What is sentence mining](/faq/sentence-mining.en).
 - **Deck**: a group of cards in Anki; **note type / template**: what fields a card has and how its two sides display. Fushi uses the **Lapis** template by default.
 - **Kaishi 1.5k**: a 1,500-word starter deck for absolute beginners; once you can read simple sentences, start immersing.
 
@@ -39,7 +40,7 @@ Grouped by topic, a sentence or two each. Linked terms have a whole article.
 - **Yomitan dictionaries / MDX / DSL / StarDict**: the dictionary formats Fushi accepts, [how to import them](/faq/dictionaries.en).
 - **Recommended pack**: the 9.5 GB one-tap download in onboarding — dictionaries, pitch accent, frequency, pronunciation library. [Can I skip it](/faq/pack.en).
 - **Pronunciation library / audio sources**: where the word audio behind the speaker button comes from; local libraries and online sources can both be configured.
-- **Global lookup**: select text in another app and call Fushi's lookup with a shortcut (Windows / macOS) or the text menu / floating ball (Android).
+- **Global lookup**: select text in another app and call Fushi's lookup with a shortcut (Windows / macOS / Linux) or the system text menu / floating ball (Android). [How to use it](/faq/global-lookup.en).
 - **Deinflection**: turning 食べなかった back into 食べる before looking it up. Dictionaries list base forms; this is why any inflected form still finds the entry.
 
 ## Subtitles and video
@@ -70,7 +71,7 @@ Grouped by topic, a sentence or two each. Linked terms have a whole article.
 - **Extension / source / repository**: an extension is an APK containing one or more online sources (adapters for a website); a repository is the address listing installable extensions. Fushi is compatible with **Mihon** (manga) and **Aniyomi** (video) extensions, and uses **LNReader** plugins for novels. [Installing them](/faq/mihon.en).
 - **Stream (hoster)**: the different playback origins for the same episode in a video source, varying in quality and availability.
 - **BT / torrent / magnet link / seeding / tracker / DHT**: all explained in [the BT article](/faq/bittorrent.en).
-- **Nyaa**: the largest index of Japanese anime releases and Fushi's default source when searching anime releases; **Torznab**: a unified index-site API provided by Jackett / Prowlarr.
+- **BT site**: an index website that lists torrents. Fushi ships no BT sites; you add your own under Settings → Online services → Resource indexers. **Torznab**: a unified index-site API provided by Jackett / Prowlarr, added in the same place.
 - **Browse**: a bottom-bar module holding Discover, online sources, extensions and download tasks (absent on iOS).
 - **AI download**: tell an AI the title and it finds the work, picks a release and downloads or subscribes, using an AI provider you configure. [How it works](/faq/ai-download.en).
 - **qBittorrent**: a common BT client that Fushi can drive externally.
@@ -88,8 +89,10 @@ Grouped by topic, a sentence or two each. Linked terms have a whole article.
 ## Fushi's own
 
 - **Interconnect**: direct connection between Fushi devices, one as the **host** sharing its library, the others as **clients**; LAN at home, and from outside it picks a working route automatically or goes through a P2P tunnel. [Setting it up](/faq/interconnect.en).
-- **fushi_server / Fushi server**: a Fushi host without a GUI, run on a NAS or server, that downloads, transcribes and OCRs for your devices.
+- **fushi_server / Fushi server**: a Fushi host without a GUI, run on a NAS or server, that downloads, transcribes, OCRs and runs Fushi review for your devices. [Deploying it](/faq/server.en).
 - **Stable / debug**: the two download channels; debug gets new features first. [The difference](/faq/channels.en).
-- **Onboarding**: the setup wizard on first launch; rerun it from Settings → System and about.
+- **Onboarding**: the setup wizard on first launch; rerun it from Settings → General → Getting started guide. [The steps](/faq/onboarding.en).
+- **Voiced manga**: turning a manga volume into a multi-voice audio version you can listen to while reading. [How to make one](/faq/voiced-manga.en).
+- **Media tracking**: an optional module that syncs what you watch and read in Fushi to AniList, MangaBaka and Bangumi. [Turning it on](/faq/media-tracking.en).
 - **Browser extension**: Fushi's own extension for lookups on any web page. [Shift lookup](/faq/browser-lookup.en).
 - **Cloud backup / Sync & backup**: backing data up to Google Drive / WebDAV or a local file, [where your data lives](/faq/data.en).

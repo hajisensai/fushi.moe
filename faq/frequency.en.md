@@ -1,9 +1,9 @@
 ---
 title: "What is a frequency dictionary, and how does it tell me whether a word is worth learning?"
-description: "A frequency dictionary tells you how common a word is in novels, anime and web text. Install one and Fushi's lookup popup shows a frequency rank, mined Anki cards carry it in a field, and new Anki cards can be reordered so common words come first — whether you learn Japanese from anime or flashcards, you start with the most useful words."
+description: "A frequency dictionary tells you how common a word is in novels, anime and web text. Install one and Fushi's lookup popup shows a frequency rank, mined Anki cards carry it in a field, and new cards in Anki or Fushi review can be reordered so common words come first — whether you learn Japanese from anime or flashcards, you start with the most useful words."
 category: "Lookup & dictionaries"
 order: 122
-date: 2026-10-12
+date: 2026-11-30
 lang: en
 ---
 
@@ -27,7 +27,7 @@ With a frequency dictionary installed, every entry in the popup gets a frequency
 
 - **By default it's a single "avg" tag** followed by a number. That's "**Aggregate word frequencies**": Fushi combines the ranks from your frequency dictionaries into one number using the **harmonic mean**. The harmonic mean leans towards the smaller numbers — if one dictionary says the word is very common, the combined value isn't dragged far away by a large number from another.
 - **Tap the tag** to expand it into each frequency dictionary's own value (each prefixed with the dictionary's name); tap again to collapse.
-- If you don't want the combined value, turn off "**Aggregate word frequencies**" (on by default) under **Settings → Lookup → Entry content** and the popup lists each dictionary's value directly.
+- If you don't want the combined value, turn off "**Aggregate word frequencies**" (on by default) under **Settings → Lookup → Entry display** and the popup lists each dictionary's value directly.
 
 Some frequency dictionaries show more than a bare number — a suffix, or special formatting such as reading-specific marks. For the combined value Fushi only uses the leading digits.
 
@@ -86,7 +86,9 @@ A few rules:
 - **Mistakes can be undone**: "Undo last reorder" restores the positions saved before the last reorder; cards you've studied since stay where they are.
 - **The deck's new card order must be sequential**: if the deck options gather / sort new cards randomly, the written positions are ignored. Set the new card gather / sort order to sequential in Anki's deck options.
 - Turn on "**Auto-reposition after mining**" and the deck's new cards are reordered by frequency about 30 seconds after the last card is mined, so you don't have to run it by hand.
-- **Only available with AnkiConnect**, i.e. on a computer connected to desktop Anki. Cards mined on a phone with AnkiDroid / AnkiMobile can be reordered on the computer after they sync.
+- **Supported backends**: AnkiConnect on a computer connected to desktop Anki (the AnkiConnect version must offer the native `scheduling.repositionNewCards` API; older versions show "This AnkiConnect version can't reposition new cards" — update AnkiConnect), and [Fushi review](/faq/srs.en) when it's your mining target. It isn't available when connected to AnkiDroid / AnkiMobile; reorder on the computer after the cards sync.
+
+With **Fushi review** there's an even simpler way: set the review deck's "**New card order**" to "**By frequency**" and new cards come out by the frequency rank stored on each card at mining time (FreqSort), common words first, no manual reordering needed; "By position" uses the positions written by the reorder above.
 
 Recommended Anki settings (FSRS, how to use the buttons) are in [What should I set up in Anki after connecting?](/faq/anki-basics.en)
 
@@ -96,4 +98,4 @@ Recommended Anki settings (FSRS, how to use the buttons) are in [What should I s
 - **Some words have no frequency**: the list doesn't include the word, or it lists a different spelling / reading than the one you found (common with kana spellings and variant kanji). Cards without frequency go to the end when reordering.
 - **The avg number is far from one dictionary's value**: the harmonic mean leans towards the smaller (more common) rank; tap the tag to see each dictionary, or turn off "Aggregate word frequencies".
 - **The order in Anki didn't change after reordering**: check whether the deck options use random new card order.
-- **"Only available with AnkiConnect."**: reordering can't run on a phone; do it on the computer.
+- **"Only available with AnkiConnect."**: you're connected to AnkiDroid / AnkiMobile; do it on a computer connected to desktop Anki, or with Fushi review use "New card order → By frequency".

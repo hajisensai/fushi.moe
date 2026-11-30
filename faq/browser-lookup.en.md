@@ -1,9 +1,9 @@
 ---
 title: "How do I look words up in the browser? What is Shift lookup?"
-description: "Hold Shift and move the mouse over a word and the dictionary pops up — that's the Yomitan habit, and Fushi's browser extension works the same way. Inside the app, the reader and videos look up on tap; the Fushi subtitles the extension lays over videos on streaming sites accept both Shift and tap; other web page text uses Shift. Installation steps included."
+description: "With the Fushi browser extension installed, hold Shift and move the mouse over a word on any web page and Fushi's dictionary pops up, with one-click Anki cards — the same habit as Yomitan. The extension runs in Chromium browsers such as Chrome / Edge on Windows, macOS and Linux, and in Vivaldi on Android; or use Fushi's own built-in Browser, where you tap words on web pages to look them up. Installation steps included."
 category: "Browser extension"
 order: 110
-date: 2026-10-18
+date: 2026-11-30
 lang: en
 ---
 
@@ -20,22 +20,25 @@ Three places in Fushi, three triggers:
 | Where | How |
 |---|---|
 | In-app reader, video / anime subtitles, manga | **Tap** the word (on desktop you can also enable "Look up on hover" under Settings → Lookup — resting the mouse on a word looks it up) |
+| Web pages in Fushi's built-in "Browser" module | **Tap** the word (the "Tap to look up" switch in the toolbar) |
 | The **Fushi subtitles** the extension lays over videos on streaming sites | **Tap** and **Shift-hover** both work (turn on auto lookup for the overlay subtitles in the extension's settings and you don't need Shift) |
 | Browser extension (text on any web page) | **Shift-hover** |
 
 ## Browser extension: lookups on any web page
 
-Fushi ships its own browser extension that lets you look words up and mine cards on any web page with the app's dictionaries. Desktop only (Windows / macOS), Chromium browsers such as Chrome / Edge; on phones, read inside the app.
+Fushi ships its own browser extension that lets you look words up and mine cards on any web page with the app's dictionaries. On computers (Windows / macOS / Linux) it goes into Chromium browsers such as Chrome / Edge; on Android it goes into Vivaldi (Chrome for Android doesn't support extensions); iOS has no extension — use the app's built-in Browser instead.
 
 ### Installing
 
-**Settings → Lookup → External integrations → Extension**, follow the steps on the page:
+**Settings → Local services → Extension**, follow the install guide on the page (the steps below are for computers):
 
 1. Press **Prepare extension files**. Fushi turns on the lookup service (the Fushi API server), unpacks the extension locally and copies the folder path to the clipboard.
 2. Open `chrome://extensions` in the address bar (`edge://extensions` on Edge).
 3. Turn on **Developer mode** at the top right.
 4. Press **Load unpacked**, paste the copied path and select that folder.
 5. Back in Fushi press **Check connection**; "Extension connected" means you're done. Nothing else to configure — the connection details are written in automatically.
+
+**Android**: the first two steps become "Install Vivaldi" and "In Vivaldi, tap the Extensions button in the address bar, choose Manage extensions, then turn on Developer mode"; the extension files go to Download › Fushi (Fushi needs All files access). The extension talks to the Fushi on that phone, so keep Fushi running in the background while you look things up.
 
 To make sure, press **Open the test page**: a page served by Fushi itself; the extension icon at the top right should open a panel, and holding Shift over a word in the sample sentence should pop up the dictionary.
 
@@ -64,17 +67,17 @@ On streaming sites, YouTube and the like, the extension lets you watch and look 
 - **Mining**: mine from the lookup popup and the card joins the mining queue; generate the queued cards from the extension menu afterwards (with that line's picture and audio).
 - Watching video on the web counts towards your immersion time in Fushi.
 
-The app's former "built-in web player" (opening web video inside Fushi) is temporarily disabled; use the browser extension for web video.
+If you'd rather not install the extension, open the video site in Fushi's own **Browser** (bottom bar): the watch page is handed to Fushi's player with Fushi subtitles, lookups and watch progress; see [can I learn Japanese from YouTube with Fushi](/faq/youtube.en).
 
 ## Already using Yomitan?
 
 The two can coexist or you can keep one:
 
 - **Keep Yomitan for web pages** if you like — Fushi's extension is simply an alternative; both use Shift, so with both installed you'll get two popups; keep one for web lookups.
-- To make **tools that speak the yomitan-api protocol** (GameSentenceMiner and the like) query Fushi's dictionaries: enable Fushi's Fushi API server (port 19633, optional key) and point the tool at it.
-- Text-capture tools such as Textractor / LunaTranslator / mpv can push text straight into Fushi's "Texthooker (receive text)" (connect to their WebSocket under Settings → Lookup → External integrations) for word-by-word lookups and mining inside Fushi — no texthooker page + Yomitan needed.
+- To make **tools that speak the yomitan-api protocol** (GameSentenceMiner and the like) query Fushi's dictionaries: enable the Fushi API server under **Settings → Local services** (port 19633, optional key) and point the tool at it.
+- Text-capture tools such as Textractor / LunaTranslator / mpv can push text straight into Fushi's "Texthooker (receive text)" (connect to their WebSocket in the "Text hooks" group of Settings → Lookup) for word-by-word lookups and mining inside Fushi — no texthooker page + Yomitan needed.
 
 ## Outside the browser
 
-- **Windows / macOS global lookup**: select a word in any application and press the "App-external lookup shortcut" (**Settings → Keyboard shortcuts → Global (app-external)**); the lookup card opens next to the mouse. On macOS, grant Fushi the Accessibility permission the first time. The same group has "Bring to front and open lookup page".
+- **Windows / macOS / Linux global lookup**: select a word in any application and press the "App-external lookup shortcut" (**Settings → General → Keyboard and gamepad → Shortcuts → Global (app-external)**); the lookup card opens next to the mouse. On macOS, grant Fushi the Accessibility permission the first time. The same group has "Bring to front and open lookup page".
 - **Android global lookup**: long-press to select text in another app, pick Fushi in the text menu (or via Share); the popup sits on top of the original app. The system-wide floating ball works too.

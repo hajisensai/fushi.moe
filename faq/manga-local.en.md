@@ -3,7 +3,7 @@ title: "How do I import local manga (CBZ / ZIP / PDF / image folders) into Fushi
 description: "In the manga library's Import page, use \"Import Manga\" or \"Import folder\": CBZ / ZIP / PDF / .mokuro / image folders are supported, CBR / RAR / CB7 need 7-Zip. After import, on-device manga OCR reads the speech bubbles so you can tap text to look it up and mine Anki cards that carry the sentence and the page image."
 category: "Manga"
 order: 71
-date: 2026-10-12
+date: 2026-11-30
 lang: en
 ---
 
@@ -22,7 +22,7 @@ A "volume" in the manga library can be any of the following; Fushi decides by th
 - **EPUB (scanned)**: an EPUB that only contains page images can be imported as manga too; a normal EPUB with real text belongs in the bookshelf, see [the e-book reader](/faq/epub-reader.en).
 - **.mokuro**: the OCR result file produced by the mokuro tool. Import it together with its page images and the text is already there, no recognition needed — see [What is mokuro?](/faq/mokuro.en).
 
-If you accidentally import a manga archive on the bookshelf, Fushi shows "This looks like manga"; press **Import as manga** to switch to the manga flow.
+If you accidentally import a manga archive on the bookshelf, Fushi shows "This looks like manga"; press **Import as manga** to switch to the manga flow. On Android you can also "Open with" Fushi or "Share" a CBZ / CBR / CB7 to Fushi from a file manager or another app to import it directly.
 
 ## How to import: one volume, a batch, or a folder Fushi keeps scanning
 
@@ -45,7 +45,7 @@ The wizard has an **OCR settings** button that jumps straight to the engine sett
 
 ## Recognising text and tapping to look up
 
-Local recognition needs a model the first time: **Settings → Manga → Manga OCR**, pick a "Local OCR model" and press **Download models**; if the in-app download won't go through, use **Import local model** to bring in files you downloaded yourself (or a zip containing them). How to choose models and engines is covered in [Manga OCR gets the text wrong — what can I do?](/faq/manga-ocr-tips.en). Note that the factory "Default OCR engine" is **Google Lens**: it needs a network connection and uploads page images to Google, so before recognising it shows a notice and asks for your consent — nothing is uploaded unless you agree. If you don't want uploads, switch the engine to a local model or "Device OCR".
+Local recognition needs a model the first time: **Settings → Manga → Manga OCR** (the same page as **Settings → On-device models → OCR**), pick a "Local OCR model" and press **Download models**; if the in-app download won't go through, use **Import local model** to bring in files you downloaded yourself (or a zip containing them). How to choose models and engines is covered in [Manga OCR gets the text wrong — what can I do?](/faq/manga-ocr-tips.en). The factory "Default OCR engine" is the local model — fully offline, nothing uploaded; you can also switch to "Device OCR", or to Google Lens, which needs a network connection and uploads page images to Google (it asks for your consent before recognising). Whole-volume recognition is queued in the background; **OCR tasks** in the manga shelf's top bar shows progress and lets you pause or resume.
 
 There are two ways to trigger recognition, under the reader's **Reader settings → OCR** → "OCR trigger":
 
@@ -66,7 +66,16 @@ Press the plus in the lookup popup to mine a card. It uses the same Anki setting
 - **Image**: the page where the text you tapped actually is. With two pages shown side by side, it takes the page the text is on, not simply the first of the two;
 - word, reading, definitions and the other fields come from the dictionary as usual.
 
-Manga has no voice track, so there's no sentence audio on the card; the word's own pronunciation can still be added as usual, see [word audio](/faq/word-audio.en).
+Manga has no voice track, so there's usually no sentence audio on the card (except for volumes made into [voiced manga](/faq/voiced-manga.en), where the lines have voices); the word's own pronunciation can still be added as usual, see [word audio](/faq/word-audio.en).
+
+## Reading more comfortably: panel by panel, bubble zoom, upscaling, read-aloud
+
+Recognised volumes get these reading aids in the reader (since 3.4.0):
+
+- **Read panel by panel**: step through the page one speech bubble at a time with the rest dimmed (the dimming strength is adjustable); together with the **Speech text strip**, which lays the page's recognised lines out as text, small or handwritten lettering becomes easy to read and tap. With **AI panel navigation** on, detected panels are focused one by one before the page turns.
+- **Zoom speech bubbles in place**: rest on a bubble (on desktop, hold Ctrl or dwell, as you choose) to enlarge just that bubble, without zooming the whole page.
+- **AI upscaling for low-res pages**: low-resolution scans are upscaled on your device, with a fast light mode and a high-quality mode that needs a Windows GPU.
+- **Read aloud**: "Read aloud" in the toolbar speaks the recognised lines one by one with speech synthesis, with previous / next line controls.
 
 ## Reader settings and common problems
 

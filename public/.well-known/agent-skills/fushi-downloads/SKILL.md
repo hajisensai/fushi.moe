@@ -49,7 +49,7 @@ Returns JSON, no authentication:
 | Windows, no-install zip | `windows-portable` |
 | macOS, Apple Silicon (Intel Macs are not supported) | `macos` |
 | iPhone / iPad | Install through TestFlight: <https://testflight.apple.com/join/j88d69jx> (the `ios` slot is a raw IPA for sideloading) |
-| Linux | No prebuilt package; build from source: <https://github.com/hajisensai/Fushi#building> |
+| Linux (x86_64) | `linux` — a Flatpak: `flatpak install --user fushi-….flatpak` (official packages since 3.4.1; NAS / servers use fushi_server instead) |
 
 A slot is `null` when the release has no asset for it. `?channel=debug` and `?channel=beta` list pre-release builds;
 only suggest them when the user explicitly asks for a test build.

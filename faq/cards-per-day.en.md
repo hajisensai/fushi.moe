@@ -1,9 +1,9 @@
 ---
 title: "How many new Anki cards a day? How long should I review? What do I do about a backlog?"
-description: "When mining cards while watching anime, 5–20 new cards a day and 15–30 minutes of review are enough. Why the number of new cards decides your review load weeks later, how FSRS and desired retention control the workload, how Fushi's frequency reordering and batch mining help, and how to clear an Anki backlog step by step."
+description: "When mining cards while watching anime, 5–20 new cards a day and 15–30 minutes of review are enough, and a retention of 70–80% cuts the review load noticeably. New cards decide your review load two or three weeks later, and too many is the top reason people quit Anki; with a backlog, pause new cards and clear it a little each day. Applies to Anki and to Fushi's built-in review."
 category: "Learning method"
 order: 403
-date: 2026-10-12
+date: 2026-11-30
 lang: en
 ---
 
@@ -40,10 +40,12 @@ FSRS has a "desired retention" setting: the share of cards you want to remember 
 
 The immersion guide suggests **setting retention to 70–80%**. The reasoning: if you learn while watching, you get a huge amount of input outside Anki, and you'll keep running into many of these words in shows and books, so Anki doesn't have to hold every card at a very high recall rate by itself. Hand that part of the job to input and Anki gets much lighter. Once FSRS is on, stop editing the schedule by hand and trust the intervals it computes.
 
+The same applies to Fushi's built-in review ([Can I review without Anki?](/faq/srs.en)): "Target retention" in the deck settings is this parameter, and both the default RWKV and FSRS-7 schedule by it; "New cards per day" is on the same page, and fewer new cards come out automatically when a lot is due.
+
 ## Fushi features that help you control volume
 
-- **Reorder new cards by frequency**: in **Settings → Card creation**, "Reorder new cards by frequency" rewrites the learning order of a deck's new cards so common words come first; review cards are never touched. The frequency source can be your installed frequency dictionaries or Lapis's FreqSort field; you can preview first and "Undo last reorder" if needed. That way the dozen or so cards you learn each day are always the most common words, and rare ones move to the back — learning them later, or never, costs you little. Turn on "Auto-reposition after mining" and Fushi reorders the deck about 30 seconds after your last mined card. Both work only with AnkiConnect (desktop Anki). Also, if the deck options use random new-card order, reordering has no effect — set the new card gather/sort order to sequential.
-- **Batch mining**: when on, cards are saved on the device first and sent to Anki together later. Handy for mining on your phone while watching and dealing with them back at the computer — and for deleting impulse-mined cards before they're sent.
+- **Reorder new cards by frequency**: in **Settings → Card creation**, "Reorder new cards by frequency" rewrites the learning order of a deck's new cards so common words come first; review cards are never touched. The frequency source can be your installed frequency dictionaries or Lapis's FreqSort field; you can preview first and "Undo last reorder" if needed. That way the dozen or so cards you learn each day are always the most common words, and rare ones move to the back — learning them later, or never, costs you little. Turn on "Auto-reposition after mining" and Fushi reorders the deck about 30 seconds after your last mined card. On the Anki side both work only with AnkiConnect (desktop Anki); with Fushi review, just set the deck's "New card order" to "By frequency". Also, if the deck options use random new-card order, reordering has no effect — set the new card gather/sort order to sequential.
+- **Batch mining** (Anki): when on, cards are saved on the device first and sent to Anki together later. Handy for mining on your phone while watching and dealing with them back at the computer — and for deleting impulse-mined cards before they're sent.
 - **Several lines in one card**: when a line spans several subtitles, multi-select them in the subtitle list and mine once instead of making several cards.
 - **Mine less**: the most effective volume control happens the moment you mine. Only mine sentences where exactly one word is unknown, and skip sentences you don't understand at all — see [What is sentence mining?](/faq/sentence-mining.en)
 

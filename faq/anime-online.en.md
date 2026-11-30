@@ -1,17 +1,17 @@
 ---
 title: "How do I stream anime through a video source?"
-description: "With an Aniyomi video source extension installed: find the show under Browse → tap an episode and it plays in the built-in player, auto-continuing; any subtitle track the stream carries loads as an external subtitle, and with Japanese subtitles you can tap words and mine. You can also add shows to your library or download them."
+description: "With an Aniyomi video source extension installed, find a show under Browse → Sources and tap an episode: it plays in Fushi's built-in player and auto-continues; when the stream carries Japanese subtitles you can tap words to look them up and make Anki cards. You can also add shows to your library or download them. Windows, macOS, Linux and Android; not on iOS."
 category: "Video"
 order: 80
-date: 2026-10-07
+date: 2026-11-30
 lang: en
 ---
 
-You need at least one video source extension installed first (see [What are Mihon / Aniyomi extensions?](/faq/mihon.en)). Available on Windows, macOS and Android; per App Store rules the iOS build has no online video sources.
+You need at least one video source extension installed first (see [What are Mihon / Aniyomi extensions?](/faq/mihon.en)). Available on Windows, macOS, Linux and Android; per App Store rules the iOS build has no online video sources.
 
 ## Find → tap an episode → play
 
-Go to **Browse → Sources** (the video library's "Sources" tab works the same), pick "Video" and open a source: Popular / Latest / Search. A series page shows details plus the **episode** list; tap an episode and it goes straight into the built-in player:
+Go to **Browse → Sources**, switch to "Sources" on the right and pick "Video" (the "Sources" tab at the top of the video library is the same page), then open a source: Popular / Latest / Search. A series page shows details plus the **episode** list; tap an episode and it goes straight into the built-in player:
 
 - it uses the stream the extension ranks first (set quality / language preferences in the extension's own source preferences); to switch, pick another stream in the player's **Quality** menu — your choice is remembered for that episode;
 - the next episode plays automatically at the end; playback position, subtitle position and sync offset are remembered per episode;
@@ -30,11 +30,10 @@ The series page also has:
 
 ## Mining from online video
 
-Mining from a stream has to fetch audio and frames on the spot, which is slower than with local files. "Online video mining" under **Settings → Card creation** has three modes:
+Mining from a stream has to fetch audio and frames on the spot, which is slower than with local files, so after you tap mine the lookup popup closes right away, the video keeps playing and the card is built in the background. "Online video mining" under **Settings → Card creation** decides where it goes:
 
-- **In the background** (default): the plus shows "added" at once, the video keeps playing, and the card is prepared and written to Anki in the background;
-- **After watching**: cards wait in a "Cards to add" list and are written to Anki together when you leave the player or hit "Add all to Anki" — you can delete mis-taps first;
-- **Wait for the card**: returns only once the card is in Anki, keeping "edit latest card" available.
+- **In the background** (default): once the media is ready the card is written straight to Anki; failures are reported and can be retried;
+- **After watching**: cards wait in a pending list and are written to Anki together when you leave the player or hit "Add all" — you can delete mis-taps first.
 
 ## How it differs from anime downloads
 
@@ -44,5 +43,5 @@ Online sources win on instant playback; for automatic Jimaku Japanese subtitles,
 
 - **No playable stream for this episode**: none of the site's streams for that episode could be resolved — try another stream, another source, or "Open on website" to see whether the site itself is still alive.
 - **Poor quality / stuttering**: switch streams in the "Quality" menu; with a single stream you get what the site gives.
-- **The video source extension is not installed or disabled**: online entries in your library depend on the original extension — reinstall or enable it under "Browse → Extensions".
+- **The video source extension is not installed or disabled**: online entries in your library depend on the original extension — reinstall or enable it under "Browse → Sources → Extensions".
 - **Site verification / nothing found**: see [the extensions article's common situations](/faq/mihon.en#common-situations).

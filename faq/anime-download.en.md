@@ -1,9 +1,9 @@
 ---
-title: "Stream anime or download it? Which of the two should I pick?"
-description: "Streaming: install a video source extension and press play. Downloading: find the work under Browse → Discover, hit \"Search resources\" and pick a release (or just ask the AI to download it); play while downloading, auto-match Jimaku Japanese subtitles, subscribe for new episodes. For mining, downloading wins."
+title: "Stream anime or download it in Fushi? Which should I pick, and how do I get Japanese subtitles?"
+description: "Streaming: install a video source extension and press play. Downloading: add your own BT site or Torznab indexer first, then find the work under Browse → Discover, hit \"Search resources\" and pick a release (or just ask the AI to download it); play while downloading, auto-match Jimaku Japanese subtitles, subscribe for new episodes. For lookups and mining, downloading wins. Available on Windows, macOS, Linux and Android, not on iOS."
 category: "Downloads"
 order: 90
-date: 2026-10-07
+date: 2026-11-30
 lang: en
 ---
 
@@ -19,18 +19,22 @@ There are two ways to watch anime in Fushi, each with its own use:
 
 If you're learning Japanese and want to tap words and mine, **download first**: raw video + Jimaku subtitles is the smoothest combination for lookups and cards. Streaming is covered in [How do I stream anime through a video source?](/faq/anime-online.en); the rest is about downloading.
 
-**Windows, macOS and Android; the iOS build has no search or download per App Store rules.**
+**Windows, macOS, Linux and Android; the iOS build has no search or download per App Store rules.**
+
+## First, add a resource source
+
+Fushi **ships no BT sites**, so before downloading you tell it where to search: **Settings → Online services → Resource indexers**, then "Add BT site" under "BT sites" with the address of a site you use (Fushi works out how to search it when you add it; for sites it can't recognise you can paste a parser rule), or connect Jackett / Prowlarr under "Torznab indexers". If you upgraded from an older version, the former built-in sources were converted into your own BT sites automatically. Details in [the BitTorrent article](/faq/bittorrent.en).
 
 ## Finding the work
 
 Bottom bar **Browse → Discover** (the video library's "Discover" tab works the same): search movies, series and anime, or pick from the popular picks, this season's anime or the airing calendar. On a work's page:
 
-- **Search resources**: Fushi searches the resource indexes with the work's original title / aliases — Nyaa for anime, apibay / Knaben for movies and series, plus any Torznab indexers you add (see [the BitTorrent article](/faq/bittorrent.en)). Results are grouped into "versions" by release group and resolution; switch to "All releases" for the raw list.
+- **Search resources**: Fushi searches the BT sites and Torznab indexers you added with the work's original title / aliases (each BT site can be set to cover anime, movies, series and so on). Results are grouped into "versions" by release group and resolution; switch to "All releases" for the raw list.
 - **Subscribe**: for a show still airing, follow new episodes from the release group and resolution you choose.
 - **Search subtitles**: look for subtitles for this work on their own.
 - **⋯ → Ask AI to download a work**: one sentence and the AI finds the work and picks a release — see [What is AI download?](/faq/ai-download.en).
 
-When you fill in missing episodes of a collection already in your library, or go to download from "related works", the **Anime download** dialog opens: pick the work on AniList and the "Nyaa search terms" are filled in with its original title; results can be filtered by **Raw / English-translated / Non-English** (pick raw for Japanese), limited to **Trusted only**, and sorted by **Seeders / Published / Size**; season packs are marked "Batch".
+When you fill in missing episodes of a collection already in your library, or go to download from "related works", the **Anime download** dialog opens: pick the work on AniList and the "BT search terms" are filled in with its original title; results can be filtered by **Raw / English-translated / Non-English** (pick raw for Japanese), limited to **Trusted only**, and sorted by **Seeders / Published / Size**; season packs are marked "Batch".
 
 If nothing turns up, it's usually the search terms — see [Can't find an anime?](/faq/search-tips.en).
 
@@ -42,7 +46,7 @@ Pick a release and download; the task joins the queue, with progress under **Bro
 - Finished downloads are added automatically, grouped by show / folder, with metadata matched.
 - Uploading (seeding) is off by default; to give back to the swarm, turn on "Enable upload / seeding" in the download settings.
 - Have a magnet link or torrent file? **Add task** at the top right of **Browse → Downloads** — paste the magnet link or "Choose torrent file"; on desktop you can also drag a `.torrent` file onto the window.
-- With [Fushi interconnect](/faq/interconnect.en) set up, "Download on" can point at the interconnect host, so your computer or Fushi server downloads on the phone's behalf.
+- With [Fushi Interconnect](/faq/interconnect.en) set up, "Download on" can point at the interconnect host, so your computer or Fushi server downloads on the phone's behalf.
 
 ## Subtitles
 

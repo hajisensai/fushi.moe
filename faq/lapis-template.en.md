@@ -1,9 +1,9 @@
 ---
 title: "What is the Lapis card template? What goes into each field when Fushi mines a card, and how do I change it?"
-description: "Lapis is the Anki note type Fushi creates for you in one tap: the word, reading, word audio, source sentence, sentence audio, screenshot or animation, pitch accent, frequency and source each get their own field. This page lists Fushi's default field mappings, how to switch between the five card types, and how to restyle the card visually inside Fushi."
+description: "Lapis is the Anki note type Fushi creates in one tap under Settings → Card creation (it bundles Lapis 1.7.0): the word, reading, word audio, source sentence, sentence audio, screenshot or animation, pitch accent, frequency and source each get their own field, and the default card type is \"word + sentence\". Change the field mappings under Settings → Card creation → Field mappings, and restyle cards visually in \"Lapis card style\" without writing CSS."
 category: "Anki & mining"
 order: 59.5
-date: 2026-10-12
+date: 2026-11-30
 lang: en
 ---
 
@@ -29,7 +29,7 @@ These are Fushi's out-of-the-box field mappings for Lapis. The left column is th
 | ExpressionFurigana | `{furigana-plain}` | The headword with furigana |
 | ExpressionReading | `{reading}` | The reading |
 | ExpressionAudio | `{audio}` | **Word audio**, from the word-audio library you installed |
-| SelectionText | `{popup-selection-text}` | Text you highlighted inside the lookup popup |
+| SelectionText | `{popup-selection-html}` | The part of a definition you highlighted in the lookup popup, keeping the dictionary's own colours and layout |
 | MainDefinition | `{glossary-first}` | **Main definition**: the dictionary you long-pressed in the popup, or the first one if you didn't pick one |
 | Sentence | `{sentence}` | **Source sentence**: the line the word appeared in, with the target word in bold |
 | SentenceAudio | `{sentence-audio}` | **Sentence audio**: the original audio of that line in the video, or that sentence of an audiobook |
@@ -88,3 +88,7 @@ No. Pick a different deck and note type in **Settings → Card creation**, then 
 - the "Lapis card style" editor only understands Lapis; for other templates, restyle them in Anki yourself.
 
 When in doubt, use Lapis: it's Fushi's default, the factory mappings work out of the box, "Reorder new cards by frequency" can use its FreqSort field directly, and the style editor and backup/restore exist only for it.
+
+## What about Fushi review?
+
+When you skip Anki and send cards to Fushi's built-in review ([Can I review without Anki?](/faq/srs.en)), cards use the **Fushi Card** note type — the newer version of the Lapis template, with fields that map to Lapis by meaning and review history that travels with the card. When moving an old Lapis deck from Anki into Fushi review, you can tick "Convert old Lapis notes to Fushi card".

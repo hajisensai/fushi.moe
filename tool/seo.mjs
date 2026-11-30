@@ -32,15 +32,26 @@ export function localizeFaqHref(href, code) {
 export const ldScript = (obj) =>
   '<script type="application/ld+json">' + JSON.stringify(obj).replace(/<\//g, '<\\/') + '</script>';
 
-const PUBLISHER = { '@type': 'Organization', name: 'Fushi', url: SITE + '/', logo: SITE + '/fushi-icon.png' };
+const PUBLISHER = {
+  '@type': 'Organization', name: 'Fushi', url: SITE + '/', logo: SITE + '/fushi-icon.png',
+  sameAs: ['https://github.com/hajisensai/Fushi'],
+};
+
+/** 官方出包的平台（下载页 DownloadPage.vue 的槽位）。首页 JSON-LD 与 llms.txt 共用。 */
+export const OPERATING_SYSTEMS = ['Windows', 'macOS', 'Linux', 'Android', 'iOS'];
+
+/** 首页「App 全貌」区的实机截图：public/overview/<name>.jpg（M3E）与 public/overview/apple/<name>.jpg（Cupertino）。 */
+export const OVERVIEW_SHOTS = ['home', 'books', 'manga', 'video', 'music', 'games', 'browse', 'lookup', 'review', 'browser', 'settings'];
 
 /**
  * 首页的结构化数据。只写可核实的事实：没有评分就不写 aggregateRating（编造评分违反 Google 结构化数据政策）。
  * @param {string} code 页面语言
- * @param {{ title: string, description: string }} meta 已去标签的标题 / 描述
+ * featureList 取首页「功能详解」区各段的标题（页面上可见的同一份文字，按页面语言），AI 摘要与搜索引擎据此
+ * 直接读到功能清单；screenshot 是「App 全貌」区的实机截图。
+ * @param {{ title: string, description: string, features?: string[] }} meta 已去标签的标题 / 描述 / 功能标题
  * @returns {object[]}
  */
-export function homeJsonLd(code, { title, description }) {
+export function homeJsonLd(code, { title, description, features = [] }) {
   const url = SITE + routeFor(code, '/');
   return [
     {
@@ -60,9 +71,11 @@ export function homeJsonLd(code, { title, description }) {
       inLanguage: code,
       applicationCategory: 'EducationalApplication',
       applicationSubCategory: 'Language learning',
-      operatingSystem: 'Windows, macOS, Android, iOS',
+      operatingSystem: OPERATING_SYSTEMS.join(', '),
       downloadUrl: SITE + routeFor(code, '/download'),
       image: SITE + '/fushi-icon.png',
+      screenshot: OVERVIEW_SHOTS.flatMap((n) => [SITE + '/overview/' + n + '.jpg', SITE + '/overview/apple/' + n + '.jpg']),
+      ...(features.length ? { featureList: features } : {}),
       license: 'https://www.gnu.org/licenses/gpl-3.0.html',
       isAccessibleForFree: true,
       offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' },
@@ -197,15 +210,7 @@ export function faqEntries(articles) {
  * @returns {string}
  */
 export function llmsTxt({ description, pages, articles }) {
-  const bySlug = new Map();
-  for (const a of articles) {
-    if (a.draft) continue;
-    const cur = bySlug.get(a.slug);
-    // 每个 slug 挑一篇：英文版优先，其次简体原文
-    const rank = (x) => (x.lang === 'en' ? 0 : x.lang === 'zh-CN' ? 1 : 2);
-    if (!cur || rank(a) < rank(cur)) bySlug.set(a.slug, a);
-  }
-  const picked = [...bySlug.values()].sort((x, y) => x.order - y.order || x.slug.localeCompare(y.slug));
+  const picked = preferredArticles(articles);
   const groups = new Map();
   for (const a of picked) {
     const g = a.category || 'Other';
@@ -221,9 +226,11 @@ export function llmsTxt({ description, pages, articles }) {
     'Key facts:',
     '',
     '- Free and open source (GPLv3), no in-app purchases or subscriptions. Source code: https://github.com/hajisensai/Fushi',
-    '- Platforms: Windows, macOS (Apple Silicon), Android, iOS (TestFlight). Linux can be built from source.',
+    '- Platforms: Windows, macOS (Apple Silicon), Linux (Flatpak, x86_64), Android, iOS (TestFlight). A headless server (fushi_server, with an official Docker image) runs on a NAS or Linux server.',
     '- Looks words up in Yomitan, MDict (MDX), Lingvo (DSL) and StarDict dictionaries; any study language works, decided by the imported dictionaries.',
-    '- Makes an Anki card with the sentence, screenshot and audio in one tap.',
+    '- Makes an Anki card with the sentence, screenshot and audio in one tap (AnkiConnect on desktop, AnkiDroid, AnkiMobile), or reviews cards in its built-in spaced-repetition system (RWKV scheduler by default, FSRS-7 optional) without installing Anki.',
+    '- Content it reads: videos (local files, Jellyfin / Emby / Plex, online sources, web videos) with clickable subtitles and on-device subtitle generation (ASR); EPUB / PDF / TXT books and audiobooks with sentence-level sync; local and online manga with OCR, plus AI-voiced manga; music with clickable lyrics; visual novels via text hooking or OCR (Windows).',
+    '- Devices link through Fushi Interconnect (shared libraries and progress sync), and the review library syncs across devices; optional media tracking sends progress to AniList, MangaBaka and Bangumi.',
     '- 17 interface languages; the website has a version in each (English at /, others under /zh-cn/, /ja/, /ko/ …).',
     '- Official website: https://fushi.moe/ (downloads at https://fushi.moe/download).',
     '',
@@ -235,7 +242,54 @@ export function llmsTxt({ description, pages, articles }) {
     out.push('', '## FAQ: ' + g, '', ...list.map((a) => line(a.title, SITE + faqPath(a.slug, a.lang), a.description)));
   }
   out.push('', '## Optional', '', line('GitHub repository', 'https://github.com/hajisensai/Fushi', 'source code, issues and release notes'),
+    line('Full text', SITE + '/llms-full.txt', 'the English home page and every FAQ article in one Markdown file'),
     line('Sitemap', SITE + '/sitemap.xml', 'every page with its language versions'), '');
+  return out.join('\n');
+}
+
+/**
+ * 每个 slug 挑一篇给 AI 读的版本：英文版优先，其次简体原文；草稿不收。按 order、slug 排。
+ * @template {{ slug: string, lang: string, draft: boolean, order: number }} A
+ * @param {A[]} articles
+ * @returns {A[]}
+ */
+export function preferredArticles(articles) {
+  const bySlug = new Map();
+  const rank = (x) => (x.lang === 'en' ? 0 : x.lang === 'zh-CN' ? 1 : 2);
+  for (const a of articles) {
+    if (a.draft) continue;
+    const cur = bySlug.get(a.slug);
+    if (!cur || rank(a) < rank(cur)) bySlug.set(a.slug, a);
+  }
+  return [...bySlug.values()].sort((x, y) => x.order - y.order || x.slug.localeCompare(y.slug));
+}
+
+/**
+ * /llms-full.txt：llms.txt 的全文版（llmstxt.org 的约定）。AI 助手一次请求就拿到英文首页与全部常见问题的正文，
+ * 不用逐页抓取；每节就是那一页的 Markdown 副本（tool/build_markdown.mjs 由渲染后的 HTML 转出），frontmatter
+ * 换成「## 标题 + 规范地址」，便于引用时指回原页。
+ * @param {{ description: string, sections: { url: string, markdown: string }[] }} input
+ * @returns {string}
+ */
+export function llmsFullTxt({ description, sections }) {
+  const out = ['# Fushi — full text', '', '> ' + description, '',
+    'Each section below is one page of https://fushi.moe/ ; cite the URL under its heading.', ''];
+  for (const { url, markdown } of sections) {
+    const fm = /^---\n([\s\S]*?)\n---\n+/.exec(markdown);
+    const title = fm ? (/^title: (".*")$/m.exec(fm[1]) || [])[1] : undefined;
+    // 页面自己的一级标题由下面的 ## 代替；正文标题整体降一级挂在本节之下（代码块里的 # 不动）
+    let fence = false;
+    const body = (fm ? markdown.slice(fm[0].length) : markdown)
+      .replace(/^# .*\n+/, '')
+      .split('\n')
+      .map((l) => {
+        if (/^\s*(```|~~~)/.test(l)) fence = !fence;
+        return !fence && /^#{1,5} /.test(l) ? '#' + l : l;
+      })
+      .join('\n')
+      .trim();
+    out.push('## ' + (title ? JSON.parse(title) : url), '', 'Source: ' + url, '', body, '');
+  }
   return out.join('\n');
 }
 

@@ -3,7 +3,7 @@ title: "Fushi 的 Galgame 文本 Hook 支持哪些引擎？原理是什么，查
 description: "Fushi 在 Windows 上用隔离的注入 helper 和内置 LunaHook 抓 Galgame 台词，再按引擎适配抓逐句语音、在游戏画面内弹查词卡。支持状态以引擎支持清单为准：SiglusEngine、Unity IL2CPP 等已验证，KiriKiri、TyranoScript 等部分验证，其余为已实现未验证。"
 category: "游戏"
 order: 87.6
-date: 2026-10-12
+date: 2026-11-30
 ---
 
 [Galgame 怎么接进 Fushi？](/faq/galgame)讲的是怎么用；这篇回答更底层的几个问题：Fushi 是怎么把台词从游戏里拿出来的、为什么只能在 Windows 上、到底支持哪些引擎、支持到什么程度，以及「在游戏画面里直接点字查词」是怎么做到的。
@@ -50,7 +50,9 @@ Galgame 绝大多数是 Windows 程序，文本 Hook 的本质是把代码注入
 - **CatSystem2（KIF / INT）**：在官方「CatSystem2 入門セット」用本地生成的语音验证了未加密 `pcm_*.int` 里的 Ogg；带 `__key__.dat` 的加密商业包会被主动拒绝，不对商业作品做语音声明。
 - **QLIE（FilePack）**：在「美少女万華鏡 -理と迷宮の少女- 体験版」（x86）上验证了按声源分开的解码后 PCM；只覆盖测过的那个版本。
 
-**已实现、未验证**（「implemented_unverified」，代码在、证据不够，不算支持）：elf AI6、RealLive / 旧 VisualArt's、CMVS（Purple Software）、Ren'Py / FFmpeg、BGI / Ethornell、Malie System（LIBP）、Leaf / AQUAPLUS（只有 WHITE ALBUM2 一个精确配置，不代表整个厂牌）、HUNEX GGE、smash / fzmedia（TYPE-MOON）、M2 wind3d11（STEINS;GATE RE:BOOT）、Unreal Engine（IoStore）、AOS / SFA、Unity（Mono）、YU-RIS、FVP、工画堂 Hy 引擎、LucaSystem。
+**已实现、未验证**（「implemented_unverified」，代码在、证据不够，不算支持）：elf AI6、RealLive / 旧 VisualArt's、CMVS（Purple Software）、Ren'Py / FFmpeg、BGI / Ethornell、Malie System（LIBP）、Leaf / AQUAPLUS（只有 WHITE ALBUM2 一个精确配置，不代表整个厂牌）、HUNEX GGE、smash / fzmedia（TYPE-MOON）、M2 wind3d11（STEINS;GATE RE:BOOT）、Unreal Engine（IoStore）、AOS / SFA、Unity（Mono）、YU-RIS、FVP、工画堂 Hy 引擎、SoftPal ADV System、AliceSoft System 4（3.4.0 新增，只覆盖 32 位 SACT2 那一代，没有语音配对）、Nitroplus N2System（3.4.0 新增，只测过 2011 年版「鬼哭街」，没有游戏内查词）、LucaSystem、knife（「月姫 -A piece of blue glass moon-」PC 移植）、EntisGLS（只抓文本）。TyranoScript 适配同样随 3.4.0 进入正式版（状态见上面「部分验证」）。
+
+**Hook 不进去怎么办**：联网游戏、模拟器、清单外又抓不到字的游戏，可以用 3.4.0 起的 **OCR 模式**——不注入，持续识别画面上框好的台词区域，见[Galgame 怎么接进 Fushi？](/faq/galgame)。
 
 **不在清单里的引擎**：LunaHook 的通用文本抓取照样会尝试，很多游戏也能出字，只是没有专门的语音和查词适配，语音会退回通用采集或系统混音。抓不到字时可以试 **特殊码**（H-code），用法见[Galgame 怎么接进 Fushi？](/faq/galgame)。
 

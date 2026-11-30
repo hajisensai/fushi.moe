@@ -20,7 +20,7 @@ import { cpSync, existsSync, mkdtempSync, readFileSync, statSync, writeFileSync 
 import { tmpdir } from 'node:os';
 import { dirname, extname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { findBrowser, openCdp } from './cdp-client.mjs';
+import { findBrowser, openCdp, HEADLESS_ARGS } from './cdp-client.mjs';
 import { resolveStaticPath } from './static-path.mjs';
 
 const HERE = dirname(fileURLToPath(import.meta.url));
@@ -138,7 +138,7 @@ async function main() {
   const proc = spawn(
     browser,
     [
-      '--headless=new', '--disable-gpu', '--no-first-run', '--no-proxy-server',
+      ...HEADLESS_ARGS, '--disable-gpu', '--no-first-run', '--no-proxy-server',
       '--user-data-dir=' + join(root, 'chrome-profile'),
       '--remote-debugging-port=' + DEBUG_PORT, 'about:blank',
     ],

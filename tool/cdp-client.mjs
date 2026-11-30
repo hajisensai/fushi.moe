@@ -7,6 +7,13 @@ const CHROME_CANDIDATES = [
   'C:/Program Files (x86)/Microsoft/Edge/Application/msedge.exe',
 ];
 
+/**
+ * 每个验证脚本起无头浏览器都要带的参数。--do-not-de-elevate：在管理员权限的 shell 里，Chrome 默认会降权后
+ * 自己重启一份，脚本 spawn 拿到的进程随即退出，真正干活的那份成了孤儿——proc.kill() 杀不到它，它还占着
+ * --remote-debugging-port；下一轮同端口的验证就会连到这份带着旧 localStorage 的旧浏览器上，出现假红。
+ */
+export const HEADLESS_ARGS = ['--headless=new', '--do-not-de-elevate'];
+
 /** 本机装的第一个候选浏览器；FUSHI_BROWSER 指定路径可以压过（比如本机 Chrome 不开 CDP 端口时改用 Edge）。 */
 export function findBrowser() {
   const forced = process.env.FUSHI_BROWSER;

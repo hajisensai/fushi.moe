@@ -1,9 +1,9 @@
 ---
 title: "How do I play anime from a Jellyfin / Emby / Plex server in Fushi?"
-description: "Settings → Online services → Jellyfin · Emby (or Plex): enter the server address and sign in. Then browse the server's own folders in the video library's \"Media servers\" section; videos stream directly, subtitle tracks stay tappable for lookups and mining, and Jellyfin / Emby progress syncs both ways."
+description: "Settings → Online services → Jellyfin · Emby (or Plex): enter the server address and sign in. Then browse the server's own folders in the video library's \"Media servers\" section; videos stream directly, subtitle tracks stay tappable for lookups and mining, and watch progress syncs both ways with the server. Works on Windows, macOS, Linux, Android and iOS."
 category: "Video"
 order: 82
-date: 2026-10-07
+date: 2026-11-30
 lang: en
 ---
 
@@ -45,7 +45,11 @@ By default media-server items only live in the "Media servers" section. To have 
 
 ## Plex
 
-**Settings → Online services → Plex**: **Sign in with Plex** (authorise Fushi in the browser; reachable servers on the account are added automatically), or **Connect manually** with the server address and an X-Plex-Token. Then browse it in the same "Media servers" section; playback streams the original file directly without Plex transcoding.
+**Settings → Online services → Plex**: **Sign in with Plex** (authorise Fushi in the browser; reachable servers on the account are added automatically), or **Connect manually** with the server address and an X-Plex-Token. Then browse it in the same "Media servers" section; playback streams the original file directly without Plex transcoding. Watch progress syncs with the Plex server as well: your position is saved as you watch, and an episode is marked watched past 90%.
+
+## Music too
+
+This article is about video. Music libraries on your server can be played in Fushi's music module too: Jellyfin / Emby servers you signed in to here are listed automatically in the music server settings, where a switch adds their albums to your library; OpenSubsonic servers such as Navidrome are added there separately. Since 3.4.0 albums, offline downloads, favourites and server lyrics are all supported; see [music](/faq/music.en).
 
 ## Common situations
 
@@ -53,4 +57,4 @@ By default media-server items only live in the "Media servers" section. To have 
 - **The list is empty**: the library isn't a video type (in Jellyfin the library type must be Movies / Shows / Mixed content); in mixed mode "auto-list" may also be off — pull to refresh.
 - **Mixed mode lists only part of the server**: servers with hundreds of thousands of items trip the paging circuit breaker, and Fushi tells you the list is incomplete; tick fewer libraries, or just browse in the "Media servers" section.
 - **The server rejects the app**: some servers only allow specific clients; ask the server's administrator.
-- **Don't want to run a server at all**: Fushi on your computer can be the host itself, see [Fushi interconnect](/faq/interconnect.en).
+- **Don't want to run a server at all**: Fushi on your computer can be the host itself, see [Fushi Interconnect](/faq/interconnect.en).

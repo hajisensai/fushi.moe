@@ -3,7 +3,7 @@ title: "看動漫能學會日語嗎？零基礎怎麼開始看番學日語？"
 description: "能，但光開著中文字幕看不會自己變成日語能力。零基礎看番學日語的路線：先裝好 Fushi 和詞典，背平假名，用 Anki 卡組打基礎詞彙和語法，同時開始看日語字幕的番、點詞查詞、邊看邊制卡。附每天花多少時間、選什麼番、看不懂怎麼辦。"
 category: "學習方法"
 order: 401
-date: 2026-10-12
+date: 2026-11-30
 lang: zh-HK
 ---
 
@@ -25,11 +25,11 @@ lang: zh-HK
 
 ## 零基礎第 0 步：先把工具裝好
 
-下載 [Fushi](/zh-hk/download)，按新手引導走完：詞典、單詞音訊庫、下載並連線 Anki。新手引導裡的[推薦包](/faq/pack.zh-HK)已經把日語的常用詞典、音調、詞頻和發音音訊打包好了，不用自己到處找資源。
+下載 [Fushi](/zh-hk/download)，按新手引導走完：詞典、單詞音訊庫，再選複習方式——用內建的 [Fushi 複習](/faq/srs.zh-HK)（不用裝 Anki），或者下載並連線 Anki。新手引導裡的[推薦包](/faq/pack.zh-HK)已經把日語的常用詞典、音調、詞頻和發音音訊打包好了，不用自己到處找資源。
 
-配好之後，看番時字幕上的詞點一下就能查，再點一下加號就是一張帶原句、截圖和原聲的 Anki 卡。怎麼連 Anki 見[怎麼連線 Anki](/faq/anki.zh-HK)，第一張卡怎麼做見[裝好之後怎麼邊看番邊制卡](/faq/first-card.zh-HK)。
+配好之後，看番時字幕上的詞點一下就能查，再點一下加號就是一張帶原句、截圖和原聲的卡片。怎麼連 Anki 見[怎麼連線 Anki](/faq/anki.zh-HK)，第一張卡怎麼做見[裝好之後怎麼邊看番邊制卡](/faq/first-card.zh-HK)。
 
-番劇從哪來：本地已有的影片直接匯入；有 Jellyfin / Emby / Plex 之類媒體伺服器的可以直接連（見[媒體伺服器](/faq/media-servers.zh-HK)）；除 iOS 外的平臺還可以在 **瀏覽 → 發現** 裡搜作品、應用內下載（見[番劇是線上看還是下載](/faq/anime-download.zh-HK)）。iOS 版按 App Store 規定沒有發現頁和下載中心，可以用本地檔案、媒體伺服器或者從別的裝置[互聯](/faq/interconnect.zh-HK)。
+番劇從哪來：本地已有的影片直接匯入；有 Jellyfin / Emby / Plex 之類媒體伺服器的可以直接連（見[媒體伺服器](/faq/media-servers.zh-HK)）；除 iOS 外的平臺還可以新增自己的 BT 站後，在 **瀏覽 → 發現** 裡搜作品、應用內下載（見[番劇是線上看還是下載](/faq/anime-download.zh-HK)）。iOS 版按 App Store 規定沒有發現頁和下載中心，可以用本地檔案、媒體伺服器或者從別的裝置[互聯](/faq/interconnect.zh-HK)。
 
 ## 第 1 步：背五十音
 
