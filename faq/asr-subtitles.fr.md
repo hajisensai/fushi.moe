@@ -1,6 +1,6 @@
 ---
 title: "Mon anime / ma vidéo n'a pas de sous-titres japonais : la reconnaissance vocale peut-elle en générer ?"
-description: "Oui. Menu des sous-titres → « Atelier de sous-titres » → « Générer des sous-titres » dans le lecteur de Fushi : un modèle vocal sur l'appareil traite tout l'épisode et produit des sous-titres texte sur lesquels vous pouvez toucher les mots pour les rechercher et créer des cartes Anki. Rien n'est envoyé ; le premier lancement télécharge un modèle (environ 160 Mo pour le japonais léger), et cela fonctionne sur les cinq plateformes, pas seulement avec les vidéos locales mais aussi avec les flux en ligne, les vidéos web, les DVD / Blu-ray et les fichiers hors bibliothèque."
+description: "Oui. Menu des sous-titres → « Atelier de sous-titres » → « Générer des sous-titres » dans le lecteur de Fushi : un modèle vocal sur l'appareil traite tout l'épisode et produit des sous-titres texte sur lesquels vous pouvez toucher les mots pour les rechercher et créer des cartes Anki. Rien n'est envoyé ; le premier lancement télécharge un modèle (environ 625 Mo pour le modèle japonais pour la vidéo), et cela fonctionne sur les cinq plateformes, pas seulement avec les vidéos locales mais aussi avec les flux en ligne, les vidéos web, les DVD / Blu-ray et les fichiers hors bibliothèque."
 category: "Vidéo"
 order: 83
 date: 2026-11-30
@@ -40,7 +40,7 @@ Si des sous-titres chinois incrustés gênent, le « Masque de sous-titres » du
 
 Les modèles sont répartis par langue ; vous ne téléchargez que ceux que vous utilisez :
 
-- **Le japonais** utilise le modèle k2-v2 de ReazonSpeech, un modèle dédié au japonais. Les téléphones et les ordinateurs sans GPU exploitable exécutent la version quantifiée en int8, d'environ 160 Mo au total ; sous Windows avec un GPU exploitable, c'est la version fp32 qui est utilisée, dont l'encodeur seul fait environ 590 Mo.
+- **Le japonais** pour la vidéo utilise NVIDIA Parakeet TDT-CTC 0.6B ja, un modèle dédié au japonais : sur les animes et les autres sons mêlés de musique et de bruitages, son taux d'erreur de lecture est environ moitié moindre que celui de ReazonSpeech. Les téléphones et les ordinateurs sans GPU exploitable exécutent la version quantifiée en int8, d'environ 625 Mo ; sous Windows avec un GPU d'au moins 4 Go de mémoire vidéo, c'est la version fp32 qui est utilisée, d'environ 2,5 Go. Le k2-v2 de ReazonSpeech (environ 160 Mo en int8) est le modèle japonais pour la parole propre, comme les livres audio.
 - **L'anglais, le mandarin, le cantonais, le coréen, le russe, le vietnamien et le thaï** ont chacun un modèle dédié.
 - **L'allemand, l'espagnol, le français, l'italien, le néerlandais, le portugais, le turc, l'indonésien et l'arabe** partagent un modèle multilingue (Omnilingual, de l'ordre de 1 Go) : large couverture, mais moins précis par langue qu'un modèle dédié ; le panneau l'indique par « Volumineux — idéal sur un GPU de bureau ».
 
@@ -76,6 +76,27 @@ Conseils pratiques :
 - Pour les Blu-ray / films avec plusieurs pistes audio, passez d'abord le lecteur sur la piste japonaise ; Fushi transcrit la piste audio actuellement sélectionnée ;
 - Avant de créer une carte, vérifiez que la ligne correspond à ce que vous avez entendu ; s'il y a un caractère erroné, corrigez-le dans l'éditeur de cartes avant d'enregistrer plutôt que de mémoriser une erreur de reconnaissance ;
 - Les lignes d'un sous-titre généré sont découpées selon les pauses de la parole, leur longueur diffère donc de celle d'un sous-titre fait par un humain : c'est normal.
+
+## Que fait MOSS sous « Sous-titres vidéo japonais » ?
+
+Avant que le modèle vocal puisse transcrire un épisode, l'audio doit être découpé en courts morceaux. Cette étape s'appelle la **segmentation**. Vous choisissez comment elle se fait dans **Paramètres → Modèles → Sous-titres vidéo japonais**, et le panneau de génération propose le même choix **Segmentation** :
+
+- **Fenêtre glissante** : découpe l'audio en fenêtres fixes de 15 secondes. Cela fonctionne sur tous les appareils, mais les coupures ignorent qui parle et où finit une phrase ;
+- **MOSS** : un modèle à part, MOSS-Transcribe-Diarize (exécuté via audio.cpp), écoute d'abord tout l'épisode et le découpe en phrases étiquetées par locuteur ; le modèle japonais pour la vidéo, Parakeet, les transcrit ensuite une par une. Le texte que MOSS a lui-même entendu est conservé comme second brouillon, avec lequel la relecture par IA compare quand elle est activée ;
+- **Auto** (par défaut) : utilise MOSS quand cet ordinateur peut l'exécuter et que les fichiers MOSS sont déjà téléchargés, sinon la fenêtre glissante, et le panneau indique pourquoi MOSS n'a pas été utilisé (par exemple « MOSS indisponible : le modèle MOSS n'est pas téléchargé »). Si vous choisissez **MOSS** explicitement et qu'il ne peut pas s'exécuter, la génération s'arrête avec une erreur au lieu de basculer discrètement.
+
+MOSS ne se limite pas au japonais : il segmente les deux choix de **Langue** du panneau de génération, **Japonais** et **Mandarin**. En mandarin, les phrases découpées par MOSS sont transcrites par le modèle X-ASR zipformer au lieu de Parakeet.
+
+Pourquoi cela vaut le coup : lors de tests sur 12 épisodes d'anime, passer de la fenêtre glissante à la segmentation MOSS a été le plus gros gain de précision à lui seul (le taux d'erreur de lecture avant relecture par IA est passé d'environ 14 % à environ 11 %), et les lignes se coupent là où le dialogue se coupe.
+
+Quels appareils peuvent l'utiliser :
+
+- **Windows avec une carte graphique NVIDIA** : série RTX 20 ou plus récente avec le pilote R580 ou plus récent ; Auto l'exécute sur CUDA ;
+- **Linux (x64)** : quand un GPU est détecté, Auto l'exécute sur Vulkan ;
+- Sous Windows avec une carte graphique AMD ou Intel, vous pouvez choisir manuellement Vulkan (non testé) ou CPU dans **Backend MOSS** ;
+- **macOS, Android et iOS** n'ont pas MOSS et utilisent toujours la fenêtre glissante. Quand la génération s'exécute sur un hôte appairé (le panneau indique « S'exécute sur … »), l'utilisation de MOSS dépend de la carte graphique de cet hôte.
+
+MOSS est un téléchargement à part et n'est pas fourni avec le modèle de reconnaissance vocale : touchez **Télécharger MOSS** dans **Paramètres → Modèles → Sous-titres vidéo japonais**, ou sous **Segmentation** dans le panneau de génération. Sous Windows avec CUDA, comptez environ 2 Go, environnement d'exécution CUDA compris ; avec Vulkan ou CPU, environ 1,2 Go. Si vous ne l'utilisez plus, **Supprimer les fichiers MOSS** libère l'espace.
 
 ## Vous avez déjà un sous-titre simplement décalé ? Utilisez « Resynchroniser »
 

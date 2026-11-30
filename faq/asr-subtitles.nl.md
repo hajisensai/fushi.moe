@@ -1,6 +1,6 @@
 ---
 title: "Mijn anime / video heeft geen Japanse ondertitels – kan spraakherkenning ze maken?"
-description: "Ja. Ondertitelmenu → \"Ondertitelwerkbank\" → \"Ondertitels genereren\" in de Fushi-speler laat een spraakmodel op het apparaat de hele aflevering verwerken en maakt tekstondertitels waarop je kunt tikken om woorden op te zoeken en Anki-kaarten te maken. Er wordt niets geüpload; de eerste keer wordt een model gedownload (ongeveer 160 MB voor het lichte Japanse), en het werkt op alle vijf de platforms – niet alleen met lokale video's, maar ook met online streams, webvideo's, dvd / Blu-ray en bestanden buiten de bibliotheek."
+description: "Ja. Ondertitelmenu → \"Ondertitelwerkbank\" → \"Ondertitels genereren\" in de Fushi-speler laat een spraakmodel op het apparaat de hele aflevering verwerken en maakt tekstondertitels waarop je kunt tikken om woorden op te zoeken en Anki-kaarten te maken. Er wordt niets geüpload; de eerste keer wordt een model gedownload (ongeveer 625 MB voor het Japanse videomodel), en het werkt op alle vijf de platforms – niet alleen met lokale video's, maar ook met online streams, webvideo's, dvd / Blu-ray en bestanden buiten de bibliotheek."
 category: "Video"
 order: 83
 date: 2026-11-30
@@ -40,7 +40,7 @@ Storen ingebrande Chinese ondertitels, dan kan het „Ondertitelmasker" in de gr
 
 Modellen zijn per taal opgesplitst; je downloadt alleen wat je gebruikt:
 
-- **Japans** gebruikt het k2-v2-model van ReazonSpeech, een speciaal Japans model. Telefoons en computers zonder bruikbare GPU draaien de int8-gekwantiseerde versie, in totaal ongeveer 160 MB; op Windows met een bruikbare GPU wordt de fp32-versie gebruikt, waarvan alleen de encoder al ongeveer 590 MB is.
+- **Japans** voor video gebruikt NVIDIA Parakeet TDT-CTC 0.6B ja, een speciaal Japans model: bij anime en ander geluid dat met muziek en geluidseffecten is gemengd, ligt de leesfoutenratio ongeveer half zo hoog als die van ReazonSpeech. Telefoons en computers zonder bruikbare GPU draaien de int8-gekwantiseerde versie, ongeveer 625 MB; op Windows met een GPU met minstens 4 GB videogeheugen wordt de fp32-versie gebruikt, ongeveer 2,5 GB. ReazonSpeech' k2-v2 (als int8 ongeveer 160 MB) is het Japanse model voor schone spraak zoals luisterboeken.
 - **Engels, Mandarijn, Kantonees, Koreaans, Russisch, Vietnamees en Thai** hebben elk een eigen model.
 - **Duits, Spaans, Frans, Italiaans, Nederlands, Portugees, Turks, Indonesisch en Arabisch** delen één meertalig model (Omnilingual, in de orde van 1 GB) – brede dekking, maar per taal minder nauwkeurig dan een speciaal model; het paneel markeert het als „Groot — het best op een desktop-GPU".
 
@@ -76,6 +76,27 @@ Praktische tips:
 - Zet bij Blu-rays / films met meerdere audiosporen de speler eerst op het Japanse spoor; Fushi transcribeert het op dat moment geselecteerde audiospoor;
 - Controleer voor je een kaart maakt of de regel overeenkomt met wat je hoorde; staat er een fout teken in, verbeter het dan in de kaarteditor voor het opslaan in plaats van een herkenningsfout te onthouden;
 - Regels in een gegenereerde ondertitel worden bij spraakpauzes afgekapt, dus hun lengte verschilt van een door mensen gemaakte ondertitel – dat is normaal.
+
+## Wat doet MOSS onder „Japanse video-ondertitels”?
+
+Voordat het spraakmodel een aflevering kan transcriberen, moet het geluid in korte stukken worden geknipt. Deze stap heet **segmentatie**. Hoe dat gebeurt kies je onder **Instellingen → Modellen → Japanse video-ondertitels**, en het generatiepaneel heeft dezelfde keuze **Segmentatie**:
+
+- **Schuivend venster**: knipt het geluid in vaste vensters van 15 seconden. Het werkt op elk apparaat, maar de knippen negeren wie er spreekt en waar een zin eindigt;
+- **MOSS**: een apart model, MOSS-Transcribe-Diarize (uitgevoerd via audio.cpp), luistert eerst naar de hele aflevering en splitst die op in zinnen die per spreker zijn gelabeld; het Japanse videomodel Parakeet transcribeert ze daarna één voor één. De tekst die MOSS zelf hoorde, blijft bewaard als tweede concept waarmee het AI-proeflezen vergelijkt als dat aanstaat;
+- **Automatisch** (standaard): gebruikt MOSS wanneer deze computer het kan uitvoeren en de MOSS-bestanden al zijn gedownload, anders het schuivende venster, en het paneel zegt waarom MOSS niet is gebruikt (bijvoorbeeld „MOSS niet beschikbaar: het MOSS-model is niet gedownload”). Kies je **MOSS** expliciet en kan het niet draaien, dan stopt het genereren met een fout in plaats van stilletjes terug te vallen.
+
+MOSS is niet beperkt tot Japans: het segmenteert beide keuzes onder **Taal** in het generatiepaneel, **Japans** en **Mandarijn**. Bij Mandarijn worden de zinnen die MOSS knipt niet door Parakeet maar door het model X-ASR zipformer getranscribeerd.
+
+Waarom het de moeite waard is: in tests met 12 anime-afleveringen was de overstap van het schuivende venster naar MOSS-segmentatie de grootste enkele nauwkeurigheidswinst (de leesfoutenratio vóór het AI-proeflezen daalde van ongeveer 14% naar ongeveer 11%), en regels breken af waar de dialoog afbreekt.
+
+Welke apparaten het kunnen gebruiken:
+
+- **Windows met een NVIDIA-videokaart**: RTX 20-serie of nieuwer met stuurprogramma R580 of nieuwer; Automatisch draait het op CUDA;
+- **Linux (x64)**: wanneer een GPU wordt gedetecteerd, draait Automatisch het op Vulkan;
+- Op Windows met een AMD- of Intel-videokaart kun je onder **MOSS-backend** handmatig Vulkan (niet getest) of CPU kiezen;
+- **macOS, Android en iOS** hebben geen MOSS en gebruiken altijd het schuivende venster. Draait het genereren op een gekoppelde host (het paneel zegt „Draait op …”), dan hangt het van de videokaart van die host af of MOSS wordt gebruikt.
+
+MOSS is een aparte download en zit niet in het spraakherkenningsmodel: tik op **MOSS downloaden** onder **Instellingen → Modellen → Japanse video-ondertitels**, of onder **Segmentatie** in het generatiepaneel. Op Windows met CUDA is het ongeveer 2 GB inclusief de CUDA-runtime; met Vulkan of CPU ongeveer 1,2 GB. Als je het niet meer gebruikt, geeft **MOSS-bestanden verwijderen** de ruimte weer vrij.
 
 ## Heb je al een ondertitel die alleen niet synchroon loopt? Gebruik „Opnieuw timen"
 
