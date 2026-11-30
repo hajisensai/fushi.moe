@@ -61,7 +61,7 @@ Cuando no se encuentra nada, aparece «No hay audio disponible» junto al altavo
 
 ### Síntesis de voz como último recurso
 
-Cuando ni el audio local ni el de línea tienen la palabra, Fushi recurre a la síntesis de voz (TTS) para generar la pronunciación, y las tarjetas también la usan. Por defecto usa la **Voz del sistema** (el motor de voz integrado de cada plataforma); en el grupo «Alternativa de pronunciación» de **Ajustes → Modelos → Síntesis de voz (TTS)** puedes elegir otra voz que hayas configurado en «Voces de lectura en voz alta», o «No usar TTS», y fijar una «Velocidad de la voz de respaldo» independiente. Con una voz en línea, el texto de la entrada se envía a ese servicio. Las lecturas sintetizadas no igualan a las grabaciones reales (en especial el acento tonal puede fallar), así que tómalo solo como alternativa.
+Cuando ni el audio local ni el de línea tienen la palabra, Fushi recurre a la síntesis de voz (TTS) para generar la pronunciación, y las tarjetas también la usan. Por defecto usa la **Voz del sistema** (el motor de voz integrado de cada plataforma); en el grupo «Alternativa de pronunciación» de **Ajustes → Creación de tarjetas** puedes elegir otra voz que hayas configurado en «Voces de lectura en voz alta», o «No usar TTS», y fijar una «Velocidad de la voz de respaldo» independiente. Con una voz en línea, el texto de la entrada se envía a ese servicio. Las lecturas sintetizadas no igualan a las grabaciones reales (en especial el acento tonal puede fallar), así que tómalo solo como alternativa.
 
 ## Cómo llega el audio de la palabra a las tarjetas
 

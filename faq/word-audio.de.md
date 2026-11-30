@@ -61,7 +61,7 @@ Wird nichts gefunden, erscheint neben dem Lautsprecher „Keine Audiowiedergabe 
 
 ### Sprachsynthese als letzter Ausweg
 
-Wenn weder lokales noch Online-Audio das Wort hat, greift Fushi auf Sprachsynthese (TTS) zurück, um die Aussprache des Wortes zu erzeugen, und auch Karten nutzen sie. Standardmäßig wird die **Systemstimme** verwendet (die in jede Plattform eingebaute Sprachengine); in der Gruppe „Aussprache-Ersatz“ unter **Einstellungen → Modelle → Sprachsynthese (TTS)** kannst du eine andere unter „Vorlesestimmen“ eingerichtete Stimme wählen oder „Kein TTS verwenden“ und eine eigene „Geschwindigkeit der Ersatzstimme“ festlegen. Bei einer Online-Stimme wird der Text des Eintrags an diesen Dienst gesendet. Synthetisierte Aussprache ist kein Ersatz für echte Aufnahmen – besonders der Tonhöhenakzent kann danebenliegen –, betrachte sie also nur als Notlösung.
+Wenn weder lokales noch Online-Audio das Wort hat, greift Fushi auf Sprachsynthese (TTS) zurück, um die Aussprache des Wortes zu erzeugen, und auch Karten nutzen sie. Standardmäßig wird die **Systemstimme** verwendet (die in jede Plattform eingebaute Sprachengine); in der Gruppe „Aussprache-Ersatz“ unter **Einstellungen → Kartenerstellung** kannst du eine andere unter „Vorlesestimmen“ eingerichtete Stimme wählen oder „Kein TTS verwenden“ und eine eigene „Geschwindigkeit der Ersatzstimme“ festlegen. Bei einer Online-Stimme wird der Text des Eintrags an diesen Dienst gesendet. Synthetisierte Aussprache ist kein Ersatz für echte Aufnahmen – besonders der Tonhöhenakzent kann danebenliegen –, betrachte sie also nur als Notlösung.
 
 ## Wie das Wortaudio auf die Karten kommt
 

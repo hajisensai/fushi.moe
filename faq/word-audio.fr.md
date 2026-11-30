@@ -61,7 +61,7 @@ Quand rien n'est trouvé, « Aucun audio disponible » s'affiche à côté du ha
 
 ### La synthèse vocale en dernier recours
 
-Quand ni l'audio local ni l'audio en ligne n'ont le mot, Fushi se rabat sur la synthèse vocale (TTS) pour générer la prononciation, et les cartes l'utilisent aussi. Par défaut, elle utilise la **Voix du système** (le moteur vocal intégré à chaque plateforme) ; dans le groupe « Repli de prononciation » de **Réglages → Modèles → Synthèse vocale (TTS)**, vous pouvez choisir une autre voix configurée dans « Voix de lecture à voix haute », ou « Ne pas utiliser la TTS », et régler une « Vitesse de la voix de secours » distincte. Avec une voix en ligne, le texte de l'entrée est envoyé à ce service. Les lectures synthétisées ne valent pas de vrais enregistrements — l'accent de hauteur en particulier peut être faux — considérez-la donc uniquement comme un repli.
+Quand ni l'audio local ni l'audio en ligne n'ont le mot, Fushi se rabat sur la synthèse vocale (TTS) pour générer la prononciation, et les cartes l'utilisent aussi. Par défaut, elle utilise la **Voix du système** (le moteur vocal intégré à chaque plateforme) ; dans le groupe « Repli de prononciation » de **Réglages → Création de cartes**, vous pouvez choisir une autre voix configurée dans « Voix de lecture à voix haute », ou « Ne pas utiliser la TTS », et régler une « Vitesse de la voix de secours » distincte. Avec une voix en ligne, le texte de l'entrée est envoyé à ce service. Les lectures synthétisées ne valent pas de vrais enregistrements — l'accent de hauteur en particulier peut être faux — considérez-la donc uniquement comme un repli.
 
 ## Comment l'audio du mot arrive sur les cartes
 

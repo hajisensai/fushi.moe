@@ -61,7 +61,7 @@ Quando nada é encontrado, aparece "Nenhum áudio disponível" ao lado do alto-f
 
 ### Síntese de voz como último recurso
 
-Quando nem o áudio local nem o online têm a palavra, o Fushi recorre à síntese de voz (TTS) para gerar a pronúncia, e os cartões também a usam. Por padrão ela usa a **Voz do sistema** (o mecanismo de fala integrado de cada plataforma); no grupo "Pronúncia de reserva" em **Configurações → Modelos → Síntese de voz (TTS)** você pode escolher outra voz configurada em "Vozes de leitura em voz alta", ou "Não usar TTS", e definir uma "Velocidade da voz reserva" separada. Com uma voz online, o texto da entrada é enviado a esse serviço. Leituras sintetizadas não se comparam a gravações reais (o pitch accent, em especial, pode sair errado), então use apenas como reserva.
+Quando nem o áudio local nem o online têm a palavra, o Fushi recorre à síntese de voz (TTS) para gerar a pronúncia, e os cartões também a usam. Por padrão ela usa a **Voz do sistema** (o mecanismo de fala integrado de cada plataforma); no grupo "Pronúncia de reserva" em **Configurações → Criação de cartões** você pode escolher outra voz configurada em "Vozes de leitura em voz alta", ou "Não usar TTS", e definir uma "Velocidade da voz reserva" separada. Com uma voz online, o texto da entrada é enviado a esse serviço. Leituras sintetizadas não se comparam a gravações reais (o pitch accent, em especial, pode sair errado), então use apenas como reserva.
 
 ## Como o áudio da palavra vai para os cartões
 
