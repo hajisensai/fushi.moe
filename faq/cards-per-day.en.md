@@ -40,7 +40,7 @@ FSRS has a "desired retention" setting: the share of cards you want to remember 
 
 The immersion guide suggests **setting retention to 70–80%**. The reasoning: if you learn while watching, you get a huge amount of input outside Anki, and you'll keep running into many of these words in shows and books, so Anki doesn't have to hold every card at a very high recall rate by itself. Hand that part of the job to input and Anki gets much lighter. Once FSRS is on, stop editing the schedule by hand and trust the intervals it computes.
 
-The same applies to Fushi's built-in review ([Can I review without Anki?](/faq/srs.en)): "Target retention" in the deck settings is this parameter, and both the default RWKV and FSRS-7 schedule by it; "New cards per day" is on the same page, and fewer new cards come out automatically when a lot is due.
+The same applies to Fushi's built-in review ([Can I review without Anki?](/faq/srs.en)): "Target retention" in the deck settings is this parameter, and both the default RWKV and FSRS-7 schedule by it; "New cards per day" is on the same page. FSRS-7 decks can turn on "Adjust new cards to review load" so fewer new cards come out when a lot is due; RWKV decks don't adjust for load and always show the full new-card limit, and a target retention above your real pass rate makes reviews explode — see [What makes RWKV scheduling better?](/faq/rwkv.en).
 
 ## Fushi features that help you control volume
 
