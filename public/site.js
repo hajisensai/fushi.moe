@@ -54,6 +54,8 @@
   var LANG_PREFIX = { en: '', 'zh-CN': '/zh-cn', 'zh-HK': '/zh-hk', ja: '/ja', ko: '/ko', de: '/de', es: '/es', fr: '/fr', it: '/it', nl: '/nl', 'pt-BR': '/pt-br', ru: '/ru', tr: '/tr', vi: '/vi', th: '/th', id: '/id', ar: '/ar' };
   /** 有语言版本的页面；/privacy 只有英文，/faq 下的文章各写各的语言。 */
   var LANG_PAGES = { '/': 1, '/download': 1, '/immersion': 1 };
+  /** 常见问题文章写了哪几种语言（faq/<slug>.md 简体 + .en / .zh-HK 译文；tool/lang-routes.test.mjs 对着 faq/ 目录守）。 */
+  var FAQ_LANGS = ['zh-CN', 'en', 'zh-HK'];
   var LINK_RE = /^(?:\/(zh-cn|zh-hk|ja|ko|de|es|fr|it|nl|pt-br|ru|tr|vi|th|id|ar)(?=\/|$))?(\/[^?#]*)?([?#].*)?$/;
   var STORE = 'fushi-lang';
   var RTL = { ar: true };
@@ -234,7 +236,25 @@
       if (m) { writeStored(m); return m; }
     }
     if (PAGE_PREFIX) return PAGE_PREFIX;
-    return readStored();
+    var stored = readStored();
+    var article = articleLangOf(location.pathname);
+    // 常见问题文章的地址也写明了语言（faq/<slug> 是简体、faq/<slug>.<lang> 是译文），和前缀一样压过偏好：
+    // 从搜索结果 / 分享链接打开英文那篇，页壳就是英文，不会英文正文配中文页壳。
+    // 例外：访客的语言根本没有文章（德语等），列表本来就退回英文版——那篇英文是退路不是访客要的语言，界面留在他的语言。
+    if (article && (article !== 'en' || FAQ_LANGS.indexOf(resolve(stored)) >= 0)) return article;
+    return stored;
+  }
+
+  /**
+   * 常见问题文章地址里的语言：/faq/<slug> → zh-CN，/faq/<slug>.<lang> → lang；列表 /faq 与别的页 → null。
+   * @param {string} pathname
+   * @returns {string|null}
+   */
+  function articleLangOf(pathname) {
+    var m = /^\/faq\/[^/.]+(?:\.([A-Za-z-]+))?(?:\.html)?\/?$/.exec(pathname);
+    if (!m) return null;
+    var l = m[1] ? matchTag(m[1]) : 'zh-CN';
+    return l && FAQ_LANGS.indexOf(l) >= 0 ? l : null;
   }
 
   function resolve(choice) { return choice === 'auto' ? detect() : choice; }
@@ -388,7 +408,13 @@
     if (choice !== 'auto' && codes.indexOf(choice) < 0) return Promise.resolve();
     state.choice = choice;
     writeStored(choice);
-    return apply();
+    // 访客在菜单里显式换了语言：常见问题的文章各写各的语言（不在 LANG_PAGES 里），正文要换成
+    // 同一篇的译文得由页壳路由过去（Layout.vue 听这个事件）。只在显式切换时发——打开一篇文章时
+    // 地址就是访客要看的那篇，不能因为记住的偏好把它跳走。
+    return apply().then(function () {
+      state.chosen = resolve(choice);
+      document.dispatchEvent(new CustomEvent('fushi:lang-choice', { detail: { lang: state.chosen } }));
+    });
   }
 
   /** 顶栏语言菜单：按钮上显示当前生效的语言，列表里标出当前选择（auto 或语言码），「自动」项带上实际检出的语言名。 */
@@ -632,6 +658,8 @@
     get lang() { return state.lang; },
     get choice() { return state.choice; },
     get dict() { return state.dict; },
+    /** 本文档里访客在菜单上显式选过的语言（没选过是 null）：页壳 hydrate 前切换时 fushi:lang-choice 没人听，挂载时据此补一次。 */
+    get chosen() { return state.chosen || null; },
     t: t,
     set: set,
     apply: function () { state.ready = apply(); return state.ready; },

@@ -442,6 +442,44 @@
   .abook .track i { position: absolute; top: 0; bottom: 0; left: 0; width: 0; background: var(--app-primary); border-radius: 2px; }
   .abook .vtime { font-size: 11px; color: var(--app-ink-2); font-variant-numeric: tabular-nums; }
 
+  /* —— 内置复习示意 ——
+     左：答案面（例句来自制卡时的原句）+ 四个评分键；右：复习页牌组卡里的「RWKV 此刻」与「此刻回忆率分布」。
+     标签文案照搬 app 各语言字符串表（srs_rating_* / srs_stats_rwkv_now_* / srs_home_rwkv_*），不自造词。 */
+  .m-srs { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); gap: 18px; padding: 5% 5.5%; font-size: 13px; background: var(--card); }
+  .m-srs .pane { border: 1px solid color-mix(in srgb, var(--hairline) 55%, transparent); border-radius: 18px; padding: 18px 18px 16px; display: flex; flex-direction: column; min-width: 0; }
+  .m-srs .deck { font-size: 11.5px; color: var(--ink-2); display: flex; align-items: center; gap: 8px; }
+  .m-srs .deck i { font-style: normal; display: inline-grid; place-items: center; width: 22px; height: 22px; border-radius: 50%; background: color-mix(in srgb, var(--link) 16%, transparent); color: var(--link); font-size: 11px; font-weight: 600; }
+  .m-srs .word { margin-top: 18px; text-align: center; font-size: clamp(30px, 4.4vw, 44px); font-weight: 600; letter-spacing: 0.02em; line-height: 1.1; }
+  .m-srs .kana { text-align: center; color: var(--ink-2); font-size: 14px; margin-top: 6px; }
+  .m-srs .sent { margin: 16px 0 4px; padding-top: 14px; border-top: 1px dashed color-mix(in srgb, var(--hairline) 70%, transparent); text-align: center; font-size: 14.5px; line-height: 1.7; }
+  .m-srs .sent b { color: var(--link); font-weight: 600; }
+  .m-srs .src { margin: 0; text-align: center; font-size: 11px; color: var(--ink-2); }
+  .m-srs .rate { margin-top: auto; padding-top: 18px; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px; }
+  .m-srs .rate span { text-align: center; padding: 9px 4px; border-radius: 12px; font-size: 12.5px; font-weight: 500; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .m-srs .r-again { background: color-mix(in srgb, #e5484d 16%, transparent); color: #d1343a; }
+  .m-srs .r-hard { background: color-mix(in srgb, #8b8d98 18%, transparent); color: var(--ink-2); }
+  .m-srs .r-good { background: color-mix(in srgb, #30a46c 18%, transparent); color: #218358; }
+  .m-srs .r-easy { background: color-mix(in srgb, #3e63dd 16%, transparent); color: #3451b2; }
+  :root[data-theme="dark"] .m-srs .r-again { color: #ff9592; }
+  :root[data-theme="dark"] .m-srs .r-good { color: #3dd68c; }
+  :root[data-theme="dark"] .m-srs .r-easy { color: #9eb1ff; }
+  .m-srs h4 { margin: 0; font-size: 13.5px; font-weight: 600; }
+  .m-srs .legend { display: flex; flex-wrap: wrap; gap: 6px 14px; margin-top: 10px; font-size: 12px; color: var(--ink-2); }
+  .m-srs .legend b { color: var(--ink); font-size: 15px; margin-inline-end: 3px; font-variant-numeric: tabular-nums; }
+  .m-srs .dot { display: inline-block; width: 7px; height: 7px; border-radius: 50%; margin-inline-end: 5px; vertical-align: 1px; }
+  .m-srs .d-below { background: #e5484d; } .m-srs .d-near { background: #a2b11b; } .m-srs .d-safe { background: #12707a; }
+  .m-srs .chart-h { margin-top: 18px; font-size: 12px; color: var(--ink-2); display: flex; justify-content: space-between; gap: 8px; }
+  .m-srs .bars { margin-top: 8px; height: 112px; display: flex; align-items: flex-end; gap: 5px; border-bottom: 1px solid color-mix(in srgb, var(--hairline) 70%, transparent); }
+  .m-srs .bars i { flex: 1; border-radius: 4px 4px 0 0; background: #12707a; }
+  .m-srs .bars i.n { background: #a2b11b; } .m-srs .bars i.b { background: #e5484d; }
+  .m-srs .axis { display: flex; justify-content: space-between; font-size: 10.5px; color: var(--ink-2); margin-top: 5px; font-variant-numeric: tabular-nums; }
+  /* 图表的 50%→100% 与日语例句在 RTL 语言（阿拉伯语）下也从左往右 */
+  .m-srs .bars, .m-srs .axis, .m-srs [lang="ja"] { direction: ltr; }
+  .m-srs .go { margin-top: auto; padding-top: 16px; }
+  .m-srs .go span { display: inline-flex; align-items: center; gap: 6px; padding: 8px 14px; border-radius: 999px; background: var(--ink); color: var(--card); font-size: 12.5px; font-weight: 500; }
+  .m-srs .go span span { padding: 0; background: none; }
+  @media (max-width: 740px) { .m-srs { grid-template-columns: minmax(0, 1fr); } }
+
   /* —— 下载示意 —— */
   .stage-card {
     border-radius: 28px; overflow: hidden; background: var(--card);
@@ -939,7 +977,35 @@
   </div>
 </section>
 
-<section class="feature">
+<section class="feature" id="sec-srs">
+  <div class="head rev">
+    <h2 class="eyebrow" data-i18n="home.sec.srs">内置复习</h2>
+
+    <p class="copy copy-2" data-i18n="home.sec.srs_copy">制好的卡直接进内置复习，不装 Anki 也行。默认用 RWKV 神经网络按你全部的复习记录估计每张卡此刻还记得多少，也能改用 FSRS-7；可导入 Anki 牌组，多设备同步。</p>
+  </div>
+  <div class="stage rev">
+    <div class="stage-card"><div class="m-srs">
+      <div class="pane">
+        <div class="deck"><i lang="ja">日</i><span lang="ja">日本語 › 吾輩は猫である</span></div>
+        <div class="word" lang="ja">吾輩</div>
+        <div class="kana" lang="ja">わがはい</div>
+        <p class="sent" lang="ja"><b>吾輩</b>は猫である。名前はまだ無い。</p>
+        <p class="src" lang="ja">夏目漱石『吾輩は猫である』</p>
+        <div class="rate"><span class="r-again" data-i18n="home.srs.again">重来</span><span class="r-hard" data-i18n="home.srs.hard">困难</span><span class="r-good" data-i18n="home.srs.good">良好</span><span class="r-easy" data-i18n="home.srs.easy">简单</span></div>
+      </div>
+      <div class="pane">
+        <h4 data-i18n="home.srs.rwkv_now">RWKV 此刻</h4>
+        <div class="legend"><span><i class="dot d-below"></i><b>3</b><span data-i18n="home.srs.below">低于目标</span></span><span><i class="dot d-near"></i><b>9</b><span data-i18n="home.srs.near">接近目标线</span></span><span><i class="dot d-safe"></i><b>41</b><span data-i18n="home.srs.safe">还很稳</span></span></div>
+        <div class="chart-h"><span data-i18n="home.srs.recall_chart">此刻回忆率分布</span></div>
+        <div class="bars" aria-hidden="true"><i class="b" style="height:6%"></i><i class="b" style="height:10%"></i><i class="n" style="height:18%"></i><i class="n" style="height:30%"></i><i style="height:44%"></i><i style="height:58%"></i><i style="height:74%"></i><i style="height:92%"></i><i style="height:100%"></i><i style="height:70%"></i><i style="height:40%"></i></div>
+        <div class="axis" aria-hidden="true"><span>50%</span><span>75%</span><span>100%</span></div>
+        <div class="go"><span>▶ <span data-i18n="home.srs.review_deck">复习这个牌组</span></span></div>
+      </div>
+    </div></div>
+  </div>
+</section>
+
+<section class="feature alt-band">
   <div class="head rev">
     <h2 class="eyebrow" data-i18n="home.sec.downloads">下载 · 追更</h2>
     
@@ -994,7 +1060,7 @@
 
 
 
-<section class="feature alt-band" id="guide">
+<section class="feature" id="guide">
   <div class="head rev">
     <h2 class="h-section" data-i18n="home.guide.title">看番、读书、玩游戏，<br>顺手学会外语</h2>
     <p class="copy copy-2" data-i18n="home.guide.lead">Fushi 是一款免费开源的沉浸式语言学习应用：把动画、日剧、轻小说、漫画、有声书、日语歌和 Galgame 变成教材，遇到生词点一下查词典，再点一下做成带原句、截图和原声的 Anki 卡片，或者直接放进内置复习。</p>
@@ -1018,7 +1084,7 @@
   <p class="center" style="margin-top:34px"><a class="more" href="/faq" data-i18n="home.guide.all">所有常见问题与使用教程</a></p>
 </section>
 
-<section class="feature" id="method">
+<section class="feature alt-band" id="method">
   <div class="head rev">
     <h2 class="eyebrow" data-i18n="home.sec.method">怎么开始</h2>
     

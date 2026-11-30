@@ -253,3 +253,32 @@ test('深浅色：chrome.css 两个深色入口的声明逐字相同；顶栏两
   assert.ok(js.includes("'fushi-theme'"), 'site.js 要用 fushi-theme 这个 localStorage 键');
   assert.ok(js.indexOf('function applyTheme') < js.indexOf('function pageSource'), '主题要排在语言前面：<body> 解析前就得把 data-theme 写好');
 });
+
+test('常见问题切语言：site.js 的 FAQ_LANGS 就是 faq/ 里实际写了的语言；translationOf 找同一篇的译文、缺译退英文', async () => {
+  const langs = new Set(['zh-CN']);
+  for (const f of readdirSync(join(ROOT, 'faq'))) {
+    const m = /^[^.]+\.([A-Za-z-]+)\.md$/.exec(f);
+    if (m) langs.add(m[1]);
+  }
+  const js = read('public/site.js');
+  const m = /var FAQ_LANGS = (\[[^\]]*\]);/.exec(js);
+  assert.ok(m, 'site.js 缺 FAQ_LANGS');
+  assert.deepEqual(new Set(JSON.parse(m[1].replace(/'/g, '"'))), langs, 'site.js 的 FAQ_LANGS 与 faq/ 目录里的语言不一致');
+  // 菜单显式切换才路由到译文（打开文章时不按偏好跳走），hydrate 前切过的由页壳挂载时补
+  assert.ok(js.includes("'fushi:lang-choice'") && js.includes('get chosen()'), 'site.js 要在显式切换时发 fushi:lang-choice 并暴露 chosen');
+  const layout = read('.vitepress/theme/Layout.vue');
+  assert.ok(layout.includes("'fushi:lang-choice'") && layout.includes('fushiI18n.chosen'), 'Layout.vue 要听 fushi:lang-choice 并在挂载时补处理');
+
+  const { translationOf } = await import('../.vitepress/theme/faq-nav.js');
+  const items = [
+    { url: '/faq/srs', lang: 'zh-CN' }, { url: '/faq/srs.en', lang: 'en' }, { url: '/faq/srs.zh-HK', lang: 'zh-HK' },
+    { url: '/faq/only-zh', lang: 'zh-CN' },
+  ];
+  assert.equal(translationOf(items, '/faq/srs.en', 'zh-CN'), '/faq/srs');
+  assert.equal(translationOf(items, '/faq/srs', 'en'), '/faq/srs.en');
+  assert.equal(translationOf(items, '/faq/srs.en', 'zh-HK'), '/faq/srs.zh-HK');
+  assert.equal(translationOf(items, '/faq/srs', 'de'), '/faq/srs.en', '没有该语言的译文退英文');
+  assert.equal(translationOf(items, '/faq/srs.en', 'de'), null, '已经是退路那篇就不动');
+  assert.equal(translationOf(items, '/faq/only-zh', 'en'), null, '连英文都没有就留在原文');
+  assert.equal(translationOf(items, '/faq', 'en'), null, '列表页不是文章');
+});
