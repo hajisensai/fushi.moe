@@ -1,6 +1,6 @@
 ---
 title: "Anime / video saya tidak punya subtitle bahasa Jepang — bisakah pengenalan suara membuatnya?"
-description: "Bisa. Di pemutar Fushi, menu subtitle → “Meja kerja subtitle” → “Buat subtitle” menjalankan model suara di perangkat pada seluruh episode dan menghasilkan subtitle teks yang bisa diketuk untuk mencari kata dan membuat kartu Anki. Tidak ada yang diunggah; proses pertama mengunduh sebuah model (sekitar 160 MB untuk model Jepang yang ringan), dan berfungsi di kelima platform — bukan hanya untuk video lokal, tetapi juga streaming online, video web, DVD / Blu-ray, dan berkas di luar pustaka."
+description: "Bisa. Di pemutar Fushi, menu subtitle → “Meja kerja subtitle” → “Buat subtitle” menjalankan model suara di perangkat pada seluruh episode dan menghasilkan subtitle teks yang bisa diketuk untuk mencari kata dan membuat kartu Anki. Tidak ada yang diunggah; proses pertama mengunduh sebuah model (sekitar 625 MB untuk model video Jepang), dan berfungsi di kelima platform — bukan hanya untuk video lokal, tetapi juga streaming online, video web, DVD / Blu-ray, dan berkas di luar pustaka."
 category: "Video"
 order: 83
 date: 2026-11-30
@@ -40,7 +40,7 @@ Jika subtitle Mandarin yang tertanam di gambar mengganggu, “Masker subtitle”
 
 Model dibagi menurut bahasa; Anda hanya mengunduh yang Anda pakai:
 
-- **Bahasa Jepang** memakai model k2-v2 dari ReazonSpeech, model khusus bahasa Jepang. Ponsel dan komputer tanpa GPU yang dapat dipakai menjalankan versi terkuantisasi int8, total sekitar 160 MB; di Windows dengan GPU yang dapat dipakai digunakan versi fp32, yang encoder-nya saja sekitar 590 MB.
+- **Bahasa Jepang** untuk video memakai NVIDIA Parakeet TDT-CTC 0.6B ja, model khusus bahasa Jepang: pada anime dan audio lain yang bercampur musik dan efek suara, tingkat kesalahan pembacaannya kira-kira separuh dari ReazonSpeech. Ponsel dan komputer tanpa GPU yang dapat dipakai menjalankan versi terkuantisasi int8, sekitar 625 MB; di Windows dengan GPU bermemori video minimal 4 GB digunakan versi fp32, sekitar 2,5 GB. k2-v2 dari ReazonSpeech (sekitar 160 MB dalam int8) adalah model Jepang untuk ucapan yang bersih, seperti buku audio.
 - **Inggris, Mandarin, Kanton, Korea, Rusia, Vietnam, dan Thai** masing-masing punya model khusus.
 - **Jerman, Spanyol, Prancis, Italia, Belanda, Portugis, Turki, Indonesia, dan Arab** berbagi satu model multibahasa (Omnilingual, sekitar 1 GB) — cakupan luas, tetapi kurang akurat per bahasa dibanding model khusus; panel menandainya “Besar — terbaik di GPU desktop”.
 
@@ -76,6 +76,27 @@ Tips praktis:
 - Pada Blu-ray / film dengan beberapa trek audio, alihkan pemutar ke trek bahasa Jepang lebih dulu; Fushi mentranskripsikan trek audio yang sedang dipilih;
 - Sebelum membuat kartu, periksa apakah barisnya sesuai dengan yang Anda dengar; jika ada karakter yang salah, perbaiki di editor kartu sebelum menyimpan daripada menghafal kesalahan pengenalan;
 - Baris pada subtitle yang dihasilkan dipotong berdasarkan jeda ucapan, sehingga panjangnya berbeda dari subtitle buatan manusia — itu normal.
+
+## Apa fungsi MOSS di bawah “Subtitle video bahasa Jepang”?
+
+Sebelum model suara dapat mentranskripsikan sebuah episode, audio harus dipotong menjadi potongan-potongan pendek. Langkah ini disebut **segmentasi**. Anda memilih caranya di **Pengaturan → Model → Subtitle video bahasa Jepang**, dan panel pembuatan punya pilihan **Segmentasi** yang sama:
+
+- **Jendela geser**: memotong audio menjadi jendela tetap 15 detik. Berjalan di semua perangkat, tetapi potongannya tidak peduli siapa yang bicara dan di mana kalimat berakhir;
+- **MOSS**: model terpisah, MOSS-Transcribe-Diarize (dijalankan lewat audio.cpp), lebih dulu mendengarkan seluruh episode lalu membaginya menjadi kalimat berlabel pembicara; setelah itu model video Jepang, Parakeet, mentranskripsikannya satu per satu. Teks yang didengar MOSS sendiri disimpan sebagai draf kedua yang dibandingkan oleh koreksi AI saat diaktifkan;
+- **Otomatis** (bawaan): memakai MOSS jika komputer ini dapat menjalankannya dan berkas MOSS sudah diunduh, jika tidak memakai jendela geser, dan panel menjelaskan mengapa MOSS tidak dipakai (misalnya “MOSS tidak tersedia: model MOSS belum diunduh”). Jika Anda memilih **MOSS** secara eksplisit dan tidak bisa berjalan, pembuatan berhenti dengan galat alih-alih diam-diam beralih ke cara lain.
+
+MOSS tidak terbatas pada bahasa Jepang: ia menyegmentasi kedua pilihan di **Bahasa** pada panel pembuatan, **Bahasa Jepang** dan **Bahasa Mandarin**. Untuk bahasa Mandarin, kalimat yang dipotong MOSS ditranskripsikan oleh model X-ASR zipformer, bukan Parakeet.
+
+Mengapa layak: dalam pengujian pada 12 episode anime, beralih dari jendela geser ke segmentasi MOSS adalah peningkatan akurasi tunggal terbesar (tingkat kesalahan pembacaan sebelum koreksi AI turun dari sekitar 14% menjadi sekitar 11%), dan baris terpotong tepat di tempat dialog terpotong.
+
+Perangkat yang bisa memakainya:
+
+- **Windows dengan kartu grafis NVIDIA**: seri RTX 20 atau lebih baru dengan driver R580 atau lebih baru; Otomatis menjalankannya di CUDA;
+- **Linux (x64)**: saat GPU terdeteksi, Otomatis menjalankannya di Vulkan;
+- Di Windows dengan kartu grafis AMD atau Intel, Anda bisa memilih Vulkan secara manual di **Backend MOSS** (belum diuji), atau CPU;
+- **macOS, Android, dan iOS** tidak memiliki MOSS dan selalu memakai jendela geser. Saat pembuatan berjalan di host yang dipasangkan (panel menulis “Berjalan di …”), pemakaian MOSS bergantung pada kartu grafis host tersebut.
+
+MOSS diunduh terpisah dan tidak termasuk dalam model pengenalan suara: ketuk **Unduh MOSS** di **Pengaturan → Model → Subtitle video bahasa Jepang**, atau di **Segmentasi** pada panel pembuatan. Di Windows dengan CUDA ukurannya sekitar 2 GB termasuk runtime CUDA; dengan Vulkan atau CPU sekitar 1,2 GB. Jika tidak dipakai lagi, **Hapus file MOSS** mengosongkan ruangnya.
 
 ## Sudah punya subtitle yang hanya tidak sinkron? Gunakan “Atur ulang waktu”
 

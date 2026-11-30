@@ -1,6 +1,6 @@
 ---
 title: "Il mio anime / video non ha sottotitoli in giapponese: il riconoscimento vocale può generarli?"
-description: "Sì. Menu dei sottotitoli → \"Banco di lavoro dei sottotitoli\" → \"Genera sottotitoli\" nel lettore di Fushi esegue un modello vocale sul dispositivo sull'intero episodio e produce sottotitoli di testo su cui puoi toccare le parole per cercarle e creare schede Anki. Non viene caricato nulla; la prima volta scarica un modello (circa 160 MB quello giapponese leggero) e funziona su tutte e cinque le piattaforme: non solo con i video locali, ma anche con stream online, video web, DVD / Blu-ray e file fuori dalla libreria."
+description: "Sì. Menu dei sottotitoli → \"Banco di lavoro dei sottotitoli\" → \"Genera sottotitoli\" nel lettore di Fushi esegue un modello vocale sul dispositivo sull'intero episodio e produce sottotitoli di testo su cui puoi toccare le parole per cercarle e creare schede Anki. Non viene caricato nulla; la prima volta scarica un modello (circa 625 MB il modello giapponese per i video) e funziona su tutte e cinque le piattaforme: non solo con i video locali, ma anche con stream online, video web, DVD / Blu-ray e file fuori dalla libreria."
 category: "Video"
 order: 83
 date: 2026-11-30
@@ -40,7 +40,7 @@ Se ti danno fastidio sottotitoli cinesi impressi nell'immagine, la «Maschera so
 
 I modelli sono divisi per lingua; scarichi solo quelli che usi:
 
-- **Il giapponese** usa il modello k2-v2 di ReazonSpeech, un modello dedicato al giapponese. Telefoni e computer senza una GPU utilizzabile eseguono la versione quantizzata int8, di circa 160 MB in totale; su Windows con una GPU utilizzabile si usa la versione fp32, il cui solo encoder pesa circa 590 MB.
+- **Il giapponese** per i video usa NVIDIA Parakeet TDT-CTC 0.6B ja, un modello dedicato al giapponese: su anime e altro audio mescolato a musica ed effetti sonori, il suo tasso di errore di lettura è circa la metà di quello di ReazonSpeech. Telefoni e computer senza una GPU utilizzabile eseguono la versione quantizzata int8, di circa 625 MB; su Windows con una GPU da almeno 4 GB di memoria video si usa la versione fp32, di circa 2,5 GB. Il k2-v2 di ReazonSpeech (circa 160 MB in int8) è il modello giapponese per il parlato pulito, come gli audiolibri.
 - **Inglese, mandarino, cantonese, coreano, russo, vietnamita e thailandese** hanno ciascuno un modello dedicato.
 - **Tedesco, spagnolo, francese, italiano, olandese, portoghese, turco, indonesiano e arabo** condividono un unico modello multilingue (Omnilingual, dell'ordine di 1 GB): ampia copertura, ma meno accurato per lingua rispetto a un modello dedicato; il pannello lo indica come «Grande · ideale su una GPU desktop».
 
@@ -76,6 +76,27 @@ Consigli pratici:
 - Per Blu-ray / film con più tracce audio, passa prima il lettore alla traccia giapponese; Fushi trascrive la traccia audio attualmente selezionata;
 - Prima di creare una scheda, controlla che la riga corrisponda a ciò che hai sentito; se c'è un carattere sbagliato, correggilo nell'editor delle schede prima di salvare invece di memorizzare un errore di riconoscimento;
 - Le righe di un sottotitolo generato sono tagliate dalle pause del parlato, quindi la loro lunghezza differisce da quella di un sottotitolo fatto da una persona: è normale.
+
+## Che cosa fa MOSS sotto «Sottotitoli video giapponesi»?
+
+Prima che il modello vocale possa trascrivere un episodio, l'audio va tagliato in pezzi brevi. Questo passaggio si chiama **segmentazione**. Scegli come avviene in **Impostazioni → Modelli → Sottotitoli video giapponesi**, e il pannello di generazione ha la stessa scelta **Segmentazione**:
+
+- **Finestra scorrevole**: taglia l'audio in finestre fisse da 15 secondi. Funziona su ogni dispositivo, ma i tagli ignorano chi sta parlando e dove finisce una frase;
+- **MOSS**: un modello a parte, MOSS-Transcribe-Diarize (eseguito tramite audio.cpp), ascolta prima l'intero episodio e lo divide in frasi etichettate per parlante; il modello giapponese per i video, Parakeet, le trascrive poi una per una. Il testo che MOSS ha sentito da sé viene conservato come seconda bozza, con cui la correzione AI si confronta quando è attiva;
+- **Automatica** (predefinita): usa MOSS quando questo computer può eseguirlo e i file di MOSS sono già scaricati, altrimenti la finestra scorrevole, e il pannello dice perché MOSS non è stato usato (per esempio «MOSS non disponibile: il modello MOSS non è scaricato»). Se scegli **MOSS** esplicitamente e non può girare, la generazione si interrompe con un errore invece di ripiegare in silenzio.
+
+MOSS non è limitato al giapponese: segmenta entrambe le scelte di **Lingua** nel pannello di generazione, **Giapponese** e **Mandarino**. Per il mandarino, le frasi tagliate da MOSS vengono trascritte dal modello X-ASR zipformer invece che da Parakeet.
+
+Perché conviene: nei test su 12 episodi di anime, passare dalla finestra scorrevole alla segmentazione MOSS è stato il singolo maggiore miglioramento di accuratezza (il tasso di errore di lettura prima della correzione AI è sceso da circa il 14% a circa l'11%), e le righe si spezzano dove si spezza il dialogo.
+
+Quali dispositivi possono usarlo:
+
+- **Windows con scheda grafica NVIDIA**: serie RTX 20 o successiva con driver R580 o successivo; Automatica lo esegue su CUDA;
+- **Linux (x64)**: quando viene rilevata una GPU, Automatica lo esegue su Vulkan;
+- Su Windows con scheda grafica AMD o Intel puoi scegliere manualmente Vulkan (non testato) o CPU in **Backend MOSS**;
+- **macOS, Android e iOS** non hanno MOSS e usano sempre la finestra scorrevole. Quando la generazione gira su un host associato (il pannello dice «Eseguito su …»), l'uso di MOSS dipende dalla scheda grafica di quell'host.
+
+MOSS è un download a parte e non è incluso nel modello di riconoscimento vocale: tocca **Scarica MOSS** in **Impostazioni → Modelli → Sottotitoli video giapponesi**, oppure sotto **Segmentazione** nel pannello di generazione. Su Windows con CUDA sono circa 2 GB, runtime CUDA incluso; con Vulkan o CPU circa 1,2 GB. Se smetti di usarlo, **Elimina file MOSS** libera lo spazio.
 
 ## Hai già un sottotitolo che è solo sfasato? Usa «Risincronizza»
 

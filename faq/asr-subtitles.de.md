@@ -1,6 +1,6 @@
 ---
 title: "Mein Anime / Video hat keine japanischen Untertitel – kann Spracherkennung sie erzeugen?"
-description: "Ja. Untertitel-Menü → \"Untertitel-Werkbank\" → \"Untertitel erzeugen\" im Fushi-Player lässt ein Sprachmodell auf dem Gerät die ganze Folge verarbeiten und erzeugt Textuntertitel, in denen du Wörter antippen und nachschlagen und Anki-Karten erstellen kannst. Nichts wird hochgeladen; beim ersten Mal wird ein Modell heruntergeladen (etwa 160 MB für das leichte japanische), und es funktioniert auf allen fünf Plattformen – nicht nur bei lokalen Videos, sondern auch bei Online-Streams, Web-Videos, DVD / Blu-ray und Dateien außerhalb der Bibliothek."
+description: "Ja. Untertitel-Menü → \"Untertitel-Werkbank\" → \"Untertitel erzeugen\" im Fushi-Player lässt ein Sprachmodell auf dem Gerät die ganze Folge verarbeiten und erzeugt Textuntertitel, in denen du Wörter antippen und nachschlagen und Anki-Karten erstellen kannst. Nichts wird hochgeladen; beim ersten Mal wird ein Modell heruntergeladen (etwa 625 MB für das japanische Videomodell), und es funktioniert auf allen fünf Plattformen – nicht nur bei lokalen Videos, sondern auch bei Online-Streams, Web-Videos, DVD / Blu-ray und Dateien außerhalb der Bibliothek."
 category: "Video"
 order: 83
 date: 2026-11-30
@@ -40,7 +40,7 @@ Stören eingebrannte chinesische Untertitel, kann die „Untertitelmaske" in der
 
 Die Modelle sind nach Sprache getrennt; du lädst nur herunter, was du brauchst:
 
-- **Japanisch** nutzt das k2-v2-Modell von ReazonSpeech, ein spezielles Japanisch-Modell. Smartphones und Computer ohne nutzbare GPU verwenden die int8-quantisierte Version mit insgesamt etwa 160 MB; unter Windows mit nutzbarer GPU kommt die fp32-Version zum Einsatz, deren Encoder allein etwa 590 MB hat.
+- **Japanisch** bei Videos nutzt NVIDIA Parakeet TDT-CTC 0.6B ja, ein spezielles Japanisch-Modell: Bei Anime und anderem Ton, der mit Musik und Geräuschen gemischt ist, liegt seine Lesefehlerrate etwa halb so hoch wie die von ReazonSpeech. Smartphones und Computer ohne nutzbare GPU verwenden die int8-quantisierte Version mit etwa 625 MB; unter Windows mit einer GPU mit mindestens 4 GB Grafikspeicher kommt die fp32-Version zum Einsatz, etwa 2,5 GB. ReazonSpeechs k2-v2 (als int8 etwa 160 MB) ist das Japanisch-Modell für saubere Sprache wie Hörbücher.
 - **Englisch, Mandarin, Kantonesisch, Koreanisch, Russisch, Vietnamesisch und Thai** haben je ein eigenes Modell.
 - **Deutsch, Spanisch, Französisch, Italienisch, Niederländisch, Portugiesisch, Türkisch, Indonesisch und Arabisch** teilen sich ein mehrsprachiges Modell (Omnilingual, in der Größenordnung von 1 GB) – breite Abdeckung, aber pro Sprache weniger genau als ein spezielles Modell; das Panel kennzeichnet es mit „Groß – am besten mit Desktop-GPU".
 
@@ -76,6 +76,27 @@ Praktische Tipps:
 - Schalte bei Blu-rays / Filmen mit mehreren Tonspuren den Player zuerst auf die japanische Spur; Fushi transkribiert die aktuell gewählte Tonspur;
 - Prüfe vor dem Erstellen einer Karte, ob die Zeile mit dem Gehörten übereinstimmt; steckt ein falsches Zeichen drin, korrigiere es vor dem Speichern im Karteneditor, statt einen Erkennungsfehler zu lernen;
 - Die Zeilen eines erzeugten Untertitels werden an Sprechpausen geschnitten, ihre Längen unterscheiden sich daher von einem menschlich gemachten Untertitel – das ist normal.
+
+## Was macht MOSS unter „Japanische Videountertitel“?
+
+Bevor das Sprachmodell eine Folge transkribieren kann, muss der Ton in kurze Stücke geschnitten werden. Dieser Schritt heißt **Segmentierung**. Wie das geschieht, wählst du unter **Einstellungen → Modelle → Japanische Videountertitel**, und das Erzeugen-Panel hat dieselbe Auswahl **Segmentierung**:
+
+- **Gleitendes Fenster**: schneidet den Ton in feste 15-Sekunden-Fenster. Es funktioniert auf jedem Gerät, aber die Schnitte ignorieren, wer spricht und wo ein Satz endet;
+- **MOSS**: ein eigenes Modell, MOSS-Transcribe-Diarize (über audio.cpp ausgeführt), hört sich zuerst die ganze Folge an und teilt sie in Sätze auf, die nach Sprecher beschriftet sind; das japanische Videomodell Parakeet transkribiert sie dann einzeln. Den Text, den MOSS selbst gehört hat, behält es als zweiten Entwurf, mit dem die KI-Korrektur vergleicht, wenn sie aktiviert ist;
+- **Automatisch** (Standard): nutzt MOSS, wenn dieser Computer es ausführen kann und die MOSS-Dateien schon heruntergeladen sind, sonst das gleitende Fenster, und das Panel sagt, warum MOSS nicht verwendet wurde (zum Beispiel „MOSS nicht verfügbar: das MOSS-Modell ist nicht heruntergeladen“). Wählst du **MOSS** ausdrücklich und es kann nicht laufen, bricht das Erzeugen mit einem Fehler ab, statt stillschweigend auszuweichen.
+
+MOSS ist nicht auf Japanisch beschränkt: Es segmentiert beide Optionen unter **Sprache** im Erzeugen-Panel, **Japanisch** und **Mandarin**. Bei Mandarin transkribiert statt Parakeet das Modell X-ASR zipformer die von MOSS geschnittenen Sätze.
+
+Warum es sich lohnt: In Tests mit 12 Anime-Folgen war der Wechsel vom gleitenden Fenster zur MOSS-Segmentierung der größte einzelne Genauigkeitsgewinn (die Lesefehlerrate vor der KI-Korrektur sank von etwa 14 % auf etwa 11 %), und die Zeilen brechen dort um, wo der Dialog es tut.
+
+Welche Geräte es nutzen können:
+
+- **Windows mit NVIDIA-Grafikkarte**: RTX-20-Serie oder neuer mit Treiber R580 oder neuer; Automatisch führt es auf CUDA aus;
+- **Linux (x64)**: Wird eine GPU erkannt, führt Automatisch es auf Vulkan aus;
+- Unter Windows mit AMD- oder Intel-Grafikkarte kannst du unter **MOSS-Backend** manuell Vulkan (ungetestet) oder CPU wählen;
+- **macOS, Android und iOS** haben kein MOSS und nutzen immer das gleitende Fenster. Läuft das Erzeugen auf einem gekoppelten Host (das Panel sagt „Läuft auf …“), hängt es von der Grafikkarte dieses Hosts ab, ob MOSS verwendet wird.
+
+MOSS ist ein eigener Download und im Spracherkennungsmodell nicht enthalten: Tippe unter **Einstellungen → Modelle → Japanische Videountertitel** oder unter **Segmentierung** im Erzeugen-Panel auf **MOSS herunterladen**. Unter Windows mit CUDA sind es etwa 2 GB einschließlich der CUDA-Laufzeit, mit Vulkan oder CPU etwa 1,2 GB. Wenn du es nicht mehr nutzt, gibt **MOSS-Dateien löschen** den Platz wieder frei.
 
 ## Du hast schon einen Untertitel, der nur nicht synchron ist? Nimm „Neu timen"
 

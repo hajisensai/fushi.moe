@@ -1,6 +1,6 @@
 ---
 title: "Anime / video của tôi không có phụ đề tiếng Nhật — nhận dạng giọng nói có thể tạo chúng không?"
-description: "Có. Trong trình phát của Fushi, menu phụ đề → “Bàn làm việc phụ đề” → “Tạo phụ đề” chạy một mô hình giọng nói ngay trên thiết bị cho cả tập phim và tạo ra phụ đề văn bản mà bạn có thể chạm để tra từ và tạo thẻ Anki. Không có gì được tải lên; lần chạy đầu tiên sẽ tải một mô hình (khoảng 160 MB cho mô hình tiếng Nhật nhẹ), và nó hoạt động trên cả năm nền tảng — không chỉ với video cục bộ mà cả luồng trực tuyến, video web, DVD / Blu-ray và tệp ngoài thư viện."
+description: "Có. Trong trình phát của Fushi, menu phụ đề → “Bàn làm việc phụ đề” → “Tạo phụ đề” chạy một mô hình giọng nói ngay trên thiết bị cho cả tập phim và tạo ra phụ đề văn bản mà bạn có thể chạm để tra từ và tạo thẻ Anki. Không có gì được tải lên; lần chạy đầu tiên sẽ tải một mô hình (khoảng 625 MB cho mô hình video tiếng Nhật), và nó hoạt động trên cả năm nền tảng — không chỉ với video cục bộ mà cả luồng trực tuyến, video web, DVD / Blu-ray và tệp ngoài thư viện."
 category: "Video"
 order: 83
 date: 2026-11-30
@@ -40,7 +40,7 @@ Nếu phụ đề tiếng Trung cứng trong hình gây vướng, “Mặt nạ 
 
 Mô hình được chia theo ngôn ngữ; bạn chỉ tải những cái mình dùng:
 
-- **Tiếng Nhật** dùng mô hình k2-v2 của ReazonSpeech, một mô hình chuyên biệt cho tiếng Nhật. Điện thoại và máy tính không có GPU dùng được sẽ chạy bản lượng tử hóa int8, tổng cộng khoảng 160 MB; trên Windows có GPU dùng được thì dùng bản fp32, riêng bộ mã hóa đã khoảng 590 MB.
+- **Tiếng Nhật** cho video dùng NVIDIA Parakeet TDT-CTC 0.6B ja, một mô hình chuyên biệt cho tiếng Nhật: với anime và âm thanh trộn lẫn nhạc và hiệu ứng, tỷ lệ lỗi cách đọc của nó chỉ bằng khoảng một nửa so với ReazonSpeech. Điện thoại và máy tính không có GPU dùng được sẽ chạy bản lượng tử hóa int8, khoảng 625 MB; trên Windows có GPU với ít nhất 4 GB bộ nhớ video thì dùng bản fp32, khoảng 2,5 GB. k2-v2 của ReazonSpeech (khoảng 160 MB ở dạng int8) là mô hình tiếng Nhật cho giọng nói sạch như sách nói.
 - **Tiếng Anh, tiếng Quan Thoại, tiếng Quảng Đông, tiếng Hàn, tiếng Nga, tiếng Việt và tiếng Thái** mỗi thứ có một mô hình chuyên biệt.
 - **Tiếng Đức, Tây Ban Nha, Pháp, Ý, Hà Lan, Bồ Đào Nha, Thổ Nhĩ Kỳ, Indonesia và Ả Rập** dùng chung một mô hình đa ngôn ngữ (Omnilingual, cỡ 1 GB) — phủ rộng nhưng kém chính xác hơn từng ngôn ngữ so với mô hình chuyên biệt; bảng đánh dấu nó là “Lớn — tốt nhất trên GPU máy tính”.
 
@@ -76,6 +76,27 @@ Mẹo thực tế:
 - Với Blu-ray / phim có nhiều track âm thanh, hãy chuyển trình phát sang track tiếng Nhật trước; Fushi phiên âm track âm thanh đang được chọn;
 - Trước khi tạo thẻ, kiểm tra dòng đó có khớp với những gì bạn nghe không; nếu có chữ sai, hãy sửa trong trình chỉnh sửa thẻ trước khi lưu thay vì học thuộc lỗi nhận dạng;
 - Các dòng trong phụ đề được tạo bị cắt theo quãng nghỉ của lời nói, nên độ dài khác với phụ đề do người làm — điều này bình thường.
+
+## MOSS trong “Phụ đề video tiếng Nhật” làm gì?
+
+Trước khi mô hình giọng nói phiên âm một tập, âm thanh phải được cắt thành các đoạn ngắn. Bước này gọi là **phân đoạn**. Bạn chọn cách thực hiện tại **Cài đặt → Mô hình → Phụ đề video tiếng Nhật**, và bảng tạo phụ đề cũng có lựa chọn **Phân đoạn** tương tự:
+
+- **Cửa sổ trượt**: cắt âm thanh thành các cửa sổ cố định 15 giây. Chạy được trên mọi thiết bị, nhưng chỗ cắt không quan tâm ai đang nói và câu kết thúc ở đâu;
+- **MOSS**: một mô hình riêng, MOSS-Transcribe-Diarize (chạy qua audio.cpp), nghe trước cả tập rồi chia thành các câu có gắn nhãn người nói; sau đó mô hình video tiếng Nhật Parakeet phiên âm từng câu. Văn bản mà chính MOSS nghe được được giữ lại như bản nháp thứ hai để AI hiệu đính đối chiếu khi bật;
+- **Tự động** (mặc định): dùng MOSS khi máy tính này chạy được nó và tệp MOSS đã được tải, nếu không thì dùng cửa sổ trượt, và bảng sẽ cho biết vì sao không dùng MOSS (ví dụ “MOSS không khả dụng: chưa tải mô hình MOSS”). Nếu bạn chọn **MOSS** một cách rõ ràng mà nó không chạy được, việc tạo sẽ dừng với lỗi thay vì âm thầm chuyển sang cách khác.
+
+MOSS không chỉ dành cho tiếng Nhật: nó phân đoạn cả hai lựa chọn trong **Ngôn ngữ** của bảng tạo phụ đề, **Tiếng Nhật** và **Tiếng Quan thoại**. Với tiếng Quan thoại, các câu MOSS cắt ra được mô hình X-ASR zipformer phiên âm thay cho Parakeet.
+
+Vì sao đáng dùng: trong thử nghiệm trên 12 tập anime, chuyển từ cửa sổ trượt sang phân đoạn MOSS là mức cải thiện độ chính xác lớn nhất trong một bước (tỷ lệ lỗi cách đọc trước khi AI hiệu đính giảm từ khoảng 14% xuống khoảng 11%), và các dòng ngắt đúng chỗ hội thoại ngắt.
+
+Thiết bị nào dùng được:
+
+- **Windows có card đồ họa NVIDIA**: dòng RTX 20 trở lên với driver R580 trở lên; Tự động chạy nó trên CUDA;
+- **Linux (x64)**: khi phát hiện GPU, Tự động chạy nó trên Vulkan;
+- Trên Windows có card AMD hoặc Intel, bạn có thể tự chọn Vulkan trong **Backend MOSS** (chưa kiểm thử), hoặc CPU;
+- **macOS, Android và iOS** không có MOSS và luôn dùng cửa sổ trượt. Khi việc tạo chạy trên máy chủ đã ghép đôi (bảng ghi “Chạy trên …”), việc có dùng MOSS hay không phụ thuộc vào card đồ họa của máy chủ đó.
+
+MOSS là bản tải riêng, không đi kèm mô hình nhận dạng giọng nói: chạm **Tải MOSS** tại **Cài đặt → Mô hình → Phụ đề video tiếng Nhật**, hoặc tại **Phân đoạn** trong bảng tạo phụ đề. Trên Windows với CUDA nặng khoảng 2 GB gồm cả runtime CUDA; với Vulkan hoặc CPU khoảng 1,2 GB. Nếu không dùng nữa, **Xóa tệp MOSS** sẽ giải phóng dung lượng.
 
 ## Đã có phụ đề nhưng chỉ lệch thời gian? Dùng “Căn lại thời gian”
 
