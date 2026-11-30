@@ -105,6 +105,16 @@ Wat je kunt doen:
 
 Controleer **Minimum aantal herhalingen per dag** in de stapelinstellingen: tot je vandaag zoveel hebt herhaald, vult het aan vanaf de kaarten met het laagste onthouden, ook als alle kaarten boven het doel liggen. Nieuwe stapels hebben standaard 40 (een vijfde van de daglimiet voor herhalingen); zet het op 0 als je dit niet wilt.
 
+## De herinnering van een kaart ligt onder de beoogde retentie, maar hij verschijnt niet. Is dat normaal?
+
+Meestal wel. Controleer eerst deze gevallen:
+
+- **Je kijkt niet naar de herinnering van RWKV.** „Retentie” in „Bladeren” wordt berekend met de vergeetcurve van FSRS (de FSRS-7-geheugenstatus die op de achtergrond wordt bijgehouden), niet door RWKV. RWKV-stapels rangschikken alleen op de eigen schatting van RWKV, en die twee kunnen ver uiteenlopen: FSRS kan 60% zeggen terwijl RWKV 85% schat. De cijfers van RWKV staan in het RWKV-paneel op de startpagina, onder „Herinnering op dit moment” en „Onder doel”.
+- **Je hebt hem vandaag al beantwoord.** „Herhalingen op dezelfde dag” houdt de kaart vast tot er in de stapels met dezelfde instellingen 5 andere antwoorden zijn gegeven en 30 seconden voorbij zijn. Ontbreekt alleen nog tijd, dan komt hij vanzelf; ontbreken er nog antwoorden, beantwoord dan eerst andere kaarten.
+- **De „Herhalingen per dag” van vandaag zijn op** (de limiet van een bovenliggende stapel telt ook mee). Kaarten die in aanmerking komen, komen met de laagste herinnering eerst; wat boven de limiet valt, wacht tot morgen.
+- **De kaart is opgeschort of begraven** („Opschorten” / „Begraven tot morgen”): hij verschijnt niet, hoe laag zijn herinnering ook is.
+- **Je herhaalt een andere stapel.** Een herhaling die vanuit een substapel start, toont alleen kaarten uit die substapel.
+
 ## „Onder doel” op de startpagina komt niet overeen met het aantal verschuldigde kaarten van de stapel, en twee apparaten verschillen een kaart of twee?
 
 „Onder doel” in het RWKV-paneel op de startpagina is **hoeveel kaarten nu onder het doel liggen** — een meting. Het aantal verschuldigde kaarten van de stapel is **wat vandaag daadwerkelijk in de wachtrij staat**: het telt de kaarten op die door „Minimum aantal herhalingen per dag” zijn aangevuld en trekt kaarten af die je net hebt beantwoord en die wachten, en kaarten die door de daglimiet zijn afgekapt. De twee getallen zijn bedoeld om te verschillen.

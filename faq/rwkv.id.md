@@ -105,6 +105,16 @@ Yang perlu dilakukan:
 
 Periksa **Ulasan minimum per hari** di pengaturan dek: sampai Anda mengulas sebanyak itu hari ini, ia menambah dari kartu dengan ingatan terendah meskipun semua kartu berada di atas target. Dek baru bawaannya 40 (seperlima dari batas ulasan harian); atur ke 0 jika Anda tidak menginginkannya.
 
+## Peluang ingat sebuah kartu sudah di bawah retensi target, tetapi kartunya tidak muncul. Apakah itu normal?
+
+Biasanya normal. Periksa dulu kasus-kasus berikut:
+
+- **Yang Anda lihat bukan peluang ingat versi RWKV.** “Retensi” di “Jelajahi” dihitung dari kurva lupa FSRS (status memori FSRS-7 yang terus diperbarui di latar belakang), bukan dari RWKV. Dek RWKV hanya mengantre berdasarkan perkiraan RWKV sendiri, dan keduanya bisa berbeda jauh: FSRS mungkin menyebut 60% sementara RWKV memperkirakan 85%. Angka RWKV ada di panel RWKV beranda, pada “Ingatan saat ini” dan “Di bawah target”.
+- **Anda sudah menjawabnya hari ini.** “Pengulangan di hari yang sama” menahan kartu sampai ada 5 jawaban untuk kartu lain di dek yang memakai pengaturan yang sama dan sudah lewat 30 detik. Kalau tinggal menunggu waktu, kartu akan muncul sendiri; kalau jumlah jawaban belum cukup, jawab kartu lain dulu.
+- **“Ulasan per hari” untuk hari ini sudah habis** (batas dek induk juga dihitung). Kartu yang memenuhi syarat keluar dari peluang ingat terendah, dan yang melewati batas menunggu besok.
+- **Kartunya ditangguhkan atau dikubur** (“Tangguhkan” / “Kubur sampai besok”): kartu tidak muncul serendah apa pun peluang ingatnya.
+- **Anda sedang mengulas dek lain.** Ulasan yang dimulai dari subdek hanya menampilkan kartu di subdek itu.
+
 ## “Di bawah target” di beranda tidak sama dengan jumlah jatuh tempo dek, dan dua perangkat berbeda satu dua kartu?
 
 “Di bawah target” pada panel RWKV di beranda adalah **berapa banyak kartu yang di bawah target saat ini** — sebuah pengukuran. Jumlah jatuh tempo dek adalah **apa yang benar-benar diantrekan hari ini**: ditambah kartu yang ditambahkan oleh “Ulasan minimum per hari” dan dikurangi kartu yang baru Anda jawab dan sedang menunggu serta kartu yang dipotong batas harian. Kedua angka ini memang dirancang berbeda.

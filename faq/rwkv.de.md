@@ -105,6 +105,16 @@ Was du tun kannst:
 
 Prüfe **Mindestwiederholungen pro Tag** in den Stapeleinstellungen: Bis du heute so viele wiederholt hast, wird aus den Karten mit der niedrigsten Erinnerung aufgefüllt, auch wenn alle Karten über dem Ziel liegen. Neue Stapel haben standardmäßig 40 (ein Fünftel des täglichen Wiederholungslimits); setze es auf 0, wenn du das nicht möchtest.
 
+## Die Erinnerung einer Karte liegt unter der Ziel-Behaltensrate, aber sie wird nicht gezeigt. Ist das normal?
+
+Meistens ja. Prüfe zuerst diese Fälle:
+
+- **Du siehst nicht die Erinnerung von RWKV.** Die „Erinnerungsrate“ unter „Durchsuchen“ wird aus der FSRS-Vergessenskurve berechnet (dem FSRS-7-Gedächtniszustand, der im Hintergrund aktuell gehalten wird), nicht von RWKV. RWKV-Stapel reihen nur nach der eigenen Schätzung von RWKV, und beide können weit auseinanderliegen: FSRS sagt vielleicht 60 %, während RWKV 85 % schätzt. Die Zahlen von RWKV findest du im RWKV-Bereich der Startseite unter „Erinnerung jetzt“ und „Unter dem Ziel“.
+- **Du hast sie heute schon beantwortet.** „Wiederholungen am selben Tag“ hält die Karte zurück, bis es in den Stapeln mit denselben Einstellungen 5 andere Antworten gab und 30 Sekunden vergangen sind. Fehlt nur noch Zeit, kommt sie von selbst; fehlen noch Antworten, beantworte zuerst andere Karten.
+- **Die „Wiederholungen pro Tag“ sind für heute aufgebraucht** (das Limit eines übergeordneten Stapels zählt auch). Fällige Karten kommen mit der niedrigsten Erinnerung zuerst; was über dem Limit liegt, wartet bis morgen.
+- **Die Karte ist ausgesetzt oder zurückgestellt** („Aussetzen“ / „Bis morgen zurückstellen“): Sie wird nicht gezeigt, egal wie niedrig ihre Erinnerung ist.
+- **Du wiederholst einen anderen Stapel.** Eine Wiederholung, die in einem Unterstapel gestartet wird, zeigt nur Karten aus diesem Unterstapel.
+
 ## „Unter dem Ziel“ auf der Startseite stimmt nicht mit der Fälligkeitszahl des Stapels überein, und zwei Geräte weichen um ein oder zwei Karten ab?
 
 „Unter dem Ziel“ im RWKV-Panel der Startseite ist **die Zahl der Karten, die gerade jetzt unter dem Ziel liegen** – eine Messung. Die Fälligkeitszahl des Stapels ist **das, was heute tatsächlich in der Warteschlange steht**: Sie addiert die durch „Mindestwiederholungen pro Tag“ aufgefüllten Karten und zieht gerade beantwortete, wartende Karten und durch das Tageslimit abgeschnittene Karten ab. Die beiden Zahlen sollen sich unterscheiden.

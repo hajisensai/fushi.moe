@@ -105,6 +105,16 @@ Que faire :
 
 Vérifiez **Révisions minimales par jour** dans les réglages du paquet : tant que vous n'avez pas révisé ce nombre aujourd'hui, il complète avec les cartes au rappel le plus bas même si toutes sont au-dessus de la cible. Les nouveaux paquets ont 40 par défaut (un cinquième de la limite quotidienne de révisions) ; mettez 0 si vous n'en voulez pas.
 
+## Le rappel d'une carte est sous la rétention cible, mais elle ne s'affiche pas. Est-ce normal ?
+
+En général, oui. Vérifiez d'abord ces cas :
+
+- **Ce n'est pas le rappel de RWKV que vous regardez.** La « Rétention » de « Parcourir » est calculée à partir de la courbe d'oubli de FSRS (l'état mémoire FSRS-7 tenu à jour en arrière-plan), pas par RWKV. Les paquets RWKV ne se classent que selon l'estimation de RWKV lui-même, et les deux peuvent être très éloignées : FSRS peut afficher 60 % alors que RWKV estime 85 %. Les chiffres de RWKV se trouvent dans le panneau RWKV de la page d'accueil, sous « Rappel en ce moment » et « Sous la cible ».
+- **Vous y avez déjà répondu aujourd'hui.** « Répétitions le même jour » retient la carte jusqu'à ce qu'il y ait eu 5 autres réponses dans les paquets partageant les mêmes réglages et que 30 secondes se soient écoulées. S'il ne manque que du temps, elle revient d'elle-même ; s'il manque encore des réponses, répondez d'abord à d'autres cartes.
+- **Les « Révisions par jour » d'aujourd'hui sont épuisées** (la limite d'un paquet parent compte aussi). Les cartes éligibles sortent du rappel le plus bas au plus haut ; celles au-delà de la limite attendent demain.
+- **La carte est suspendue ou enfouie** (« Suspendre » / « Enfouir jusqu'à demain ») : elle ne s'affiche pas, aussi bas que soit son rappel.
+- **Vous révisez un autre paquet.** Une révision lancée depuis un sous-paquet n'affiche que les cartes de ce sous-paquet.
+
 ## « Sous la cible » sur la page d'accueil ne correspond pas au nombre à réviser du paquet, et deux appareils diffèrent d'une carte ou deux ?
 
 « Sous la cible » dans le panneau RWKV de la page d'accueil est **le nombre de cartes actuellement sous la cible** — une mesure. Le nombre à réviser du paquet est **ce qui est réellement en file aujourd'hui** : il ajoute les cartes complétées par « Révisions minimales par jour » et retire les cartes auxquelles vous venez de répondre et qui attendent, ainsi que celles coupées par la limite quotidienne. Les deux nombres sont faits pour différer.

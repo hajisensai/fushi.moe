@@ -105,6 +105,16 @@ Qué hacer:
 
 Revisa **Repasos mínimos al día** en los ajustes del mazo: hasta que hayas repasado esa cantidad hoy, completa con las tarjetas de menor recuerdo aunque todas estén por encima del objetivo. Los mazos nuevos usan 40 por defecto (una quinta parte del límite diario de repasos); ponlo en 0 si no lo quieres.
 
+## La probabilidad de recuerdo de una tarjeta está por debajo de la retención objetivo, pero no sale. ¿Es normal?
+
+Normalmente, sí. Revisa primero estos casos:
+
+- **No estás mirando la probabilidad de recuerdo de RWKV.** La «Retención» de «Explorar» se calcula con la curva de olvido de FSRS (el estado de memoria FSRS-7 que se mantiene actualizado en segundo plano), no con RWKV. Los mazos RWKV solo ordenan según la estimación del propio RWKV, y las dos pueden ser muy distintas: FSRS puede decir 60 % mientras RWKV estima 85 %. Los números de RWKV están en el panel RWKV de la página de inicio, en «Recuerdo ahora mismo» y «Por debajo del objetivo».
+- **Ya la respondiste hoy.** «Repeticiones el mismo día» retiene la tarjeta hasta que haya 5 respuestas a otras tarjetas en los mazos con la misma configuración y pasen 30 segundos. Si solo falta tiempo, saldrá sola; si aún faltan respuestas, responde primero otras tarjetas.
+- **Ya agotaste los «Repasos por día» de hoy** (el límite de un mazo superior también cuenta). Las tarjetas que cumplen salen de menor a mayor recuerdo, y las que quedan fuera del límite esperan a mañana.
+- **La tarjeta está suspendida o enterrada** («Suspender» / «Enterrar hasta mañana»): no sale por muy bajo que sea su recuerdo.
+- **Estás repasando otro mazo.** Un repaso iniciado desde un submazo solo muestra tarjetas de ese submazo.
+
 ## «Por debajo del objetivo» en la página de inicio no coincide con el número de pendientes del mazo, y dos dispositivos difieren en una o dos tarjetas, ¿por qué?
 
 «Por debajo del objetivo» en el panel RWKV de la página de inicio es **cuántas tarjetas están por debajo del objetivo ahora mismo**: una medición. El número de pendientes del mazo es **lo que realmente está en cola hoy**: suma las tarjetas añadidas por «Repasos mínimos al día» y resta las tarjetas que acabas de responder y están esperando y las que recorta el límite diario. Los dos números están pensados para diferir.
