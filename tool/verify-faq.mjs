@@ -40,7 +40,8 @@ function startServer() {
     const path = decodeURIComponent(new URL(req.url, 'http://localhost').pathname);
     let file = resolveStaticPath(DIST, path); // NOSONAR: canonical root containment is enforced
     // cleanUrls：/faq 既是 faq.html 也是 faq/ 目录，线上 Pages 先落到 faq.html。
-    if (file && !extname(file) && existsSync(file + '.html')) file += '.html';
+    // 译文 /faq/<slug>.en 带点号、extname 会当成扩展名：文件本身不在时一样补 .html（与线上 Pages 一致）
+    if (file && (!extname(file) || !existsSync(file)) && existsSync(file + '.html')) file += '.html';
     else if (file && existsSync(file) && statSync(file).isDirectory()) file = join(file, 'index.html');
     if (!file || !existsSync(file) || statSync(file).isDirectory()) { // NOSONAR: validated above
       res.writeHead(404).end('not found');
@@ -246,6 +247,51 @@ async function main() {
   await go('/faq?lang=zh-CN');
   s = await langsOf();
   check('中文访客：列表只有简体文章', s.length === 1 && s[0] === 'zh-CN', JSON.stringify(s));
+
+  // ---- G2. 文章地址写明了语言：界面跟着它走；在文章页换语言，正文换成同一篇的译文 ----
+  const art = `({ path: location.pathname, ui: window.fushiI18n.lang, html: document.documentElement.lang,
+    article: document.querySelector('.faq-article').getAttribute('lang'), home: document.querySelector('.faq-side-home').textContent.trim(),
+    stored: localStorage.getItem('fushi-lang') })`;
+  /** 从语言菜单选一种语言（与访客点菜单同一条路径），等到地址变成 path */
+  const pickLang = async (code, path) => {
+    await ev(`document.querySelector('.site-nav-lang-menu button[data-lang=${JSON.stringify(code)}]').click()`);
+    for (let i = 0; i < 60; i++) {
+      await sleep(100);
+      if (await ev(`location.pathname === ${JSON.stringify(path)} && window.fushiI18n.lang === ${JSON.stringify(code)} && !!document.querySelector('.faq-article h1')`)) break;
+    }
+    await sleep(400);
+  };
+  await go('/faq/srs.en');
+  s = await evj(art);
+  check('中文偏好打开英文文章：页壳也是英文、不改写偏好', s.ui === 'en' && s.article === 'en' && s.home === 'FAQ' && s.stored === 'zh-CN', JSON.stringify(s));
+  await go('/faq/srs');
+  await pickLang('en', '/faq/srs.en');
+  s = await evj(art);
+  check('文章页菜单切英文：路由到英文版，正文与页壳都是英文', s.path === '/faq/srs.en' && s.article === 'en' && s.home === 'FAQ', JSON.stringify(s));
+  await pickLang('zh-HK', '/faq/srs.zh-HK');
+  s = await evj(art);
+  check('再切繁体：路由到繁体版', s.path === '/faq/srs.zh-HK' && s.article === 'zh-HK' && s.ui === 'zh-HK', JSON.stringify(s));
+  await pickLang('de', '/faq/srs.en');
+  s = await evj(art);
+  check('切到没有文章的语言（德语）：正文退英文版，界面是德语', s.path === '/faq/srs.en' && s.article === 'en' && s.ui === 'de', JSON.stringify(s));
+  await go('/faq/srs.en');
+  s = await evj(art);
+  check('德语偏好打开英文文章（它的退路）：界面留在德语', s.ui === 'de' && s.article === 'en', JSON.stringify(s));
+  // 打开文章立刻切：页壳 hydrate 之前菜单就点了，挂载时要补上路由
+  await cdp.send('Page.navigate', { url: 'http://127.0.0.1:' + PORT + '/faq/srs' });
+  for (let i = 0; i < 200; i++) {
+    if (await ev("!!(window.fushiI18n && document.querySelector('.site-nav-lang-menu button[data-lang=\"en\"]'))").catch(() => false)) break;
+    await sleep(10);
+  }
+  await ev(`document.querySelector('.site-nav-lang-menu button[data-lang="en"]').click()`);
+  for (let i = 0; i < 80; i++) {
+    await sleep(100);
+    if (await ev(`location.pathname === '/faq/srs.en' && !!document.querySelector('.faq-article[lang="en"] h1')`).catch(() => false)) break;
+  }
+  await sleep(300);
+  s = await evj(art);
+  check('打开文章立刻切语言：正文也换成译文', s.path === '/faq/srs.en' && s.article === 'en' && s.ui === 'en', JSON.stringify(s));
+  await go('/faq?lang=zh-CN');
 
   // ---- H. 窄屏 ----
   await cdp.send('Emulation.setDeviceMetricsOverride', { width: 390, height: 844, deviceScaleFactor: 2, mobile: true });

@@ -13,9 +13,11 @@
  * 页壳在路由切换后不重新挂载，所以路由切换时要自己补三件事（见下面的 watch）：
  * 收起窄屏菜单、展开锚点指到的问答、重新应用界面语言。
  */
-import { Content, useData, useRoute } from 'vitepress'
+import { Content, useData, useRoute, useRouter } from 'vitepress'
 import { computed, nextTick, onMounted, onUnmounted, watch } from 'vue'
 import { RTL, routeFor } from './lang-routes.mjs'
+import { data as faqItems } from './faq.data.mts'
+import { cleanPath, translationOf } from './faq-nav.js'
 import { useSiteI18n } from './i18n.js'
 import FaqSidebar from './FaqSidebar.vue'
 import FaqOutline from './FaqOutline.vue'
@@ -99,12 +101,28 @@ function openHashDetails() {
   const el = id ? document.getElementById(id) : null
   if (el && el.tagName === 'DETAILS') el.open = true
 }
+/*
+ * 文章页上从语言菜单换语言：页壳文案由 site.js 换好了，正文还是原来那种语言——
+ * 路由到同一篇的译文（没有该语言的译文退英文，规则见 faq-nav.js translationOf）。
+ * 只听 site.js 在显式切换时发的 fushi:lang-choice，打开文章时不按记住的偏好跳走。
+ */
+const router = useRouter()
+function followLang(lang) {
+  if (!lang || !isFaqArticle.value) return
+  const to = translationOf(faqItems, cleanPath(route.path), lang)
+  if (to) router.go(to + location.hash)
+}
+const onLangChoice = (e) => followLang(e.detail && e.detail.lang)
 onMounted(() => {
   openHashDetails()
   window.addEventListener('hashchange', openHashDetails)
+  document.addEventListener('fushi:lang-choice', onLangChoice)
+  // hydrate 之前就在菜单上切过（打开文章立刻切）：那次事件没人听，这里补上
+  if (window.fushiI18n) followLang(window.fushiI18n.chosen)
 })
 onUnmounted(() => {
   if (typeof window !== 'undefined') window.removeEventListener('hashchange', openHashDetails)
+  if (typeof document !== 'undefined') document.removeEventListener('fushi:lang-choice', onLangChoice)
 })
 </script>
 

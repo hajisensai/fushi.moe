@@ -113,7 +113,7 @@ test('烤好的首页：两段 JSON-LD 可解析、有功能详解区的 h2/h3�
     const lds = [...html.matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g)].map((m) => JSON.parse(m[1]));
     assert.deepEqual(lds.map((o) => o['@type']), ['WebSite', 'SoftwareApplication'], code);
     assert.equal(lds[1].url, SITE + routeFor(code, '/'), code);
-    const guide = /<section class="feature alt-band" id="guide">([\s\S]*?)<\/section>/.exec(html);
+    const guide = /<section class="[^"]*" id="guide">([\s\S]*?)<\/section>/.exec(html);
     assert.ok(guide, code + ' 缺功能详解区');
     assert.ok((guide[1].match(/<h3\b/g) || []).length >= 8, code + ' 功能详解区的 h3 太少');
     for (const [, href] of guide[1].matchAll(/href="(\/faq\/[^"#?]+)"/g)) {
@@ -228,7 +228,7 @@ test('首页 JSON-LD：五个平台、功能清单取自功能详解区标题、
   const html = renderHome(read('public/index.html'), dictOf('en'), 'en');
   const ld = [...html.matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g)].map((m) => JSON.parse(m[1]));
   const sw = ld.find((o) => o['@type'] === 'SoftwareApplication');
-  const guide = /<section class="feature alt-band" id="guide">([\s\S]*?)<\/section>/.exec(html)[1];
+  const guide = /<section class="[^"]*" id="guide">([\s\S]*?)<\/section>/.exec(html)[1];
   const h3 = [...guide.matchAll(/<h3[^>]*>([\s\S]*?)<\/h3>/g)].map((m) => m[1].replace(/<[^>]*>/g, ''));
   assert.deepEqual(sw.featureList.map((s) => s.replace(/&amp;/g, '&')), h3.map((s) => s.replace(/&amp;/g, '&')));
 });
