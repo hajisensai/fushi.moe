@@ -64,14 +64,14 @@ If you've already built up reviews in Migaku, there's no need to move them for F
 
 ## Fushi and Anki itself
 
-Anki is spaced-repetition review software. Fushi has its own review built in ([Fushi review](/faq/srs.en)), which you can use without installing Anki; if you're used to Anki, Fushi still feeds it cards:
+Anki is spaced-repetition review software. Fushi has its own review built in ([Fushi review](/faq/srs.en)); it's the default way to review and needs no Anki install. If you'd rather keep using Anki — because you're used to it, or you specifically want AnkiDroid / AnkiMobile / desktop Anki — Fushi still feeds it cards:
 
 - On desktop Fushi connects to Anki through the AnkiConnect add-on, to AnkiDroid on Android and to AnkiMobile on iOS; you can even skip installing Anki and sync straight to an Anki sync server (see [How do I connect Anki?](/faq/anki.en)).
 - Tap the plus in the lookup popup and you have a card with the original sentence, a screenshot / video clip, the original audio and the word's pronunciation; the built-in Lapis template can be set up in one tap.
 - Lookups recognize words that are already in Anki, so you don't make duplicates.
 - With Anki as the mining target, reviewing, scheduling and FSRS all happen in Anki; Fushi's onboarding reminds you to turn FSRS on there.
 
-So "Fushi or Anki" isn't a choice: Fushi handles input and card making, and review happens in Fushi review or Anki (you pick one as the mining target, and .apkg moves cards between them).
+So "Fushi or Anki" isn't a choice: Fushi handles input and card making, and review happens in Fushi review by default, or in Anki if you prefer (you pick one as the mining target, and .apkg moves cards between them).
 
 ## When Fushi isn't the best fit
 

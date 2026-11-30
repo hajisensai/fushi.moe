@@ -1,0 +1,23 @@
+---
+title: "Wo speichert Fushi meine Daten? Werden meine Bücher und mein Lernverlauf hochgeladen?"
+description: "Standardmäßig bleiben Bücher, Wörterbücher, Lesefortschritt, Wiederholungsverlauf und Karten auf deinem Gerät – ohne Registrierung und ohne Upload. Standardmäßig aktiv ist nur ein täglicher Nutzungsbericht, den du abschalten kannst (Installations-ID, Version, Plattform und Ähnliches; keine Bibliotheks- oder Leseinhalte; die iOS-Version sendet ihn nicht). Online-Funktionen wie Cloud-Sync, Interconnect, Bestenliste, KI und Medien-Tracking laufen nur, wenn du sie einschaltest."
+category: "Fehlerbehebung"
+order: 300
+date: 2026-11-30
+lang: de
+---
+
+Standardmäßig liegt alles auf deinem eigenen Gerät. Fushi braucht keine Registrierung und lädt weder deine Bücher, Wörterbücher, deinen Lesefortschritt, deinen Wiederholungsverlauf noch deine Karten auf einen Server hoch. In welchem Ordner die Daten liegen und wie viel Platz jede Art belegt, siehst du unter **Einstellungen → Speicher**; dort kannst du sie auch verschieben, die **Datenbank prüfen** und **Alle Caches leeren**. Zu Backups und zum Gerätewechsel siehe [Wie sichere ich meine Daten?](/faq/backup.de).
+
+Das Einzige, was standardmäßig aktiv ist, sind die **Nutzungsstatistiken**: Einmal am Tag senden die Versionen für Android, Windows, macOS und Linux einen Bericht an fushi.moe mit einer auf dem Gerät erzeugten Installations-ID (einseitig aus der Maschinenkennung des Systems abgeleitet, sodass sie eine Neuinstallation übersteht; die Kennung selbst verlässt das Gerät nie), der App-Version, der Plattform, dem Update-Kanal, der Oberflächensprache, der CPU-Architektur, der Hauptversion des Betriebssystems und der Installationsquelle (etwa ein App-Store oder das Installationsprogramm). So können wir zählen, wie viele Menschen Fushi nutzen und wie viele noch alte Versionen verwenden. Er enthält keine Konto-, Bibliotheks- oder Lesedaten; der Server speichert deine IP-Adresse nicht, sondern nur das daraus abgeleitete Land bzw. die Region. Solange die Funktion aktiv ist, wird auch die Abfrage von Ankündigungen (alle paar Stunden) nach Datum, Version, Plattform und Land bzw. Region gezählt. Zum Abschalten deaktivierst du **Nutzungsstatistiken teilen** unter **Einstellungen → System und Info → Datenschutz**; Ankündigungen kommen weiterhin an, werden nur nicht mitgezählt. Die iOS-Version sendet nichts davon.
+
+Die Funktionen, die ins Netz gehen, musst du alle selbst einschalten:
+
+- **Sync & Backup**: über Dienste, die du selbst einrichtest – Google Drive / OneDrive / Dropbox, WebDAV / FTP / SFTP oder [Fushi Interconnect](/faq/interconnect.de) (dein eigener Computer oder ein Fushi-Server); Zugangsdaten bleiben auf dem Gerät.
+- **Fushi-Konto & Bestenliste** (experimentell): Es wird nichts hochgeladen, bevor du dich mit einem E-Mail-Bestätigungscode registrierst. Hochgeladen und veröffentlicht werden: Spitzname, Avatar, Titel, Autoren, Cover und Abschlussdaten der Werke, die du beendet hast oder gerade liest, gelesene Zeichen und verbrachte Zeit pro Werk sowie gelesene Zeichen pro Tag. Die E-Mail-Adresse dient nur dem Empfang von Codes; der Server speichert einen nicht umkehrbaren Hash, nicht die Adresse. Einzelne Werke lassen sich als nicht öffentlich markieren.
+- **KI-Funktionen**: Sie nutzen den Anbieter, den du selbst unter **Einstellungen → KI** einrichtest; die jeweiligen Inhalte (der Satz einer Wörterbuchabfrage, eine Manga-Textbox, …) gehen an diesen Anbieter, der dir die Kosten berechnet – siehe [Was ist der KI-Download?](/faq/ai-download.de).
+- **Anki-Sync (ohne Anki)**: synchronisiert direkt mit dem von dir eingetragenen Anki-Sync-Server; Benutzername und Passwort bleiben auf dem Gerät.
+- **Medien-Tracking** (optionales Modul, standardmäßig aus): Sobald du dich bei Bangumi / AniList / MangaBaka anmeldest, wird die erreichte Episode, das Kapitel oder der Band direkt von deinem Gerät an diese Seiten gesendet, siehe [Medien-Tracking](/faq/media-tracking.de).
+- **Feedback**: Wenn du in der App Feedback sendest, gehen dein Text und alles, was du anhängst (Screenshots, Videos, Dateien, Protokolle, Geräteinfos), an die Entwickler und werden nur zur Untersuchung von Problemen verwendet, siehe [wo melden](/faq/feedback.de). Wenn Geräteinfos angehängt sind und die Nutzungsstatistiken an sind, wird auch die Installations-ID gesendet, damit die Entwickler sehen können, welche Versionen dieses Gerät genutzt hat und ob es eine Korrektur erhalten hat. Absturzprotokolle werden nur gesendet, nachdem Fushi dich gefragt hat – es sei denn, du aktivierst „Absturzprotokolle automatisch senden“.
+
+Details in der [Datenschutzerklärung](/privacy).

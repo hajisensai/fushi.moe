@@ -55,7 +55,7 @@
   /** 有语言版本的页面；/privacy 只有英文，/faq 下的文章各写各的语言。 */
   var LANG_PAGES = { '/': 1, '/download': 1, '/immersion': 1 };
   /** 常见问题文章写了哪几种语言（faq/<slug>.md 简体 + .en / .zh-HK 译文；tool/lang-routes.test.mjs 对着 faq/ 目录守）。 */
-  var FAQ_LANGS = ['zh-CN', 'en', 'zh-HK'];
+  var FAQ_LANGS = ['zh-CN', 'zh-HK', 'en', 'ja', 'ko', 'de', 'es', 'fr', 'it', 'nl', 'pt-BR', 'ru', 'tr', 'vi', 'th', 'id', 'ar'];
   var LINK_RE = /^(?:\/(zh-cn|zh-hk|ja|ko|de|es|fr|it|nl|pt-br|ru|tr|vi|th|id|ar)(?=\/|$))?(\/[^?#]*)?([?#].*)?$/;
   var STORE = 'fushi-lang';
   var RTL = { ar: true };
@@ -239,9 +239,8 @@
     var stored = readStored();
     var article = articleLangOf(location.pathname);
     // 常见问题文章的地址也写明了语言（faq/<slug> 是简体、faq/<slug>.<lang> 是译文），和前缀一样压过偏好：
-    // 从搜索结果 / 分享链接打开英文那篇，页壳就是英文，不会英文正文配中文页壳。
-    // 例外：访客的语言根本没有文章（德语等），列表本来就退回英文版——那篇英文是退路不是访客要的语言，界面留在他的语言。
-    if (article && (article !== 'en' || FAQ_LANGS.indexOf(resolve(stored)) >= 0)) return article;
+    // 从搜索结果 / 分享链接打开英文那篇，页壳就是英文，不会英文正文配中文页壳。站点 17 种语言每篇都有，没有退路特例。
+    if (article) return article;
     return stored;
   }
 

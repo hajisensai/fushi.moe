@@ -7,7 +7,7 @@ date: 2026-11-30
 lang: en
 ---
 
-Yes. Song lyrics are short and repetitive, and you listen to the same songs again and again, which makes them good for picking up spoken vocabulary and a feel for the language. Fushi has a **Music** module in the bottom bar. What sets it apart from an ordinary player is that it is **built around the lyrics**: every word in them can be looked up, a line you look up can become an Anki card with the song clip attached, and listening time and lyric characters count toward your study statistics.
+Yes. Song lyrics are short and repetitive, and you listen to the same songs again and again, which makes them good for picking up spoken vocabulary and a feel for the language. Fushi has a **Music** module in the bottom bar. What sets it apart from an ordinary player is that it is **built around the lyrics**: every word in them can be looked up, a line you look up can become a card with the song clip attached (in Fushi review or Anki), and listening time and lyric characters count toward your study statistics.
 
 The Music module is available on Windows, macOS, Linux, Android and iOS. If it isn't in your bottom bar, turn on "Music" under **Settings → Navigation and home → Feature modules**.
 

@@ -1,6 +1,6 @@
 ---
 title: "How do I install Fushi on iOS? Why is there no Discover or online sources on iPhone?"
-description: "Fushi for iPhone / iPad is installed through TestFlight and needs iOS 15.1 or later. Under App Store review rules the iOS build has no Browse module: no Discover page, no online manga / video / novel sources and no download center. Locally imported light novels, manga and anime work as usual, and lookup, Anki mining, media servers and interconnect are all there; the Games page is a streaming client."
+description: "Fushi for iPhone / iPad is installed through TestFlight and needs iOS 15.1 or later. Under App Store review rules the iOS build has no Browse module: no Discover page, no online manga / video / novel sources and no download center. Locally imported light novels, manga and anime work as usual, and lookup and mining, Fushi review, media servers and interconnect are all there; the Games page is a streaming client."
 category: "Setup"
 order: 41.4
 date: 2026-11-30
@@ -14,7 +14,8 @@ Fushi on iPhone and iPad is installed through **TestFlight** and needs **iOS 15.
 1. Install Apple's **TestFlight** app from the App Store.
 2. On your iPhone / iPad, open Fushi's public TestFlight invite link: [testflight.apple.com/join/j88d69jx](https://testflight.apple.com/join/j88d69jx) (the iOS row on the [download page](/download) also says "Install via TestFlight").
 3. In TestFlight, tap "Accept" → "Install"; Fushi then appears on your home screen.
-4. The first launch opens the onboarding wizard: choose language and theme, pick features, install the recommended pack and connect AnkiMobile. On iOS, mining goes to AnkiMobile; see [How do I connect Anki?](/faq/anki.en)
+4. The first launch opens the onboarding wizard: choose language and theme, pick features, install the recommended pack and choose "How you review". The default is **Fushi review**, built in on iOS too, and the cards you make go straight into review; see [Can I review without Anki?](/faq/srs.en)
+   - **If you'd rather keep using Anki**: tap "Use Anki instead…" at that step; on iOS that connects AnkiMobile; see [How do I connect Anki?](/faq/anki.en)
 
 **Updates**: new versions are delivered through TestFlight, usually a few days later than on the other platforms (they go through Apple's processing first). In Fushi, go to **Settings → System and about** and tap "Check for updates"; if there's a new version you get an "Open TestFlight" button that takes you there to update. iOS doesn't allow installing from inside the app, so there's no "Auto-install updates" switch.
 
@@ -48,8 +49,8 @@ Apart from that table, everything works as on the other platforms:
 
 - **Local import, reading and playback**: EPUB light novels, manga, local videos and anime, and audiobooks can all be imported; the reader, the video player, tap-to-look-up and bilingual subtitles are all there.
 - **Import from the Files app** (since 3.4.0): in the Files app put files into the Books / Manga / Video folder under On My iPhone (or iPad) › Fushi, then tap "Import from Files app" on the import page back in Fushi to import them in one batch; files copied to the top level of the Fushi folder with iTunes File Sharing on a computer are imported after Fushi asks you.
-- **Fushi review**: the built-in spaced repetition works on iOS too; see [Can I review without Anki?](/faq/srs.en).
-- **Dictionaries and mining**: dictionary import, the recommended pack, the lookup popup, and one-tap cards into AnkiMobile (with sentence, screenshot and original audio); see [It's installed — how do I mine cards while watching anime?](/faq/first-card.en)
+- **Dictionaries and mining**: dictionary import, the recommended pack, the lookup popup, and one-tap cards (with sentence, screenshot and original audio); see [It's installed — how do I mine cards while watching anime?](/faq/first-card.en)
+- **Fushi review**: the default way to review; the built-in spaced repetition works on iOS too and the cards you make go straight into review; see [Can I review without Anki?](/faq/srs.en). If you'd rather keep using Anki, switch "Mining target" to Anki under **Settings → Card creation** and mine into AnkiMobile.
 - **Media servers**: connect to, browse and play from Jellyfin / Emby / Plex as usual; see [What are Jellyfin, Emby and Plex?](/faq/media-servers.en)
 - **Fushi Interconnect**: pair with a computer or the [Fushi server](/faq/server.en) to browse its media library, stream from it, and sync progress and backups.
 - **The Games page is a streaming client**: Galgame text / voice capture is Windows-only; on iPhone / iPad the "Games" page lists the game libraries of paired Windows PCs, lets you launch a game remotely and streams it to you, with cards created on the PC.

@@ -1,6 +1,6 @@
 ---
 title: "macOS 怎么安装 Fushi？Intel Mac 能用吗？"
-description: "macOS 版只支持 Apple Silicon（M 系列芯片），需 macOS 13.4 及以上，Intel Mac 不再支持。下载 zip 解压、拖进「应用程序」，首次打开被 Gatekeeper 拦时在「隐私与安全性」里点「仍要打开」。之后应用内自动更新，看番学日语、读书查词、Anki 制卡都和其他平台一样。"
+description: "macOS 版只支持 Apple Silicon（M 系列芯片），需 macOS 13.4 及以上，Intel Mac 不再支持。下载 zip 解压、拖进「应用程序」，首次打开被 Gatekeeper 拦时在「隐私与安全性」里点「仍要打开」。之后应用内自动更新，看番学日语、读书查词、制卡复习都和其他平台一样。"
 category: "安装与配置"
 order: 41.3
 date: 2026-11-30
@@ -20,7 +20,8 @@ Intel Mac 用户的替代办法是换一台设备当主力：手机、平板（[
 
 1. 在[下载页](/zh-cn/download)选「正式版」或「调试版」（区别见[正式版、测试版和调试版有什么区别？](/faq/channels)），点 macOS 那一行的「下载」。下载页那一行写着「仅支持 Apple Silicon（M 系列芯片）」，拿到的是一个 `.zip`，下载完成后会做 SHA-256 校验。
 2. 双击 zip 解压，得到 `fushi.app`。**把它拖进「应用程序」文件夹**再打开，不要直接在「下载」文件夹里运行——应用内自动更新替换的就是 app 所在的位置，放在「应用程序」里最省事。
-3. 第一次打开会进入新手引导：选语言和主题、勾选功能、装推荐包、连接 Anki（Mac 上装 Anki 桌面版 + AnkiConnect 插件，见[怎么连接 Anki？](/faq/anki)）。
+3. 第一次打开会进入新手引导：选语言和主题、勾选功能、装推荐包、选「复习方式」。默认是 **Fushi 复习**，不用另装软件，制的卡直接进入复习，见[不装 Anki 能复习吗？](/faq/srs)。
+   - **如果你想继续用 Anki**：在这一步点「改用 Anki…」，下一步连接 Anki 并选好牌组和笔记类型（Mac 上装 Anki 桌面版 + AnkiConnect 插件，见[怎么连接 Anki？](/faq/anki)）。
 
 GitHub Releases 里较新的版本除了 zip 还会附一个同名的 `.dmg`，打开后把 fushi.app 拖到旁边的 Applications 图标上即可，装出来是同一个 app。
 

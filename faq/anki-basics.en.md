@@ -1,13 +1,13 @@
 ---
 title: "How do I use Anki? FSRS, the four buttons, and audio on the front"
-description: "Three things to do once Anki is connected: switch the scheduler to FSRS (off by default; the onboarding wizard has the steps), use only \"Again\" and \"Good\" when reviewing, and keep only the word and its sentence on the card front, never audio. Fushi can also reorder Anki's new cards by frequency (AnkiConnect) and merge several subtitle lines into one card."
-category: "Anki & mining"
+description: "For people who review in Anki (Fushi's default is its built-in Fushi review, with scheduling set up out of the box). Three things to do once Anki is connected: switch the scheduler to FSRS (off by default; the onboarding wizard has the steps), use only \"Again\" and \"Good\" when reviewing, and keep only the word and its sentence on the card front, never audio. Fushi can also reorder Anki's new cards by frequency (AnkiConnect) and merge several subtitle lines into one card."
+category: "Review & card creation"
 order: 59
 date: 2026-11-30
 lang: en
 ---
 
-After [connecting Anki](/faq/anki.en) and [making your first card](/faq/first-card.en), a few things in Anki itself are worth getting right from the start. These are Anki settings, not Fushi's. If you use Fushi's built-in review instead of Anki, scheduling defaults to RWKV with FSRS-7 as an option; see [Can I review without Anki?](/faq/srs.en).
+By default Fushi uses its built-in [Fushi review](/faq/srs.en), where scheduling defaults to RWKV with FSRS-7 as an option and needs no extra setup; this article is for people who chose Anki. After [connecting Anki](/faq/anki.en) and [making your first card](/faq/first-card.en), a few things in Anki itself are worth getting right from the start. These are Anki settings, not Fushi's.
 
 ## 1. Switch the algorithm to FSRS
 
@@ -32,7 +32,7 @@ Recall the back while looking at the front, flip to check, then:
 | Got it fairly easily | **Good** (button 3), the one you'll use most |
 | Knew it cold | Easy (button 4), rarely |
 
-Unsure? Just use **1 and 3**. Mispressing "Hard" or "Easy" costs more than not using them.
+Unsure? Just use **1 and 3**. Mispressing "Hard" or "Easy" costs more than not using them. Fushi review has the same four buttons, and its deck settings can turn on "Hide ‘Hard’ and ‘Easy’ buttons".
 
 ## 3. No audio on the front
 
@@ -42,7 +42,7 @@ The front holds **the word** and the **sentence** it came from, and no audio. Th
 
 - **Reorder new cards by frequency**: **Settings → Card creation** has "Reorder new cards by frequency", which sorts new cards by how common the word is using your frequency dictionaries (or Lapis's FreqSort field) — common words first, rare ones later. Run it after a mining session, and "Undo last reorder" if it went wrong; with "Auto-reposition after mining" on, it runs by itself about 30 seconds after your last card. On the Anki side both need AnkiConnect (desktop Anki); with Fushi review, just set the deck's "New card order" to "By frequency".
 - **Several lines, one card**: when a line of dialogue spans two or three subtitle cues, **multi-select** them in the subtitle list before mining; the sentence and audio cover the whole span. Lookups also merge adjacent cues.
-- **How many a day**: fewer is better. Ten-odd new cards daily while you keep watching beats a hundred one day and not opening Anki the next. Which words deserve a card: [the first card](/faq/first-card.en#which-words-deserve-a-card).
+- **How many a day**: fewer is better. Ten-odd new cards daily while you keep watching beats a hundred one day and not opening your reviews the next. Which words deserve a card: [the first card](/faq/first-card.en#which-words-deserve-a-card).
 - **The template**: the deck Fushi creates uses Lapis; field mapping lives in **Settings → Card creation**, and your own note type can be mapped too.
 
 ## Common situations

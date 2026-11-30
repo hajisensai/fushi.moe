@@ -73,7 +73,7 @@ Stayed up watching anime until 2 a.m. — is that today or yesterday? Tap **Stat
 
 Note that only records written after the change use the new boundary; existing history isn't re-bucketed.
 
-The same dialog has **Clear statistics**, which clears the current tab's domain (all three on Overview). Clearing statistics doesn't touch your favorited words and sentences, your Anki cards or your game library, but it can't be undone.
+The same dialog has **Clear statistics**, which clears the current tab's domain (all three on Overview). Clearing statistics doesn't touch your favorited words and sentences, your cards (in Fushi review or Anki) or your game library, but it can't be undone.
 
 ## Fixing mistakes
 

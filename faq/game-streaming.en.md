@@ -1,6 +1,6 @@
 ---
 title: "Can I play the galgames on my PC from a phone or iPad, and look up words and mine cards while I play?"
-description: "Yes, with Fushi's game streaming (experimental): the game and the text hook stay on the Windows PC, while picture, sound and dialogue stream to a paired phone or tablet. Tap the dialogue to look words up (using the PC's dictionaries) and mine cards (the PC writes them into its own Anki); touch and gamepad input goes back to the game, and you can even launch PC games remotely from the phone."
+description: "Yes, with Fushi's game streaming (experimental): the game and the text hook stay on the Windows PC, while picture, sound and dialogue stream to a paired phone or tablet. Tap the dialogue to look words up (using the PC's dictionaries) and mine cards (the PC makes them and writes them into its own Fushi review or Anki); touch and gamepad input goes back to the game, and you can even launch PC games remotely from the phone."
 category: "Games"
 order: 87.5
 date: 2026-11-30
@@ -15,7 +15,7 @@ The feature is currently **experimental**: audio/video, dialogue sync and lookup
 
 Knowing the split saves a lot of confusion:
 
-- **The Windows PC (host)**: runs the game, injects the hook, captures the game window's picture and the game's sound, holds the dictionaries, is connected to Anki — and makes the cards;
+- **The Windows PC (host)**: runs the game, injects the hook, captures the game window's picture and the game's sound, holds the dictionaries — and makes the cards, writing them to the PC's mining target (Fushi review by default, or the Anki connected to the PC if you use Anki);
 - **The phone / tablet (receiver)**: only shows the picture, plays the sound, shows the dialogue and sends input. The receiver **doesn't need any dictionaries installed** — the word you tap is sent to the PC, looked up with the PC's dictionaries, and the result is sent back;
 - **The connection**: the two devices are paired with [Fushi Interconnect](/faq/interconnect.en), negotiate over an encrypted connection, and then stream audio and video directly over the **local network**. Streaming across the internet isn't supported at the moment (there's no relay server), so the phone and the PC have to be on the same LAN.
 
@@ -57,7 +57,7 @@ A remotely launched session is reserved for the device that launched it.
 
 - **Dialogue**: next to the picture is the **Current line** panel — a side rail in landscape, a bottom panel in portrait. You can drag to resize it, or collapse it with "Show or hide dictionary" to see only the picture.
 - **Lookup**: tap a character in the line and the text from that point is handed to the PC's dictionaries; the popup is the same one used for video subtitles. With a keyboard attached you can also move the cursor through the line and press Enter to look up.
-- **Mining**: press the plus in the lookup result and the card is made by **the PC** and written into **the PC's Anki** — you'll see "Card created on the host". The card uses the screenshot taken for that line and that line's voice (if it has one); with no matching voice the card is written without sentence audio, never with the voice of another line. If the line went by long ago, you're told it has expired on the host and to look up the current line.
+- **Mining**: press the plus in the lookup result and the card is made by **the PC** and written to **the PC's mining target** (Fushi review or Anki) — you'll see "Card created on the host". The card uses the screenshot taken for that line and that line's voice (if it has one); with no matching voice the card is written without sentence audio, never with the voice of another line. If the line went by long ago, you're told it has expired on the host and to look up the current line.
 - **Touch**: there are two modes, switched from the menu — **direct touch** (where you touch is where you click in the game; a two-finger tap is a right click, a two-finger drag scrolls) and **trackpad** (move the cursor like on a laptop trackpad, tap to left-click).
 - **Gamepad**: an on-screen gamepad can be shown ("Show or hide controls"), and **Configure controls** lets you remap buttons for this streaming session only; physical gamepads and hardware keyboards work too, and there's a soft keyboard. Some games don't accept touch clicks, in which case you're told to use the pad buttons. The "Game / Lookup" chip on screen switches what the gamepad does: in **Lookup** mode, ←→ moves through the line, A looks up, ↑↓ switches entries, Y mines, X plays audio and B goes back to the game.
 - **Sound**: mute or play the game audio at any time; the stream settings also have **Stream volume** (boosts quiet game audio on this device only) and **Mute host PC** (silences the PC's speakers while the stream keeps its sound).

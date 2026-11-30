@@ -1,13 +1,13 @@
 ---
 title: "How do I read EPUB light novels in Fushi, look up words with a tap and mine cards?"
-description: "Import an EPUB light novel into Books and it opens in a vertical-text reader: tap any word for a dictionary popup, tap the plus to turn it into an Anki card with the sentence and the book cover (plus narration audio for audiobooks). Paginated, scroll and visual-novel modes; progress and reading speed are tracked automatically."
+description: "Import an EPUB light novel into Books and it opens in a vertical-text reader: tap any word for a dictionary popup, tap the plus to turn it into a card with the sentence and the book cover (plus narration audio for audiobooks) — it goes to Fushi review by default, or to Anki if you prefer. Paginated, scroll and visual-novel modes; progress and reading speed are tracked automatically."
 category: "Books"
 order: 61
 date: 2026-11-30
 lang: en
 ---
 
-The annoying part of reading Japanese light novels isn't the number of unknown words — it's that **every lookup takes you out of the book**: switch to a dictionary app, type the kana, switch back and find your place. Fushi's reader collapses that into one tap: the dictionary popup floats over the text, you close it and keep reading, and a word worth keeping goes to Anki with one more tap. Below is the whole path — add to Books → open → look up → mine → track progress. Examples are Japanese, but books in other languages work the same way.
+The annoying part of reading Japanese light novels isn't the number of unknown words — it's that **every lookup takes you out of the book**: switch to a dictionary app, type the kana, switch back and find your place. Fushi's reader collapses that into one tap: the dictionary popup floats over the text, you close it and keep reading, and a word worth keeping goes to Fushi review (or Anki) with one more tap. Below is the whole path — add to Books → open → look up → mine → track progress. Examples are Japanese, but books in other languages work the same way.
 
 ## Step 1: put the book in Books
 
@@ -45,7 +45,9 @@ If the book has furigana (ruby readings) and you've set furigana to "Toggle", ta
 
 ## Step 4: tap the plus to mine a word worth keeping
 
-Next to each entry in the popup there's a plus. Tap it and the word becomes a card in Anki. If you haven't connected Anki yet, read [How do I connect Anki?](/faq/anki.en) first.
+Next to each entry in the popup there's a plus. Tap it and the word becomes a card. By default the card goes to Fushi's built-in review, with nothing else to install — see [What is Fushi review? Can I review without Anki?](/faq/srs.en).
+
+If you'd rather keep using Anki: set **Settings → Card creation → Mining target** to **Anki**; if you haven't connected Anki yet, read [How do I connect Anki?](/faq/anki.en) first.
 
 A card mined from a book carries:
 
@@ -54,7 +56,7 @@ A card mined from a book carries:
 - **Sentence audio**: when the book has an audiobook and this sentence is matched to the audio, the card includes that sentence's narration;
 - **Word audio**: added automatically when a pronunciation audio library is installed.
 
-Cards use the built-in Lapis template by default. For which words are worth mining and how many per day, see the advice in [It's installed — how do I mine cards while watching anime?](/faq/first-card.en).
+Cards in Fushi review use the built-in "Fushi Card" note type; cards sent to Anki use the built-in Lapis template by default. For which words are worth mining and how many per day, see the advice in [It's installed — how do I mine cards while watching anime?](/faq/first-card.en).
 
 ## Step 5: progress, statistics and switching devices
 

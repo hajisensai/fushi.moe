@@ -1,19 +1,21 @@
 ---
-title: "Can I review without Anki? What is Fushi review?"
-description: "Fushi has built-in spaced repetition (the \"Review\" tab): decks, RWKV / FSRS-7 scheduling and sync across devices. Cards you mine go straight into review with no Anki install, and you can import Anki .apkg / .colpkg packages and CSV / TSV / TXT files. Included in stable releases since 3.4.0."
-category: "Anki & mining"
-order: 56.5
+title: "What is Fushi review? Can I review without Anki?"
+description: "Fushi's built-in spaced repetition (the \"Review\" tab) is the recommended default way to review: decks, RWKV / FSRS-7 scheduling and sync across devices. Cards you mine go straight into review with no Anki install, and you can import Anki .apkg / .colpkg packages and CSV / TSV / TXT files. Included in stable releases since 3.4.0; Anki remains available as an alternative."
+category: "Review & card creation"
+order: 55.5
 date: 2026-11-30
 lang: en
 ---
 
 Yes. Fushi has its own spaced repetition, the **Review** tab in the navigation bar: cards you mine while looking words up go straight into its decks and are scheduled with RWKV by default (you can switch a deck to FSRS-7 in its settings). No Anki install and no setup needed.
 
+**Fushi review is the recommended default.** Anki still works, for people who already use it or specifically want to review in AnkiDroid / AnkiMobile / desktop Anki — see "If you'd rather keep using Anki" at the end.
+
 ## Which builds have it?
 
 **Stable releases have it since 3.4.0**, on all five platforms (iOS included).
 
-- **Fresh install**: onboarding has a "How you review" step. Choosing **Fushi review** turns the module on and makes it your mining target; choosing Anki connects Anki as before (see [How do I connect Anki?](/faq/anki.en)).
+- **Fresh install**: onboarding has a "How you review" step, and **Fushi review** is the first option. Choosing it turns the module on and makes it your mining target; only "Use Anki instead…" switches to Anki, and the next step then connects Anki and picks a deck and note type (see [How do I connect Anki?](/faq/anki.en)).
 - **Upgraded from an older version**: the Review module starts switched off; turn on "Review" under **Settings → Navigation and home → Feature modules**.
 
 ## What changes when upgrading from 3.3 to 3.4?
@@ -37,7 +39,7 @@ Yes. Fushi has its own spaced repetition, the **Review** tab in the navigation b
 
 ## Where do mined cards go?
 
-**Settings → Card creation → Mining target** is one or the other: **Fushi review** or **Anki**. A card goes to only one of them; the lookup popup's top bar can switch it on the spot.
+**Settings → Card creation → Mining target** is one or the other: **Fushi review** (recommended) or **Anki**. A card goes to only one of them; the lookup popup's top bar can switch it on the spot.
 
 ## I already have lots of cards in Anki, or a word list
 
@@ -49,6 +51,6 @@ Use **Import** on the deck list of the Review tab and pick an `.apkg` exported f
 - your own word lists can be imported from **CSV / TSV / TXT**, mapping each column to a note field;
 - the other way round, **Export (.apkg)** takes your cards back to Anki.
 
-## Can I keep using Anki?
+## If you'd rather keep using Anki
 
-Yes. Leave the mining target on **Anki**, or simply don't turn the Review module on, and everything works as before. See [How do I connect Anki?](/faq/anki.en) and [How do I use Anki?](/faq/anki-basics.en).
+You can; Anki is now the alternative. Set (or leave) the mining target on **Anki**, or simply don't turn the Review module on, and everything works as before. You can also import your cards into Fushi review at any time, as in the previous section. See [How do I connect Anki?](/faq/anki.en) and [How do I use Anki?](/faq/anki-basics.en).

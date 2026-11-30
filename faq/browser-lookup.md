@@ -1,6 +1,6 @@
 ---
 title: "浏览器里怎么查词？Shift 查词是什么？"
-description: "装上 Fushi 浏览器扩展后，在任意网页按住 Shift 把鼠标移到词上就弹出 Fushi 的词典、能一键 Anki 制卡——和 Yomitan 同一套习惯。扩展支持 Windows、macOS、Linux 上的 Chrome / Edge 等 Chromium 浏览器，Android 上用 Vivaldi；也可以直接用 Fushi 自带的「浏览器」模块，网页上点词即查。附安装步骤。"
+description: "装上 Fushi 浏览器扩展后，在任意网页按住 Shift 把鼠标移到词上就弹出 Fushi 的词典、能一键制卡进 Fushi 复习（或 Anki）——和 Yomitan 同一套习惯。扩展支持 Windows、macOS、Linux 上的 Chrome / Edge 等 Chromium 浏览器，Android 上用 Vivaldi；也可以直接用 Fushi 自带的「浏览器」模块，网页上点词即查。附安装步骤。"
 category: "浏览器扩展"
 order: 110
 date: 2026-11-30
@@ -44,7 +44,7 @@ Fushi 自带一个浏览器扩展，让你在任何网页上用 app 里的词典
 ### 使用
 
 - **按住 Shift，鼠标移到词上** → 弹出和 app 里一样的词典弹窗（同一套词典、同一个排版）。
-- 弹窗里点 **加号** 就制卡，整句会自动带上，卡进你连的 Anki。
+- 弹窗里点 **加号** 就制卡，整句会自动带上，卡按 **设置 → 制卡** 的 **挖词目标** 进 [Fushi 复习](/faq/srs)（默认）或你连的 Anki。
 - 释义里还有不认识的词，继续 Shift 移上去，嵌套查。
 - 弹窗大小在 **设置 → 查词** 里的「扩展弹窗最大宽度 / 高度」调，可以和 app 内弹窗分开设。
 

@@ -1,0 +1,88 @@
+---
+title: "Mi anime / vídeo no tiene subtítulos en japonés: ¿puede el reconocimiento de voz generarlos?"
+description: "Sí. Menú de subtítulos → \"Taller de subtítulos\" → \"Generar subtítulos\" en el reproductor de Fushi ejecuta un modelo de voz en el dispositivo sobre todo el episodio y produce subtítulos de texto en los que puedes tocar palabras para buscarlas y crear tarjetas de Anki. No se sube nada; la primera vez se descarga un modelo (unos 160 MB el japonés ligero), y funciona en las cinco plataformas: no solo con vídeos locales, sino también con transmisiones en línea, vídeos web, DVD / Blu-ray y archivos fuera de la biblioteca."
+category: "Vídeo"
+order: 83
+date: 2026-11-30
+lang: es
+---
+
+La combinación ideal para aprender japonés con anime es «vídeo original + subtítulos en japonés»: subtítulos que puedes tocar para buscar palabras y convertir en tarjetas con el audio y la imagen originales de la línea. Pero muchos vídeos no tienen subtítulos en japonés en ninguna parte: series antiguas poco conocidas, dramas, programas de variedades, entrevistas guardadas de YouTube, clases que grabaste tú mismo. La respuesta de Fushi es dejar que el propio dispositivo «escuche»: un modelo de reconocimiento de voz (ASR) en el dispositivo convierte el diálogo de todo el episodio en un subtítulo de texto con tiempos, que luego usas como cualquier subtítulo externo.
+
+La respuesta corta: **funciona, se ejecuta por completo en tu dispositivo y no se sube ningún audio**; el coste es una descarga de modelo la primera vez, algo de espera por episodio y una precisión inferior a la de un subtítulo hecho por humanos. Si existe un subtítulo ya hecho, [búscalo primero](/faq/subtitle-download.es): es más rápido y más preciso; transcribe cuando no haya nada que encontrar.
+
+## Generar subtítulos desde el reproductor
+
+1. Abre el vídeo, ve al menú de **subtítulos** del reproductor (el grupo de pistas de subtítulos) y toca **Taller de subtítulos**. Desde la 3.4.0 es una página a pantalla completa en las cinco plataformas: a un lado hay material de referencia (el fotograma actual, una tabla línea por línea de todo el subtítulo, subtítulos en otros idiomas en el mismo momento) y al otro las herramientas.
+2. En las herramientas, toca **Generar subtítulos** (su descripción dice que usa reconocimiento de voz para crear subtítulos para búsqueda y creación de tarjetas, con revisión con IA opcional y guardado junto al vídeo).
+3. En el panel de generación que se abre:
+   - **Idioma de la voz**: el idioma que se habla en el vídeo; para anime, japonés. Elegir mal el idioma produce galimatías y es la causa más común de fallos;
+   - **Modelo**: cada idioma tiene un modelo predeterminado; el desplegable indica si es «Dedicado · el más preciso para este idioma» o multilingüe, si es adecuado para móviles o escritorio y cuánto pesa la descarga;
+   - **Aceleración**: «Automática (GPU si está disponible)» por defecto, o «Solo CPU».
+4. Si el modelo aún no está descargado, toca **Descargar modelo** y luego **Iniciar transcripción**. El panel muestra el progreso, el tiempo transcurrido, el tiempo restante estimado y la velocidad respecto al tiempo real.
+5. Al terminar, el subtítulo se adjunta y se selecciona como subtítulo externo, y aparece una entrada nueva en la lista de pistas de subtítulos. Toca una palabra del subtítulo para buscarla y el signo más para [crear una tarjeta](/faq/first-card.es).
+
+Puedes **Pausar** a mitad; el progreso se guarda en puntos de control, y **Reanudar transcripción** más tarde continúa donde se quedó en lugar de empezar de cero. El subtítulo generado se guarda por episodio, así que sigue ahí la próxima vez que lo abras.
+
+El panel también tiene una **Revisión con IA** opcional: primero crea un glosario de los nombres propios de la obra y luego corrige palabras mal entendidas y añade puntuación, manteniendo el número de líneas y los tiempos. Envía el texto reconocido al proveedor que asignaste a «Revisión de subtítulos» en «Ajustes › IA», y explica qué envía la primera vez que lo activas; si lo dejas desactivado, no se sube nada.
+
+Qué vídeos sirven: todo archivo de vídeo local; desde la 3.4.0 también transmisiones en línea, vídeos que se reproducen en páginas web, discos DVD / Blu-ray y archivos que no están en la biblioteca: Fushi obtiene el audio completo del episodio y lo transcribe localmente. Cuando ves un vídeo de otro dispositivo mediante la [interconexión de Fushi](/faq/interconnect.es), ese host extrae la pista de audio completa del episodio y la envía, y la transcripción se ejecuta localmente.
+
+## Otras herramientas del taller de subtítulos
+
+- **Extraer el japonés de subtítulos bilingües**: si solo tienes un subtítulo bilingüe chino-japonés, guarda únicamente las líneas en japonés como un subtítulo nuevo y cambia a él, sin tocar el original;
+- **Resincronizar con el modelo de voz**: ajusta cada línea al audio, véase «Resincronizar» más abajo;
+- **Alinear con los subtítulos incrustados**: alinea un subtítulo externo con la pista de subtítulos de texto del propio vídeo.
+
+Si te estorban unos subtítulos chinos incrustados en la imagen, la «Máscara de subtítulos» del grupo «Subtítulos incrustados» en **Ajustes → Vídeo → Subtítulos** puede taparlos; con el modo de posición **Inteligente** usa OCR en el dispositivo para encontrar el texto incrustado y lo tapa solo mientras hay texto en pantalla, y los subtítulos propios de Fushi se siguen mostrando sobre la máscara.
+
+## Cuánto pesan los modelos y dónde se guardan
+
+Los modelos se dividen por idioma; solo descargas los que usas:
+
+- **Japonés** usa el modelo k2-v2 de ReazonSpeech, un modelo dedicado al japonés. Los móviles y los ordenadores sin una GPU utilizable ejecutan la versión cuantizada a int8, de unos 160 MB en total; en Windows con una GPU utilizable se usa la versión fp32, cuyo codificador por sí solo ronda los 590 MB.
+- **Inglés, mandarín, cantonés, coreano, ruso, vietnamita y tailandés** tienen cada uno un modelo dedicado.
+- **Alemán, español, francés, italiano, neerlandés, portugués, turco, indonesio y árabe** comparten un modelo multilingüe (Omnilingual, del orden de 1 GB): amplia cobertura, pero menos preciso por idioma que un modelo dedicado; el panel lo marca como «Grande · ideal para una GPU de escritorio».
+
+Los modelos descargados se gestionan en **Ajustes → Modelos → Modelos de reconocimiento de voz**: cada idioma muestra si está descargado y cuánto espacio ocupa, cuánto necesita o que está descargado parcialmente. Borra los que no uses para liberar espacio; la próxima vez que transcribas ese idioma se te pedirá descargarlo de nuevo. Si un archivo de modelo se corrompe y no se puede leer, Fushi lo elimina automáticamente y te pide que lo descargues otra vez.
+
+Si te gusta trastear con modelos, el panel también ofrece **Añadir un modelo local…**: elige una carpeta que contenga una exportación de sherpa-onnx (el trío encoder / decoder / joiner, o un único modelo CTC, más tokens.txt). Los archivos se quedan donde están y no se copian.
+
+## Cuánto tarda un episodio
+
+Depende del dispositivo y de la aceleración. Aproximadamente:
+
+- **Windows con GPU dedicada**: Automática ejecuta el modelo fp32 en la GPU (DirectML), la combinación más rápida. El panel dice «Ejecutándose en …» para que veas si se usa la GPU o la CPU, y te avisa cuando la GPU no estaba disponible y se pasó a la CPU;
+- **macOS / Windows sin GPU / Linux**: Automática usa int8 en la CPU, que es suficientemente rápido. macOS también ofrece la opción de aceleración **CoreML (FP32)**, pero en las pruebas no fue necesariamente más rápida que la CPU con el modelo japonés, por lo que no es la predeterminada;
+- **Android / iOS**: el modelo japonés ligero también funciona en móviles, pero notablemente más lento y con más consumo de batería y calor: conéctalo al cargador y déjalo trabajar. El modelo multilingüe grande se marca como «Grande · funciona en móviles, pero despacio».
+
+La cifra «velocidad ×N» del panel es la velocidad actual respecto a la duración del audio; de un vistazo sabes cuánto vas a esperar.
+
+En iOS 26 / macOS 26 la lista de modelos incluye además **Voz del sistema (Apple)**: usa el modelo de voz propio del sistema en lugar de descargar el de Fushi, aunque la primera vez que usas un idioma el sistema descarga igualmente sus propios recursos de idioma (los guarda el sistema y se comparten entre apps). Este motor no puede pausar a mitad de un archivo; al detenerlo se descarta el progreso del archivo actual.
+
+## Qué precisión tiene y cuándo empeora
+
+El reconocimiento de voz no es una transcripción humana; ajusta tus expectativas:
+
+- Las escenas con **diálogo claro y música tranquila** (anime de la vida cotidiana, dramas, entrevistas, contenido tipo pódcast) salen precisas; el vocabulario cotidiano es básicamente correcto y más que suficiente para buscar y crear tarjetas;
+- Las escenas con **mucha música y efectos de sonido** (combates, OP / ED, canciones insertadas) tienden a perder líneas o a equivocarse de caracteres;
+- **Las voces superpuestas, los gritos, los dialectos y el farfullar** también salen perjudicados;
+- Los nombres, nombres propios y palabras inventadas suelen escribirse como un homófono; de todos modos no podrías buscarlos, así que importa poco;
+- No esperes mucho de las canciones.
+
+Consejos prácticos:
+
+- **Elige el idioma correcto**: el equivocado es la razón habitual de «salió galimatías»;
+- En Blu-rays / películas con varias pistas de audio, cambia primero el reproductor a la pista japonesa; Fushi transcribe la pista de audio seleccionada en ese momento;
+- Antes de crear una tarjeta, comprueba que la línea coincide con lo que oíste; si hay un carácter equivocado, corrígelo en el editor de tarjetas antes de guardar en lugar de memorizar un error de reconocimiento;
+- Las líneas de un subtítulo generado se cortan por las pausas del habla, así que su longitud difiere de la de un subtítulo hecho por humanos; es normal.
+
+## ¿Ya tienes un subtítulo que solo está desincronizado? Usa «Resincronizar»
+
+Si tienes un subtítulo en japonés cuyos tiempos no coinciden con esta versión del vídeo (cortes BD frente a WEB, o una diferencia de fotogramas por segundo que se desfasa cada vez más), no hace falta transcribir desde cero. **Resincronizar con el modelo de voz** en el taller de subtítulos escucha el episodio y usa el reconocimiento como referencia para corregir los tiempos de cada línea, **sin cambiar ni un solo carácter del texto ni su orden**, y guarda el resultado como un subtítulo nuevo, sin tocar el archivo original. Si solo coinciden unas pocas líneas, te indica que revises el idioma hablado y si este subtítulo pertenece a este episodio. Más formas de arreglar los tiempos: [los subtítulos no coinciden con la imagen](/faq/subtitle-sync.es).
+
+## Los audiolibros usan la misma transcripción
+
+La misma transcripción en el dispositivo impulsa también los audiolibros: al importar un audiolibro puedes generar subtítulos en el dispositivo, que luego se alinean con el texto para el resaltado línea por línea; consulta [cómo funcionan los audiolibros](/faq/audiobook.es).
+
+Si todavía no tienes Fushi, consíguelo en la [página de descarga](/es/download); la transcripción en el dispositivo funciona en Android, iOS, Windows, macOS (Apple Silicon) y Linux.

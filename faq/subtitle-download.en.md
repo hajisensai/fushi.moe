@@ -1,6 +1,6 @@
 ---
 title: "How do I find Japanese subtitles for anime? Can Fushi search and download subtitles?"
-description: "Yes. Tap \"Search subtitles online\" in the player's subtitle menu and Fushi searches Jimaku, OpenSubtitles, SubDL and the AJATT subtitle library at once, matches files to episodes and can batch-download a whole season; downloaded subtitles are auto-aligned to the video's embedded subtitle track, ready for word lookup and Anki mining."
+description: "Yes. Tap \"Search subtitles online\" in the player's subtitle menu and Fushi searches Jimaku, OpenSubtitles, SubDL and the AJATT subtitle library at once, matches files to episodes and can batch-download a whole season; downloaded subtitles are auto-aligned to the video's embedded subtitle track, ready for word lookup and mining into Fushi review or Anki."
 category: "Video"
 order: 84
 date: 2026-11-30

@@ -1,6 +1,6 @@
 ---
 title: "I closed the Fushi onboarding wizard halfway. How do I reopen it?"
-description: "Go to Settings → General → Performance and getting started and tap \"Getting started guide\" to run it again from the start: interface language and theme, the features you want, the recommended pack or your own dictionaries, how you review (Fushi review or Anki), backup and interconnect, and a first tap-to-look-up. Steps you've already set up can be skipped; it works the same on all five platforms."
+description: "Go to Settings → General → Performance and getting started and tap \"Getting started guide\" to run it again from the start: interface language and theme, the features you want, the recommended pack or your own dictionaries, how you review (Fushi review by default, or Anki instead), backup and interconnect, and a first tap-to-look-up. Steps you've already set up can be skipped; it works the same on all five platforms."
 category: "Setup"
 order: 50
 date: 2026-11-30
@@ -15,7 +15,7 @@ The wizard walks through everything again; which steps appear depends on the fea
 2. **What will you use?**: tick the library pages and features you need.
 3. **System permissions** (Android only): notifications, overlay and all-files access, which Android leaves off by default.
 4. **Recommended pack** or **Your own dictionaries and audio**: Japanese learners install the [recommended pack](/faq/pack.en); for other languages you import your own dictionaries, see [Is it only for Japanese?](/faq/languages.en).
-5. **How you review**: built-in [Fushi review](/faq/srs.en), or Anki (the "Set up Anki" step only appears if you choose Anki, see [How do I connect Anki?](/faq/anki.en)).
+5. **How you review**: the built-in [Fushi review](/faq/srs.en) is the default and needs no setup. If you'd rather keep using Anki, tap "Use Anki instead…"; only then does the "Set up Anki" step appear, where you connect Anki and pick a deck and note type (see [How do I connect Anki?](/faq/anki.en)).
 6. Online services, **Backup**, **Interconnect** ([Fushi Interconnect](/faq/interconnect.en)), **Browser extension**, **Fonts**: set up what you need; all of them can be skipped.
 7. Short tutorials for **Tap to look up** and **Look up outside Fushi**, and making **Your first card**.
 

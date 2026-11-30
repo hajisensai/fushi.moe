@@ -1,6 +1,6 @@
 ---
 title: "How do I import local manga (CBZ / ZIP / PDF / image folders) into Fushi and look up words and mine cards?"
-description: "In the manga library's Import page, use \"Import Manga\" or \"Import folder\": CBZ / ZIP / PDF / .mokuro / image folders are supported, CBR / RAR / CB7 need 7-Zip. After import, on-device manga OCR reads the speech bubbles so you can tap text to look it up and mine Anki cards that carry the sentence and the page image."
+description: "In the manga library's Import page, use \"Import Manga\" or \"Import folder\": CBZ / ZIP / PDF / .mokuro / image folders are supported, CBR / RAR / CB7 need 7-Zip. After import, on-device manga OCR reads the speech bubbles so you can tap text to look it up and mine cards (to Fushi review by default, or to Anki) that carry the sentence and the page image."
 category: "Manga"
 order: 71
 date: 2026-11-30
@@ -60,7 +60,7 @@ The results are written back into the manga's data (in the same format mokuro us
 
 ## Mining: what goes on the card?
 
-Press the plus in the lookup popup to mine a card. It uses the same Anki settings as every other media type (if Anki isn't connected yet, read [How do I connect Anki?](/faq/anki.en) and [your first card](/faq/first-card.en)):
+Press the plus in the lookup popup to mine a card. It uses the same card-creation settings as every other media type: cards go to [Fushi review](/faq/srs.en) by default; if you'd rather keep using Anki, set **Settings → Card creation → Mining target** to Anki (if Anki isn't connected yet, read [How do I connect Anki?](/faq/anki.en)). For a walkthrough from scratch, see [your first card](/faq/first-card.en):
 
 - **Sentence**: the whole sentence rebuilt from the OCR geometry — the bubble you tapped, not just the single word;
 - **Image**: the page where the text you tapped actually is. With two pages shown side by side, it takes the page the text is on, not simply the first of the two;

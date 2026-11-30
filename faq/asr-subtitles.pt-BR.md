@@ -1,0 +1,88 @@
+---
+title: "Meu anime / vídeo não tem legendas em japonês — o reconhecimento de fala pode gerá-las?"
+description: "Sim. No player do Fushi, menu de legendas → “Bancada de legendas” → “Gerar legendas” executa um modelo de fala no próprio dispositivo sobre o episódio inteiro e produz legendas em texto em que você pode tocar para consultar palavras e criar cartões do Anki. Nada é enviado; a primeira execução baixa um modelo (cerca de 160 MB para o japonês leve) e funciona nas cinco plataformas — não só em vídeos locais, mas também em streams online, vídeos da web, DVD / Blu-ray e arquivos fora da biblioteca."
+category: "Vídeo"
+order: 83
+date: 2026-11-30
+lang: pt-BR
+---
+
+A combinação ideal para aprender japonês com anime é “vídeo original + legendas em japonês”: legendas em que você toca para consultar e transforma em cartões com o áudio e a imagem originais da fala. Mas muitos vídeos não têm legendas em japonês em lugar nenhum — animes antigos pouco conhecidos, dramas, programas de variedades, entrevistas salvas do YouTube, aulas que você mesmo gravou. A resposta do Fushi é deixar o próprio dispositivo “ouvir”: um modelo de reconhecimento automático de fala (ASR) no dispositivo transforma todo o diálogo do episódio em uma legenda de texto com marcação de tempo, que você usa como qualquer legenda externa.
+
+A resposta curta: **funciona, roda inteiramente no seu dispositivo e nenhum áudio é enviado**; o custo é baixar um modelo na primeira vez, alguma espera por episódio e uma precisão inferior à de uma legenda feita por humanos. Se já existe uma legenda pronta, [procure-a primeiro](/faq/subtitle-download.pt-BR) — é mais rápido e mais preciso; transcreva quando não houver nada para encontrar.
+
+## Gerar legendas a partir do player
+
+1. Abra o vídeo, vá ao menu de **legendas** do player (o grupo de faixas de legenda) e toque em **Bancada de legendas**. Desde a 3.4.0 é uma página em tela cheia nas cinco plataformas: de um lado o material de referência (o quadro atual, uma tabela linha a linha de toda a legenda, legendas em outros idiomas no mesmo instante), do outro as ferramentas.
+2. Nas ferramentas, toque em **Gerar legendas** (o subtítulo explica que usa reconhecimento de fala para criar legendas para consulta e criação de cartões, com revisão por IA opcional e salvamento ao lado do vídeo).
+3. No painel de geração que se abre:
+   - **Idioma da fala**: o idioma falado no vídeo — japonês, no caso de anime. Escolher o idioma errado produz texto sem sentido e é a causa mais comum de falha;
+   - **Modelo**: cada idioma tem um modelo padrão; o menu indica se é “Dedicado — mais preciso para este idioma” ou multilíngue, se serve para celulares ou desktops e qual o tamanho do download;
+   - **Aceleração**: “Automático (GPU quando disponível)” por padrão, ou “Somente CPU”.
+4. Se o modelo ainda não foi baixado, toque em **Baixar modelo** e depois em **Iniciar transcrição**. O painel mostra o progresso, o tempo decorrido, o tempo restante estimado e a velocidade em relação ao tempo real.
+5. Ao terminar, a legenda é anexada e selecionada como legenda externa, e uma nova entrada aparece na lista de faixas de legenda. Toque em uma palavra da legenda para consultá-la e toque no sinal de mais para [criar um cartão](/faq/first-card.pt-BR).
+
+Você pode **Pausar** no meio; o progresso é salvo em pontos de verificação, e **Retomar transcrição** continua de onde parou em vez de recomeçar. A legenda gerada é salva por episódio, então continua lá na próxima vez que você abrir.
+
+O painel também tem a **Revisão com IA** opcional: primeiro monta um glossário dos nomes próprios da obra, depois corrige palavras mal ouvidas e adiciona pontuação, mantendo o número de linhas e o tempo. Ela envia o texto reconhecido ao provedor que você atribuiu a “Revisão de legendas” em “Configurações › IA” e explica o que envia na primeira vez que você a ativa; deixe desativada e nada é enviado.
+
+Quais vídeos funcionam: todo arquivo de vídeo local; desde a 3.4.0 também streams online, vídeos reproduzidos em páginas da web, discos DVD / Blu-ray e arquivos que não estão na biblioteca — o Fushi obtém o áudio completo do episódio e o transcreve localmente. Quando você assiste a um vídeo de outro dispositivo pelo [Fushi Interconnect](/faq/interconnect.pt-BR), esse host extrai a faixa de áudio completa do episódio e a envia, e a transcrição roda localmente.
+
+## Outras ferramentas da bancada de legendas
+
+- **Extrair japonês de legendas bilíngues**: se você só tem uma legenda bilíngue chinês–japonês, ela salva apenas as linhas em japonês como uma nova legenda e passa para ela, sem tocar na original;
+- **Reajustar tempo com modelo de fala**: ajusta o tempo de cada linha ao seu áudio, veja “Reajustar o tempo” abaixo;
+- **Alinhar às legendas embutidas**: alinha uma legenda externa à faixa de legenda de texto do próprio vídeo.
+
+Se legendas chinesas gravadas na imagem atrapalham, a “Máscara de legendas” no grupo “Legendas embutidas” de **Configurações → Vídeo → Legendas** pode cobri-las; com o modo de posicionamento **Inteligente**, ela usa OCR no dispositivo para encontrar o texto gravado e o cobre apenas enquanto há texto na tela, e as legendas do próprio Fushi continuam aparecendo acima da máscara.
+
+## Qual o tamanho dos modelos e onde ficam
+
+Os modelos são divididos por idioma; você baixa apenas os que usa:
+
+- **Japonês** usa o modelo k2-v2 do ReazonSpeech, um modelo dedicado ao japonês. Celulares e computadores sem GPU utilizável executam a versão quantizada em int8, com cerca de 160 MB no total; no Windows com GPU utilizável é usada a versão fp32, cujo codificador sozinho tem cerca de 590 MB.
+- **Inglês, mandarim, cantonês, coreano, russo, vietnamita e tailandês** têm cada um um modelo dedicado.
+- **Alemão, espanhol, francês, italiano, holandês, português, turco, indonésio e árabe** compartilham um modelo multilíngue (Omnilingual, da ordem de 1 GB) — ampla cobertura, mas menos preciso por idioma que um modelo dedicado; o painel o marca como “Grande — melhor em uma GPU de desktop”.
+
+Os modelos baixados são gerenciados em **Configurações → Modelos → Modelos de reconhecimento de fala**: cada idioma mostra se foi baixado e quanto espaço ocupa, quanto precisa ou se o download está parcial. Exclua os que não usa para liberar espaço; você será convidado a baixar de novo na próxima vez que transcrever esse idioma. Se um arquivo de modelo for corrompido e não puder ser lido, o Fushi o remove automaticamente e pede que você o baixe de novo.
+
+Se você gosta de mexer com modelos, o painel também oferece **Adicionar modelo local…**: escolha uma pasta que contenha uma exportação do sherpa-onnx (o trio encoder / decoder / joiner, ou um único modelo CTC, mais tokens.txt). Os arquivos ficam onde estão e não são copiados.
+
+## Quanto tempo leva um episódio
+
+Depende do dispositivo e da aceleração. Aproximadamente:
+
+- **Windows com GPU dedicada**: o modo Automático executa o modelo fp32 na GPU (DirectML), a combinação mais rápida. O painel diz “Executando em …” para você ver se a GPU ou a CPU está em uso, e avisa quando a GPU não estava disponível e houve retorno à CPU;
+- **macOS / Windows sem GPU / Linux**: o modo Automático usa int8 na CPU, o que é rápido o bastante. O macOS também oferece a opção de aceleração **CoreML (FP32)**, mas nos testes ela não foi necessariamente mais rápida que a CPU no modelo de japonês, por isso não é o padrão;
+- **Android / iOS**: o modelo leve de japonês também roda em celulares, mas bem mais devagar e com mais consumo de bateria e aquecimento — conecte o carregador e deixe rodar. O modelo multilíngue grande é marcado como “Grande — roda em celulares, mas lentamente”.
+
+O valor “×N velocidade” no painel é a velocidade atual em relação à duração do áudio; basta um olhar para saber quanto você vai esperar.
+
+No iOS 26 / macOS 26 a lista de modelos também tem **Fala do sistema (Apple)**: usa o modelo de fala do próprio sistema em vez de baixar o do Fushi, embora na primeira vez que você usa um idioma o sistema ainda baixe seus próprios recursos de idioma (mantidos pelo sistema e compartilhados entre apps). Esse mecanismo não pode pausar no meio do arquivo; parar descarta o progresso do arquivo atual.
+
+## Qual a precisão e quando ela piora
+
+O reconhecimento de fala não é transcrição humana — ajuste suas expectativas:
+
+- Cenas com **diálogo claro e música baixa** (anime de cotidiano, dramas, entrevistas, conteúdo estilo podcast) saem precisas; o vocabulário do dia a dia está basicamente certo e é mais que suficiente para consultas e criação de cartões;
+- Cenas com **muita música e efeitos sonoros** (batalhas, abertura / encerramento, canções inseridas) tendem a perder falas ou errar caracteres;
+- **Falas sobrepostas, gritos, dialetos e murmúrios** também prejudicam;
+- Nomes, nomes próprios e palavras inventadas costumam ser escritos como um homófono — de qualquer forma você não conseguiria consultá-los, então importa pouco;
+- Não espere muito de músicas.
+
+Dicas práticas:
+
+- **Escolha o idioma certo** — o errado é o motivo habitual de “saiu texto sem sentido”;
+- Em Blu-rays / filmes com várias faixas de áudio, mude primeiro o player para a faixa em japonês; o Fushi transcreve a faixa de áudio atualmente selecionada;
+- Antes de criar o cartão, confira se a linha corresponde ao que você ouviu; se houver um caractere errado, corrija-o no editor de cartões antes de salvar em vez de memorizar um erro de reconhecimento;
+- As linhas de uma legenda gerada são cortadas pelas pausas da fala, então seu comprimento difere de uma legenda feita por humanos — isso é normal.
+
+## Já tem uma legenda que só está dessincronizada? Use “Reajustar tempo”
+
+Se você tem uma legenda em japonês cujo tempo não combina com esta versão do vídeo (cortes BD vs. WEB, ou diferença de taxa de quadros que se acumula com o tempo), não precisa transcrever do zero. **Reajustar tempo com modelo de fala** na bancada de legendas ouve o episódio e usa o reconhecimento como referência para corrigir o tempo de cada linha — **sem mudar um único caractere do texto nem sua ordem** — e salva o resultado como uma nova legenda, deixando o arquivo original intacto. Se apenas algumas linhas coincidirem, ele pede que você verifique o idioma falado e se essa legenda pertence a este episódio. Mais maneiras de corrigir o tempo: [as legendas não acompanham a imagem](/faq/subtitle-sync.pt-BR).
+
+## Audiolivros usam a mesma transcrição
+
+A mesma transcrição no dispositivo também alimenta os audiolivros: ao importar um audiolivro você pode gerar legendas no dispositivo, que depois são alinhadas ao texto para destacar linha a linha — veja [como funcionam os audiolivros](/faq/audiobook.pt-BR).
+
+Se você ainda não tem o Fushi, baixe-o na [página de download](/pt-br/download); a transcrição no dispositivo funciona em Android, iOS, Windows, macOS (Apple Silicon) e Linux.

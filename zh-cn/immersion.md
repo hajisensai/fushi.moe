@@ -229,7 +229,7 @@ head:
 
 <h3 data-i18n="imm.s0.h">第 0 步：使用 Fushi</h3>
 <blockquote><p data-i18n="imm.s0.side">新手引导里的推荐包已经把常用词典和音频库打包好了，不需要自己到处找资源。</p></blockquote>
-<p data-i18n="imm.s0.p"><a href="/zh-cn/download">下载 Fushi</a>，根据新手引导完成配置：词典、单词音频数据库、下载并连接 <span class="term" tabindex="0">Anki<span class="term-tip" role="tooltip"><a href="https://apps.ankiweb.net/">Anki</a>，取名自暗記（あんき），是世界上使用最广泛的<a href="https://en.wikipedia.org/wiki/Spaced_repetition">间隔重复记忆系统（SRS）</a>，也是 Fushi 默认联动的工具。你可以把想记忆的任何材料交给 Anki，它能让你用最少的学习时间达到最好的记忆效果。</span></span>。配好之后，看动画、读小说时点一下就能查词，再点一下就是一张带原句、音频和配图的 <span class="term" tabindex="0">Anki<span class="term-tip" role="tooltip"><a href="https://apps.ankiweb.net/">Anki</a>，取名自暗記（あんき），是世界上使用最广泛的<a href="https://en.wikipedia.org/wiki/Spaced_repetition">间隔重复记忆系统（SRS）</a>，也是 Fushi 默认联动的工具。你可以把想记忆的任何材料交给 Anki，它能让你用最少的学习时间达到最好的记忆效果。</span></span> 卡。</p>
+<p data-i18n="imm.s0.p"><a href="/zh-cn/download">下载 Fushi</a>，根据新手引导完成配置：词典、单词音频数据库，然后在「复习方式」里保留默认的 <span class="term" tabindex="0" data-tip="Fushi 内置的间隔复习，五个平台都有。制的卡直接进入复习；排程默认用 RWKV（可改用 FSRS-7），进度在你的设备之间同步，也能导入 Anki 卡组（.apkg）。">Fushi 复习</span>——它内置在 Fushi 里，不用另装软件、也不用配置（已经在用 <span class="term" tabindex="0">Anki<span class="term-tip" role="tooltip"><a href="https://apps.ankiweb.net/">Anki</a>，取名自暗記（あんき），是世界上使用最广泛的<a href="https://en.wikipedia.org/wiki/Spaced_repetition">间隔重复记忆系统（SRS）</a>。已经在用 Anki，或想在 AnkiDroid、AnkiMobile、桌面版 Anki 里复习的话，可以让 Fushi 把卡发到 Anki，代替 Fushi 复习。</span></span> 的话，点「改用 Anki…」）。配好之后，看动画、读小说时点一下就能查词，再点一下就是一张带原句、音频和配图的卡，直接进入复习。</p>
 
 <h3 data-i18n="imm.s1.h">第 1 步：背<span class="term" tabindex="0" data-tip="日语的假名表：平假名、片假名各 46 个基本音，按あ・い・う・え・お五段十行排列，所以叫五十音。它是日语书写的基础，也是背单词前唯一必须先过的一关。">五十音</span></h3>
 <ul>
@@ -239,8 +239,8 @@ head:
 <p data-i18n="imm.s1.p">先记完平假名即可，不用记特别牢，后续使用会反复强化记忆。</p>
 
 <h3 data-i18n="imm.s2.h">第 2 步：背基础单词和语法</h3>
-<blockquote><p data-i18n="imm.s2.side">每天新卡 5–20 张就够，可以把<span class="term" tabindex="0" data-tip="Anki 里 FSRS 算法的「期望记忆保留率」，默认 90%。调低到 70–80% 会明显减少每天的复习量，代价是忘得多一点——前期有沉浸兜底，这笔账划算。">保留率</span>改成 70–80%。<span class="term" tabindex="0">Anki<span class="term-tip" role="tooltip"><a href="https://apps.ankiweb.net/">Anki</a>，取名自暗記（あんき），是世界上使用最广泛的<a href="https://en.wikipedia.org/wiki/Spaced_repetition">间隔重复记忆系统（SRS）</a>，也是 Fushi 默认联动的工具。你可以把想记忆的任何材料交给 Anki，它能让你用最少的学习时间达到最好的记忆效果。</span></span> 的复习量会在两三周后堆起来，新卡开太多是绝大多数人放弃 <span class="term" tabindex="0">Anki<span class="term-tip" role="tooltip"><a href="https://apps.ankiweb.net/">Anki</a>，取名自暗記（あんき），是世界上使用最广泛的<a href="https://en.wikipedia.org/wiki/Spaced_repetition">间隔重复记忆系统（SRS）</a>，也是 Fushi 默认联动的工具。你可以把想记忆的任何材料交给 Anki，它能让你用最少的学习时间达到最好的记忆效果。</span></span> 的原因。</p></blockquote>
-<p data-i18n="imm.s2.lead">这里推荐使用 <span class="term" tabindex="0">Anki<span class="term-tip" role="tooltip"><a href="https://apps.ankiweb.net/">Anki</a>，取名自暗記（あんき），是世界上使用最广泛的<a href="https://en.wikipedia.org/wiki/Spaced_repetition">间隔重复记忆系统（SRS）</a>，也是 Fushi 默认联动的工具。你可以把想记忆的任何材料交给 Anki，它能让你用最少的学习时间达到最好的记忆效果。</span></span> 卡组：</p>
+<blockquote><p data-i18n="imm.s2.side">每天新卡 5–20 张就够，可以把<span class="term" tabindex="0" data-tip="卡片到期时你仍记得它的概率：Fushi 复习的设置里叫「目标记忆率」，Anki 的 FSRS 里叫「期望记忆保留率」。调低到 70–80% 会明显减少每天的复习量，代价是忘得多一点——前期有沉浸兜底，这笔账划算。">目标记忆率</span>调到 70–80%。复习量会在两三周后堆起来，新卡开太多是绝大多数人放弃间隔复习的原因。</p></blockquote>
+<p data-i18n="imm.s2.lead">这里推荐这些卡组（Anki 的 .apkg 格式，<span class="term" tabindex="0" data-tip="Fushi 内置的间隔复习，五个平台都有。制的卡直接进入复习；排程默认用 RWKV（可改用 FSRS-7），进度在你的设备之间同步，也能导入 Anki 卡组（.apkg）。">Fushi 复习</span> 可以直接导入）：</p>
 <ul>
 <li data-i18n="imm.s2.li1"><span class="term" tabindex="0" data-tip="面向零基础的 Anki 单词卡组：按词频挑出约 1500 个日语高频词，每张卡带例句、发音和音调，由 The Moe Way 社区制作。Kaishi 就是「開始」。"><b>Kaishi 1.5k</b></span>：<a href="https://github.com/maimemo/kaishi-zh-cn/">中文版</a>（<a href="https://github.com/donkuri/Kaishi">原版仓库</a>）。</li>
 <li data-i18n="imm.s2.li2"><span class="term" tabindex="0" data-tip="基于 aiueo.cc（饭团君日语发音教室）语法专题制作的 Anki 卡组，收 N5～N1 共 757 条语法，每条配日语老师真人录制的例句音频。"><b>おにぎり文法</b></span>：<a href="https://ankiweb.net/shared/info/1567144169">中文版</a>，背到 <span class="term" tabindex="0" data-tip="JLPT（日本语能力测试）的等级，N5 最易、N1 最难。初级语法大致对应 N5～N4，N3 是中级的门槛；沉浸起步有 N4 上下的语法框架就够。">N3/N4</span> 即可。</li>
@@ -252,16 +252,16 @@ head:
 <p data-i18n="imm.faq.a1a">正常，而且几乎所有人都这么觉得。</p>
 <p data-i18n="imm.faq.a1b">你不需要等到「喜欢背五十音」才开始——事实上那一天可能永远不会来。你需要的是先动起来，哪怕只是每天五分钟，哪怕今天只记住了「あ」。</p>
 <p data-i18n="imm.faq.a1c">进步本身会带来动力。当你有一天突然在动画里听懂了一个词，那种感觉会让之前所有枯燥的积累变得值得。但那一天不会凭空到来，它需要你先熬过这段「什么都不懂」的时期。</p>
-<h4 data-i18n="imm.faq.q2">Q：我应该每天花多少时间在 <span class="term" tabindex="0">Anki<span class="term-tip" role="tooltip"><a href="https://apps.ankiweb.net/">Anki</a>，取名自暗記（あんき），是世界上使用最广泛的<a href="https://en.wikipedia.org/wiki/Spaced_repetition">间隔重复记忆系统（SRS）</a>，也是 Fushi 默认联动的工具。你可以把想记忆的任何材料交给 Anki，它能让你用最少的学习时间达到最好的记忆效果。</span></span> 上？</h4>
+<h4 data-i18n="imm.faq.q2">Q：我应该每天花多少时间复习？</h4>
 <p data-i18n="imm.faq.a2a">比你想的少。</p>
 <p data-i18n="imm.faq.a2b">每天 15 到 30 分钟，取决于你对此事的接受程度，认真做，比偶尔一次两小时有效得多。原因很简单：习惯比强度更重要。一个你能坚持每天做的计划，远胜过一个你三天打鱼两天晒网的「高强度计划」。</p>
 <p data-i18n="imm.faq.a2c">如果你今天状态很差，那就只做 5 分钟。5 分钟也算。<b>马车走得慢没关系，重要的是不要掉下车。</b>一旦习惯断掉，重新开始的心理成本会比你想象的大得多。</p>
 <h4 data-i18n="imm.faq.q3">Q：我记性很差，老是忘，怎么办？</h4>
-<p data-i18n="imm.faq.a3a">遗忘是正常的，<span class="term" tabindex="0">Anki<span class="term-tip" role="tooltip"><a href="https://apps.ankiweb.net/">Anki</a>，取名自暗記（あんき），是世界上使用最广泛的<a href="https://en.wikipedia.org/wiki/Spaced_repetition">间隔重复记忆系统（SRS）</a>，也是 Fushi 默认联动的工具。你可以把想记忆的任何材料交给 Anki，它能让你用最少的学习时间达到最好的记忆效果。</span></span> 存在的意义就是对抗遗忘。</p>
+<p data-i18n="imm.faq.a3a">遗忘是正常的，间隔复习存在的意义就是对抗遗忘。</p>
 <p data-i18n="imm.faq.a3b">今天记不住，明天记不住，总有一天会记住它。</p>
 </aside>
 
-<h3 data-i18n="imm.s3.h">第 3 步：沉浸同时<span class="term" tabindex="0" data-tip="把沉浸里遇到的生词连同它所在的原句、音频和画面做成一张 Anki 卡片。Fushi 里点一下查词、再点一下就做好了。">制卡</span> + 背单词</h3>
+<h3 data-i18n="imm.s3.h">第 3 步：沉浸同时<span class="term" tabindex="0" data-tip="把沉浸里遇到的生词连同它所在的原句、音频和画面做成一张卡片。Fushi 里点一下查词、再点一下就做好了，卡片直接进 Fushi 复习（选了 Anki 的话进 Anki）。">制卡</span> + 背单词</h3>
 <aside class="callout">
 <p data-i18n="imm.s3.c1">学语言需要接受一个事实：你无法理解所有内容。</p>
 <p data-i18n="imm.s3.c2">很多人觉得自己没「准备好」，想先学够了再去沉浸——这永远不会有效果。无论你提前准备了多少，第一次接触真实材料时，你都不会全懂。与其回避这种不适，不如一头扎进去：你越能容忍模糊，大脑掌握语言就越快。</p>
@@ -269,7 +269,7 @@ head:
 <ul data-i18n="imm.s3.c4"><li><b>剧透先行</b>：看之前先读剧情梗概，或者重看你已经看过母语版的内容。</li><li><b>母语字幕兜底</b>：通常不推荐母语字幕（学不到什么），但如果完全迷失，可以先不开字幕撑一段，撑不住再显示一下母语字幕。</li></ul>
 </aside>
 <p data-i18n="imm.s3.p1">刚开始建议从轻松的内容入手——日常番比战斗番好懂，轻小说比纯文学好读。</p>
-<p data-i18n="imm.s3.p2">看你喜欢的内容，遇到不认识的单词点击查词，并在你觉得有必要时<span class="term" tabindex="0" data-tip="把沉浸里遇到的生词连同它所在的原句、音频和画面做成一张 Anki 卡片。Fushi 里点一下查词、再点一下就做好了。">制卡</span>。</p>
+<p data-i18n="imm.s3.p2">看你喜欢的内容，遇到不认识的单词点击查词，并在你觉得有必要时<span class="term" tabindex="0" data-tip="把沉浸里遇到的生词连同它所在的原句、音频和画面做成一张卡片。Fushi 里点一下查词、再点一下就做好了，卡片直接进 Fushi 复习（选了 Anki 的话进 Anki）。">制卡</span>。</p>
 <p data-i18n="imm.s3.p3">背单词是重要的主动非沉浸学习手段，前期能快速积累词汇量。</p>
 
 </div>

@@ -1,6 +1,6 @@
 ---
 title: "Can you learn Japanese from anime? How do I start from zero?"
-description: "Yes — but watching with subtitles in your own language won't turn into Japanese by itself. A from-zero route for learning Japanese with anime: set up Fushi and dictionaries, learn hiragana, build basic vocabulary and grammar with Anki decks, and at the same time start watching with Japanese subtitles, tapping words to look them up and mining cards as you go. Plus how much time per day, which shows to pick, and what to do when you understand nothing."
+description: "Yes — but watching with subtitles in your own language won't turn into Japanese by itself. A from-zero route for learning Japanese with anime: set up Fushi and dictionaries, learn hiragana, build basic vocabulary and grammar with premade beginner decks (imported into Fushi review or Anki), and at the same time start watching with Japanese subtitles, tapping words to look them up and mining cards as you go. Plus how much time per day, which shows to pick, and what to do when you understand nothing."
 category: "Learning method"
 order: 401
 date: 2026-11-30
@@ -25,9 +25,9 @@ Know its limits too: anime Japanese contains a lot of exaggerated character spee
 
 ## Step 0 from zero: set up your tools
 
-[Download Fushi](/download) and follow the onboarding wizard: dictionaries, the word-audio library, then how you review — the built-in [Fushi review](/faq/srs.en) (no Anki needed), or downloading and connecting Anki. The [recommended pack](/faq/pack.en) in the wizard bundles common Japanese dictionaries, pitch accent, frequency and pronunciation audio, so you don't have to hunt for resources.
+[Download Fushi](/download) and follow the onboarding wizard: dictionaries, the word-audio library, then how you review — the built-in [Fushi review](/faq/srs.en) by default, no Anki needed; if you'd rather keep using Anki, tap "Use Anki instead…" and then download and connect Anki. The [recommended pack](/faq/pack.en) in the wizard bundles common Japanese dictionaries, pitch accent, frequency and pronunciation audio, so you don't have to hunt for resources.
 
-Once that's done, tapping a word in the subtitles looks it up, and one more tap on the plus makes a card with the original sentence, a screenshot and the original audio. Connecting Anki is covered in [How do I connect Anki?](/faq/anki.en), and your first card in [How do I mine cards while watching anime?](/faq/first-card.en)
+Once that's done, tapping a word in the subtitles looks it up, and one more tap on the plus makes a card with the original sentence, a screenshot and the original audio. If you use Anki, connecting it is covered in [How do I connect Anki?](/faq/anki.en), and your first card in [How do I mine cards while watching anime?](/faq/first-card.en)
 
 Where to get anime: import videos you already have; connect a media server such as Jellyfin / Emby / Plex if you run one (see [Media servers](/faq/media-servers.en)); on every platform except iOS you can also add your own BT site, then search for a show under **Browse → Discover** and download it inside the app (see [Should I stream anime or download it?](/faq/anime-download.en)). Following App Store rules, the iOS version has no Discover page and no download centre — use local files, a media server, or [Interconnect](/faq/interconnect.en) with another device.
 
@@ -39,11 +39,11 @@ Any tool will do: the immersion guide recommends a practice site that unlocks th
 
 ## Step 2: basic vocabulary and grammar — and start watching
 
-Once you know the kana, build a foundation with Anki decks. The immersion guide recommends **Kaishi 1.5k** (a beginner vocabulary deck of about 1,500 words) and **おにぎり文法** (a grammar deck; going up to about N3/N4 is enough).
+Once you know the kana, build a foundation with premade decks. The immersion guide recommends **Kaishi 1.5k** (a beginner vocabulary deck of about 1,500 words) and **おにぎり文法** (a grammar deck; going up to about N3/N4 is enough). These decks are Anki `.apkg` files, which you can import straight into Fushi review (see [Fushi's built-in review](/faq/srs.en)); if you use Anki, import them into Anki as usual.
 
 Two pieces of advice:
 
-- **5–20 new cards a day is plenty.** Anki's review load builds up after two or three weeks, and too many new cards is why most people give up on Anki. Switch the scheduler to FSRS and set desired retention somewhere between 70 and 80% and the review pressure drops considerably — see [How do I use Anki?](/faq/anki-basics.en) and [How many new cards a day?](/faq/cards-per-day.en)
+- **5–20 new cards a day is plenty.** The review load builds up after two or three weeks, and too many new cards is why most people give up on reviewing. Fushi review schedules with RWKV by default, with nothing to set up; if you use Anki, switch its scheduler to FSRS and set desired retention somewhere between 70 and 80% and the review pressure drops considerably. See [Fushi's built-in review](/faq/srs.en), [How do I use Anki?](/faq/anki-basics.en) and [How many new cards a day?](/faq/cards-per-day.en)
 - **Don't wait until you've finished the decks to start watching.** While you're studying vocabulary, start the next step: immersion. Many people feel they aren't "ready" and want to study enough first — that never works. However much you prepare, you won't understand everything the first time you face real anime.
 
 ## Step 3: watch, look up words, mine cards
@@ -60,9 +60,9 @@ Which sentences are worth turning into cards, and why cards should carry the ori
 
 ## How much time per day? How long until I understand?
 
-**15 to 30 minutes of Anki a day**, done properly, beats an occasional two-hour session — habit matters more than intensity. On a bad day, five minutes still counts; what matters most is not breaking the chain. Watching time is the more the better, because input volume is the foundation — and it happens to be time you'd gladly spend anyway.
+**15 to 30 minutes of review a day** (in Fushi review or Anki), done properly, beats an occasional two-hour session — habit matters more than intensity. On a bad day, five minutes still counts; what matters most is not breaking the chain. Watching time is the more the better, because input volume is the foundation — and it happens to be time you'd gladly spend anyway.
 
-As for "how long until I understand": it varies with your daily input, the difficulty of what you watch and how much Japanese you've been exposed to before. There's no number anyone can promise. A more practical way to measure is to watch for changes: the day you suddenly catch a word you just studied, the episode where you follow most of the plot without tapping anything — that's progress. Forgetting is normal; fighting it is what Anki is for. If it won't stick today, it will one day.
+As for "how long until I understand": it varies with your daily input, the difficulty of what you watch and how much Japanese you've been exposed to before. There's no number anyone can promise. A more practical way to measure is to watch for changes: the day you suddenly catch a word you just studied, the episode where you follow most of the plot without tapping anything — that's progress. Forgetting is normal; fighting it is what spaced repetition is for. If it won't stick today, it will one day.
 
 ## Common questions
 

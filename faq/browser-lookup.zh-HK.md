@@ -1,6 +1,6 @@
 ---
 title: "瀏覽器裡怎麼查詞？Shift 查詞是什麼？"
-description: "裝上 Fushi 瀏覽器擴充套件後，在任意網頁按住 Shift 把滑鼠移到詞上就彈出 Fushi 的詞典、能一鍵 Anki 制卡——和 Yomitan 同一套習慣。擴充套件支援 Windows、macOS、Linux 上的 Chrome / Edge 等 Chromium 瀏覽器，Android 上用 Vivaldi；也可以直接用 Fushi 自帶的「瀏覽器」模組，網頁上點詞即查。附安裝步驟。"
+description: "裝上 Fushi 瀏覽器擴充套件後，在任意網頁按住 Shift 把滑鼠移到詞上就彈出 Fushi 的詞典、能一鍵制卡進 Fushi 複習（或 Anki）——和 Yomitan 同一套習慣。擴充套件支援 Windows、macOS、Linux 上的 Chrome / Edge 等 Chromium 瀏覽器，Android 上用 Vivaldi；也可以直接用 Fushi 自帶的「瀏覽器」模組，網頁上點詞即查。附安裝步驟。"
 category: "瀏覽器擴充套件"
 order: 110
 date: 2026-11-30
@@ -45,7 +45,7 @@ Fushi 自帶一個瀏覽器擴充套件，讓你在任何網頁上用 app 裡的
 ### 使用
 
 - **按住 Shift，滑鼠移到詞上** → 彈出和 app 裡一樣的詞典彈窗（同一套詞典、同一個排版）。
-- 彈窗裡點 **加號** 就制卡，整句會自動帶上，卡進你連的 Anki。
+- 彈窗裡點 **加號** 就制卡，整句會自動帶上，卡按 **設定 → 制卡** 的 **挖詞目標** 進 [Fushi 複習](/faq/srs.zh-HK)（預設）或你連的 Anki。
 - 釋義裡還有不認識的詞，繼續 Shift 移上去，巢狀查。
 - 彈窗大小在 **設定 → 查詞** 裡的「擴充套件彈窗最大寬度 / 高度」調，可以和 app 內彈窗分開設。
 

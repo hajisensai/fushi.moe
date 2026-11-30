@@ -183,7 +183,7 @@ test('renderHome：文案、属性、站内链接、head、内联字典按语言
 test('renderHome 拒绝缺 meta 键的字典和已经烤过的模板', () => {
   assert.throws(() => renderHome('<html lang="zh-CN"><title>x</title>', {}, 'en'), /lacks meta\.title/);
 });
-test('常见问题：每篇都有中文原文 faq/<slug>.md、英文版 <slug>.en.md 与繁体版 <slug>.zh-HK.md，且 order / draft / 分组成对', () => {
+test('常见问题：每篇都有中文原文 faq/<slug>.md 与其余 16 种语言的 <slug>.<lang>.md（繁体由简体生成），且 order / draft / 分组成对', () => {
   const files = readdirSync(join(ROOT, 'faq')).filter((f) => f.endsWith('.md'));
   const fmOf = (f) => {
     const md = read('faq/' + f).split('\r\n').join('\n');
@@ -191,7 +191,7 @@ test('常见问题：每篇都有中文原文 faq/<slug>.md、英文版 <slug>.e
     const get = (k) => { const m = new RegExp('^' + k + ':\\s*(.*)$', 'm').exec(fm); return m ? m[1].trim().replace(/^"|"$/g, '') : ''; };
     return { lang: get('lang'), category: get('category'), order: get('order'), draft: get('draft') };
   };
-  const TRANSLATIONS = ['en', 'zh-HK'];
+  const TRANSLATIONS = LANGS.filter((l) => l !== 'zh-CN');
   const isTranslation = (f) => /\.[a-z]{2}(-[A-Za-z]+)?\.md$/.test(f);
   const zh = files.filter((f) => !isTranslation(f));
   const categoryMap = new Map();
@@ -201,7 +201,7 @@ test('常见问题：每篇都有中文原文 faq/<slug>.md、英文版 <slug>.e
     assert.ok(!a.lang || a.lang === 'zh-CN', 'faq/' + f + ' 原文应是 zh-CN（翻译放 <slug>.<lang>.md）');
     for (const lang of TRANSLATIONS) {
       const tf = slug + '.' + lang + '.md';
-      assert.ok(files.includes(tf), 'faq/' + f + ' 缺 ' + lang + ' 版 faq/' + tf + '（CLAUDE.md：新文章必须中 / 英 / 繁各一份）');
+      assert.ok(files.includes(tf), 'faq/' + f + ' 缺 ' + lang + ' 版 faq/' + tf + '（CLAUDE.md：新文章站点 17 种语言各一份）');
       const b = fmOf(tf);
       if (lang === 'zh-HK') assert.equal(read('faq/' + tf), renderZhHk(read('faq/' + f)), 'faq/' + tf + ' 与简体原文不同步：重跑 npm run faq:zh-hk（生成物不要手改）');
       assert.equal(b.lang, lang, 'faq/' + tf + ' 要写 lang: ' + lang);
@@ -219,7 +219,12 @@ test('常见问题：每篇都有中文原文 faq/<slug>.md、英文版 <slug>.e
     assert.ok(TRANSLATIONS.includes(m[2]), 'faq/' + f + ' 的语言 ' + m[2] + ' 不在支持的翻译列表里');
     const md = read('faq/' + f);
     assert.ok(!/\]\(\/faq\/[a-z0-9-]+(#[^)]*)?\)/.test(md), 'faq/' + f + ' 站内链接要指向同语言版本 /faq/<slug>.' + m[2]);
-    if (m[2] === 'en') assert.ok(!/\]\(\/zh-cn\//.test(md), 'faq/' + f + ' 不要链到 /zh-cn/ 页面，用默认路由');
+    if (m[2] === 'zh-HK') continue;  // 繁体由简体机器转换，站内链接跟原文走
+    assert.ok(!/\]\(\/zh-cn\//.test(md), 'faq/' + f + ' 不要链到 /zh-cn/ 页面');
+    // 下载 / 沉浸页走这种语言自己的路由（英文无前缀，其余 /<前缀>/download）
+    for (const link of md.matchAll(/\]\((\/(?!faq\/)[a-z-]+)?\/(download|immersion)\b(?!\.)/g)) {  // 排除同名 FAQ 文章 /faq/download.<lang>
+      assert.equal(link[1] || '', PREFIX[m[2]], 'faq/' + f + ' 的 ' + link[0].slice(2) + ' 要用 ' + m[2] + ' 的路由 ' + PREFIX[m[2]] + '/' + link[2]);
+    }
   }
 });
 

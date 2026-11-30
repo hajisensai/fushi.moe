@@ -56,7 +56,7 @@ Almost identical to SRT, designed for the browser `<video>` element (a dot inste
 
 **None that matters** — Fushi reads all four (SRT, ASS, SSA, VTT), whether as external files or embedded mkv tracks. **LRC** (the lyrics format: just timestamps and text) is also supported, for audiobooks and music rather than video subtitles.
 
-The first thing Fushi does with a subtitle is **separate styling from text**: lookups, mining and what's written to Anki are plain text; tags like `{\an8}` never leak into a sentence. Part of the ASS styling is rendered (alignment `\an`, `\pos`, italic and bold, colour, size, line breaks); karaoke, animation and vector drawing are silently dropped — Fushi's subtitles are a layer of tappable characters and can't be painted into the picture the way mpv does, or the tapping would stop working.
+The first thing Fushi does with a subtitle is **separate styling from text**: lookups, mining and what's written to the card (in Fushi review or Anki) are plain text; tags like `{\an8}` never leak into a sentence. Part of the ASS styling is rendered (alignment `\an`, `\pos`, italic and bold, colour, size, line breaks); karaoke, animation and vector drawing are silently dropped — Fushi's subtitles are a layer of tappable characters and can't be painted into the picture the way mpv does, or the tapping would stop working.
 
 So for Japanese, **don't choose by format** — choose by content: one Japanese subtitle whose lines match the dialogue is worth more than any effect. A fansub group's beautifully styled English ASS is only ever a reference; mining needs the Japanese one.
 

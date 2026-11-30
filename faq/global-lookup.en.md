@@ -1,6 +1,6 @@
 ---
 title: "Can I look words up in any app on my computer? Fushi's global lookup, floating ball and clipboard lookup"
-description: "Yes. On Windows, macOS and Linux, select a word in any program and press Ctrl+Alt+D (⌘⌥D on macOS): Fushi's lookup card opens next to the pointer, with nested lookups, word audio and one-tap Anki mining, and it can bring along the whole sentence and the last voice line before the lookup. The floating ball adds clipboard lookup and screen OCR outside the app. Android uses the system text menu, and web pages have the browser extension."
+description: "Yes. On Windows, macOS and Linux, select a word in any program and press Ctrl+Alt+D (⌘⌥D on macOS): Fushi's lookup card opens next to the pointer, with nested lookups, word audio and one-tap mining into Fushi review (or Anki), and it can bring along the whole sentence and the last voice line before the lookup. The floating ball adds clipboard lookup and screen OCR outside the app. Android uses the system text menu, and web pages have the browser extension."
 category: "Lookup & dictionaries"
 order: 124
 date: 2026-11-30
@@ -30,7 +30,7 @@ The important bits:
 - **The card doesn't steal focus**: it floats above the current program, but that program stays in the foreground, so typing and game input are unaffected. Press Esc or click outside the card to dismiss it.
 - **Pressing again looks up the new selection**: select another word and press the shortcut; the card switches to the new word without closing first.
 - **You can keep looking things up inside the card**: tap a word in a definition and the next card opens beside it; drill down layer by layer (nested lookup), just like the in-app popup — see [How does the lookup popup work?](/faq/lookup-popup.en)
-- **Audio and mining work**: the speaker plays word audio, the plus makes an Anki card; if the word is already in Anki, the ✓ lets you overwrite a card, open it in Anki or add a duplicate.
+- **Audio and mining work**: the speaker plays word audio, the plus makes a card that goes to [Fushi review](/faq/srs.en) (default) or Anki according to **Mining target** under **Settings → Card creation**; if the word is already mined, the ✓ lets you overwrite a card, view / open it in Fushi review (open it in Anki when you use Anki) or add a duplicate.
 - **Fushi has to be running**: lookups use the dictionaries in the main Fushi process; quit Fushi and the shortcut is gone. Minimised or in the background is fine.
 
 ### Changing the shortcut, using mouse side buttons or a gamepad

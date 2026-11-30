@@ -13,7 +13,7 @@
  * 页壳在路由切换后不重新挂载，所以路由切换时要自己补三件事（见下面的 watch）：
  * 收起窄屏菜单、展开锚点指到的问答、重新应用界面语言。
  */
-import { Content, useData, useRoute, useRouter } from 'vitepress'
+import { Content, useData, useRoute } from 'vitepress'
 import { computed, nextTick, onMounted, onUnmounted, watch } from 'vue'
 import { RTL, routeFor } from './lang-routes.mjs'
 import { data as faqItems } from './faq.data.mts'
@@ -102,15 +102,15 @@ function openHashDetails() {
   if (el && el.tagName === 'DETAILS') el.open = true
 }
 /*
- * 文章页上从语言菜单换语言：页壳文案由 site.js 换好了，正文还是原来那种语言——
- * 路由到同一篇的译文（没有该语言的译文退英文，规则见 faq-nav.js translationOf）。
+ * 文章页上从语言菜单换语言：整页打开同一篇的译文（没有该语言的译文退英文，规则见 faq-nav.js translationOf）。
+ * 不走客户端路由：那样页壳先换成新语言、正文要等新页的 chunk 下载完才换，网络慢（或 SW 在源之间超时切换）时
+ * 会长时间停在「页壳是新语言、正文还是旧语言」；整页打开拿的是构建时烤好的 HTML，页壳与正文一起到。
  * 只听 site.js 在显式切换时发的 fushi:lang-choice，打开文章时不按记住的偏好跳走。
  */
-const router = useRouter()
 function followLang(lang) {
   if (!lang || !isFaqArticle.value) return
   const to = translationOf(faqItems, cleanPath(route.path), lang)
-  if (to) router.go(to + location.hash)
+  if (to) location.assign(to + location.hash)
 }
 const onLangChoice = (e) => followLang(e.detail && e.detail.lang)
 onMounted(() => {

@@ -64,14 +64,14 @@ lang: zh-HK
 
 ## Fushi 和 Anki 本身
 
-Anki 是間隔重複複習軟體。Fushi 自帶一套複習（[Fushi 複習](/faq/srs.zh-HK)），不想裝 Anki 可以直接用它；已經習慣 Anki 的，Fushi 照樣給它供卡：
+Anki 是間隔重複複習軟體。Fushi 自帶一套複習（[Fushi 複習](/faq/srs.zh-HK)），這是預設的複習方式，不用裝 Anki。如果你想繼續用 Anki——已經習慣它，或者就想用 AnkiDroid / AnkiMobile / 桌面版 Anki——Fushi 照樣給它供卡：
 
 - 桌面端通過 AnkiConnect 外掛連 Anki，Android 連 AnkiDroid，iOS 連 AnkiMobile；還可以不裝 Anki，直接同步到 Anki 同步伺服器（見[怎麼連線 Anki](/faq/anki.zh-HK)）。
 - 查詞彈窗裡點加號就做成一張卡，帶原句、截圖 / 影片片段、原聲和單詞發音；內建的 Lapis 模板可以一鍵建好。
 - 查詞時能認出 Anki 裡已經有的詞，避免重複做卡。
 - 選 Anki 當挖詞目標時，複習、排程、FSRS 都在 Anki 裡完成；Fushi 的新手引導會提醒你在 Anki 裡開啟 FSRS。
 
-所以「Fushi 還是 Anki」不是二選一：Fushi 負責輸入和制卡，複習在 Fushi 複習或 Anki 裡都行（制卡時二選一，也能用 .apkg 互相搬）。
+所以「Fushi 還是 Anki」不是二選一：Fushi 負責輸入和制卡，複習預設在 Fushi 複習裡做，也可以改交給 Anki（制卡時二選一，也能用 .apkg 互相搬）。
 
 ## 什麼時候 Fushi 不是最合適的
 

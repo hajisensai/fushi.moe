@@ -1,6 +1,6 @@
 ---
 title: "How do I install Fushi on macOS? Does it run on Intel Macs?"
-description: "Fushi for macOS supports Apple Silicon (M-series) only and needs macOS 13.4 or later; Intel Macs are no longer supported. Unzip the download, drag it into Applications, and if Gatekeeper blocks the first launch click \"Open Anyway\" in Privacy & Security. After that it updates itself, and watching anime, reading, looking words up and mining Anki cards work just like on other platforms."
+description: "Fushi for macOS supports Apple Silicon (M-series) only and needs macOS 13.4 or later; Intel Macs are no longer supported. Unzip the download, drag it into Applications, and if Gatekeeper blocks the first launch click \"Open Anyway\" in Privacy & Security. After that it updates itself, and watching anime, reading, looking words up, mining cards and reviewing them work just like on other platforms."
 category: "Setup"
 order: 41.3
 date: 2026-11-30
@@ -21,7 +21,8 @@ The alternative for Intel Mac users is to make another device your main one: pho
 
 1. On the [download page](/download), choose "Stable" or "Debug" (see [Stable vs. beta vs. debug builds](/faq/channels.en)) and click "Download" on the macOS row. That row says "Apple Silicon (M-series) only"; you get a `.zip`, whose SHA-256 is checked once the download finishes.
 2. Double-click the zip to extract `fushi.app`. **Drag it into the Applications folder** before opening it, rather than running it from Downloads — in-app updates replace the app wherever it is, and Applications is the simplest place for that.
-3. The first launch opens the onboarding wizard: choose language and theme, pick features, install the recommended pack and connect Anki (on a Mac that means Anki desktop + the AnkiConnect add-on; see [How do I connect Anki?](/faq/anki.en)).
+3. The first launch opens the onboarding wizard: choose language and theme, pick features, install the recommended pack and choose "How you review". The default is **Fushi review**: nothing else to install, and the cards you make go straight into review; see [Can I review without Anki?](/faq/srs.en)
+   - **If you'd rather keep using Anki**: click "Use Anki instead…" at that step, and the next step connects Anki and picks a deck and note type (on a Mac that means Anki desktop + the AnkiConnect add-on; see [How do I connect Anki?](/faq/anki.en)).
 
 Newer versions on GitHub Releases also come with a `.dmg` of the same name next to the zip: open it and drag fushi.app onto the Applications icon beside it. It installs the same app.
 

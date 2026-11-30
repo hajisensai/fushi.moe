@@ -1,6 +1,6 @@
 ---
 title: "How does Fushi's lookup popup work? Tap to look up, hover lookup, lookups inside the popup, mining with the plus"
-description: "Tap a word while watching anime, reading light novels or manga and the lookup popup opens: several dictionaries in your order, verbs and adjectives deinflected back to their dictionary form, words in a definition tappable for a further lookup, a speaker for word audio and a plus that makes an Anki card. This page walks through every button and setting."
+description: "Tap a word while watching anime, reading light novels or manga and the lookup popup opens: several dictionaries in your order, verbs and adjectives deinflected back to their dictionary form, words in a definition tappable for a further lookup, a speaker for word audio and a plus that mines a card into Fushi review (or Anki). This page walks through every button and setting."
 category: "Lookup & dictionaries"
 order: 120
 date: 2026-11-30
@@ -68,18 +68,18 @@ A definition contains another word you don't know? **Tap it right there in the p
 
 The one exception is "Look up on hover": hovering triggers at most one popup layer, otherwise sweeping the mouse over a definition would set off a chain of popups. To keep drilling down, tap.
 
-## Mining with the plus: one tap, one Anki card
+## Mining with the plus: one tap, one card
 
-Once Anki is connected (see [How do I connect Anki?](/faq/anki.en)), the **plus** next to an entry is the mining button. A card automatically carries the headword, reading, definition, word audio, pitch accent and frequency, plus the **sentence** you were in, a screenshot or video clip and the original audio — which goes into which field is decided by **Settings → Card creation → Field mappings**. The Lapis deck Fushi creates for you needs no configuration.
+The **plus** next to an entry is the mining button. Cards go to Fushi's built-in [Fushi review](/faq/srs.en) by default, no Anki needed; if you'd rather keep using Anki, set **Mining target** to **Anki** under **Settings → Card creation** and connect it (see [How do I connect Anki?](/faq/anki.en)) — the lookup popup's top bar can also switch it temporarily. A card automatically carries the headword, reading, definition, word audio, pitch accent and frequency, plus the **sentence** you were in, a screenshot or video clip and the original audio — which goes into which field is decided by **Settings → Card creation → Field mappings**. The default "Fushi card" note type of Fushi review, and the Lapis deck Fushi creates for Anki, need no configuration.
 
 A few easily missed details:
 
 - **Using one particular dictionary's definition as the main definition**: long-press that dictionary's title; it turns bold in the accent colour to show it's selected. Mine now and the main definition field uses that dictionary instead of the first one.
-- **The word is already in Anki**: the plus turns into a ✓. Tapping it offers a choice: which existing card to overwrite, open it in Anki, add a new duplicate card, or cancel.
+- **The word is already mined**: the plus turns into a ✓. Tapping it offers a choice: which existing card to overwrite, view / open it in Fushi review (open it in Anki when you use Anki), add a new duplicate card, or cancel.
 - **Wrong sentence / want one more**: "**Advanced mining**" in the popup opens a mining panel where you can "Add previous", "Add next" or "Edit sentence" — and preview the audio when there is some — then press "Confirm mining". You can also "Add this sentence to the card" for several sentences first and turn them into a single card.
-- **Anki isn't running**: the card isn't lost; it waits in the pending queue and is sent the next time Anki is reachable.
+- **Using Anki and it isn't running**: the card isn't lost; it waits in the pending queue and is sent the next time Anki is reachable.
 
-The full first-card walkthrough is in [How do I make my first card?](/faq/first-card.en); recommended Anki settings are in [What should I set up in Anki after connecting?](/faq/anki-basics.en).
+The full first-card walkthrough is in [How do I make my first card?](/faq/first-card.en); reviewing is covered in [Can I review without Anki?](/faq/srs.en); if you use Anki, recommended settings there are in [What should I set up in Anki after connecting?](/faq/anki-basics.en).
 
 ## Keyboard, mouse and gamepad
 

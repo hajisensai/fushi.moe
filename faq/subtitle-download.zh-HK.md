@@ -1,6 +1,6 @@
 ---
 title: "怎麼給番劇找日語字幕？Fushi 能線上搜尋下載字幕嗎？"
-description: "能。播放器字幕選單裡點「線上搜尋字幕」，Fushi 同時搜 Jimaku、OpenSubtitles、SubDL 和 AJATT 字幕庫，按集匹配、可整季批次下載；下載的字幕會按影片內嵌字幕軌自動對時間軸，掛上就能點詞查詞、Anki 制卡。"
+description: "能。播放器字幕選單裡點「線上搜尋字幕」，Fushi 同時搜 Jimaku、OpenSubtitles、SubDL 和 AJATT 字幕庫，按集匹配、可整季批次下載；下載的字幕會按影片內嵌字幕軌自動對時間軸，掛上就能點詞查詞、制卡（進 Fushi 複習或 Anki）。"
 category: "影片"
 order: 84
 date: 2026-11-30

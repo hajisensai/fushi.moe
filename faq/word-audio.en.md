@@ -1,13 +1,13 @@
 ---
-title: "How do I install word audio in Fushi? How do I hear it in lookups and put it on Anki cards?"
-description: "Word pronunciation comes from audio sources: the local pronunciation library in the recommended pack (Japanese + English), an audio database in the same format as Yomitan's Local Audio Server, a custom online link, or your computer's library through Fushi Interconnect. Once set up, tap the speaker in the lookup popup to listen, and mined Anki cards get the word audio automatically."
+title: "How do I install word audio in Fushi? How do I hear it in lookups and put it on my cards?"
+description: "Word pronunciation comes from audio sources: the local pronunciation library in the recommended pack (Japanese + English), an audio database in the same format as Yomitan's Local Audio Server, a custom online link, or your computer's library through Fushi Interconnect. Once set up, tap the speaker in the lookup popup to listen, and mined cards (Fushi review or Anki) get the word audio automatically."
 category: "Lookup & dictionaries"
 order: 123
 date: 2026-11-30
 lang: en
 ---
 
-Every entry in the lookup popup has a **speaker** next to it: tap it to hear the word's standard pronunciation. For Japanese this matters a lot — how a kanji word is read, its pitch, long vowels and doubled consonants are easy to get wrong from kana alone and obvious after one listen. When you mine, that clip also goes onto the Anki card so you can hear it in reviews.
+Every entry in the lookup popup has a **speaker** next to it: tap it to hear the word's standard pronunciation. For Japanese this matters a lot — how a kanji word is read, its pitch, long vowels and doubled consonants are easy to get wrong from kana alone and obvious after one listen. When you mine, that clip also goes onto the card so you can hear it when reviewing in Fushi review (or Anki).
 
 The speaker doesn't make sound on its own, though; it looks for audio in your **audio sources**. This page covers which kinds exist, how to install them and how to use them.
 
@@ -63,16 +63,20 @@ When nothing is found, "No audio available" appears next to the speaker. That's 
 
 When neither local nor online audio has the word, Fushi falls back to text-to-speech (TTS) to generate the word pronunciation, and cards use it too. By default it uses the **System voice** (each platform's built-in speech engine); in the "Pronunciation fallback" group of **Settings → On-device models → Speech synthesis (TTS)** you can pick another voice you've set up under "Read-aloud voices", or "Don't use TTS", and set a separate "Fallback voice speed". With an online voice, the entry text is sent to that service. Synthesised readings are no match for real recordings — pitch accent in particular may be off — so treat it as a fallback only.
 
-## How word audio gets onto Anki cards
+## How word audio gets onto cards
 
-When you mine with the plus, the word audio fills the field mapped to `{audio}`, and the audio file is stored in Anki's media collection — the card plays it even outside Fushi.
+When you mine with the plus, the word audio goes onto the card automatically. The default [Fushi review](/faq/srs.en) uses the ready-made "Fushi card" note type: the audio goes straight in and is stored in the review library, nothing to configure.
+
+### If you'd rather keep using Anki
+
+The word audio fills the field mapped to `{audio}`, and the audio file is stored in Anki's media collection — the card plays it even outside Fushi.
 
 - With the **Lapis deck** Fushi creates in one tap, `ExpressionAudio` is already mapped to `{audio}`; nothing to set up.
 - With your own note type, map the audio field to `{audio}` in **Settings → Card creation → Field mappings**.
 - Mining uses the **default source** (the same clip the speaker plays), not one you picked temporarily from the long-press menu. To make cards always use a particular recording source, move it to the top in "Manage audio sources" / "Edit sources".
 - The card also gets **sentence audio** (`{sentence-audio}`, the original line) — don't confuse the two.
 
-Whether word audio belongs on the front of the card is a study-method question; we recommend keeping it off the front and listening on the back — reasons in [What should I set up in Anki after connecting?](/faq/anki-basics.en)
+Whether word audio belongs on the front of the card is a study-method question; we recommend keeping it off the front and listening on the back — reasons in [What should I set up in Anki after connecting?](/faq/anki-basics.en) (the same reasoning applies to Fushi review)
 
 ## Platforms and common problems
 

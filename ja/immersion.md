@@ -229,7 +229,7 @@ head:
 
 <h3 data-i18n="imm.s0.h">ステップ 0：Fushi を使う</h3>
 <blockquote><p data-i18n="imm.s0.side">初期設定ガイドのおすすめパックには、よく使う辞書と音声ライブラリがまとめて入っています。自分で探し回る必要はありません。</p></blockquote>
-<p data-i18n="imm.s0.p"><a href="/ja/download">Fushi をダウンロード</a>し、初期設定ガイドに従って辞書と単語音声データベースを設定し、<span class="term" tabindex="0">Anki<span class="term-tip" role="tooltip"><a href="https://apps.ankiweb.net/">Anki</a> は「暗記」に由来する、世界で最も広く使われている<a href="https://en.wikipedia.org/wiki/Spaced_repetition">間隔反復システム（SRS）</a>で、Fushi が標準で連携するツールです。覚えたい素材を何でも任せれば、最小の学習時間で最良の記憶効果が得られるように復習を組んでくれます。</span></span> をインストールして接続します。設定後は、アニメや小説の中でワンタップで辞書引き、もうワンタップで例文・音声・画像付きの <span class="term" tabindex="0">Anki<span class="term-tip" role="tooltip"><a href="https://apps.ankiweb.net/">Anki</a> は「暗記」に由来する、世界で最も広く使われている<a href="https://en.wikipedia.org/wiki/Spaced_repetition">間隔反復システム（SRS）</a>で、Fushi が標準で連携するツールです。覚えたい素材を何でも任せれば、最小の学習時間で最良の記憶効果が得られるように復習を組んでくれます。</span></span> カードができます。</p>
+<p data-i18n="imm.s0.p"><a href="/ja/download">Fushi をダウンロード</a>し、初期設定ガイドに従って辞書と単語音声データベースを設定します。「復習方法」は既定の <span class="term" tabindex="0" data-tip="Fushi に内蔵された間隔反復の復習機能で、5 つのプラットフォームすべてで使えます。作ったカードはそのまま入り、スケジュールは既定で RWKV（FSRS-7 も選択可）、進捗はデバイス間で同期され、Anki のデッキ（.apkg）も読み込めます。">Fushi 復習</span> のままで大丈夫です。Fushi に内蔵されているので、インストールも設定も要りません（すでに <span class="term" tabindex="0">Anki<span class="term-tip" role="tooltip"><a href="https://apps.ankiweb.net/">Anki</a> は「暗記」に由来する、世界で最も広く使われている<a href="https://en.wikipedia.org/wiki/Spaced_repetition">間隔反復システム（SRS）</a>です。すでに使っている人や、AnkiDroid・AnkiMobile・デスクトップ版 Anki で復習したい人は、Fushi 復習の代わりに Anki へカードを送ることもできます。</span></span> を使っているなら「代わりに Anki を使う…」を選択）。設定後は、アニメや小説の中でワンタップで辞書引き、もうワンタップで例文・音声・画像付きのカードができ、そのまま復習に入ります。</p>
 
 <h3 data-i18n="imm.s1.h">ステップ 1：<span class="term" tabindex="0" data-tip="ひらがな・カタカナ各 46 の基本音を、あ・い・う・え・おの五段と十行に並べた表。日本語の表記の基礎で、単語学習の前に必ず通る唯一の関門です。">かな</span>を覚える</h3>
 <ul>
@@ -239,8 +239,8 @@ head:
 <p data-i18n="imm.s1.p">まずはひらがなを一通り覚えれば十分。完璧でなくても、その後の学習で何度も定着します。</p>
 
 <h3 data-i18n="imm.s2.h">ステップ 2：基礎単語と文法</h3>
-<blockquote><p data-i18n="imm.s2.side">新規カードは 1 日 5〜20 枚で十分。<span class="term" tabindex="0" data-tip="Anki の FSRS アルゴリズムの「目標記憶保持率」。既定は 90%。70〜80% に下げると毎日の復習量が目に見えて減り、その分少し忘れやすくなります。序盤はイマージョンが支えてくれるので、割の良い取引です。">目標記憶保持率</span>は 70〜80% に下げても構いません。<span class="term" tabindex="0">Anki<span class="term-tip" role="tooltip"><a href="https://apps.ankiweb.net/">Anki</a> は「暗記」に由来する、世界で最も広く使われている<a href="https://en.wikipedia.org/wiki/Spaced_repetition">間隔反復システム（SRS）</a>で、Fushi が標準で連携するツールです。覚えたい素材を何でも任せれば、最小の学習時間で最良の記憶効果が得られるように復習を組んでくれます。</span></span> の復習は 2〜3 週間で積み上がるので、新規カードを増やしすぎることが、多くの人が <span class="term" tabindex="0">Anki<span class="term-tip" role="tooltip"><a href="https://apps.ankiweb.net/">Anki</a> は「暗記」に由来する、世界で最も広く使われている<a href="https://en.wikipedia.org/wiki/Spaced_repetition">間隔反復システム（SRS）</a>で、Fushi が標準で連携するツールです。覚えたい素材を何でも任せれば、最小の学習時間で最良の記憶効果が得られるように復習を組んでくれます。</span></span> をやめる原因です。</p></blockquote>
-<p data-i18n="imm.s2.lead">おすすめの <span class="term" tabindex="0">Anki<span class="term-tip" role="tooltip"><a href="https://apps.ankiweb.net/">Anki</a> は「暗記」に由来する、世界で最も広く使われている<a href="https://en.wikipedia.org/wiki/Spaced_repetition">間隔反復システム（SRS）</a>で、Fushi が標準で連携するツールです。覚えたい素材を何でも任せれば、最小の学習時間で最良の記憶効果が得られるように復習を組んでくれます。</span></span> デッキ：</p>
+<blockquote><p data-i18n="imm.s2.side">新規カードは 1 日 5〜20 枚で十分。<span class="term" tabindex="0" data-tip="カードの期日が来たときにまだ覚えている確率。Fushi 復習の設定では「目標保持率」、Anki の FSRS では「目標記憶保持率」と呼ばれます。70〜80% に下げると毎日の復習量が目に見えて減り、その分少し忘れやすくなります。序盤はイマージョンが支えてくれるので、割に合う取引です。">目標保持率</span>は 70〜80% に下げても構いません。復習は 2〜3 週間で積み上がるので、新規カードを増やしすぎることが、多くの人が間隔反復をやめる原因です。</p></blockquote>
+<p data-i18n="imm.s2.lead">おすすめのデッキ（Anki の .apkg 形式で、<span class="term" tabindex="0" data-tip="Fushi に内蔵された間隔反復の復習機能で、5 つのプラットフォームすべてで使えます。作ったカードはそのまま入り、スケジュールは既定で RWKV（FSRS-7 も選択可）、進捗はデバイス間で同期され、Anki のデッキ（.apkg）も読み込めます。">Fushi 復習</span> にそのまま読み込めます）：</p>
 <ul>
 <li data-i18n="imm.s2.li1"><span class="term" tabindex="0" data-tip="初心者向けの Anki 単語デッキ。頻度順に選んだ約 1,500 の高頻度語に、例文・音声・アクセントが付いています。The Moe Way コミュニティ制作。"><b>Kaishi 1.5k</b></span>：<a href="https://github.com/donkuri/Kaishi">オリジナル版</a>（同じリポジトリに各言語版へのリンクがあります）。</li>
 <li data-i18n="imm.s2.li2"><span class="term" tabindex="0" data-tip="aiueo.cc（おにぎり君の日本語発音教室）の文法特集を元にした JLPT 文法リファレンス。N5〜N1 の 757 項目に、日本語教師が録音した例文音声付き。"><b>おにぎり文法</b></span>：Anki デッキは中国語版のみなので、代わりに aiueo.cc の<a href="https://aiueo.cc/pages_v2/ja/grammars.php">おにぎり君の文法一覧</a>を。<span class="term" tabindex="0" data-tip="JLPT（日本語能力試験）のレベル。N5 が最も易しく N1 が最も難しい。初級文法はおおよそ N5〜N4、N3 が中級の入口。イマージョンを始めるには N4 前後の文法の枠組みがあれば十分です。">N3/N4</span> まで押さえれば十分です。</li>
@@ -252,16 +252,16 @@ head:
 <p data-i18n="imm.faq.a1a">普通です。ほとんどの人がそう感じます。</p>
 <p data-i18n="imm.faq.a1b">「かなの暗記が好きになる」のを待つ必要はありません——その日は永遠に来ないかもしれません。必要なのは、まず動き出すこと。1 日 5 分でも、今日は「あ」しか覚えられなくても構いません。</p>
 <p data-i18n="imm.faq.a1c">進歩そのものがやる気を生みます。ある日アニメの中の単語が突然聞き取れたとき、それまでの退屈な積み重ねがすべて報われます。ただ、その日は勝手には来ません。「何もわからない」時期を先に乗り越える必要があります。</p>
-<h4 data-i18n="imm.faq.q2">Q：<span class="term" tabindex="0">Anki<span class="term-tip" role="tooltip"><a href="https://apps.ankiweb.net/">Anki</a> は「暗記」に由来する、世界で最も広く使われている<a href="https://en.wikipedia.org/wiki/Spaced_repetition">間隔反復システム（SRS）</a>で、Fushi が標準で連携するツールです。覚えたい素材を何でも任せれば、最小の学習時間で最良の記憶効果が得られるように復習を組んでくれます。</span></span> には毎日どれくらい時間をかけるべき？</h4>
+<h4 data-i18n="imm.faq.q2">Q：復習には毎日どれくらい時間をかけるべき？</h4>
 <p data-i18n="imm.faq.a2a">思っているより少なくて構いません。</p>
 <p data-i18n="imm.faq.a2b">無理のない範囲で 1 日 15〜30 分を真面目にやるほうが、たまに 2 時間やるよりずっと効果的です。理由は単純で、強度より習慣のほうが大事だから。毎日続けられる計画は、三日坊主の「ハードな計画」に勝ります。</p>
 <p data-i18n="imm.faq.a2c">調子が悪い日は 5 分だけでいい。5 分でも成果です。<b>馬車が遅くても構わない。大事なのは落ちないこと。</b>習慣が途切れると、再開の心理的コストは想像以上に大きくなります。</p>
 <h4 data-i18n="imm.faq.q3">Q：記憶力が悪くてすぐ忘れます。どうすれば？</h4>
-<p data-i18n="imm.faq.a3a">忘れるのは普通のことです。<span class="term" tabindex="0">Anki<span class="term-tip" role="tooltip"><a href="https://apps.ankiweb.net/">Anki</a> は「暗記」に由来する、世界で最も広く使われている<a href="https://en.wikipedia.org/wiki/Spaced_repetition">間隔反復システム（SRS）</a>で、Fushi が標準で連携するツールです。覚えたい素材を何でも任せれば、最小の学習時間で最良の記憶効果が得られるように復習を組んでくれます。</span></span> はまさに忘却と戦うためにあります。</p>
+<p data-i18n="imm.faq.a3a">忘れるのは普通のことです。間隔反復はまさに忘却と戦うためにあります。</p>
 <p data-i18n="imm.faq.a3b">今日覚えられなくても、明日覚えられなくても、いつか必ず覚えます。</p>
 </aside>
 
-<h3 data-i18n="imm.s3.h">ステップ 3：イマージョンしながら<span class="term" tabindex="0" data-tip="イマージョン中に出会った新しい単語を、その文・音声・画面ごと Anki カードにすること。Fushi ならワンタップで調べ、もうワンタップで作成できます。">カード作成</span>・単語学習</h3>
+<h3 data-i18n="imm.s3.h">ステップ 3：イマージョンしながら<span class="term" tabindex="0" data-tip="イマージョン中に出会った新しい単語を、その文・音声・画面ごとカードにすること。Fushi ならワンタップで調べ、もうワンタップで作成でき、カードは Fushi 復習（Anki を選んだ場合は Anki）に入ります。">カード作成</span>・単語学習</h3>
 <aside class="callout">
 <p data-i18n="imm.s3.c1">言語学習では、ひとつの事実を受け入れる必要があります。すべてを理解することはできない、ということです。</p>
 <p data-i18n="imm.s3.c2">「準備ができていない」と感じて、もっと学んでからイマージョンをしようとする人は多いですが、それはうまくいきません。どれだけ準備しても、初めて本物の素材に触れたとき全部はわかりません。不快さを避けるより飛び込んでしまうこと。曖昧さに耐えられるほど、脳は速く言語を習得します。</p>
@@ -269,7 +269,7 @@ head:
 <ul data-i18n="imm.s3.c4"><li><b>先にネタバレ</b>：見る前にあらすじを読む、あるいは母語で見たことのある作品を見直す。</li><li><b>最後の手段は母語字幕</b>：普段はおすすめしません（あまり学べません）が、完全に迷子になったら、まず字幕なしで粘り、どうしても無理なときだけ母語字幕を表示する。</li></ul>
 </aside>
 <p data-i18n="imm.s3.p1">最初は気楽な内容から。日常系はバトル系より、ライトノベルは純文学よりわかりやすいです。</p>
-<p data-i18n="imm.s3.p2">好きなコンテンツを見て、知らない単語はタップして調べ、必要だと思ったら<span class="term" tabindex="0" data-tip="イマージョン中に出会った新しい単語を、その文・音声・画面ごと Anki カードにすること。Fushi ならワンタップで調べ、もうワンタップで作成できます。">カード作成</span>。</p>
+<p data-i18n="imm.s3.p2">好きなコンテンツを見て、知らない単語はタップして調べ、必要だと思ったら<span class="term" tabindex="0" data-tip="イマージョン中に出会った新しい単語を、その文・音声・画面ごとカードにすること。Fushi ならワンタップで調べ、もうワンタップで作成でき、カードは Fushi 復習（Anki を選んだ場合は Anki）に入ります。">カード作成</span>。</p>
 <p data-i18n="imm.s3.p3">単語学習は、イマージョン以外で唯一重要な能動的学習です。序盤の語彙を素早く積み上げてくれます。</p>
 
 </div>
