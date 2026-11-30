@@ -23,9 +23,9 @@ A scheduler has one job: **guess correctly whether you still remember a card rig
 | FSRS-6 (optimized on your data; Anki's FSRS, off by default and switched on deep in the deck options) | 0.3842 | 0.6830 |
 | SM-2 (what Anki uses by default)¹ | 0.8144 | 0.5605 |
 
-Unless you turn FSRS on yourself, Anki still schedules with SM-2: a fixed formula from over 30 years ago that does not learn from your history at all.
+<p class="table-note">¹ The srs-benchmark README tables don't list SM-2. This row is computed from the per-user results in its repository (<code>result/SM2-short-secs.jsonl</code>), weighted by review count. The method differs slightly from the rows above, but the gap is far too large to change the conclusion.</p>
 
-¹ The srs-benchmark README tables don't list SM-2. This row is computed from the per-user results in its repository (`result/SM2-short-secs.jsonl`), weighted by review count. The method differs slightly from the rows above, but the gap is far too large to change the conclusion.
+> Unless you turn FSRS on yourself, Anki still schedules with SM-2: a fixed formula from over 30 years ago that does not learn from your history at all.
 
 **It isn't even close.** Going from its 6th to its 7th generation, FSRS gained 0.065 AUC; RWKV leads FSRS-7 by 0.098, half again as much as a whole FSRS generation, and its Log Loss lead is close to a whole generation too. FSRS keeps tuning the parameters of a formula generation after generation; RWKV takes a different route entirely: instead of fitting one forgetting curve per card, a neural network reads your entire review history directly.
 
