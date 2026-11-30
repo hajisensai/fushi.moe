@@ -14,19 +14,40 @@ Kısa yanıt: **işe yarıyor, tamamen cihazınızda çalışıyor ve hiçbir se
 ## Oynatıcıdan altyazı oluşturma
 
 1. Videoyu açın, oynatıcının **altyazı** menüsüne (altyazı parçaları grubu) gidin ve **Altyazı tezgâhı**'na dokunun. 3.4.0'dan beri bu, beş platformda da tam ekran bir sayfadır: bir yanda referans malzemeler (geçerli kare, tüm altyazının satır satır tablosu, aynı andaki diğer dillerdeki altyazılar), diğer yanda araçlar bulunur.
-2. Araçlar bölümünde **Altyazı oluştur**'a dokunun (alt başlığı, sözcük arama ve kart oluşturma için konuşma tanıma kullandığını, isteğe bağlı yapay zeka düzeltmesi ve videonun yanına kaydetme sunduğunu belirtir).
-3. Açılan oluşturma panelinde:
-   - **Konuşma dili**: videoda konuşulan dil — anime için Japonca. Yanlış dil seçmek anlamsız metin üretir ve başarısızlığın en yaygın nedenidir;
-   - **Model**: her dilin varsayılan bir modeli vardır; açılır liste, “Özel — bu dil için en doğru” mu yoksa çok dilli mi olduğunu, telefonlara mı masaüstüne mi uygun olduğunu ve indirme boyutunu söyler;
-   - **Hızlandırma**: varsayılan olarak “Otomatik (varsa GPU)” ya da “Yalnızca CPU”.
-4. Model henüz indirilmediyse **Modeli indir**'e, ardından **Yazıya dökmeyi başlat**'a dokunun. Panel ilerlemeyi, geçen süreyi, tahmini kalan süreyi ve gerçek zamana göre hızı gösterir.
-5. Bittiğinde altyazı eklenir ve harici altyazı olarak seçilir, altyazı parçası listesinde yeni bir giriş görünür. Bir sözcüğü aramak için altyazıdaki sözcüğe dokunun, [kart oluşturmak](/faq/first-card.tr) için artı işaretine dokunun.
+2. Araçların en üstünde **Altyazı oluştur** bulunur; seçenekleri doğrudan tezgâhın içine yerleştirilmiştir:
+   - **Hedef**: geçerli bölüm;
+   - **Altyazı dosyasını kaydet**: varsayılan olarak açıktır; videonun yanına `<video adı>.<dil>.srt` yazar, böylece diğer oynatıcılar da kullanabilir (yanına yazılamayan çevrimiçi akışlar, diskler ve diğer kaynaklarda Fushi'nin kendi altyazı klasörüne gider);
+   - **Dil**: yalnızca **Japonca** ve **Mandarin Çincesi**; Fushi, videonun içerik dilinden, ses parçası etiketlerinden veya çekilen meta verilerden birini önceden seçer;
+   - **Konuşma modeli**: bu dilin video konuşma modelinin indirilip indirilmediği; indirilmediyse **Modeli indir**'e dokunun;
+   - **Bölümleme**: aşağıdaki ““Japonca video altyazıları” altındaki MOSS ne işe yarar?” bölümüne bakın;
+   - **Yapay zeka ile düzeltme**: aşağıya bakın.
+3. **Başlat**'a dokunun. Panel ilerlemeyi aşama aşama gösterir; ortasında **İptal** diyebilirsiniz, **Devam** ise daha sonra tamamlanmış adımlardan sürdürür.
+4. Bittiğinde altyazı eklenir ve harici altyazı olarak seçilir, altyazı parçası listesinde yeni bir giriş görünür. Bir sözcüğü aramak için altyazıdaki sözcüğe dokunun, [kart oluşturmak](/faq/first-card.tr) için artı işaretine dokunun.
 
-Ortasında **Duraklat** diyebilirsiniz; ilerleme denetim noktalarında kaydedilir ve **Yazıya dökmeye devam et** daha sonra baştan başlamak yerine kaldığı yerden sürdürür. Oluşturulan altyazı bölüm başına kaydedilir, bu yüzden bir sonraki açışınızda yerindedir.
+Bazı durumlarda (örneğin geçerli Blu-ray başlığının sesi okunamadığında) tezgâh gömülü seçenekleri göstermez, yalnızca bir **Altyazı oluştur** satırı gösterir; ona dokunmak nedenini açıklar ya da aşağıda anlatılan yazıya dökme panelini doğrudan açar.
 
-Panelde ayrıca isteğe bağlı **Yapay zeka ile düzeltme** vardır: önce eserdeki özel adların bir sözlüğünü oluşturur, sonra yanlış duyulan sözcükleri düzeltir ve noktalama ekler; satır sayısını ve zamanlamayı korur. Tanınan metni, “Ayarlar › Yapay zeka” içinde “Altyazı düzeltme”ye atadığınız sağlayıcıya gönderir ve ilk açışınızda neyi gönderdiğini açıklar; kapalı bırakırsanız hiçbir şey yüklenmez.
+### Japonca veya Mandarin değil mi? “Altyazı dosyasını kaydet”i kapatın
 
-Hangi videolar çalışır: her yerel video dosyası; 3.4.0'dan beri ayrıca çevrimiçi akışlar, web sayfalarında oynayan videolar, DVD / Blu-ray diskleri ve kütüphanede olmayan dosyalar — Fushi bölümün tüm sesini alır ve yerelde yazıya döker. Başka bir cihazdaki videoyu [Fushi Interconnect](/faq/interconnect.tr) üzerinden izlediğinizde, o ana makine bölümün tüm ses parçasını kesip gönderir ve yazıya dökme yerelde çalışır.
+**Altyazı dosyasını kaydet** kapalıyken Altyazı oluştur yalnızca **Hedef**, **Altyazı dosyasını kaydet** ve **Yapay zeka ile düzeltme**'yi tutar ve **Başlat**, **Cihaz üzerinde yazıya dökme** panelini açar. Bu yol Fushi içinde kullanım içindir ve daha fazla konuşma dilini ve motorunu destekler; sonrasında yine de yazıya dökme panelindeki **Altyazı dosyasını dışa aktar** ile bir dosya kaydedebilirsiniz:
+
+- **Konuşma dili**: videoda konuşulan dil. Yanlış dil seçmek anlamsız metin üretir ve başarısızlığın en yaygın nedenidir;
+- **Model**: her dilin varsayılan bir modeli vardır; açılır liste, “Özel — bu dil için en doğru” mu yoksa çok dilli mi olduğunu, telefonlara mı masaüstüne mi uygun olduğunu ve indirme boyutunu söyler;
+- **Hızlandırma**: varsayılan olarak “Otomatik” ya da “Yalnızca CPU”.
+
+Model henüz indirilmediyse **Modeli indir**'e, ardından **Yazıya dökmeyi başlat**'a dokunun. Panel ilerlemeyi, geçen süreyi, tahmini kalan süreyi ve gerçek zamana göre hızı gösterir. Ortasında **Duraklat** diyebilirsiniz; ilerleme denetim noktalarında kaydedilir ve **Yazıya dökmeye devam et** daha sonra baştan başlamak yerine kaldığı yerden sürdürür. Oluşturulan altyazı bölüm başına kaydedilir, bu yüzden bir sonraki açışınızda yerindedir.
+
+Yazıya dökme panelinin model listesinde ayrıca **Bulut (Whisper API)** vardır: sesi, “Ayarlar › Yapay zeka” içinde “Bulutta yazıya dökme”ye atadığınız sağlayıcıya yükler ve bunun ücretini o sağlayıcı size keser; seçmezseniz hiçbir ses yüklenmez.
+
+**Yapay zeka ile düzeltme** isteğe bağlıdır. Altyazı dosyasını kaydet açıkken önce eserdeki özel adların bir sözlüğünü oluşturur, sonra adları ve yanlış duyulan sözcükleri düzeltir ve noktalama ekler; kayıt kapalıyken yapay zeka, yazıya dökmeden sonra yazım hatalarını ve noktalamayı düzeltir. İkisi de satır sayısını ve zamanlamayı değiştirmez; ikisi de tanınan metni “Ayarlar › Yapay zeka” içinde “Altyazı düzeltme”ye atadığınız sağlayıcıya gönderir ve ilk açışınızda neyi gönderdiklerini açıklar; kapalı bırakırsanız hiçbir şey yüklenmez.
+
+Hangi videolar çalışır: her yerel video dosyası; 3.4.0'dan beri ayrıca çevrimiçi akışlar, web sayfalarında oynayan videolar, DVD / Blu-ray diskleri ve kütüphanede olmayan dosyalar — Fushi bölümün tüm sesini alır ve altyazıyı yerelde oluşturur.
+
+Başka bir cihazdaki videoyu [Fushi Interconnect](/faq/interconnect.tr) üzerinden izlediğinizde iki durum vardır:
+
+- **Altyazı dosyasını kaydet açık** (varsayılan): oluşturmanın tamamı videonun bulunduğu ana makinede çalışır ve panel “`<ana makine>` üzerinde çalışır” der. Konuşma modeli, MOSS ve yapay zeka ile düzeltme ana makineye aittir (yapay zeka ile düzeltme, ana makinede “Altyazı düzeltme”ye atanan sağlayıcıyı kullanır); altyazı ana makinede videonun yanına yazılır, ardından geri alınır ve sizin tarafınızda harici altyazı olarak eklenir. Ana makinedeki Fushi çok eskiyse panel önce ana makineyi güncellemenizi ister.
+- **Altyazı dosyasını kaydet kapalı**: ana makine bölümün geçerli ses parçasının tamamını kesip gönderir ve bu cihazdaki yazıya dökme panelinde yazıya dökülür.
+
+Ayrıca video nerede olursa olsun, eşleşmiş bir Interconnect ana makinesi yazıya dökme sunuyorsa, yazıya dökme paneline bir **Şurada çalıştır** seçimi eklenir: **Bu cihaz** veya sesi yazıya dökmesi için o ana makineye veren “`<ana makine>` (interconnect ana makinesi)”.
 
 ## Altyazı tezgâhındaki diğer araçlar
 
@@ -42,21 +63,21 @@ Modeller dile göre ayrılmıştır; yalnızca kullandıklarınızı indirirsini
 
 - **Japonca** video, Japonca'ya özel bir model olan NVIDIA Parakeet TDT-CTC 0.6B ja'yı kullanır: anime gibi müzik ve ses efektleriyle karışık seslerde okuma hata oranı ReazonSpeech'inkinin kabaca yarısıdır. Kullanılabilir GPU'su olmayan telefonlar ve bilgisayarlar int8 nicemlenmiş sürümü çalıştırır, yaklaşık 625 MB'dir; en az 4 GB video belleğine sahip bir GPU'lu Windows'ta fp32 sürümü kullanılır, yaklaşık 2,5 GB'dir. ReazonSpeech'in k2-v2 modeli (int8 olarak yaklaşık 160 MB), sesli kitaplar gibi temiz konuşma için Japonca modeldir.
 - **İngilizce, Mandarin, Kantonca, Korece, Rusça, Vietnamca ve Tayca**'nın her birinin özel bir modeli vardır.
-- **Almanca, İspanyolca, Fransızca, İtalyanca, Felemenkçe, Portekizce, Türkçe, Endonezce ve Arapça** tek bir çok dilli modeli paylaşır (Omnilingual, 1 GB civarı) — geniş kapsam, ancak dil başına özel modelden daha az doğru; panel bunu “Büyük — masaüstü GPU'sunda en iyisi” olarak işaretler.
+- **Almanca, İspanyolca, Fransızca, İtalyanca, Felemenkçe, Portekizce, Türkçe, Endonezce ve Arapça** tek bir çok dilli modeli paylaşır (Omnilingual, 1 GB civarı) — geniş kapsam, ancak dil başına özel modelden daha az doğru; yazıya dökme paneli bunu “Büyük — masaüstü GPU'sunda en iyisi” olarak işaretler.
 
-İndirilen modeller **Ayarlar → Modeller → Konuşma tanıma modelleri** altında yönetilir: her dil için indirilip indirilmediği ve ne kadar yer kapladığı, ne kadar gerektiği veya kısmen indirildiği gösterilir. Yer açmak için kullanmadıklarınızı silin; o dili bir sonraki yazıya dökişinizde yeniden indirmeniz istenir. Bir model dosyası bozulur ve okunamazsa Fushi onu otomatik olarak kaldırır ve yeniden indirmenizi ister.
+İndirilen modeller **Ayarlar → Modeller → Konuşma tanıma modelleri** altında yönetilir: her dil için indirilip indirilmediği ve ne kadar yer kapladığı, ne kadar gerektiği veya kısmen indirildiği gösterilir. Yer açmak için kullanmadıklarınızı silin; o dili bir sonraki yazıya dökişinizde yeniden indirmeniz istenir. Bir model dosyası bozulur ve okunamazsa Fushi onu otomatik olarak kaldırır ve yeniden indirmenizi ister. Bir indirme başarısız oluyorsa veya hiç bitmiyorsa, [bir model inmiyor](/faq/model-download.tr) yazısına bakın.
 
-Modellerle uğraşmayı seviyorsanız panel ayrıca **Yerel model ekle…** sunar: bir sherpa-onnx dışa aktarımı içeren klasörü seçin (encoder / decoder / joiner üçlüsü veya tek bir CTC modeli ve tokens.txt). Dosyalar olduğu yerde kalır ve kopyalanmaz.
+Modellerle uğraşmayı seviyorsanız yazıya dökme paneli ayrıca **Yerel model ekle…** sunar: bir sherpa-onnx dışa aktarımı içeren klasörü seçin (encoder / decoder / joiner üçlüsü veya tek bir CTC modeli ve tokens.txt). Dosyalar olduğu yerde kalır ve kopyalanmaz.
 
 ## Bir bölüm ne kadar sürer
 
 Cihaza ve hızlandırmaya bağlıdır. Kabaca:
 
-- **Ayrık GPU'lu Windows**: Otomatik, fp32 modelini GPU'da (DirectML) çalıştırır; en hızlı birleşimdir. Panel “… üzerinde çalışıyor” der, böylece GPU'nun mu CPU'nun mu kullanıldığını görürsünüz ve GPU kullanılamayıp CPU'ya dönüldüğünde bunu söyler;
+- **Ayrık GPU'lu Windows**: Otomatik, fp32 modelini GPU'da (DirectML) çalıştırır; en hızlı birleşimdir. Yazıya dökme paneli “… üzerinde çalışıyor” der, böylece GPU'nun mu CPU'nun mu kullanıldığını görürsünüz ve GPU kullanılamayıp CPU'ya dönüldüğünde bunu söyler;
 - **macOS / GPU'suz Windows / Linux**: Otomatik, CPU'da int8 kullanır; bu yeterince hızlıdır. macOS ayrıca **CoreML (FP32)** hızlandırma seçeneği sunar, ancak testlerde Japonca modelde CPU'dan mutlaka daha hızlı çıkmadığı için varsayılan değildir;
 - **Android / iOS**: hafif Japonca model telefonlarda da çalışır, ancak belirgin biçimde daha yavaştır ve daha fazla pil harcar, ısınır — şarja takıp çalışmasına izin verin. Büyük çok dilli model “Büyük — telefonlarda çalışır, ancak yavaş” olarak işaretlenir.
 
-Paneldeki “×N hız” değeri, sesin süresine göre anlık hızdır; ne kadar bekleyeceğinizi bir bakışta söyler.
+Yazıya dökme panelindeki “×N hız” değeri, sesin süresine göre anlık hızdır; ne kadar bekleyeceğinizi bir bakışta söyler.
 
 iOS 26 / macOS 26'da model listesinde ayrıca **Sistem konuşması (Apple)** bulunur: Fushi'nin modelini indirmek yerine sistemin kendi konuşma modelini kullanır; ancak bir dili ilk kullandığınızda sistem yine de kendi dil varlıklarını indirir (sistem tarafından tutulur ve uygulamalar arasında paylaşılır). Bu motor dosyanın ortasında duraklatılamaz; durdurmak geçerli dosyanın ilerlemesini atar.
 

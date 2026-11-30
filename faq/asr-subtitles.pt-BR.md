@@ -14,19 +14,40 @@ A resposta curta: **funciona, roda inteiramente no seu dispositivo e nenhum áud
 ## Gerar legendas a partir do player
 
 1. Abra o vídeo, vá ao menu de **legendas** do player (o grupo de faixas de legenda) e toque em **Bancada de legendas**. Desde a 3.4.0 é uma página em tela cheia nas cinco plataformas: de um lado o material de referência (o quadro atual, uma tabela linha a linha de toda a legenda, legendas em outros idiomas no mesmo instante), do outro as ferramentas.
-2. Nas ferramentas, toque em **Gerar legendas** (o subtítulo explica que usa reconhecimento de fala para criar legendas para consulta e criação de cartões, com revisão por IA opcional e salvamento ao lado do vídeo).
-3. No painel de geração que se abre:
-   - **Idioma da fala**: o idioma falado no vídeo — japonês, no caso de anime. Escolher o idioma errado produz texto sem sentido e é a causa mais comum de falha;
-   - **Modelo**: cada idioma tem um modelo padrão; o menu indica se é “Dedicado — mais preciso para este idioma” ou multilíngue, se serve para celulares ou desktops e qual o tamanho do download;
-   - **Aceleração**: “Automático (GPU quando disponível)” por padrão, ou “Somente CPU”.
-4. Se o modelo ainda não foi baixado, toque em **Baixar modelo** e depois em **Iniciar transcrição**. O painel mostra o progresso, o tempo decorrido, o tempo restante estimado e a velocidade em relação ao tempo real.
-5. Ao terminar, a legenda é anexada e selecionada como legenda externa, e uma nova entrada aparece na lista de faixas de legenda. Toque em uma palavra da legenda para consultá-la e toque no sinal de mais para [criar um cartão](/faq/first-card.pt-BR).
+2. No topo das ferramentas fica **Gerar legendas**, com as opções embutidas direto na bancada:
+   - **Destino**: o episódio atual;
+   - **Salvar arquivo de legenda**: ativado por padrão; grava `<nome do vídeo>.<idioma>.srt` ao lado do vídeo para que outros players também possam usá-lo (em streams online, discos e outras fontes ao lado das quais não dá para gravar, ele vai para a pasta de legendas do próprio Fushi);
+   - **Idioma**: apenas **Japonês** e **Mandarim**; o Fushi pré-seleciona um com base no idioma do conteúdo do vídeo, nas etiquetas da faixa de áudio ou nos metadados obtidos;
+   - **Modelo de fala**: indica se o modelo de fala para vídeo deste idioma foi baixado; se não foi, toque em **Baixar modelo**;
+   - **Segmentação**: veja “O que o MOSS faz em ‘Legendas de vídeo em japonês’?” abaixo;
+   - **Revisão com IA**: veja abaixo.
+3. Toque em **Iniciar**. O painel mostra o progresso etapa por etapa; você pode **Cancelar** no meio, e **Continuar** depois retoma a partir das etapas já concluídas.
+4. Ao terminar, a legenda é anexada e selecionada como legenda externa, e uma nova entrada aparece na lista de faixas de legenda. Toque em uma palavra da legenda para consultá-la e toque no sinal de mais para [criar um cartão](/faq/first-card.pt-BR).
 
-Você pode **Pausar** no meio; o progresso é salvo em pontos de verificação, e **Retomar transcrição** continua de onde parou em vez de recomeçar. A legenda gerada é salva por episódio, então continua lá na próxima vez que você abrir.
+Em alguns casos (por exemplo, quando o áudio do título de Blu-ray atual não pode ser lido) a bancada não mostra opções embutidas, apenas uma linha **Gerar legendas**; ao tocar nela, o app explica o motivo ou abre diretamente o painel de transcrição descrito abaixo.
 
-O painel também tem a **Revisão com IA** opcional: primeiro monta um glossário dos nomes próprios da obra, depois corrige palavras mal ouvidas e adiciona pontuação, mantendo o número de linhas e o tempo. Ela envia o texto reconhecido ao provedor que você atribuiu a “Revisão de legendas” em “Configurações › IA” e explica o que envia na primeira vez que você a ativa; deixe desativada e nada é enviado.
+### Não é japonês nem mandarim? Desative “Salvar arquivo de legenda”
 
-Quais vídeos funcionam: todo arquivo de vídeo local; desde a 3.4.0 também streams online, vídeos reproduzidos em páginas da web, discos DVD / Blu-ray e arquivos que não estão na biblioteca — o Fushi obtém o áudio completo do episódio e o transcreve localmente. Quando você assiste a um vídeo de outro dispositivo pelo [Fushi Interconnect](/faq/interconnect.pt-BR), esse host extrai a faixa de áudio completa do episódio e a envia, e a transcrição roda localmente.
+Com **Salvar arquivo de legenda** desativado, Gerar legendas mantém apenas **Destino**, **Salvar arquivo de legenda** e **Revisão com IA**, e **Iniciar** abre o painel **Transcrição no dispositivo**. Esse caminho é para uso dentro do Fushi e aceita mais idiomas de fala e mecanismos; depois você ainda pode salvar um arquivo com **Exportar arquivo de legenda** no painel de transcrição:
+
+- **Idioma da fala**: o idioma falado no vídeo. Escolher o idioma errado produz texto sem sentido e é a causa mais comum de falha;
+- **Modelo**: cada idioma tem um modelo padrão; o menu indica se é “Dedicado — mais preciso para este idioma” ou multilíngue, se serve para celulares ou desktops e qual o tamanho do download;
+- **Aceleração**: “Automático” por padrão, ou “Somente CPU”.
+
+Se o modelo ainda não foi baixado, toque em **Baixar modelo** e depois em **Iniciar transcrição**. O painel mostra o progresso, o tempo decorrido, o tempo restante estimado e a velocidade em relação ao tempo real. Você pode **Pausar** no meio; o progresso é salvo em pontos de verificação, e **Retomar transcrição** continua de onde parou em vez de recomeçar. A legenda gerada é salva por episódio, então continua lá na próxima vez que você abrir.
+
+A lista de modelos do painel de transcrição também tem **Nuvem (Whisper API)**: ela envia o áudio ao provedor que você atribuiu a “Transcrição na nuvem” em “Configurações › IA”, que cobra por isso; se você não a escolher, nenhum áudio é enviado.
+
+A **Revisão com IA** é opcional. Com Salvar arquivo de legenda ativado, ela primeiro monta um glossário dos nomes próprios da obra, depois corrige nomes e palavras mal ouvidas e adiciona pontuação; com o salvamento desativado, a IA corrige erros de digitação e pontuação após a transcrição. Nenhuma das duas altera o número de linhas nem o tempo; ambas enviam o texto reconhecido ao provedor que você atribuiu a “Revisão de legendas” em “Configurações › IA” e explicam o que enviam na primeira vez que você as ativa; deixe desativada e nada é enviado.
+
+Quais vídeos funcionam: todo arquivo de vídeo local; desde a 3.4.0 também streams online, vídeos reproduzidos em páginas da web, discos DVD / Blu-ray e arquivos que não estão na biblioteca — o Fushi obtém o áudio completo do episódio e gera a legenda localmente.
+
+Quando você assiste a um vídeo de outro dispositivo pelo [Fushi Interconnect](/faq/interconnect.pt-BR), há dois casos:
+
+- **Salvar arquivo de legenda ativado** (o padrão): toda a geração roda no host que tem o vídeo, e o painel diz “Executa em `<host>`”. O modelo de fala, o MOSS e a revisão com IA são os do host (a revisão com IA usa o provedor atribuído a “Revisão de legendas” no host); a legenda é gravada ao lado do vídeo no host, depois é buscada de volta e anexada como legenda externa no seu dispositivo. Se o Fushi do host for antigo demais, o painel pede que você atualize o host primeiro.
+- **Salvar arquivo de legenda desativado**: o host extrai a faixa de áudio completa atual do episódio e a envia, e ela é transcrita no painel de transcrição neste dispositivo.
+
+Além disso, onde quer que o vídeo esteja, quando um host do Interconnect pareado oferece transcrição, o painel de transcrição ganha uma opção **Executar em**: **Este dispositivo** ou “`<host>` (host de interconexão)”, que entrega o áudio a esse host para transcrever.
 
 ## Outras ferramentas da bancada de legendas
 
@@ -42,21 +63,21 @@ Os modelos são divididos por idioma; você baixa apenas os que usa:
 
 - **Japonês** em vídeo usa o NVIDIA Parakeet TDT-CTC 0.6B ja, um modelo dedicado ao japonês: em animes e outros áudios misturados com música e efeitos sonoros, sua taxa de erro de leitura é cerca de metade da do ReazonSpeech. Celulares e computadores sem GPU utilizável executam a versão quantizada em int8, com cerca de 625 MB; no Windows com uma GPU de pelo menos 4 GB de memória de vídeo é usada a versão fp32, com cerca de 2,5 GB. O k2-v2 do ReazonSpeech (cerca de 160 MB em int8) é o modelo de japonês para fala limpa, como audiolivros.
 - **Inglês, mandarim, cantonês, coreano, russo, vietnamita e tailandês** têm cada um um modelo dedicado.
-- **Alemão, espanhol, francês, italiano, holandês, português, turco, indonésio e árabe** compartilham um modelo multilíngue (Omnilingual, da ordem de 1 GB) — ampla cobertura, mas menos preciso por idioma que um modelo dedicado; o painel o marca como “Grande — melhor em uma GPU de desktop”.
+- **Alemão, espanhol, francês, italiano, holandês, português, turco, indonésio e árabe** compartilham um modelo multilíngue (Omnilingual, da ordem de 1 GB) — ampla cobertura, mas menos preciso por idioma que um modelo dedicado; o painel de transcrição o marca como “Grande — melhor em uma GPU de desktop”.
 
-Os modelos baixados são gerenciados em **Configurações → Modelos → Modelos de reconhecimento de fala**: cada idioma mostra se foi baixado e quanto espaço ocupa, quanto precisa ou se o download está parcial. Exclua os que não usa para liberar espaço; você será convidado a baixar de novo na próxima vez que transcrever esse idioma. Se um arquivo de modelo for corrompido e não puder ser lido, o Fushi o remove automaticamente e pede que você o baixe de novo.
+Os modelos baixados são gerenciados em **Configurações → Modelos → Modelos de reconhecimento de fala**: cada idioma mostra se foi baixado e quanto espaço ocupa, quanto precisa ou se o download está parcial. Exclua os que não usa para liberar espaço; você será convidado a baixar de novo na próxima vez que transcrever esse idioma. Se um arquivo de modelo for corrompido e não puder ser lido, o Fushi o remove automaticamente e pede que você o baixe de novo. Se um download falhar ou nunca terminar, veja [um modelo não baixa](/faq/model-download.pt-BR).
 
-Se você gosta de mexer com modelos, o painel também oferece **Adicionar modelo local…**: escolha uma pasta que contenha uma exportação do sherpa-onnx (o trio encoder / decoder / joiner, ou um único modelo CTC, mais tokens.txt). Os arquivos ficam onde estão e não são copiados.
+Se você gosta de mexer com modelos, o painel de transcrição também oferece **Adicionar modelo local…**: escolha uma pasta que contenha uma exportação do sherpa-onnx (o trio encoder / decoder / joiner, ou um único modelo CTC, mais tokens.txt). Os arquivos ficam onde estão e não são copiados.
 
 ## Quanto tempo leva um episódio
 
 Depende do dispositivo e da aceleração. Aproximadamente:
 
-- **Windows com GPU dedicada**: o modo Automático executa o modelo fp32 na GPU (DirectML), a combinação mais rápida. O painel diz “Executando em …” para você ver se a GPU ou a CPU está em uso, e avisa quando a GPU não estava disponível e houve retorno à CPU;
+- **Windows com GPU dedicada**: o modo Automático executa o modelo fp32 na GPU (DirectML), a combinação mais rápida. O painel de transcrição diz “Executando em …” para você ver se a GPU ou a CPU está em uso, e avisa quando a GPU não estava disponível e houve retorno à CPU;
 - **macOS / Windows sem GPU / Linux**: o modo Automático usa int8 na CPU, o que é rápido o bastante. O macOS também oferece a opção de aceleração **CoreML (FP32)**, mas nos testes ela não foi necessariamente mais rápida que a CPU no modelo de japonês, por isso não é o padrão;
 - **Android / iOS**: o modelo leve de japonês também roda em celulares, mas bem mais devagar e com mais consumo de bateria e aquecimento — conecte o carregador e deixe rodar. O modelo multilíngue grande é marcado como “Grande — roda em celulares, mas lentamente”.
 
-O valor “×N velocidade” no painel é a velocidade atual em relação à duração do áudio; basta um olhar para saber quanto você vai esperar.
+O valor “×N velocidade” no painel de transcrição é a velocidade atual em relação à duração do áudio; basta um olhar para saber quanto você vai esperar.
 
 No iOS 26 / macOS 26 a lista de modelos também tem **Fala do sistema (Apple)**: usa o modelo de fala do próprio sistema em vez de baixar o do Fushi, embora na primeira vez que você usa um idioma o sistema ainda baixe seus próprios recursos de idioma (mantidos pelo sistema e compartilhados entre apps). Esse mecanismo não pode pausar no meio do arquivo; parar descarta o progresso do arquivo atual.
 

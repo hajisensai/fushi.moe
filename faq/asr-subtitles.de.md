@@ -14,19 +14,40 @@ Die kurze Antwort: **Es funktioniert, läuft komplett auf deinem Gerät, und es 
 ## Untertitel im Player erzeugen
 
 1. Öffne das Video, gehe im Player ins **Untertitel**-Menü (die Gruppe der Untertitelspuren) und tippe auf **Untertitel-Werkbank**. Seit 3.4.0 ist das auf allen fünf Plattformen eine Vollbildseite: Auf einer Seite liegt das Referenzmaterial (das aktuelle Bild, eine zeilenweise Tabelle des ganzen Untertitels, Untertitel in anderen Sprachen zum selben Zeitpunkt), auf der anderen die Werkzeuge.
-2. Tippe bei den Werkzeugen auf **Untertitel erzeugen** (die Beschreibung sagt, dass Spracherkennung Untertitel zum Nachschlagen und für Karten erstellt, mit optionaler KI-Korrektur und Speichern neben dem Video).
-3. Im geöffneten Erzeugen-Panel:
-   - **Sprache der Aufnahme**: die im Video gesprochene Sprache – bei Anime Japanisch. Die falsche Sprache liefert Kauderwelsch und ist die häufigste Ursache für Fehlschläge;
-   - **Modell**: Jede Sprache hat ein Standardmodell; im Dropdown steht, ob es „Spezialisiert – am genauesten für diese Sprache" oder mehrsprachig ist, ob es für Smartphones oder Desktops passt und wie groß der Download ist;
-   - **Beschleunigung**: standardmäßig „Automatisch (GPU, wenn verfügbar)" oder „Nur CPU".
-4. Ist das Modell noch nicht heruntergeladen, tippe auf **Modell herunterladen** und dann auf **Transkription starten**. Das Panel zeigt Fortschritt, verstrichene Zeit, geschätzte Restzeit und die Geschwindigkeit relativ zur Echtzeit.
-5. Nach Abschluss wird der Untertitel als externer Untertitel angehängt und ausgewählt, und in der Liste der Untertitelspuren erscheint ein neuer Eintrag. Tippe auf ein Wort im Untertitel, um es nachzuschlagen, und auf das Plus, um [eine Karte zu erstellen](/faq/first-card.de).
+2. Ganz oben bei den Werkzeugen steht **Untertitel erzeugen**, dessen Optionen direkt in der Werkbank eingebettet sind:
+   - **Ziel**: die aktuelle Folge;
+   - **Untertiteldatei speichern**: standardmäßig an; es schreibt `<Videoname>.<Sprache>.srt` neben das Video, damit auch andere Player sie nutzen können (bei Online-Streams, Discs und anderen Quellen, neben die nicht geschrieben werden kann, landet sie in Fushis eigenem Untertitelordner);
+   - **Sprache**: nur **Japanisch** und **Mandarin**; Fushi wählt eine anhand der Inhaltssprache des Videos, der Tags der Tonspur oder der abgerufenen Metadaten vor;
+   - **Sprachmodell**: ob das Videosprachmodell dieser Sprache heruntergeladen ist; falls nicht, tippe auf **Modell herunterladen**;
+   - **Segmentierung**: siehe „Was macht MOSS unter ‚Japanische Videountertitel‘?“ unten;
+   - **KI-Korrekturlesen**: siehe unten.
+3. Tippe auf **Starten**. Das Panel zeigt den Fortschritt Phase für Phase; du kannst zwischendurch **Abbrechen**, und **Fortsetzen** macht später bei den bereits abgeschlossenen Schritten weiter.
+4. Nach Abschluss wird der Untertitel als externer Untertitel angehängt und ausgewählt, und in der Liste der Untertitelspuren erscheint ein neuer Eintrag. Tippe auf ein Wort im Untertitel, um es nachzuschlagen, und auf das Plus, um [eine Karte zu erstellen](/faq/first-card.de).
 
-Du kannst zwischendurch **Pause** machen; der Fortschritt wird an Kontrollpunkten gespeichert, und **Transkription fortsetzen** macht später dort weiter, wo es aufgehört hat, statt von vorn zu beginnen. Der erzeugte Untertitel wird pro Folge gespeichert und ist beim nächsten Öffnen noch da.
+In einigen Fällen (zum Beispiel wenn die Tonspur des aktuellen Blu-ray-Titels nicht gelesen werden kann) zeigt die Werkbank keine eingebetteten Optionen, sondern nur eine Zeile **Untertitel erzeugen**; ein Tippen darauf erklärt den Grund oder öffnet direkt das unten beschriebene Transkriptions-Panel.
 
-Das Panel bietet außerdem optional **KI-Korrekturlesen**: Es erstellt zuerst ein Glossar der Eigennamen des Werks, korrigiert dann falsch verstandene Wörter und ergänzt Satzzeichen, wobei Zeilenzahl und Timing erhalten bleiben. Der erkannte Text geht an den Anbieter, den du unter „Einstellungen › KI" dem „Untertitel-Korrekturlesen" zugewiesen hast; beim ersten Einschalten wird erklärt, was gesendet wird. Lässt du es aus, wird nichts hochgeladen.
+### Nicht Japanisch oder Mandarin? Schalte „Untertiteldatei speichern“ aus
 
-Welche Videos funktionieren: jede lokale Videodatei; seit 3.4.0 auch Online-Streams, in Webseiten abgespielte Videos, DVD- / Blu-ray-Discs und Dateien, die nicht in der Bibliothek liegen – Fushi holt die vollständige Tonspur der Folge und transkribiert sie lokal. Wenn du ein Video von einem anderen Gerät über die [Fushi-Verbindung](/faq/interconnect.de) schaust, schneidet der Host die vollständige Tonspur der Folge heraus und schickt sie herüber; die Transkription läuft lokal.
+Ist **Untertiteldatei speichern** aus, behält Untertitel erzeugen nur **Ziel**, **Untertiteldatei speichern** und **KI-Korrekturlesen**, und **Starten** öffnet das Panel **Transkription auf dem Gerät**. Dieser Weg ist für die Nutzung innerhalb von Fushi gedacht und unterstützt mehr Sprachen und Engines; danach kannst du im Transkriptions-Panel mit **Untertiteldatei exportieren** trotzdem eine Datei speichern:
+
+- **Sprache der Aufnahme**: die im Video gesprochene Sprache. Die falsche Sprache liefert Kauderwelsch und ist die häufigste Ursache für Fehlschläge;
+- **Modell**: Jede Sprache hat ein Standardmodell; im Dropdown steht, ob es „Spezialisiert – am genauesten für diese Sprache" oder mehrsprachig ist, ob es für Smartphones oder Desktops passt und wie groß der Download ist;
+- **Beschleunigung**: standardmäßig „Automatisch“ oder „Nur CPU“.
+
+Ist das Modell noch nicht heruntergeladen, tippe auf **Modell herunterladen** und dann auf **Transkription starten**. Das Panel zeigt Fortschritt, verstrichene Zeit, geschätzte Restzeit und die Geschwindigkeit relativ zur Echtzeit. Du kannst zwischendurch **Pause** machen; der Fortschritt wird an Kontrollpunkten gespeichert, und **Transkription fortsetzen** macht später dort weiter, wo es aufgehört hat, statt von vorn zu beginnen. Der erzeugte Untertitel wird pro Folge gespeichert und ist beim nächsten Öffnen noch da.
+
+Die Modellliste des Transkriptions-Panels enthält außerdem **Cloud (Whisper API)**: Es lädt das Audio zu dem Anbieter hoch, den du unter „Einstellungen › KI“ der „Cloud-Transkription“ zugewiesen hast, und dieser stellt es dir in Rechnung; wählst du es nicht, wird kein Audio hochgeladen.
+
+**KI-Korrekturlesen** ist optional. Bei eingeschaltetem Speichern der Untertiteldatei erstellt es zuerst ein Glossar der Eigennamen des Werks, korrigiert dann Namen und falsch verstandene Wörter und ergänzt Satzzeichen; bei ausgeschaltetem Speichern korrigiert die KI nach der Transkription Tippfehler und Satzzeichen. Keines von beiden ändert Zeilenzahl oder Timing; beide senden den erkannten Text an den Anbieter, den du unter „Einstellungen › KI“ dem „Untertitel-Korrekturlesen“ zugewiesen hast, und erklären beim ersten Einschalten, was gesendet wird; lässt du es aus, wird nichts hochgeladen.
+
+Welche Videos funktionieren: jede lokale Videodatei; seit 3.4.0 auch Online-Streams, in Webseiten abgespielte Videos, DVD- / Blu-ray-Discs und Dateien, die nicht in der Bibliothek liegen – Fushi holt die vollständige Tonspur der Folge und erzeugt den Untertitel lokal.
+
+Wenn du ein Video von einem anderen Gerät über die [Fushi-Verbindung](/faq/interconnect.de) schaust, gibt es zwei Fälle:
+
+- **Untertiteldatei speichern an** (der Standard): Die gesamte Erzeugung läuft auf dem Host, der das Video hat, und das Panel sagt „Läuft auf `<Host>`“. Sprachmodell, MOSS und KI-Korrekturlesen sind die des Hosts (das KI-Korrekturlesen nutzt den Anbieter, der auf dem Host dem „Untertitel-Korrekturlesen“ zugewiesen ist); der Untertitel wird neben das Video auf dem Host geschrieben, dann zurückgeholt und bei dir als externer Untertitel angehängt. Ist Fushi auf dem Host zu alt, bittet das Panel dich, zuerst den Host zu aktualisieren.
+- **Untertiteldatei speichern aus**: Der Host schneidet die vollständige aktuelle Tonspur der Folge heraus und schickt sie herüber, und sie wird im Transkriptions-Panel auf diesem Gerät transkribiert.
+
+Außerdem gilt unabhängig davon, wo das Video liegt: Bietet ein gekoppelter Interconnect-Host Transkription an, erhält das Transkriptions-Panel eine Auswahl **Ausführen auf**: **Dieses Gerät** oder „`<Host>` (Interconnect-Host)“, wodurch das Audio zum Transkribieren an diesen Host übergeben wird.
 
 ## Weitere Werkzeuge in der Untertitel-Werkbank
 
@@ -42,21 +63,21 @@ Die Modelle sind nach Sprache getrennt; du lädst nur herunter, was du brauchst:
 
 - **Japanisch** bei Videos nutzt NVIDIA Parakeet TDT-CTC 0.6B ja, ein spezielles Japanisch-Modell: Bei Anime und anderem Ton, der mit Musik und Geräuschen gemischt ist, liegt seine Lesefehlerrate etwa halb so hoch wie die von ReazonSpeech. Smartphones und Computer ohne nutzbare GPU verwenden die int8-quantisierte Version mit etwa 625 MB; unter Windows mit einer GPU mit mindestens 4 GB Grafikspeicher kommt die fp32-Version zum Einsatz, etwa 2,5 GB. ReazonSpeechs k2-v2 (als int8 etwa 160 MB) ist das Japanisch-Modell für saubere Sprache wie Hörbücher.
 - **Englisch, Mandarin, Kantonesisch, Koreanisch, Russisch, Vietnamesisch und Thai** haben je ein eigenes Modell.
-- **Deutsch, Spanisch, Französisch, Italienisch, Niederländisch, Portugiesisch, Türkisch, Indonesisch und Arabisch** teilen sich ein mehrsprachiges Modell (Omnilingual, in der Größenordnung von 1 GB) – breite Abdeckung, aber pro Sprache weniger genau als ein spezielles Modell; das Panel kennzeichnet es mit „Groß – am besten mit Desktop-GPU".
+- **Deutsch, Spanisch, Französisch, Italienisch, Niederländisch, Portugiesisch, Türkisch, Indonesisch und Arabisch** teilen sich ein mehrsprachiges Modell (Omnilingual, in der Größenordnung von 1 GB) – breite Abdeckung, aber pro Sprache weniger genau als ein spezielles Modell; das Transkriptions-Panel kennzeichnet es mit „Groß – am besten mit Desktop-GPU".
 
-Heruntergeladene Modelle verwaltest du unter **Einstellungen → Modelle → Spracherkennungsmodelle**: Pro Sprache steht, ob sie heruntergeladen ist und wie viel Platz sie belegt, wie viel sie braucht oder dass sie nur teilweise heruntergeladen ist. Lösche nicht genutzte Modelle, um Platz freizugeben; beim nächsten Transkribieren dieser Sprache wirst du aufgefordert, sie erneut herunterzuladen. Ist eine Modelldatei beschädigt und nicht lesbar, entfernt Fushi sie automatisch und bittet dich, sie erneut herunterzuladen.
+Heruntergeladene Modelle verwaltest du unter **Einstellungen → Modelle → Spracherkennungsmodelle**: Pro Sprache steht, ob sie heruntergeladen ist und wie viel Platz sie belegt, wie viel sie braucht oder dass sie nur teilweise heruntergeladen ist. Lösche nicht genutzte Modelle, um Platz freizugeben; beim nächsten Transkribieren dieser Sprache wirst du aufgefordert, sie erneut herunterzuladen. Ist eine Modelldatei beschädigt und nicht lesbar, entfernt Fushi sie automatisch und bittet dich, sie erneut herunterzuladen. Schlägt ein Download fehl oder wird nie fertig, siehe [Ein Modell lässt sich nicht herunterladen](/faq/model-download.de).
 
-Wenn du gern mit Modellen herumexperimentierst, bietet das Panel auch **Lokales Modell hinzufügen…**: Wähle einen Ordner mit einem sherpa-onnx-Export (das Trio aus encoder / decoder / joiner oder ein einzelnes CTC-Modell, plus tokens.txt). Die Dateien bleiben, wo sie sind, und werden nicht kopiert.
+Wenn du gern mit Modellen herumexperimentierst, bietet das Transkriptions-Panel auch **Lokales Modell hinzufügen…**: Wähle einen Ordner mit einem sherpa-onnx-Export (das Trio aus encoder / decoder / joiner oder ein einzelnes CTC-Modell, plus tokens.txt). Die Dateien bleiben, wo sie sind, und werden nicht kopiert.
 
 ## Wie lange dauert eine Folge
 
 Das hängt vom Gerät und der Beschleunigung ab. Grob:
 
-- **Windows mit dedizierter GPU**: Automatisch führt das fp32-Modell auf der GPU (DirectML) aus, die schnellste Kombination. Das Panel zeigt „Läuft auf …", sodass du siehst, ob GPU oder CPU arbeitet, und sagt dir, wenn die GPU nicht verfügbar war und auf die CPU ausgewichen wurde;
+- **Windows mit dedizierter GPU**: Automatisch führt das fp32-Modell auf der GPU (DirectML) aus, die schnellste Kombination. Das Transkriptions-Panel zeigt „Läuft auf …", sodass du siehst, ob GPU oder CPU arbeitet, und sagt dir, wenn die GPU nicht verfügbar war und auf die CPU ausgewichen wurde;
 - **macOS / Windows ohne GPU / Linux**: Automatisch nutzt int8 auf der CPU, was schnell genug ist. macOS bietet auch die Beschleunigungsoption **CoreML (FP32)**, die im Test beim japanischen Modell aber nicht unbedingt schneller als die CPU war und daher nicht der Standard ist;
 - **Android / iOS**: Das leichte japanische Modell läuft auch auf Smartphones, aber merklich langsamer und mit mehr Akkuverbrauch und Wärme – schließ das Ladegerät an und lass es laufen. Das große mehrsprachige Modell ist mit „Groß – läuft auf Smartphones, aber langsam" gekennzeichnet.
 
-Die Angabe „×N Geschwindigkeit" im Panel ist die aktuelle Geschwindigkeit relativ zur Audiolänge; ein Blick genügt, um die Wartezeit einzuschätzen.
+Die Angabe „×N Geschwindigkeit" im Transkriptions-Panel ist die aktuelle Geschwindigkeit relativ zur Audiolänge; ein Blick genügt, um die Wartezeit einzuschätzen.
 
 Unter iOS 26 / macOS 26 enthält die Modellliste außerdem **Systemsprache (Apple)**: Sie nutzt das systemeigene Sprachmodell, statt Fushis Modell herunterzuladen, wobei das System bei der ersten Nutzung einer Sprache dennoch eigene Sprachdaten herunterlädt (vom System verwaltet und zwischen Apps geteilt). Diese Engine kann mitten in einer Datei nicht pausieren; beim Stoppen geht der Fortschritt der aktuellen Datei verloren.
 

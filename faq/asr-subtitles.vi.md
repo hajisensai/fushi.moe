@@ -14,19 +14,40 @@ Câu trả lời ngắn: **được, chạy hoàn toàn trên thiết bị của
 ## Tạo phụ đề từ trình phát
 
 1. Mở video, vào menu **phụ đề** của trình phát (nhóm các track phụ đề) và chạm **Bàn làm việc phụ đề**. Từ bản 3.4.0, đây là trang toàn màn hình trên cả năm nền tảng: một bên là tài liệu tham chiếu (khung hình hiện tại, bảng từng dòng của toàn bộ phụ đề, phụ đề ngôn ngữ khác tại cùng thời điểm), bên kia là các công cụ.
-2. Trong phần công cụ, chạm **Tạo phụ đề** (phụ đề phụ của nó cho biết dùng nhận dạng giọng nói để tạo phụ đề phục vụ tra từ và tạo thẻ, có hiệu đính bằng AI tùy chọn và lưu cạnh video).
-3. Trong bảng tạo phụ đề vừa mở:
-   - **Ngôn ngữ giọng nói**: ngôn ngữ được nói trong video — với anime là tiếng Nhật. Chọn sai ngôn ngữ sẽ ra văn bản vô nghĩa và là nguyên nhân thất bại phổ biến nhất;
-   - **Mô hình**: mỗi ngôn ngữ có một mô hình mặc định; danh sách thả xuống cho biết đó là “Chuyên biệt — chính xác nhất cho ngôn ngữ này” hay đa ngôn ngữ, phù hợp điện thoại hay máy tính để bàn, và dung lượng tải về;
-   - **Tăng tốc**: mặc định là “Tự động (GPU nếu có)”, hoặc “Chỉ CPU”.
-4. Nếu chưa tải mô hình, chạm **Tải mô hình**, rồi **Bắt đầu phiên âm**. Bảng hiển thị tiến độ, thời gian đã trôi qua, thời gian còn lại ước tính và tốc độ so với thời gian thực.
-5. Khi xong, phụ đề được gắn vào và chọn làm phụ đề ngoài, một mục mới xuất hiện trong danh sách track phụ đề. Chạm vào một từ trên phụ đề để tra, chạm dấu cộng để [tạo thẻ](/faq/first-card.vi).
+2. Ở đầu phần công cụ là **Tạo phụ đề**, với các tùy chọn của nó được nhúng ngay trong bàn làm việc:
+   - **Đích**: tập hiện tại;
+   - **Lưu tệp phụ đề**: bật theo mặc định; nó ghi `<tên video>.<ngôn ngữ>.srt` cạnh video để các trình phát khác cũng dùng được (với luồng trực tuyến, đĩa và các nguồn khác không ghi cạnh được thì nó đi vào thư mục phụ đề riêng của Fushi);
+   - **Ngôn ngữ**: chỉ có **Tiếng Nhật** và **Tiếng Quan thoại**; Fushi chọn sẵn một ngôn ngữ dựa trên ngôn ngữ nội dung của video, thẻ của track âm thanh hoặc siêu dữ liệu đã thu thập;
+   - **Mô hình giọng nói**: mô hình giọng nói cho video của ngôn ngữ này đã được tải chưa; nếu chưa, chạm **Tải mô hình**;
+   - **Phân đoạn**: xem “MOSS trong ‘Phụ đề video tiếng Nhật’ làm gì?” bên dưới;
+   - **Hiệu đính bằng AI**: xem bên dưới.
+3. Chạm **Bắt đầu**. Bảng hiển thị tiến độ theo từng giai đoạn; bạn có thể **Hủy** giữa chừng, và **Tiếp tục** về sau sẽ chạy tiếp từ các bước đã hoàn thành.
+4. Khi xong, phụ đề được gắn vào và chọn làm phụ đề ngoài, một mục mới xuất hiện trong danh sách track phụ đề. Chạm vào một từ trên phụ đề để tra, chạm dấu cộng để [tạo thẻ](/faq/first-card.vi).
 
-Bạn có thể **Tạm dừng** giữa chừng; tiến độ được lưu tại các điểm kiểm tra, và **Tiếp tục phiên âm** về sau sẽ chạy tiếp từ chỗ đã dừng thay vì bắt đầu lại. Phụ đề đã tạo được lưu theo từng tập, nên lần sau mở vẫn còn.
+Trong một vài trường hợp (ví dụ khi không đọc được âm thanh của tiêu đề Blu-ray hiện tại) bàn làm việc không hiện các tùy chọn nhúng mà chỉ có một dòng **Tạo phụ đề**; chạm vào đó sẽ giải thích lý do, hoặc mở thẳng bảng phiên âm được mô tả bên dưới.
 
-Bảng này còn có **Hiệu đính bằng AI** tùy chọn: trước hết nó lập bảng thuật ngữ các tên riêng của tác phẩm, rồi sửa các từ nghe sai và thêm dấu câu, giữ nguyên số dòng và thời gian. Nó gửi văn bản đã nhận dạng tới nhà cung cấp bạn đã gán cho “Hiệu đính phụ đề” trong “Cài đặt › AI”, và giải thích những gì được gửi khi bạn bật lần đầu; để tắt thì không có gì được tải lên.
+### Không phải tiếng Nhật hay tiếng Quan thoại? Hãy tắt “Lưu tệp phụ đề”
 
-Video nào dùng được: mọi tệp video cục bộ; từ bản 3.4.0 còn có luồng trực tuyến, video đang phát trong trang web, đĩa DVD / Blu-ray và tệp không nằm trong thư viện — Fushi lấy toàn bộ âm thanh của tập và phiên âm cục bộ. Khi bạn xem video từ thiết bị khác qua [Fushi Interconnect](/faq/interconnect.vi), máy chủ đó cắt toàn bộ track âm thanh của tập rồi gửi sang, và việc phiên âm chạy cục bộ.
+Khi **Lưu tệp phụ đề** tắt, Tạo phụ đề chỉ còn giữ **Đích**, **Lưu tệp phụ đề** và **Hiệu đính bằng AI**, và **Bắt đầu** mở bảng **Phiên âm trên thiết bị**. Đường này dùng ngay trong Fushi và hỗ trợ nhiều ngôn ngữ giọng nói và engine hơn; sau đó bạn vẫn có thể lưu thành tệp bằng **Xuất tệp phụ đề** trong bảng phiên âm:
+
+- **Ngôn ngữ giọng nói**: ngôn ngữ được nói trong video. Chọn sai ngôn ngữ sẽ ra văn bản vô nghĩa và là nguyên nhân thất bại phổ biến nhất;
+- **Mô hình**: mỗi ngôn ngữ có một mô hình mặc định; danh sách thả xuống cho biết đó là “Chuyên biệt — chính xác nhất cho ngôn ngữ này” hay đa ngôn ngữ, phù hợp điện thoại hay máy tính để bàn, và dung lượng tải về;
+- **Tăng tốc**: mặc định là “Tự động”, hoặc “Chỉ CPU”.
+
+Nếu chưa tải mô hình, chạm **Tải mô hình**, rồi **Bắt đầu phiên âm**. Bảng hiển thị tiến độ, thời gian đã trôi qua, thời gian còn lại ước tính và tốc độ so với thời gian thực. Bạn có thể **Tạm dừng** giữa chừng; tiến độ được lưu tại các điểm kiểm tra, và **Tiếp tục phiên âm** về sau sẽ chạy tiếp từ chỗ đã dừng thay vì bắt đầu lại. Phụ đề đã tạo được lưu theo từng tập, nên lần sau mở vẫn còn.
+
+Danh sách mô hình của bảng phiên âm còn có **Đám mây (Whisper API)**: nó tải âm thanh lên nhà cung cấp bạn đã gán cho “Phiên âm trên đám mây” trong “Cài đặt › AI”, và nhà cung cấp đó tính phí bạn; nếu bạn không chọn thì không có âm thanh nào được tải lên.
+
+**Hiệu đính bằng AI** là tùy chọn. Khi bật Lưu tệp phụ đề, trước hết nó lập bảng thuật ngữ các tên riêng của tác phẩm, rồi sửa tên và các từ nghe sai và thêm dấu câu; khi tắt lưu, AI sửa lỗi chính tả và dấu câu sau khi phiên âm. Cả hai đều không thay đổi số dòng hay thời gian; cả hai đều gửi văn bản đã nhận dạng tới nhà cung cấp bạn đã gán cho “Hiệu đính phụ đề” trong “Cài đặt › AI”, và giải thích những gì được gửi khi bạn bật lần đầu; để tắt thì không có gì được tải lên.
+
+Video nào dùng được: mọi tệp video cục bộ; từ bản 3.4.0 còn có luồng trực tuyến, video đang phát trong trang web, đĩa DVD / Blu-ray và tệp không nằm trong thư viện — Fushi lấy toàn bộ âm thanh của tập và tạo phụ đề cục bộ.
+
+Khi bạn xem video từ thiết bị khác qua [Fushi Interconnect](/faq/interconnect.vi), có hai trường hợp:
+
+- **Bật Lưu tệp phụ đề** (mặc định): toàn bộ quá trình tạo chạy trên máy chủ có video, và bảng hiển thị “Chạy trên `<máy chủ>`”. Mô hình giọng nói, MOSS và hiệu đính bằng AI là của máy chủ (hiệu đính bằng AI dùng nhà cung cấp được gán cho “Hiệu đính phụ đề” trên máy chủ); phụ đề được ghi cạnh video trên máy chủ, sau đó được lấy về và gắn làm phụ đề ngoài ở phía bạn. Nếu Fushi của máy chủ quá cũ, bảng yêu cầu bạn cập nhật máy chủ trước.
+- **Tắt Lưu tệp phụ đề**: máy chủ cắt toàn bộ track âm thanh hiện tại của tập rồi gửi sang, và nó được phiên âm trong bảng phiên âm trên thiết bị này.
+
+Ngoài ra, dù video ở đâu, khi một máy chủ Interconnect đã ghép đôi cung cấp tính năng phiên âm, bảng phiên âm có thêm lựa chọn **Chạy trên**: **Thiết bị này** hoặc “`<máy chủ>` (máy chủ interconnect)”, giao âm thanh cho máy chủ đó phiên âm.
 
 ## Các công cụ khác trong bàn làm việc phụ đề
 
@@ -42,21 +63,21 @@ Mô hình được chia theo ngôn ngữ; bạn chỉ tải những cái mình d
 
 - **Tiếng Nhật** cho video dùng NVIDIA Parakeet TDT-CTC 0.6B ja, một mô hình chuyên biệt cho tiếng Nhật: với anime và âm thanh trộn lẫn nhạc và hiệu ứng, tỷ lệ lỗi cách đọc của nó chỉ bằng khoảng một nửa so với ReazonSpeech. Điện thoại và máy tính không có GPU dùng được sẽ chạy bản lượng tử hóa int8, khoảng 625 MB; trên Windows có GPU với ít nhất 4 GB bộ nhớ video thì dùng bản fp32, khoảng 2,5 GB. k2-v2 của ReazonSpeech (khoảng 160 MB ở dạng int8) là mô hình tiếng Nhật cho giọng nói sạch như sách nói.
 - **Tiếng Anh, tiếng Quan Thoại, tiếng Quảng Đông, tiếng Hàn, tiếng Nga, tiếng Việt và tiếng Thái** mỗi thứ có một mô hình chuyên biệt.
-- **Tiếng Đức, Tây Ban Nha, Pháp, Ý, Hà Lan, Bồ Đào Nha, Thổ Nhĩ Kỳ, Indonesia và Ả Rập** dùng chung một mô hình đa ngôn ngữ (Omnilingual, cỡ 1 GB) — phủ rộng nhưng kém chính xác hơn từng ngôn ngữ so với mô hình chuyên biệt; bảng đánh dấu nó là “Lớn — tốt nhất trên GPU máy tính”.
+- **Tiếng Đức, Tây Ban Nha, Pháp, Ý, Hà Lan, Bồ Đào Nha, Thổ Nhĩ Kỳ, Indonesia và Ả Rập** dùng chung một mô hình đa ngôn ngữ (Omnilingual, cỡ 1 GB) — phủ rộng nhưng kém chính xác hơn từng ngôn ngữ so với mô hình chuyên biệt; bảng phiên âm đánh dấu nó là “Lớn — tốt nhất trên GPU máy tính”.
 
-Các mô hình đã tải được quản lý tại **Cài đặt → Mô hình → Mô hình nhận dạng giọng nói**: mỗi ngôn ngữ cho biết đã tải chưa và chiếm bao nhiêu dung lượng, cần bao nhiêu, hoặc đã tải một phần. Hãy xóa những cái không dùng để giải phóng dung lượng; lần sau phiên âm ngôn ngữ đó bạn sẽ được nhắc tải lại. Nếu tệp mô hình bị hỏng và không đọc được, Fushi tự động xóa nó và yêu cầu bạn tải lại.
+Các mô hình đã tải được quản lý tại **Cài đặt → Mô hình → Mô hình nhận dạng giọng nói**: mỗi ngôn ngữ cho biết đã tải chưa và chiếm bao nhiêu dung lượng, cần bao nhiêu, hoặc đã tải một phần. Hãy xóa những cái không dùng để giải phóng dung lượng; lần sau phiên âm ngôn ngữ đó bạn sẽ được nhắc tải lại. Nếu tệp mô hình bị hỏng và không đọc được, Fushi tự động xóa nó và yêu cầu bạn tải lại. Nếu việc tải thất bại hoặc không bao giờ xong, hãy xem [mô hình không tải được](/faq/model-download.vi).
 
-Nếu bạn thích mày mò với mô hình, bảng còn có **Thêm mô hình cục bộ…**: chọn một thư mục chứa bản xuất sherpa-onnx (bộ ba encoder / decoder / joiner, hoặc một mô hình CTC đơn, cộng tokens.txt). Các tệp ở nguyên chỗ cũ và không bị sao chép.
+Nếu bạn thích mày mò với mô hình, bảng phiên âm còn có **Thêm mô hình cục bộ…**: chọn một thư mục chứa bản xuất sherpa-onnx (bộ ba encoder / decoder / joiner, hoặc một mô hình CTC đơn, cộng tokens.txt). Các tệp ở nguyên chỗ cũ và không bị sao chép.
 
 ## Một tập mất bao lâu
 
 Tùy thiết bị và cách tăng tốc. Đại khái:
 
-- **Windows có GPU rời**: Tự động chạy mô hình fp32 trên GPU (DirectML), là tổ hợp nhanh nhất. Bảng hiển thị “Đang chạy trên …” để bạn thấy đang dùng GPU hay CPU, và báo khi GPU không có sẵn nên đã chuyển sang CPU;
+- **Windows có GPU rời**: Tự động chạy mô hình fp32 trên GPU (DirectML), là tổ hợp nhanh nhất. Bảng phiên âm hiển thị “Đang chạy trên …” để bạn thấy đang dùng GPU hay CPU, và báo khi GPU không có sẵn nên đã chuyển sang CPU;
 - **macOS / Windows không có GPU / Linux**: Tự động dùng int8 trên CPU, đủ nhanh. macOS còn có tùy chọn tăng tốc **CoreML (FP32)**, nhưng khi thử nghiệm nó không nhất thiết nhanh hơn CPU với mô hình tiếng Nhật nên không phải mặc định;
 - **Android / iOS**: mô hình tiếng Nhật nhẹ cũng chạy được trên điện thoại, nhưng chậm hơn rõ rệt, tốn pin và nóng hơn — hãy cắm sạc và để nó chạy. Mô hình đa ngôn ngữ lớn được đánh dấu “Lớn — chạy được trên điện thoại nhưng chậm”.
 
-Con số “tốc độ ×N” trên bảng là tốc độ hiện tại so với độ dài âm thanh; nhìn một cái là biết bạn phải chờ bao lâu.
+Con số “tốc độ ×N” trên bảng phiên âm là tốc độ hiện tại so với độ dài âm thanh; nhìn một cái là biết bạn phải chờ bao lâu.
 
 Trên iOS 26 / macOS 26, danh sách mô hình còn có **Giọng nói hệ thống (Apple)**: nó dùng mô hình giọng nói của chính hệ thống thay vì tải mô hình của Fushi, dù lần đầu dùng một ngôn ngữ hệ thống vẫn tải tài nguyên ngôn ngữ của nó (do hệ thống lưu giữ và dùng chung giữa các ứng dụng). Công cụ này không thể tạm dừng giữa tệp; dừng sẽ bỏ tiến độ của tệp hiện tại.
 

@@ -14,19 +14,40 @@ Het korte antwoord: **het werkt, het draait volledig op je apparaat en er wordt 
 ## Ondertitels genereren vanuit de speler
 
 1. Open de video, ga in de speler naar het menu **ondertitels** (de groep ondertitelsporen) en tik op **Ondertitelwerkbank**. Sinds 3.4.0 is dit op alle vijf de platforms een pagina op volledig scherm: aan de ene kant referentiemateriaal (het huidige beeld, een regel-voor-regeltabel van de hele ondertitel, ondertitels in andere talen op hetzelfde moment), aan de andere kant de hulpmiddelen.
-2. Tik bij de hulpmiddelen op **Ondertitels genereren** (de beschrijving zegt dat het spraakherkenning gebruikt om ondertitels te maken voor opzoeken en kaarten maken, met optioneel AI-proeflezen en opslaan naast de video).
-3. In het geopende generatiepaneel:
-   - **Spraaktaal**: de taal die in de video wordt gesproken – bij anime Japans. De verkeerde taal geeft onzin en is de meest voorkomende oorzaak van mislukking;
-   - **Model**: elke taal heeft een standaardmodel; de keuzelijst zegt of het „Specifiek — meest nauwkeurig voor deze taal" of meertalig is, of het bij telefoons of desktops past en hoe groot de download is;
-   - **Versnelling**: standaard „Automatisch (GPU indien beschikbaar)", of „Alleen CPU".
-4. Is het model nog niet gedownload, tik dan op **Model downloaden** en daarna op **Transcriptie starten**. Het paneel toont voortgang, verstreken tijd, geschatte resterende tijd en de snelheid ten opzichte van realtime.
-5. Als het klaar is, wordt de ondertitel gekoppeld en geselecteerd als externe ondertitel, en verschijnt er een nieuw item in de lijst met ondertitelsporen. Tik op een woord in de ondertitel om het op te zoeken, tik op de plus om [een kaart te maken](/faq/first-card.nl).
+2. Bovenaan de hulpmiddelen staat **Ondertitels genereren**, waarvan de opties direct in de werkbank zijn ingebed:
+   - **Doel**: de huidige aflevering;
+   - **Ondertitelbestand opslaan**: standaard aan; het schrijft `<videonaam>.<taal>.srt` naast de video, zodat ook andere spelers het kunnen gebruiken (bij online streams, schijven en andere bronnen waar het niet naast kan worden geschreven, komt het in de eigen ondertitelmap van Fushi);
+   - **Taal**: alleen **Japans** en **Mandarijn**; Fushi selecteert er vooraf een op basis van de inhoudstaal van de video, de tags van het audiospoor of de opgehaalde metadata;
+   - **Spraakmodel**: of het videospraakmodel van deze taal is gedownload; zo niet, tik dan op **Model downloaden**;
+   - **Segmentatie**: zie „Wat doet MOSS onder ‚Japanse video-ondertitels’?” hieronder;
+   - **AI-proeflezen**: zie hieronder.
+3. Tik op **Starten**. Het paneel toont de voortgang fase voor fase; je kunt halverwege **Annuleren**, en **Doorgaan** gaat later verder vanaf de al voltooide stappen.
+4. Als het klaar is, wordt de ondertitel gekoppeld en geselecteerd als externe ondertitel, en verschijnt er een nieuw item in de lijst met ondertitelsporen. Tik op een woord in de ondertitel om het op te zoeken, tik op de plus om [een kaart te maken](/faq/first-card.nl).
 
-Je kunt halverwege **Pauzeren**; de voortgang wordt bij controlepunten opgeslagen, en **Transcriptie hervatten** gaat later verder waar het bleef in plaats van opnieuw te beginnen. De gegenereerde ondertitel wordt per aflevering opgeslagen, dus hij is er de volgende keer dat je opent nog.
+In een paar gevallen (bijvoorbeeld wanneer het audiospoor van de huidige Blu-ray-titel niet kan worden gelezen) toont de werkbank geen ingebedde opties, maar alleen een rij **Ondertitels genereren**; als je erop tikt, wordt uitgelegd waarom, of het hieronder beschreven transcriptiepaneel wordt direct geopend.
 
-Het paneel heeft ook optioneel **AI-proeflezen**: eerst bouwt het een glossarium van de eigennamen van het werk, daarna verbetert het verkeerd verstane woorden en voegt het interpunctie toe, met behoud van het aantal regels en de timing. Het stuurt de herkende tekst naar de provider die je onder „Instellingen › AI" aan „Ondertitels nalezen" hebt toegewezen, en legt de eerste keer dat je het aanzet uit wat het verstuurt; laat je het uit, dan wordt er niets geüpload.
+### Geen Japans of Mandarijn? Zet „Ondertitelbestand opslaan” uit
 
-Welke video's werken: elk lokaal videobestand; sinds 3.4.0 ook online streams, video's die in webpagina's worden afgespeeld, dvd- / Blu-ray-schijven en bestanden die niet in de bibliotheek staan – Fushi haalt de volledige audio van de aflevering op en transcribeert die lokaal. Als je een video van een ander apparaat bekijkt via [Fushi-koppeling](/faq/interconnect.nl), knipt die host het volledige audiospoor van de aflevering eruit en stuurt het over, en de transcriptie draait lokaal.
+Met **Ondertitelbestand opslaan** uit houdt Ondertitels genereren alleen **Doel**, **Ondertitelbestand opslaan** en **AI-proeflezen** over, en **Starten** opent het paneel **Transcriptie op apparaat**. Deze route is bedoeld voor gebruik binnen Fushi en ondersteunt meer spraaktalen en engines; daarna kun je in het transcriptiepaneel nog steeds een bestand opslaan met **Ondertitelbestand exporteren**:
+
+- **Spraaktaal**: de taal die in de video wordt gesproken. De verkeerde taal geeft onzin en is de meest voorkomende oorzaak van mislukking;
+- **Model**: elke taal heeft een standaardmodel; de keuzelijst zegt of het „Specifiek — meest nauwkeurig voor deze taal” of meertalig is, of het bij telefoons of desktops past en hoe groot de download is;
+- **Versnelling**: standaard „Automatisch”, of „Alleen CPU”.
+
+Is het model nog niet gedownload, tik dan op **Model downloaden** en daarna op **Transcriptie starten**. Het paneel toont voortgang, verstreken tijd, geschatte resterende tijd en de snelheid ten opzichte van realtime. Je kunt halverwege **Pauzeren**; de voortgang wordt bij controlepunten opgeslagen, en **Transcriptie hervatten** gaat later verder waar het bleef in plaats van opnieuw te beginnen. De gegenereerde ondertitel wordt per aflevering opgeslagen, dus hij is er de volgende keer dat je opent nog.
+
+De modellijst van het transcriptiepaneel heeft ook **Cloud (Whisper API)**: die uploadt de audio naar de provider die je onder „Instellingen › AI” aan „Cloudtranscriptie” hebt toegewezen en die je daarvoor in rekening brengt; kies je die niet, dan wordt er geen audio geüpload.
+
+**AI-proeflezen** is optioneel. Met opslaan van het ondertitelbestand aan bouwt het eerst een glossarium van de eigennamen van het werk, verbetert daarna namen en verkeerd verstane woorden en voegt interpunctie toe; met opslaan uit verbetert de AI na de transcriptie typefouten en interpunctie. Geen van beide verandert het aantal regels of de timing; beide sturen de herkende tekst naar de provider die je onder „Instellingen › AI” aan „Ondertitels nalezen” hebt toegewezen, en leggen de eerste keer dat je ze aanzet uit wat ze versturen; laat je het uit, dan wordt er niets geüpload.
+
+Welke video's werken: elk lokaal videobestand; sinds 3.4.0 ook online streams, video's die in webpagina's worden afgespeeld, dvd- / Blu-ray-schijven en bestanden die niet in de bibliotheek staan – Fushi haalt de volledige audio van de aflevering op en genereert de ondertitel lokaal.
+
+Als je een video van een ander apparaat bekijkt via [Fushi-koppeling](/faq/interconnect.nl), zijn er twee gevallen:
+
+- **Ondertitelbestand opslaan aan** (de standaard): de hele generatie draait op de host die de video heeft, en het paneel zegt „Draait op `<host>`”. Het spraakmodel, MOSS en AI-proeflezen zijn die van de host (AI-proeflezen gebruikt de provider die op de host aan „Ondertitels nalezen” is toegewezen); de ondertitel wordt naast de video op de host geschreven, daarna teruggehaald en bij jou als externe ondertitel gekoppeld. Is Fushi op de host te oud, dan vraagt het paneel je eerst de host bij te werken.
+- **Ondertitelbestand opslaan uit**: de host knipt het volledige huidige audiospoor van de aflevering eruit en stuurt het over, en het wordt in het transcriptiepaneel op dit apparaat getranscribeerd.
+
+Verder geldt, waar de video ook staat: biedt een gekoppelde interconnect-host transcriptie aan, dan krijgt het transcriptiepaneel een keuze **Uitvoeren op**: **Dit apparaat** of „`<host>` (interconnect-host)”, waarmee de audio aan die host wordt overgedragen om te transcriberen.
 
 ## Andere hulpmiddelen in de ondertitelwerkbank
 
@@ -42,21 +63,21 @@ Modellen zijn per taal opgesplitst; je downloadt alleen wat je gebruikt:
 
 - **Japans** voor video gebruikt NVIDIA Parakeet TDT-CTC 0.6B ja, een speciaal Japans model: bij anime en ander geluid dat met muziek en geluidseffecten is gemengd, ligt de leesfoutenratio ongeveer half zo hoog als die van ReazonSpeech. Telefoons en computers zonder bruikbare GPU draaien de int8-gekwantiseerde versie, ongeveer 625 MB; op Windows met een GPU met minstens 4 GB videogeheugen wordt de fp32-versie gebruikt, ongeveer 2,5 GB. ReazonSpeech' k2-v2 (als int8 ongeveer 160 MB) is het Japanse model voor schone spraak zoals luisterboeken.
 - **Engels, Mandarijn, Kantonees, Koreaans, Russisch, Vietnamees en Thai** hebben elk een eigen model.
-- **Duits, Spaans, Frans, Italiaans, Nederlands, Portugees, Turks, Indonesisch en Arabisch** delen één meertalig model (Omnilingual, in de orde van 1 GB) – brede dekking, maar per taal minder nauwkeurig dan een speciaal model; het paneel markeert het als „Groot — het best op een desktop-GPU".
+- **Duits, Spaans, Frans, Italiaans, Nederlands, Portugees, Turks, Indonesisch en Arabisch** delen één meertalig model (Omnilingual, in de orde van 1 GB) – brede dekking, maar per taal minder nauwkeurig dan een speciaal model; het transcriptiepaneel markeert het als „Groot — het best op een desktop-GPU".
 
-Gedownloade modellen beheer je onder **Instellingen → Modellen → Spraakherkenningsmodellen**: per taal staat of die gedownload is en hoeveel ruimte hij inneemt, hoeveel hij nodig heeft, of dat hij gedeeltelijk gedownload is. Verwijder wat je niet gebruikt om ruimte vrij te maken; de volgende keer dat je in die taal transcribeert, wordt je gevraagd opnieuw te downloaden. Is een modelbestand beschadigd en onleesbaar, dan verwijdert Fushi het automatisch en vraagt je het opnieuw te downloaden.
+Gedownloade modellen beheer je onder **Instellingen → Modellen → Spraakherkenningsmodellen**: per taal staat of die gedownload is en hoeveel ruimte hij inneemt, hoeveel hij nodig heeft, of dat hij gedeeltelijk gedownload is. Verwijder wat je niet gebruikt om ruimte vrij te maken; de volgende keer dat je in die taal transcribeert, wordt je gevraagd opnieuw te downloaden. Is een modelbestand beschadigd en onleesbaar, dan verwijdert Fushi het automatisch en vraagt je het opnieuw te downloaden. Mislukt een download of wordt hij nooit klaar, zie [een model laat zich niet downloaden](/faq/model-download.nl).
 
-Als je graag met modellen sleutelt, biedt het paneel ook **Lokaal model toevoegen…**: kies een map met een sherpa-onnx-export (het trio encoder / decoder / joiner, of één enkel CTC-model, plus tokens.txt). De bestanden blijven waar ze zijn en worden niet gekopieerd.
+Als je graag met modellen sleutelt, biedt het transcriptiepaneel ook **Lokaal model toevoegen…**: kies een map met een sherpa-onnx-export (het trio encoder / decoder / joiner, of één enkel CTC-model, plus tokens.txt). De bestanden blijven waar ze zijn en worden niet gekopieerd.
 
 ## Hoe lang duurt een aflevering
 
 Dat hangt af van het apparaat en de versnelling. Ruwweg:
 
-- **Windows met een aparte GPU**: Automatisch draait het fp32-model op de GPU (DirectML), de snelste combinatie. Het paneel zegt „Draait op …" zodat je ziet of de GPU of de CPU wordt gebruikt, en meldt het wanneer de GPU niet beschikbaar was en op de CPU is teruggevallen;
+- **Windows met een aparte GPU**: Automatisch draait het fp32-model op de GPU (DirectML), de snelste combinatie. Het transcriptiepaneel zegt „Draait op …" zodat je ziet of de GPU of de CPU wordt gebruikt, en meldt het wanneer de GPU niet beschikbaar was en op de CPU is teruggevallen;
 - **macOS / Windows zonder GPU / Linux**: Automatisch gebruikt int8 op de CPU, wat snel genoeg is. macOS biedt ook de versnellingsoptie **CoreML (FP32)**, maar in tests was die bij het Japanse model niet per se sneller dan de CPU, dus het is niet de standaard;
 - **Android / iOS**: het lichte Japanse model draait ook op telefoons, maar merkbaar trager en met meer batterijverbruik en warmte – sluit de oplader aan en laat het draaien. Het grote meertalige model is gemarkeerd als „Groot — draait op telefoons, maar langzaam".
 
-Het getal „×N snelheid" in het paneel is de huidige snelheid ten opzichte van de lengte van de audio; in één oogopslag zie je hoe lang je moet wachten.
+Het getal „×N snelheid" in het transcriptiepaneel is de huidige snelheid ten opzichte van de lengte van de audio; in één oogopslag zie je hoe lang je moet wachten.
 
 Op iOS 26 / macOS 26 bevat de modellijst ook **Systeemspraak (Apple)**: die gebruikt het eigen spraakmodel van het systeem in plaats van dat van Fushi te downloaden, al downloadt het systeem de eerste keer dat je een taal gebruikt wel zijn eigen taalbestanden (door het systeem bewaard en gedeeld tussen apps). Deze engine kan niet halverwege een bestand pauzeren; stoppen gooit de voortgang van het huidige bestand weg.
 
