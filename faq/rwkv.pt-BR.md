@@ -105,6 +105,16 @@ O que fazer:
 
 Verifique **Mínimo de revisões por dia** nas configurações do baralho: até você revisar essa quantidade hoje, ele completa a partir dos cartões de menor lembrança mesmo que todos estejam acima da meta. Baralhos novos têm 40 por padrão (um quinto do limite diário de revisões); defina 0 se não quiser isso.
 
+## A recordação de um cartão está abaixo da retenção desejada, mas ele não aparece. É normal?
+
+Normalmente, sim. Confira primeiro estes casos:
+
+- **Você não está vendo a recordação do RWKV.** A “Retenção” em “Navegar” é calculada pela curva de esquecimento do FSRS (o estado de memória FSRS-7 mantido atualizado em segundo plano), não pelo RWKV. Baralhos RWKV só ordenam pela estimativa do próprio RWKV, e as duas podem ser bem diferentes: o FSRS pode dizer 60% enquanto o RWKV estima 85%. Os números do RWKV ficam no painel RWKV da tela inicial, em “Recordação agora” e “Abaixo da meta”.
+- **Você já respondeu a ele hoje.** “Repetições no mesmo dia” segura o cartão até haver 5 respostas a outros cartões nos baralhos com as mesmas configurações e passarem 30 segundos. Se falta só o tempo, ele aparece sozinho; se ainda faltam respostas, responda outros cartões primeiro.
+- **As “Revisões por dia” de hoje acabaram** (o limite de um baralho superior também conta). Os cartões elegíveis saem da menor recordação para a maior, e o que passar do limite fica para amanhã.
+- **O cartão está suspenso ou oculto** (“Suspender” / “Ocultar até amanhã”): ele não aparece, por mais baixa que seja a recordação.
+- **Você está revisando outro baralho.** Uma revisão iniciada em um sub-baralho só mostra cartões desse sub-baralho.
+
 ## “Abaixo da meta” na tela inicial não bate com o número de vencidos do baralho, e dois dispositivos diferem por um ou dois cartões?
 
 “Abaixo da meta” no painel RWKV da tela inicial é **quantos cartões estão abaixo da meta agora** — uma medição. O número de vencidos do baralho é **o que de fato está na fila hoje**: soma os cartões completados por “Mínimo de revisões por dia” e subtrai os cartões que você acabou de responder e estão em espera e os cortados pelo limite diário. Os dois números foram feitos para diferir.

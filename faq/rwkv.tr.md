@@ -105,6 +105,16 @@ Ne yapmalı:
 
 Deste ayarlarındaki **Günlük minimum tekrar** değerine bakın: bugün o kadar tekrar yapana dek, tüm kartlar hedefin üzerinde olsa bile hatırlaması en düşük kartlardan tamamlar. Yeni desteler için varsayılan 40'tır (günlük tekrar sınırının beşte biri); istemiyorsanız 0 yapın.
 
+## Bir kartın hatırlama olasılığı hedef hatırlama oranının altında ama çıkmıyor. Bu normal mi?
+
+Genellikle evet. Önce şu durumlara bakın:
+
+- **Baktığınız değer RWKV'nin hatırlama olasılığı değil.** “Göz at” içindeki “Hatırlama” sütunu FSRS unutma eğrisiyle (arka planda güncel tutulan FSRS-7 bellek durumuyla) hesaplanır, RWKV ile değil. RWKV desteleri yalnızca RWKV'nin kendi tahminine göre sıralanır ve ikisi çok farklı olabilir: FSRS %60 derken RWKV %85 tahmin edebilir. RWKV'nin sayıları ana sayfadaki RWKV panelinde, “Şu anki hatırlama” ve “Hedefin altında” bölümlerindedir.
+- **Bugün zaten yanıtladınız.** “Aynı gün tekrarları”, aynı ayarları paylaşan destelerde başka kartlara 5 yanıt verilene ve 30 saniye geçene kadar kartı bekletir. Yalnızca süre kaldıysa kendiliğinden çıkar; yanıt sayısı eksikse önce başka kartları yanıtlayın.
+- **Bugünkü “Günlük tekrar” sınırı doldu** (üst destenin sınırı da sayılır). Uygun kartlar en düşük hatırlamadan başlayarak çıkar; sınırın dışında kalanlar yarını bekler.
+- **Kart askıya alınmış ya da gömülmüş** (“Askıya al” / “Yarına kadar göm”): hatırlaması ne kadar düşük olursa olsun çıkmaz.
+- **Başka bir desteyi tekrar ediyorsunuz.** Bir alt desteden başlatılan tekrar yalnızca o alt destenin kartlarını gösterir.
+
 ## Ana sayfadaki “Hedefin altında” sayısı destenin vadesi gelen sayısıyla uyuşmuyor, iki cihaz da bir iki kart farklı?
 
 Ana sayfadaki RWKV panelinde “Hedefin altında”, **şu an hedefin altındaki kart sayısıdır** — bir ölçümdür. Destenin vadesi gelen sayısı ise **bugün gerçekte kuyruğa alınan**dır: “Günlük minimum tekrar” ile tamamlanan kartları ekler, az önce cevapladığınız ve bekleyen kartları ile günlük sınırla kesilen kartları çıkarır. İki sayının farklı olması tasarım gereğidir.

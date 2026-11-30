@@ -105,6 +105,16 @@ Cần làm gì:
 
 Hãy kiểm tra **Lượt ôn tập tối thiểu mỗi ngày** trong cài đặt bộ thẻ: cho đến khi bạn ôn đủ số đó trong hôm nay, nó bù thêm từ các thẻ có khả năng nhớ thấp nhất, kể cả khi mọi thẻ đều trên mục tiêu. Bộ thẻ mới mặc định là 40 (một phần năm giới hạn ôn tập hằng ngày); đặt 0 nếu bạn không muốn vậy.
 
+## Khả năng nhớ của thẻ đã thấp hơn tỷ lệ ghi nhớ mục tiêu mà thẻ vẫn không hiện. Như vậy có bình thường không?
+
+Thường là bình thường. Trước hết hãy kiểm tra các trường hợp sau:
+
+- **Con số bạn đang xem không phải của RWKV.** “Tỷ lệ ghi nhớ” trong “Duyệt” được tính theo đường cong quên của FSRS (trạng thái trí nhớ FSRS-7 được cập nhật ngầm), không phải ước tính của RWKV. Bộ thẻ RWKV chỉ xếp hàng theo ước tính của chính RWKV, và hai con số có thể chênh nhau rất xa: FSRS có thể ra 60% trong khi RWKV ước tính 85%. Số liệu của RWKV nằm ở bảng RWKV trên trang chủ, mục “Khả năng nhớ hiện tại” và “Dưới mục tiêu”.
+- **Bạn đã trả lời thẻ này hôm nay.** “Lặp lại trong ngày” giữ thẻ lại cho đến khi các bộ thẻ dùng chung thiết lập có thêm 5 lượt trả lời thẻ khác và đã qua 30 giây. Nếu chỉ còn thiếu thời gian, thẻ sẽ tự hiện; nếu còn thiếu lượt trả lời, hãy trả lời các thẻ khác trước.
+- **“Lượt ôn tập mỗi ngày” của hôm nay đã dùng hết** (giới hạn của bộ thẻ cha cũng tính). Các thẻ đủ điều kiện ra theo khả năng nhớ từ thấp đến cao, phần vượt giới hạn chờ sang ngày mai.
+- **Thẻ đang bị tạm ngưng hoặc hoãn** (“Tạm ngưng” / “Hoãn đến ngày mai”): khả năng nhớ thấp đến đâu cũng không hiện.
+- **Bạn đang ôn một bộ thẻ khác.** Phiên ôn bắt đầu từ một bộ thẻ con chỉ hiện thẻ trong bộ thẻ con đó.
+
 ## “Dưới mục tiêu” ở trang chủ không khớp với số thẻ đến hạn của bộ thẻ, và hai thiết bị lệch nhau một hai thẻ?
 
 “Dưới mục tiêu” trong bảng RWKV ở trang chủ là **hiện có bao nhiêu thẻ đang dưới mục tiêu** — một phép đo. Số thẻ đến hạn của bộ thẻ là **những gì thực sự nằm trong hàng đợi hôm nay**: cộng thêm các thẻ được bù bởi “Lượt ôn tập tối thiểu mỗi ngày”, trừ đi các thẻ bạn vừa trả lời đang chờ và các thẻ bị giới hạn hằng ngày cắt bớt. Hai con số này vốn được thiết kế để khác nhau.

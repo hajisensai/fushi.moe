@@ -105,6 +105,16 @@ Cosa fare:
 
 Controlla **Ripassi minimi al giorno** nelle impostazioni del mazzo: finché oggi non hai ripassato quel numero, integra con le schede dal ricordo più basso anche se tutte sono sopra l'obiettivo. I mazzi nuovi hanno 40 per impostazione predefinita (un quinto del limite giornaliero di ripassi); imposta 0 se non lo vuoi.
 
+## Il richiamo di una scheda è sotto la ritenzione obiettivo, ma non viene mostrata. È normale?
+
+Di solito sì. Controlla prima questi casi:
+
+- **Non stai guardando il richiamo di RWKV.** La «Ritenzione» in «Sfoglia» è calcolata dalla curva dell'oblio di FSRS (lo stato di memoria FSRS-7 tenuto aggiornato in background), non da RWKV. I mazzi RWKV si ordinano solo in base alla stima di RWKV stesso, e le due possono essere molto diverse: FSRS può dire 60% mentre RWKV stima 85%. I numeri di RWKV sono nel pannello RWKV della pagina iniziale, alla voce «Richiamo attuale» e «Sotto l'obiettivo».
+- **Ci hai già risposto oggi.** «Ripetizioni nello stesso giorno» trattiene la scheda finché non ci sono state 5 risposte ad altre schede nei mazzi con le stesse impostazioni e non sono passati 30 secondi. Se manca solo il tempo, arriva da sola; se mancano ancora risposte, rispondi prima ad altre schede.
+- **I «Ripassi al giorno» di oggi sono esauriti** (conta anche il limite di un mazzo superiore). Le schede idonee escono dal richiamo più basso, e quelle oltre il limite aspettano domani.
+- **La scheda è sospesa o accantonata** («Sospendi» / «Accantona fino a domani»): non viene mostrata, per quanto basso sia il suo richiamo.
+- **Stai ripassando un altro mazzo.** Un ripasso avviato da un sottomazzo mostra solo le schede di quel sottomazzo.
+
 ## «Sotto l'obiettivo» nella pagina iniziale non corrisponde al numero da ripassare del mazzo, e due dispositivi differiscono di una o due schede?
 
 «Sotto l'obiettivo» nel pannello RWKV della pagina iniziale è **quante schede sono sotto l'obiettivo in questo momento**: una misurazione. Il numero da ripassare del mazzo è **ciò che è effettivamente in coda oggi**: aggiunge le schede integrate da «Ripassi minimi al giorno» e sottrae le schede a cui hai appena risposto e che sono in attesa e quelle tagliate dal limite giornaliero. I due numeri sono fatti per differire.

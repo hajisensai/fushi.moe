@@ -105,6 +105,16 @@ What to do:
 
 Check **Minimum reviews per day** in the deck settings: until you've reviewed that much today, it tops up from the cards with the lowest recall even when every card is above the target. New decks default to 40 (one fifth of the daily review limit); set it to 0 if you don't want this.
 
+## A card's recall is below the target retention, but it doesn't show up. Is that normal?
+
+Usually, yes. Check these first:
+
+- **You're not looking at RWKV's recall.** "Retention" in "Browse" comes from the FSRS forgetting curve (the FSRS-7 memory state kept up to date in the background), not from RWKV. RWKV decks queue only by RWKV's own recall estimate, and the two can be far apart: FSRS may say 60% while RWKV estimates 85%. RWKV's numbers are on the home page's RWKV panel, under "Recall right now" and "Below target".
+- **You answered it earlier today.** "Same-day repeats" holds the card until there have been 5 other answers in the same group of decks and 30 seconds have passed. If only the time is left, it shows up on its own; if answers are still missing, answer other cards first.
+- **Today's "Reviews per day" is used up** (a parent deck's limit counts too). Eligible cards come out lowest recall first, and anything past the limit waits for tomorrow.
+- **The card is suspended or buried** ("Suspend" / "Bury until tomorrow"): it won't show up however low its recall is.
+- **You're reviewing a different deck.** A review started from a subdeck only shows cards in that subdeck.
+
 ## "Below target" on the home page doesn't match the deck's due count, and two devices differ by a card or two?
 
 "Below target" in the home page's RWKV panel is **how many cards are below the target right now** — a measurement. The deck's due count is **what is actually queued today**: it adds cards topped up by "Minimum reviews per day" and subtracts cards you just answered that are waiting and cards cut by the daily limit. The two numbers are meant to differ.
