@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Fushi 语言习得</title>
-<meta name="description" content="Fushi：免费开源的沉浸式语言学习应用。看番、读书、玩游戏时点一下查词，再点一下做成带原句、画面、原声的 Anki 卡。Windows / macOS / Android / iOS。">
+<meta name="description" content="Fushi 是免费开源的沉浸式语言学习应用：看动漫、日剧时点字幕里的词即查，读轻小说、漫画 OCR、听有声书和日语歌、玩 Galgame 都能查词典，一键做成带原句、截图和原声的 Anki 卡片，也能直接用内置复习背。支持 Windows / macOS / Linux / Android / iOS。">
 <link rel="icon" type="image/png" href="/fushi-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -601,29 +601,38 @@
   /* ===== App 全貌：侧栏式模块列表当页签 + 整窗实机截图 ===== */
   .overview .stage { max-width: 1200px; }
   .ov { display: grid; grid-template-columns: 264px minmax(0, 1fr); gap: 32px; align-items: center; }
-  .ov-nav { display: flex; flex-direction: column; gap: 6px; margin: 0; padding: 0; }
+  .ov-nav { display: flex; flex-direction: column; gap: 3px; margin: 0; padding: 0; }
   .ov-tab {
-    position: relative; display: grid; grid-template-columns: 40px minmax(0, 1fr); column-gap: 13px; align-items: center;
+    position: relative; display: grid; grid-template-columns: 36px minmax(0, 1fr); column-gap: 12px; align-items: center;
     width: 100%; text-align: start; cursor: pointer;
-    padding: 10px 14px 10px 12px; border: 0; border-radius: 16px; background: transparent; color: var(--ink);
+    padding: 7px 14px 7px 10px; border: 0; border-radius: 14px; background: transparent; color: var(--ink);
     font: inherit; transition: background 0.2s ease, box-shadow 0.2s ease;
   }
   .ov-tab:hover { background: rgba(0, 0, 0, 0.04); }
   .ov-tab[aria-selected="true"] { background: var(--card); box-shadow: 0 6px 22px rgba(0, 0, 0, 0.08); }
   .ov-tab[aria-selected="true"]::before {
-    content: ""; position: absolute; inset-inline-start: -10px; top: 14px; bottom: 14px;
+    content: ""; position: absolute; inset-inline-start: -10px; top: 12px; bottom: 12px;
     width: 4px; border-radius: 4px; background: var(--accent);
   }
   .ov-tab:focus-visible { outline: 2px solid var(--link); outline-offset: 2px; }
   .ov-ico {
-    grid-row: span 2; display: grid; place-items: center; width: 40px; height: 40px; border-radius: 12px;
+    display: grid; place-items: center; width: 36px; height: 36px; border-radius: 11px;
     background: rgba(88, 86, 214, 0.1); color: var(--accent); transition: background 0.2s ease, color 0.2s ease;
   }
   .ov-ico svg { width: 21px; height: 21px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
   .ov-tab[aria-selected="true"] .ov-ico { background: var(--accent); color: #fff; }
   .ov-tab b { display: block; font-size: 16px; font-weight: 600; line-height: 1.3; }
-  .ov-tab span { display: block; margin-top: 2px; font-size: 12.5px; line-height: 1.45; color: var(--ink-2); }
   .ov-main { min-width: 0; }
+  /* 设计系统切换：app 两套设计系统（M3E / Cupertino）各一套实机截图，同一批内容同一取景 */
+  .ov-design { display: flex; align-items: center; justify-content: flex-end; flex-wrap: wrap; gap: 10px; margin-bottom: 14px; }
+  .ov-design-label { font-size: 13px; color: var(--ink-2); }
+  .ov-seg { display: inline-flex; padding: 3px; border-radius: 999px; background: var(--card); border: 1px solid var(--hairline); }
+  .ov-seg button {
+    border: 0; border-radius: 999px; background: transparent; color: var(--ink-2); cursor: pointer;
+    font: inherit; font-size: 13.5px; font-weight: 500; padding: 6px 14px; transition: background 0.2s ease, color 0.2s ease;
+  }
+  .ov-seg button[aria-checked="true"] { background: var(--accent); color: #fff; }
+  .ov-seg button:focus-visible { outline: 2px solid var(--link); outline-offset: 2px; }
   .ov-win {
     border-radius: 20px; overflow: hidden; background: var(--card);
     border: 1px solid rgba(0, 0, 0, 0.08);
@@ -635,7 +644,7 @@
   .ov-shot img[hidden] { display: none; }
   @keyframes ov-in { from { opacity: 0; } to { opacity: 1; } }
   @media (prefers-reduced-motion: reduce) { .ov-shot img:not([hidden]) { animation: none; } }
-  .ov-cap { display: none; margin-top: 14px; text-align: center; font-size: 14px; line-height: 1.6; color: var(--ink-2); }
+  .ov-cap { display: block; margin-top: 14px; text-align: center; font-size: 14px; line-height: 1.6; color: var(--ink-2); }
   .ov-cap[hidden] { display: none !important; }
   @media (max-width: 980px) {
     .ov { grid-template-columns: minmax(0, 1fr); gap: 20px; }
@@ -655,10 +664,9 @@
     .ov-ico { grid-row: auto; width: 28px; height: 28px; border-radius: 999px; }
     .ov-ico svg { width: 16px; height: 16px; }
     .ov-tab b { font-size: 14.5px; white-space: nowrap; }
-    .ov-tab span { display: none; }
-    .ov-cap { display: block; }
   }
   @media (max-width: 740px) {
+    .ov-design { justify-content: center; }
     .ov-win { border-radius: 12px; box-shadow: 0 16px 40px rgba(88, 86, 214, 0.14); }
   }
 
@@ -722,10 +730,10 @@
       <div class="logo" aria-hidden="true">F</div>
       <p class="eyebrow"><a href="https://www.gnu.org/licenses/gpl-3.0.html" data-i18n="home.hero.eyebrow">免费开源 · GPLv3</a></p>
       <h1 class="h-hero" data-i18n="home.hero.title">搜索、下载、播放<br>阅读、查词、制卡<br>都在 Fushi</h1>
-      <p class="copy copy-2" data-i18n="home.hero.copy">动漫、漫画、小说、有声书、Galgame。<br>搜到、下好、自动追更——一个 app 全搞定。</p>
+      <p class="copy copy-2" data-i18n="home.hero.copy">动漫、漫画、小说、有声书、音乐、Galgame。<br>搜到、下好、自动追更——一个 app 全搞定。</p>
       <div class="btns"><a class="btn" href="/download" data-i18n="home.cta.download">立即下载</a><a class="hero-pill hero-star" href="https://github.com/hajisensai/Fushi" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><path d="M12 2.6l2.95 5.98 6.6.96-4.78 4.66 1.13 6.57L12 17.67l-5.9 3.1 1.13-6.57L2.45 9.54l6.6-.96z"/></svg><span data-i18n="home.hero.star">Star</span><span class="hero-pill-n" data-fushi-stars-host><span data-fushi-stars="compact"></span></span></a><a class="hero-pill hero-sponsor" href="https://github.com/sponsors/hajisensai" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><path d="M17.5 2.9c-2.2 0-4.1 1.2-5.5 3-1.4-1.8-3.3-3-5.5-3C2.9 2.9.5 5.8.5 9.1c0 5.4 5.1 9.1 11.5 13 6.4-3.9 11.5-7.6 11.5-13 0-3.3-2.4-6.2-6-6.2z"/></svg><span data-i18n="home.hero.sponsor">赞助</span></a></div>
       <p class="hero-gh"><a class="more" href="https://github.com/hajisensai/Fushi" data-i18n="home.closing.github">在 GitHub 上查看</a></p>
-      <p class="plats">Windows · macOS · Android · iOS</p>
+      <p class="plats">Windows · macOS · Linux · Android · iOS</p>
     </div>
     <aside class="hero-panel" id="acgn">
       <h2 class="panel-h" data-i18n="home.acgn.title">你喜欢的内容，就是最好的教材。</h2>
@@ -747,32 +755,51 @@
   </div>
   <div class="stage rev ov">
     <div class="ov-nav" role="tablist" aria-label="Fushi 模块" data-i18n-attr="aria-label=home.overview.nav_label">
-      <button class="ov-tab" type="button" role="tab" id="ov-tab-home" aria-controls="ov-panel" aria-selected="true" tabindex="0" data-ov="home"><i class="ov-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M3 10.5 12 3l9 7.5"/><path d="M5 9.5V20h5v-6h4v6h5V9.5"/></svg></i><b data-i18n="home.overview.tab.home">首页</b><span data-i18n="home.overview.desc.home">继续阅读 / 观看，今日学习一屏看完</span></button>
-      <button class="ov-tab" type="button" role="tab" id="ov-tab-books" aria-controls="ov-panel" aria-selected="false" tabindex="-1" data-ov="books"><i class="ov-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 19.5v-15A1.5 1.5 0 0 1 6.5 3H19v15H6.5A1.5 1.5 0 0 0 5 19.5 1.5 1.5 0 0 0 6.5 21H19v-3"/><path d="M9 7.5h6"/></svg></i><b data-i18n="home.overview.tab.books">书架</b><span data-i18n="home.overview.desc.books">小说、EPUB、有声书，同步朗读</span></button>
-      <button class="ov-tab" type="button" role="tab" id="ov-tab-video" aria-controls="ov-panel" aria-selected="false" tabindex="-1" data-ov="video"><i class="ov-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="2.5" y="5" width="19" height="14" rx="3"/><path d="m10 9 5 3-5 3z"/></svg></i><b data-i18n="home.overview.tab.video">视频</b><span data-i18n="home.overview.desc.video">本地、媒体服务器与在线源，字幕查词</span></button>
-      <button class="ov-tab" type="button" role="tab" id="ov-tab-manga" aria-controls="ov-panel" aria-selected="false" tabindex="-1" data-ov="manga"><i class="ov-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M2.5 5.5c3-1.5 6-1.5 9.5 1 3.5-2.5 6.5-2.5 9.5-1V19c-3-1.5-6-1.5-9.5 1-3.5-2.5-6.5-2.5-9.5-1z"/><path d="M12 6.5V20"/></svg></i><b data-i18n="home.overview.tab.manga">漫画</b><span data-i18n="home.overview.desc.manga">本地与在线漫画，OCR 点字查词</span></button>
-      <button class="ov-tab" type="button" role="tab" id="ov-tab-games" aria-controls="ov-panel" aria-selected="false" tabindex="-1" data-ov="games"><i class="ov-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M7 7h10a5 5 0 0 1 4.9 6l-.7 3.4a2.5 2.5 0 0 1-4.3 1.2L14.5 15h-5l-2.4 2.6a2.5 2.5 0 0 1-4.3-1.2L2.1 13A5 5 0 0 1 7 7z"/><path d="M7.5 10v3M6 11.5h3"/><circle cx="16" cy="10.5" r=".6"/><circle cx="17.5" cy="12.5" r=".6"/></svg></i><b data-i18n="home.overview.tab.games">游戏</b><span data-i18n="home.overview.desc.games">Galgame 库，台词 Hook 查词（Windows）</span></button>
-      <button class="ov-tab" type="button" role="tab" id="ov-tab-browse" aria-controls="ov-panel" aria-selected="false" tabindex="-1" data-ov="browse"><i class="ov-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9.5"/><path d="m15.5 8.5-2 5-5 2 2-5z"/></svg></i><b data-i18n="home.overview.tab.browse">浏览</b><span data-i18n="home.overview.desc.browse">来源、扩展、发现与下载</span></button>
-      <button class="ov-tab" type="button" role="tab" id="ov-tab-settings" aria-controls="ov-panel" aria-selected="false" tabindex="-1" data-ov="settings"><i class="ov-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg></i><b data-i18n="home.overview.tab.settings">设置</b><span data-i18n="home.overview.desc.settings">主题、界面大小与功能模块开关</span></button>
+      <button class="ov-tab" type="button" role="tab" id="ov-tab-home" aria-controls="ov-panel" aria-selected="true" tabindex="0" data-ov="home"><i class="ov-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M3 10.5 12 3l9 7.5"/><path d="M5 9.5V20h5v-6h4v6h5V9.5"/></svg></i><b data-i18n="home.overview.tab.home">首页</b></button>
+      <button class="ov-tab" type="button" role="tab" id="ov-tab-books" aria-controls="ov-panel" aria-selected="false" tabindex="-1" data-ov="books"><i class="ov-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 19.5v-15A1.5 1.5 0 0 1 6.5 3H19v15H6.5A1.5 1.5 0 0 0 5 19.5 1.5 1.5 0 0 0 6.5 21H19v-3"/><path d="M9 7.5h6"/></svg></i><b data-i18n="home.overview.tab.books">书架</b></button>
+      <button class="ov-tab" type="button" role="tab" id="ov-tab-manga" aria-controls="ov-panel" aria-selected="false" tabindex="-1" data-ov="manga"><i class="ov-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M2.5 5.5c3-1.5 6-1.5 9.5 1 3.5-2.5 6.5-2.5 9.5-1V19c-3-1.5-6-1.5-9.5 1-3.5-2.5-6.5-2.5-9.5-1z"/><path d="M12 6.5V20"/></svg></i><b data-i18n="home.overview.tab.manga">漫画</b></button>
+      <button class="ov-tab" type="button" role="tab" id="ov-tab-video" aria-controls="ov-panel" aria-selected="false" tabindex="-1" data-ov="video"><i class="ov-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="2.5" y="5" width="19" height="14" rx="3"/><path d="m10 9 5 3-5 3z"/></svg></i><b data-i18n="home.overview.tab.video">视频</b></button>
+      <button class="ov-tab" type="button" role="tab" id="ov-tab-music" aria-controls="ov-panel" aria-selected="false" tabindex="-1" data-ov="music"><i class="ov-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M9 18V5l11-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="17" cy="16" r="3"/></svg></i><b data-i18n="home.overview.tab.music">音乐</b></button>
+      <button class="ov-tab" type="button" role="tab" id="ov-tab-games" aria-controls="ov-panel" aria-selected="false" tabindex="-1" data-ov="games"><i class="ov-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M7 7h10a5 5 0 0 1 4.9 6l-.7 3.4a2.5 2.5 0 0 1-4.3 1.2L14.5 15h-5l-2.4 2.6a2.5 2.5 0 0 1-4.3-1.2L2.1 13A5 5 0 0 1 7 7z"/><path d="M7.5 10v3M6 11.5h3"/><circle cx="16" cy="10.5" r=".6"/><circle cx="17.5" cy="12.5" r=".6"/></svg></i><b data-i18n="home.overview.tab.games">游戏</b></button>
+      <button class="ov-tab" type="button" role="tab" id="ov-tab-browse" aria-controls="ov-panel" aria-selected="false" tabindex="-1" data-ov="browse"><i class="ov-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9.5"/><path d="m15.5 8.5-2 5-5 2 2-5z"/></svg></i><b data-i18n="home.overview.tab.browse">浏览</b></button>
+      <button class="ov-tab" type="button" role="tab" id="ov-tab-lookup" aria-controls="ov-panel" aria-selected="false" tabindex="-1" data-ov="lookup"><i class="ov-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg></i><b data-i18n="home.overview.tab.lookup">查词</b></button>
+      <button class="ov-tab" type="button" role="tab" id="ov-tab-review" aria-controls="ov-panel" aria-selected="false" tabindex="-1" data-ov="review"><i class="ov-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M3.5 11a8.5 8.5 0 0 1 15-4.5L21 9"/><path d="M21 4v5h-5"/><path d="M20.5 13a8.5 8.5 0 0 1-15 4.5L3 15"/><path d="M3 20v-5h5"/></svg></i><b data-i18n="home.overview.tab.review">复习</b></button>
+      <button class="ov-tab" type="button" role="tab" id="ov-tab-browser" aria-controls="ov-panel" aria-selected="false" tabindex="-1" data-ov="browser"><i class="ov-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9.5"/><path d="M2.5 12h19"/><path d="M12 2.5c2.6 2.6 3.8 5.8 3.8 9.5s-1.2 6.9-3.8 9.5c-2.6-2.6-3.8-5.8-3.8-9.5s1.2-6.9 3.8-9.5z"/></svg></i><b data-i18n="home.overview.tab.browser">浏览器</b></button>
+      <button class="ov-tab" type="button" role="tab" id="ov-tab-settings" aria-controls="ov-panel" aria-selected="false" tabindex="-1" data-ov="settings"><i class="ov-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg></i><b data-i18n="home.overview.tab.settings">设置</b></button>
     </div>
     <div class="ov-main">
+      <div class="ov-design">
+        <span class="ov-design-label" id="ov-design-label" data-i18n="home.overview.design_label">设计系统</span>
+        <div class="ov-seg" role="radiogroup" aria-labelledby="ov-design-label">
+          <button type="button" role="radio" aria-checked="true" tabindex="0" data-design="m3e">Material 3 Expressive</button>
+          <button type="button" role="radio" aria-checked="false" tabindex="-1" data-design="apple">Cupertino</button>
+        </div>
+      </div>
       <div class="ov-win" id="ov-panel" role="tabpanel" aria-labelledby="ov-tab-home">
         <div class="ov-shot">
           <img src="/overview/home.jpg" width="1440" height="900" fetchpriority="low" decoding="async" data-ov="home" alt="Fushi 首页实机截图" data-i18n-attr="alt=home.overview.alt.home">
           <img src="/overview/books.jpg" width="1440" height="900" loading="lazy" decoding="async" data-ov="books" alt="Fushi 书架实机截图" data-i18n-attr="alt=home.overview.alt.books" hidden>
-          <img src="/overview/video.jpg" width="1440" height="900" loading="lazy" decoding="async" data-ov="video" alt="Fushi 视频库实机截图" data-i18n-attr="alt=home.overview.alt.video" hidden>
           <img src="/overview/manga.jpg" width="1440" height="900" loading="lazy" decoding="async" data-ov="manga" alt="Fushi 漫画库实机截图" data-i18n-attr="alt=home.overview.alt.manga" hidden>
+          <img src="/overview/video.jpg" width="1440" height="900" loading="lazy" decoding="async" data-ov="video" alt="Fushi 视频库实机截图" data-i18n-attr="alt=home.overview.alt.video" hidden>
+          <img src="/overview/music.jpg" width="1440" height="900" loading="lazy" decoding="async" data-ov="music" alt="Fushi 音乐库实机截图" data-i18n-attr="alt=home.overview.alt.music" hidden>
           <img src="/overview/games.jpg" width="1440" height="900" loading="lazy" decoding="async" data-ov="games" alt="Fushi 游戏库实机截图" data-i18n-attr="alt=home.overview.alt.games" hidden>
           <img src="/overview/browse.jpg" width="1440" height="900" loading="lazy" decoding="async" data-ov="browse" alt="Fushi 浏览页实机截图" data-i18n-attr="alt=home.overview.alt.browse" hidden>
+          <img src="/overview/lookup.jpg" width="1440" height="900" loading="lazy" decoding="async" data-ov="lookup" alt="Fushi 查词页实机截图" data-i18n-attr="alt=home.overview.alt.lookup" hidden>
+          <img src="/overview/review.jpg" width="1440" height="900" loading="lazy" decoding="async" data-ov="review" alt="Fushi 复习页实机截图" data-i18n-attr="alt=home.overview.alt.review" hidden>
+          <img src="/overview/browser.jpg" width="1440" height="900" loading="lazy" decoding="async" data-ov="browser" alt="Fushi 浏览器实机截图" data-i18n-attr="alt=home.overview.alt.browser" hidden>
           <img src="/overview/settings.jpg" width="1440" height="900" loading="lazy" decoding="async" data-ov="settings" alt="Fushi 设置页实机截图" data-i18n-attr="alt=home.overview.alt.settings" hidden>
         </div>
       </div>
-      <p class="ov-cap" data-ov="home" data-i18n="home.overview.desc.home">继续阅读 / 观看，今日学习一屏看完</p>
+      <p class="ov-cap" data-ov="home" data-i18n="home.overview.desc.home">小组件首页：继续阅读 / 观看、今日学习与复习一屏看完</p>
       <p class="ov-cap" data-ov="books" data-i18n="home.overview.desc.books" hidden>小说、EPUB、有声书，同步朗读</p>
-      <p class="ov-cap" data-ov="video" data-i18n="home.overview.desc.video" hidden>本地、媒体服务器与在线源，字幕查词</p>
       <p class="ov-cap" data-ov="manga" data-i18n="home.overview.desc.manga" hidden>本地与在线漫画，OCR 点字查词</p>
-      <p class="ov-cap" data-ov="games" data-i18n="home.overview.desc.games" hidden>Galgame 库，台词 Hook 查词（Windows）</p>
+      <p class="ov-cap" data-ov="video" data-i18n="home.overview.desc.video" hidden>本地、媒体服务器与在线源，字幕查词</p>
+      <p class="ov-cap" data-ov="music" data-i18n="home.overview.desc.music" hidden>音乐库与歌词点词查词，全屏歌词动画</p>
+      <p class="ov-cap" data-ov="games" data-i18n="home.overview.desc.games" hidden>Galgame 库，台词 Hook 与 OCR 查词（Windows）</p>
       <p class="ov-cap" data-ov="browse" data-i18n="home.overview.desc.browse" hidden>来源、扩展、发现与下载</p>
+      <p class="ov-cap" data-ov="lookup" data-i18n="home.overview.desc.lookup" hidden>随手查词：多本词典释义、音调与词频</p>
+      <p class="ov-cap" data-ov="review" data-i18n="home.overview.desc.review" hidden>内置间隔复习：牌组、统计与 RWKV 排程</p>
+      <p class="ov-cap" data-ov="browser" data-i18n="home.overview.desc.browser" hidden>内置浏览器，网页上的词也能点一下就查</p>
       <p class="ov-cap" data-ov="settings" data-i18n="home.overview.desc.settings" hidden>主题、界面大小与功能模块开关</p>
     </div>
   </div>
@@ -916,7 +943,7 @@
   <div class="head rev">
     <h2 class="eyebrow" data-i18n="home.sec.downloads">下载 · 追更</h2>
     
-    <p class="copy copy-2" data-i18n="home.sec.downloads_copy">AniList / Nyaa 应用内搜索，整季一键下载、自动入库、边下边播；订阅自动追更。内置 libtorrent。</p>
+    <p class="copy copy-2" data-i18n="home.sec.downloads_copy">应用内搜索 AniList 和你自己添加的 BT 站 / Torznab 索引器，整季一键下载、自动入库、边下边播；订阅自动追更。内置 libtorrent。</p>
   </div>
   <div class="stage rev">
     <div class="stage-card"><div class="m-dl">
@@ -970,19 +997,23 @@
 <section class="feature alt-band" id="guide">
   <div class="head rev">
     <h2 class="h-section" data-i18n="home.guide.title">看番、读书、玩游戏，<br>顺手学会外语</h2>
-    <p class="copy copy-2" data-i18n="home.guide.lead">Fushi 是一款免费开源的沉浸式语言学习应用：把动画、日剧、轻小说、漫画、有声书和 Galgame 变成教材，遇到生词点一下查词典，再点一下做成带原句、截图和原声的 Anki 卡片。</p>
+    <p class="copy copy-2" data-i18n="home.guide.lead">Fushi 是一款免费开源的沉浸式语言学习应用：把动画、日剧、轻小说、漫画、有声书、日语歌和 Galgame 变成教材，遇到生词点一下查词典，再点一下做成带原句、截图和原声的 Anki 卡片，或者直接放进内置复习。</p>
   </div>
   <div class="guide-grid rev">
     <article class="guide-item"><h3 data-i18n="home.guide.video.title">看动漫学日语：字幕上点词就能查</h3><p data-i18n="home.guide.video.body">用 Fushi 打开本地视频、Jellyfin / Emby / Plex 媒体服务器或在线视频源，播放时直接点字幕里的单词，弹出词典释义、读音和音调。ASS、SRT、VTT 外挂字幕和内封字幕都能点，还能逐句跳转、重复本句、打开字幕列表回看。</p><a class="more" href="/faq/first-card" data-i18n="home.guide.video.link">装好之后怎么边看番边制卡</a></article>
-    <article class="guide-item"><h3 data-i18n="home.guide.subs.title">双语字幕过渡，没有字幕也能自动生成</h3><p data-i18n="home.guide.subs.body">刚起步看不懂？打开副字幕，日语原文和中文翻译上下对照，熟练后再关掉。手上只有生肉没有字幕时，可以用设备端语音转录（ASR）从音轨直接生成字幕；蓝光的 PGS 图形字幕也能识别成可以点词的文字。</p><a class="more" href="/faq/secondary-subtitle" data-i18n="home.guide.subs.link">怎么用副字幕（双语）过渡</a></article>
+    <article class="guide-item"><h3 data-i18n="home.guide.subs.title">双语字幕过渡，没有字幕也能自己生成</h3><p data-i18n="home.guide.subs.body">刚起步看不懂？打开副字幕，日语原文和中文翻译上下对照，熟练后再关掉。手上只有生肉时，在全屏的字幕工作台里用设备端语音识别（ASR）从音轨生成日语字幕，还能拆分双语字幕、逐句对轴；在线视频、网页视频和 DVD / 蓝光也能生成。蓝光 PGS 图形字幕可以识别成能点词的文字，画面上烧进去的硬字幕可以用智能遮布挡住。</p><a class="more" href="/faq/secondary-subtitle" data-i18n="home.guide.subs.link">怎么用副字幕（双语）过渡</a></article>
     <article class="guide-item"><h3 data-i18n="home.guide.anki.title">一键制作 Anki 卡片：原句、截图、原声全带上</h3><p data-i18n="home.guide.anki.body">查到的词点加号就成卡：单词、释义、原句、视频截图或动图、句子音频和单词发音自动填好。电脑端经 AnkiConnect 写入 Anki，安卓用 AnkiDroid，iPhone 用 AnkiMobile；内置 Lapis 模板一键建牌组，Anki 没开时卡片先进待发送队列，不会丢。</p><a class="more" href="/faq/anki" data-i18n="home.guide.anki.link">怎么连接 Anki</a></article>
-    <article class="guide-item"><h3 data-i18n="home.guide.books.title">读日语轻小说和 EPUB，有声书逐句同步</h3><p data-i18n="home.guide.books.body">导入 EPUB 电子书，支持竖排、注音，翻页、滚动、视觉小说三种阅读模式，正文里点词即查。配上有声书音频和字幕，朗读会逐句高亮跟随，精听、跟读、查词制卡一气呵成。</p><a class="more" href="/faq/audiobook" data-i18n="home.guide.books.link">有声书怎么用</a></article>
-    <article class="guide-item"><h3 data-i18n="home.guide.manga.title">漫画 OCR：点对话框里的字直接查词</h3><p data-i18n="home.guide.manga.body">本地漫画和在线漫画源都能读，内置 OCR 识别气泡里的竖排、横排日文，点一下就能查词典、做卡片，卡片附带那一格的画面截图。</p><a class="more" href="/faq/manga-online" data-i18n="home.guide.manga.link">怎么在线看漫画并识别文字制卡</a></article>
-    <article class="guide-item"><h3 data-i18n="home.guide.game.title">Galgame 台词实时查词（Windows）</h3><p data-i18n="home.guide.game.body">在 Windows 上把视觉小说游戏接进 Fushi：文本 Hook 抓取当前台词，在台词浮窗里点词查词、点加号制卡；引擎支持时还能把这句的角色语音一起做进卡片。直接点游戏画面查词目前仍是实验功能。</p><a class="more" href="/faq/galgame" data-i18n="home.guide.game.link">Galgame 怎么接进 Fushi</a></article>
+    <article class="guide-item"><h3 data-i18n="home.guide.srs.title">不装 Anki 也能复习：内置间隔重复</h3><p data-i18n="home.guide.srs.body">做好的卡可以直接进 Fushi 内置复习，排程默认用 RWKV 神经网络模型，也可以在牌组设置里改用 FSRS-7。能导入 Anki 牌组（.apkg）和 CSV / TSV / TXT，每日上限可按次数、卡片数或分钟计，复习库可以在多台设备之间同步。习惯在 Anki 里复习也照样可以。</p><a class="more" href="/faq/srs" data-i18n="home.guide.srs.link">不装 Anki 能复习吗</a></article>
+    <article class="guide-item"><h3 data-i18n="home.guide.books.title">读日语轻小说和 EPUB，有声书逐句同步</h3><p data-i18n="home.guide.books.body">导入 EPUB、PDF、TXT，或者直接粘贴一段文本来读；支持竖排、注音，翻页、滚动、视觉小说三种阅读模式，单页 / 双页自动适配平板和折叠屏，正文里点词即查。配上有声书音频和字幕（PDF 也可以），朗读会逐句高亮跟随，精听、跟读、查词制卡一气呵成。</p><a class="more" href="/faq/audiobook" data-i18n="home.guide.books.link">有声书怎么用</a></article>
+    <article class="guide-item"><h3 data-i18n="home.guide.manga.title">漫画 OCR：点对话框里的字直接查词</h3><p data-i18n="home.guide.manga.body">本地漫画和在线漫画源都能读，内置 OCR 识别气泡里的竖排、横排日文，点一下就能查词典、做卡片，卡片附带那一格的画面截图。还可以逐格阅读并显示台词文字条、在原位放大气泡，低清页用 AI 超分变清楚。</p><a class="more" href="/faq/manga-online" data-i18n="home.guide.manga.link">怎么在线看漫画并识别文字制卡</a></article>
+    <article class="guide-item"><h3 data-i18n="home.guide.vmanga.title">有声漫画：给漫画台词配上声音</h3><p data-i18n="home.guide.vmanga.body">有声漫画工作台用 AI 标出每句台词是谁说的，按系列或单卷给角色指派声音，整卷生成后逐句复核、单句重做；台词也可以复用匹配的有声书，或者从广播剧、动画音轨里剪出来。在阅读器里边看边听，制卡时带上这一句的配音。</p><a class="more" href="/faq/voiced-manga" data-i18n="home.guide.vmanga.link">有声漫画是什么，怎么做</a></article>
+    <article class="guide-item"><h3 data-i18n="home.guide.music.title">听日语歌学日语：歌词点词、全屏歌词动画</h3><p data-i18n="home.guide.music.body">把本地音乐、MV 或 Jellyfin / Subsonic 上的歌放进 Fushi 的音乐库，歌词里的词一样一点就查、一键制卡，句子音频直接截自歌曲。全屏歌词动画有 18 种样式，跟着本机分析出的节拍和人声律动；没有歌词的歌可以用设备端语音识别生成日语歌词。</p><a class="more" href="/faq/music" data-i18n="home.guide.music.link">怎么用 Fushi 听歌学日语</a></article>
+    <article class="guide-item"><h3 data-i18n="home.guide.game.title">Galgame 台词实时查词（Windows）</h3><p data-i18n="home.guide.game.body">在 Windows 上把视觉小说游戏接进 Fushi：文本 Hook 抓取当前台词，在台词浮窗里点词查词、点加号制卡；引擎支持时还能把这句的角色语音一起做进卡片。Hook 不了的游戏可以切到 OCR 模式识别画面上的文字。直接点游戏画面查词目前仍是实验功能。</p><a class="more" href="/faq/galgame" data-i18n="home.guide.game.link">Galgame 怎么接进 Fushi</a></article>
     <article class="guide-item"><h3 data-i18n="home.guide.dict.title">Yomitan、MDX 词典，音调和词频一目了然</h3><p data-i18n="home.guide.dict.body">直接导入 Yomitan（Yomichan）格式与 MDX / MDD 词典，查词时同时显示多本词典的释义、日语音调和词频，弹窗里还能接着点词递归查。新手引导推荐了一套开箱即用的词典和单词发音数据。</p><a class="more" href="/faq/dictionaries" data-i18n="home.guide.dict.link">怎么导入词典，学日语该装哪几类</a></article>
-    <article class="guide-item"><h3 data-i18n="home.guide.sources.title">媒体服务器、扩展源与 BT 下载</h3><p data-i18n="home.guide.sources.body">连接 Jellyfin、Emby、Plex，直接播家里 NAS 上的番剧；安装 Mihon / Aniyomi 扩展在线看漫画和视频；内置 BT 下载可以整季下载、订阅追更、自动入库。iOS 版按 App Store 规定不含在线源和下载。</p><a class="more" href="/faq/mihon" data-i18n="home.guide.sources.link">Mihon / Aniyomi 扩展是什么</a></article>
-    <article class="guide-item"><h3 data-i18n="home.guide.sync.title">手机、平板、电脑互联，进度跟着走</h3><p data-i18n="home.guide.sync.body">Fushi 互联把你的几台设备连在一起：在手机上打开电脑里的书架和媒体库，阅读与观看进度在设备之间同步，换一台设备接着看。</p><a class="more" href="/faq/interconnect" data-i18n="home.guide.sync.link">怎么把手机和电脑连起来</a></article>
-    <article class="guide-item"><h3 data-i18n="home.guide.free.title">免费开源，Windows / macOS / Android / iOS 都能用</h3><p data-i18n="home.guide.free.body">Fushi 以 GPLv3 开源，所有功能免费，没有内购和订阅，数据存在你自己的设备上。支持 Windows、macOS（Apple Silicon）、Android 和 iOS，界面提供 17 种语言。</p><a class="more" href="/faq/platforms" data-i18n="home.guide.free.link">支持哪些平台</a></article>
+    <article class="guide-item"><h3 data-i18n="home.guide.sources.title">媒体服务器、扩展源与 BT 下载</h3><p data-i18n="home.guide.sources.body">连接 Jellyfin、Emby、Plex，直接播家里 NAS 上的番剧；安装 Mihon / Aniyomi 扩展在线看漫画和视频；内置 BT 下载引擎，添加自己的 BT 站或 Torznab 索引器后就能整季下载、订阅追更、自动入库。iOS 版按 App Store 规定不含在线源和下载。</p><a class="more" href="/faq/mihon" data-i18n="home.guide.sources.link">Mihon / Aniyomi 扩展是什么</a></article>
+    <article class="guide-item"><h3 data-i18n="home.guide.sync.title">手机、平板、电脑互联，进度跟着走</h3><p data-i18n="home.guide.sync.body">Fushi 互联把你的几台设备连在一起：在手机上打开电脑里的书架、媒体库和音乐库，阅读、观看和漫画章节进度在设备之间同步，换一台设备接着看。还可以打开媒体追踪，把看过、读过的内容同步到 AniList、MangaBaka 和 Bangumi。</p><a class="more" href="/faq/interconnect" data-i18n="home.guide.sync.link">怎么把手机和电脑连起来</a></article>
+    <article class="guide-item"><h3 data-i18n="home.guide.server.title">在 NAS 上常驻：Fushi 服务端与 Docker</h3><p data-i18n="home.guide.server.body">Fushi 服务端（fushi_server）是没有图形界面的 Fushi 主机，带网页管理界面，有官方 Docker 镜像，适合装在 NAS 或 Linux 服务器上：手机和电脑配对后流播它上面的番剧、书和漫画，让它代跑漫画 OCR、字幕识别和下载追更，还能远程复习。</p><a class="more" href="/faq/server" data-i18n="home.guide.server.link">Fushi 服务端怎么部署到 NAS</a></article>
+    <article class="guide-item"><h3 data-i18n="home.guide.free.title">免费开源，Windows / macOS / Linux / Android / iOS 都能用</h3><p data-i18n="home.guide.free.body">Fushi 以 GPLv3 开源，所有功能免费，没有内购和订阅，数据存在你自己的设备上。支持 Windows、macOS（Apple Silicon）、Linux（Flatpak）、Android 和 iOS，界面提供 17 种语言。</p><a class="more" href="/faq/platforms" data-i18n="home.guide.free.link">支持哪些平台</a></article>
   </div>
   <p class="center" style="margin-top:34px"><a class="more" href="/faq" data-i18n="home.guide.all">所有常见问题与使用教程</a></p>
 </section>
@@ -13074,6 +13105,32 @@ const FUSHI_CONTENT_CSS = "/*\n *  content.css — GENERATED, DO NOT EDIT BY HAN
       ankiIo.observe(lapisDemoEl);
     }
 
+  })();
+
+  // App 全貌：设计系统切换（radiogroup，方向键切换）。截图在 /overview/<模块>.jpg（M3E）与 /overview/apple/<模块>.jpg（Cupertino）；
+  // Apple 设备默认看 Cupertino，其余默认 M3E——都是 app 在那台设备上的默认外观。
+  (function () {
+    const seg = document.querySelector('.ov-seg');
+    if (!seg) return;
+    const opts = Array.from(seg.querySelectorAll('button[data-design]'));
+    const imgs = Array.from(document.querySelectorAll('.ov-shot img[data-ov]'));
+    function apply(btn, focus) {
+      const apple = btn.dataset.design === 'apple';
+      opts.forEach(o => { const on = o === btn; o.setAttribute('aria-checked', on ? 'true' : 'false'); o.tabIndex = on ? 0 : -1; });
+      imgs.forEach(img => { const src = '/overview/' + (apple ? 'apple/' : '') + img.dataset.ov + '.jpg'; if (img.getAttribute('src') !== src) img.setAttribute('src', src); });
+      if (focus) btn.focus();
+    }
+    opts.forEach((btn, i) => {
+      btn.addEventListener('click', () => apply(btn, false));
+      btn.addEventListener('keydown', (e) => {
+        const d = { ArrowRight: 1, ArrowDown: 1, ArrowLeft: -1, ArrowUp: -1 }[e.key];
+        if (!d) return;
+        e.preventDefault();
+        apply(opts[(i + d + opts.length) % opts.length], true);
+      });
+    });
+    const ua = navigator.userAgentData && navigator.userAgentData.platform || navigator.platform || navigator.userAgent || '';
+    if (/mac|iphone|ipad|ios/i.test(ua)) apply(opts.find(o => o.dataset.design === 'apple'), false);
   })();
 
   // App 全貌：模块页签（WAI-ARIA tabs，左右/上下方向键 + Home/End 切换）

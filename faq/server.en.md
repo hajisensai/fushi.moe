@@ -1,9 +1,9 @@
 ---
 title: "What is the Fushi server (fushi_server), and how do I deploy it on a NAS or Linux server?"
-description: "fushi_server is a Fushi host with no GUI and a web admin interface (WebUI), meant for a NAS, home server or VPS. Once your phone and computer pair with it through Fushi Interconnect, they can stream its anime, books and manga, look words up in its dictionaries, and hand it manga OCR, subtitle recognition (ASR) and anime downloads. Includes Linux deployment and systemd steps."
+description: "fushi_server is a Fushi host with no GUI and a web admin interface (WebUI), meant for a NAS, home server or VPS. Once your phone and computer pair with it through Fushi Interconnect, they can stream its anime, books and manga, look words up in its dictionaries, and hand it manga OCR, subtitle recognition (ASR), anime downloads and Fushi review. There is an official Docker image; Linux deployment and systemd steps are included."
 category: "Setup"
 order: 56
-date: 2026-10-12
+date: 2026-11-30
 lang: en
 ---
 
@@ -15,16 +15,18 @@ It runs the **same** interconnect host code that desktop Fushi uses when it acts
 
 | Capability | Description |
 |---|---|
-| **Media library host** | Scans the video, book and manga folders on the server; clients browse, stream and sync progress. It can also hold audiobooks and dictionary packs |
+| **Media library host** | Scans the video, book, manga and audiobook folders on the server; clients browse, stream and sync progress. It can also hold dictionary packs |
 | **Whole-volume manga OCR** | A client hands it a manga volume; the server runs detection + recognition and sends back mokuro results, so the phone never downloads a model |
 | **Subtitle recognition (ASR)** | Transcribes an audio track, or a video on the server, into SRT subtitles (with per-word timings); see [speech-to-subtitles](/faq/asr-subtitles.en) |
 | **Downloads on the server** | Built-in BitTorrent engine (or an external qBittorrent); anime, novels, manga and audiobooks land on the server and are added to the library automatically |
-| **Content subscriptions** | Airing-show subscriptions live on the server and are checked by the server, so new episodes keep coming while your phone is off |
+| **Content subscriptions** | Airing-show subscriptions live on the server and are checked by the server (against BT sites / Torznab you add yourself — Fushi has no built-in BT sites), so new episodes keep coming while your phone is off |
+| **Screen OCR** | A client sends it one screenshot and gets the recognized text back line by line |
 | **Remote lookup** | With the dictionary engine bundled, words a client can't find locally can be looked up on the server |
+| **Fushi review** | Keeps the Fushi review collection for your paired devices: phones can use "remote review", and RWKV decks are scheduled with RWKV on the server too. An optional AnkiConnect-compatible endpoint lets Yomitan and others add cards to the review library (off by default). Pick which profiles to serve on the WebUI review page |
 | **Anki delivery** | Cards made on a phone without Anki can be written into Anki by the server and synced to an Anki sync server (needs the bundled Anki sync component) |
-| **WebUI** | In the browser: status, pairing PIN, library folders, uploads, jobs and downloads, models, settings, logs |
+| **WebUI** | Rebuilt in M3E since 3.4.0. In the browser: status, pairing PIN, library folders, uploads, jobs and downloads, models, settings, logs |
 
-What it **doesn't** do: there is no game library and no game streaming; no word pronunciation playback (local audio databases are only stored there for other devices to fetch); and no discovery UI — subscriptions are created from a client's discovery page, or in the WebUI by search term.
+What it **doesn't** do: there is no game library and no game streaming; no word pronunciation playback (local audio databases are only stored there for other devices to fetch); and no discovery UI — subscriptions are created from a client's discovery page, or in the WebUI by search term; and no music library yet (there is no `music` `kind`).
 
 ## Downloads and requirements
 
@@ -33,7 +35,7 @@ Release packages are in the separate GitHub repository [hajisensai/fushi-server]
 - `fushi_server-<version>-<seq>-linux-x64.tar.gz`
 - `fushi_server-<version>-<seq>-windows-x64.zip`
 
-Betas are prereleases; formal releases are marked Latest.
+The version number matches the Fushi app, and all three channels are released automatically along with the app: formal releases are marked Latest, betas are prereleases, and debug builds are the rolling `debug-rolling` release. **Update the server together with the app when moving to 3.4** — the review library moved to protocol 4, and an older server can no longer sync with it.
 
 Target machine requirements:
 
@@ -41,7 +43,20 @@ Target machine requirements:
 - **ffmpeg / ffprobe**: used for video cover frames, decoding audio for ASR, and remuxing after downloads. If they aren't on PATH, set `ffmpeg:` / `ffprobe:` paths in the config file.
 - **Optional** `avahi-utils`: with `avahi-publish` available the server announces itself on the LAN so phones find it automatically; without it you can still pair by typing the address.
 
-Will it run on my NAS? An x86-64 NAS works as long as it can provide a Linux environment with glibc ≥ 2.35 — either the system itself, or a Debian 12 / Ubuntu 22.04+ virtual machine or container you set up on the NAS and unpack the package into. There is no official Docker image at the moment. **ARM NAS boxes and Raspberry Pis have no prebuilt package**; build it yourself with the Dart SDK (≥ 3.8) by running `dart pub get` and `dart build cli` in `packages/fushi_server` of the source tree (not `dart compile exe` — that can't bundle sqlite3).
+Will it run on my NAS? An x86-64 NAS works as long as it can provide a Linux environment with glibc ≥ 2.35 — either the system itself, or a Debian 12 / Ubuntu 22.04+ virtual machine or container you set up on the NAS and unpack the package into. You can also use the official Docker image (see the next section). **ARM NAS boxes and Raspberry Pis have no prebuilt package, and the Docker image is amd64-only**; build it yourself with the Dart SDK (≥ 3.8) by running `dart pub get` and `dart build cli` in `packages/fushi_server` of the source tree (not `dart compile exe` — that can't bundle sqlite3).
+
+## Deploying with Docker
+
+Every release pushes the official image `ghcr.io/hajisensai/fushi-server` (linux/amd64 only, Debian-based, with ffmpeg / ffprobe / 7z included). Tags follow the channels: formal releases `latest` (plus `x.y.z` / `x.y` / `x`), betas `beta`, debug builds `debug`.
+
+`packages/fushi_server/docker/` in the source tree has a Compose setup: copy `.env.example` to `.env`, fill in `PUID` / `PGID`, ports and the config and media folders, set `FUSHI_IMAGE` to `ghcr.io/hajisensai/fushi-server:latest`, then run `docker compose up -d`. Key points:
+
+- All data lives in the `/config` volume (the config file and `data/`), so that one folder is all you back up; mount your media at `/media` and add libraries in the WebUI by their in-container paths (such as `/media/anime`).
+- The first-run `admin_token` and the pairing PIN are printed in `docker compose logs fushi-server`.
+- The container doesn't announce itself on the LAN; pair by entering `<host address>:38765` in Fushi.
+- To update, pull the new image and recreate the container; in-app remote updates are refused inside the container. Once a newer version has upgraded the database you can't go back to an older image, so back up `/config` before switching versions.
+
+For Unraid, Synology and TrueNAS SCALE, see `docker/README.md` in the source tree.
 
 ## Deploying on Linux
 
@@ -76,7 +91,7 @@ libraries:
     enabled: true
 ```
 
-`kind` is `video`, `book` or `manga`. Manga folders currently recognize `.mokuro` volumes and plain image folders; cbz / cbr / pdf aren't scanned yet, so import those on a client.
+`kind` is `video`, `book`, `manga` or `audiobook`. Manga folders recognize `.mokuro` volumes, single-file volumes (cbz / zip / cbr / rar / cb7; the rar family needs 7-Zip) and plain image folders — PDF isn't supported yet. An audiobook library treats each folder that contains audio as one book, optionally with an EPUB / subtitles.
 
 Anime scraping (covers, synopses, episode info) uses the same metadata sources as the app (AniDB as the default primary source, TMDB as a supplement), but the server **does not have the app's built-in TMDB key** — to use TMDB, put your own `tmdb_api_key` in the config. For what scraping is, see [anime scraping](/faq/scraping.en).
 
@@ -121,6 +136,7 @@ To reach home while you're out: in the "Remote access" card on the WebUI's Setti
 
 - **WebUI**: status, pairing, library roots, uploads (chunked and resumable, with a default cumulative quota of 50 GB so it isn't abused as cloud storage), jobs, downloads, subscriptions, models, settings and logs are all here. Changes to the port, TLS, bind address or torrent settings need a restart of `serve`.
 - **Command line**: `fushi_server status` summarizes libraries and pairings, `fushi_server pair ls` / `pair revoke <peerId>` manage paired devices, and `fushi_server models pull <language|ocr>` fetches ASR / OCR models ahead of time. To operate a running server, use `fushi_server ctl …` (for example `ctl scan` to rescan, `ctl dl` for the download queue, `ctl logs -f` to follow logs); offline commands that open the database directly are refused while `serve` is running, so concurrent writes can't corrupt it.
+- **Backup and restore**: with the service stopped, `fushi_server backup create -o <file>` writes a whole-server backup zip (database, review library, config, pairings and TLS identity; books and downloads too by default, `--no-documents` keeps only settings and state); while it is running use `fushi_server ctl backup create`. To restore, stop the service and run `fushi_server backup restore <file> --yes`; the current data is moved aside, not deleted. The backup contains credentials such as `admin_token`, so keep it as safe as a key.
 - **GPU acceleration**: the package ships the CPU build of onnxruntime. With an NVIDIA card you can switch to the GPU build (≥ 1.22, with CUDA 12.x + cuDNN 9), point `onnxruntime_library` at it in the config, and after a restart `fushi_server models status` shows `cuda`; if detection fails it falls back to CPU automatically.
 
 ## Common questions

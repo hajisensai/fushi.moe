@@ -1,9 +1,9 @@
 ---
 title: "How do Fushi's study statistics work? How are reading time, characters read, lookups and cards counted?"
-description: "The Statistics center on the home screen shows study time, characters read, reading speed (chars/hr), lookups, cards mined, and favorited words and sentences across four tabs — Overview, Read, Watch and Game — along with a study calendar and every immersion session. This page covers where to find it, how each number is counted (idle timeout, first-time viewing only), how to change the hour a new day starts, how to delete mistaken records, and multi-device sync."
+description: "Open \"Statistics center\" (the bar-chart icon) in the home screen's top toolbar: the Overview / Read / Watch / Game tabs show study time, characters read, reading speed (chars/hr), lookups, cards mined and favorites, plus a study calendar and every immersion session, and a Review tab appears when Fushi review is on. Reading stops counting after 10 minutes without input (adjustable) and video counts only the first viewing; the hour a new day starts, deleting mistaken records and multi-device sync are all configurable. All statistics stay on your device."
 category: "Learning method"
 order: 404.5
-date: 2026-10-12
+date: 2026-11-30
 lang: en
 ---
 
@@ -15,9 +15,9 @@ All statistics stay on your own device: no account, nothing uploaded (see [Where
 
 - **Home screen top toolbar → Statistics center** (the bar-chart icon). This is the main entry point.
 - **In the reader**: press `I` or open "Book statistics" from the menu to see this session, the time left for the chapter / book, and the book's total time, characters, lookups and cards; "Open full records" jumps to the Read tab of the Statistics center.
-- If you've turned off the home screen in module settings: **Settings → System and about → Home shortcuts → Statistics center**.
+- If you've turned off the home screen under feature modules: **Settings → System and about → Quick access → Statistics center**.
 
-The Statistics center has four tabs at the top: **Overview**, **Read**, **Watch** and **Game**. Overview adds the three domains together; the other three each cover one kind of media.
+The Statistics center has four tabs at the top: **Overview**, **Read**, **Watch** and **Game**. Overview adds the three domains together; the other three each cover one kind of media. With [Fushi review](/faq/srs.en) turned on there is a fifth **Review** tab showing review counts, retention, model calibration and UM+ charts; it uses its own time ranges (1 month / 3 months / 1 year / all), and the range bar and counting rules below don't apply to it.
 
 ## What's in the Statistics center
 
@@ -31,7 +31,7 @@ All four tabs share the same layout, from top to bottom:
 6. **Recent sessions**: your latest study sessions; "All sessions" shows the full history.
 7. **Breakdown by title**: how long and how many characters for each book, show and game, sortable by time, characters or speed; tap a row to see that title's own session list.
 
-The **Daily goal** card on the home screen lets you "Set goal" (daily / weekly characters, with presets and a "last 7 days average" for reference). The goal counts characters from reading, video subtitles and galgame dialogue combined.
+The **Daily goal** widget on the home screen lets you "Set goal": a daily, weekly or monthly target in characters (or words), counting reading, video subtitles and galgame dialogue combined. Since 3.4 goals can be set per language, counting only content in that language, and on Android the goal can also live on your home screen as a widget.
 
 ## How each number is counted
 
@@ -39,7 +39,7 @@ Knowing the rules is how you read the numbers correctly.
 
 **Reading time (novels / PDF / manga)**
 
-- The timer only runs while you're actually reading. After a while without turning pages, scrolling and so on, it stops counting — set this under **Settings → Reading → Reading statistics → Idle timeout**; the default is 10 minutes.
+- The timer only runs while you're actually reading. After a while without turning pages, scrolling and so on, it stops counting — set this under **Settings → General → Study timer → Idle timeout**; the default is 10 minutes.
 - Switching to another app or opening a menu or full-screen panel stops the timer; the lookup popup and the card dialog don't, since they're part of reading.
 - **Reading timer start** (same group): **On open** (default), **After page turn** (opening a book doesn't count yet; it starts once you turn past the first page or an audiobook starts playing), or **Manual**. You can pause / resume anytime with the timer button in the reader or the `P` key.
 
@@ -58,6 +58,10 @@ Knowing the rules is how you read the numbers correctly.
 **Games**
 
 - Galgame dialogue captured by the text hook on Windows counts toward characters; play time is recorded per game session, and sessions under 60 seconds aren't saved.
+
+**Music**
+
+- With "Count listening as study time" on under **Settings → General → Study timer**, listening time and lyric characters from [music](/faq/music.en) count too (each line once); with it off, only the parts where you looked up a word, mined a card or looped on the lyrics page count.
 
 **Lookups, cards and favorites**
 
@@ -81,7 +85,7 @@ The same dialog has **Clear statistics**, which clears the current tab's domain 
 ## Multiple devices and profiles
 
 - **Profiles are isolated**: switch to another profile and the Statistics center shows only that profile's numbers (the statistics settings say "Showing statistics for profile … only"). Handy for studying two languages on one device or sharing it with family.
-- **With Fushi Interconnect**: "Share statistics" under "Share with paired devices" (reading and watching time, character counts, lookup and mining counters) is on by default, so phone and computer statistics merge both ways (see the [Interconnect guide](/faq/interconnect.en)).
+- **With Fushi Interconnect**: "Share statistics" under "Two-way sharing" (reading and watching time, character counts, lookup and mining counters) is on by default, so phone and computer statistics merge both ways (see the [Interconnect guide](/faq/interconnect.en)).
 - **With cloud sync**: **Settings → Sync & backup → What to sync → Sync statistics**. Both sides need a profile with the same name for the statistics to line up.
 - Game statistics never leave the device.
 - Backup files can include statistics too; see [How do I back up and migrate my data?](/faq/backup.en)

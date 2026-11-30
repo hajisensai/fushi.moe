@@ -1,9 +1,9 @@
 ---
 title: "Lapis 卡片模板是什麼？Fushi 制卡時每個欄位放了什麼，怎麼改？"
-description: "Lapis 是 Fushi 一鍵建立的 Anki 卡片模板：單詞、讀音、單詞音訊、原句、句子音訊、截圖或動圖、音調、詞頻、來源各有一個欄位。這篇列出 Fushi 的預設欄位對映、五種卡型怎麼切，以及在 Fushi 裡視覺化改卡片樣式的方法。"
+description: "Lapis 是 Fushi 在「設定 → 制卡」裡一鍵建立的 Anki 筆記型別（內建 Lapis 1.7.0）：單詞、讀音、單詞音訊、原句、句子音訊、截圖或動圖、音調、詞頻、來源各佔一個欄位，預設卡型是「單詞 + 句子」。欄位對映在「設定 → 制卡 → 欄位對映」改，卡片樣式在「Lapis 卡片樣式」裡視覺化編輯，不用寫 CSS。"
 category: "Anki 與制卡"
 order: 59.5
-date: 2026-10-12
+date: 2026-11-30
 lang: zh-HK
 ---
 
@@ -29,7 +29,7 @@ Fushi 內建的是 Lapis **1.7.0** 的正面、背面和樣式表原文，只在
 | ExpressionFurigana | `{furigana-plain}` | 帶振假名的詞條 |
 | ExpressionReading | `{reading}` | 讀音 |
 | ExpressionAudio | `{audio}` | **單詞音訊**：來自你裝的單詞音訊庫 |
-| SelectionText | `{popup-selection-text}` | 你在查詞彈窗裡劃選的那段文字 |
+| SelectionText | `{popup-selection-html}` | 你在查詞彈窗裡劃選的那段釋義，保留原詞典的字型顏色與排版 |
 | MainDefinition | `{glossary-first}` | **主釋義**：你在彈窗里長按選中了哪本詞典就用哪本，沒選就用排第一的那本 |
 | Sentence | `{sentence}` | **原句**：這個詞所在的那句臺詞 / 那句話，目標詞加粗 |
 | SentenceAudio | `{sentence-audio}` | **句子音訊**：影片裡這句臺詞的原聲，或有聲書裡這一句 |
@@ -88,3 +88,7 @@ Fushi 預設用「單詞 + 句子」：正面不放發音，只有詞和它所�
 - 「Lapis 卡片樣式」編輯器只認 Lapis；別的模板要在 Anki 裡自己改樣式。
 
 拿不準就用 Lapis：它是 Fushi 預設的模板，出廠對映開箱即用，「按詞頻重排新卡」能直接用它的 FreqSort 欄位，樣式編輯器和備份 / 恢復也只為它準備。
+
+## 用 Fushi 複習時呢？
+
+不裝 Anki、把卡交給 Fushi 內建複習（[不裝 Anki 能複習嗎？](/faq/srs.zh-HK)）時，卡片用的是 **「Fushi 卡片」** 筆記型別——它是 Lapis 模板的新版，欄位按含義對應 Lapis，複習記錄隨卡片一起走。把 Anki 裡的舊 Lapis 牌組遷到 Fushi 複習時，可以勾「匯入後把舊 Lapis 遷到 Fushi 卡片」。

@@ -1,15 +1,15 @@
 ---
 title: "Fushi 和 asbplayer、Language Reactor、Migaku、Yomitan、Anki 有什麼區別？能一起用嗎？"
-description: "Yomitan 是瀏覽器查詞擴充套件，asbplayer 和 Language Reactor 主要在瀏覽器裡給影片加字幕查詞，Migaku 是付費訂閱的一體化工具，Anki 負責間隔重複複習。Fushi 是一個免費開源的獨立應用，把看番、讀輕小說、漫畫 OCR、Galgame 查詞和 Anki 制卡放在一起，並且可以和這些工具同時使用。"
+description: "Yomitan 是瀏覽器查詞擴充套件，asbplayer 和 Language Reactor 主要在瀏覽器裡給影片加字幕查詞，Migaku 是付費訂閱的一體化工具，Anki 負責間隔重複複習。Fushi 是一個免費開源的獨立應用，把看番、讀輕小說、漫畫 OCR、Galgame 查詞、制卡和複習（內建複習或 Anki）放在一起，並且可以和這些工具同時使用。"
 category: "關於 Fushi"
 order: 25
-date: 2026-10-18
+date: 2026-11-30
 lang: zh-HK
 ---
 
 用沉浸法學語言（見[什麼是沉浸學習](/zh-hk/immersion)）的人，工具箱裡往往已經有好幾樣東西：瀏覽器裡裝了 Yomitan，看 Netflix 用 Language Reactor 或 asbplayer，卡片進 Anki。Fushi 不是要你把這些全換掉，而是補上它們沒覆蓋到的地方。這一篇按工具逐個說清楚區別，以及怎麼搭配。
 
-先說一句定位：**Fushi 是一個獨立安裝的應用**（Windows、macOS、Android、iOS、Linux，見[支援哪些平臺](/faq/platforms.zh-HK)），不是瀏覽器擴充套件。它把本地影片播放器、EPUB 閱讀器、漫畫閱讀器、有聲書、Galgame 文本 Hook 和詞典查詞放在同一個程式裡，查到的詞一鍵做成 Anki 卡。它以 GPLv3 開源、完全免費（見[Fushi 是免費的嗎](/faq/free.zh-HK)）。
+先說一句定位：**Fushi 是一個獨立安裝的應用**（Windows、macOS、Android、iOS、Linux，見[支援哪些平臺](/faq/platforms.zh-HK)），不是瀏覽器擴充套件。它把本地影片播放器、EPUB 閱讀器、漫畫閱讀器、有聲書、音樂、Galgame 文本 Hook 和詞典查詞放在同一個程式裡，查到的詞一鍵做成卡片，進內建的 Fushi 複習或 Anki。它以 GPLv3 開源、完全免費（見[Fushi 是免費的嗎](/faq/free.zh-HK)）。
 
 下面對其他工具的描述基於它們公開的資料，功能和價格會變，以各自官網為準。
 
@@ -17,7 +17,7 @@ lang: zh-HK
 
 | | 形態 | 主要場景 | 費用 | 複習（SRS） |
 |---|---|---|---|---|
-| **Fushi** | 獨立應用（桌面 + 手機），另帶瀏覽器擴充套件 | 本地番劇 / 影片、輕小說 EPUB、漫畫、有聲書、Galgame、網頁 | 免費、開源 | 交給 Anki |
+| **Fushi** | 獨立應用（桌面 + 手機），另帶瀏覽器擴充套件 | 本地番劇 / 影片、輕小說 EPUB、漫畫、有聲書、Galgame、網頁 | 免費、開源 | 內建 Fushi 複習，也可以交給 Anki |
 | **Yomitan** | 瀏覽器擴充套件 | 網頁上懸停查詞 | 免費、開源 | 交給 Anki |
 | **asbplayer** | 瀏覽器擴充套件 + 網頁播放器 | 流媒體網站和本地影片的字幕、句子挖掘 | 免費、開源 | 交給 Anki |
 | **Language Reactor** | 瀏覽器擴充套件 | Netflix、YouTube 的雙語字幕與查詞 | 有免費版和付費 Pro | 以官網為準 |
@@ -56,22 +56,22 @@ lang: zh-HK
 和 Fushi 的區別：
 
 - **費用與開源**：Migaku 是付費訂閱的商業產品；Fushi 免費、原始碼公開，沒有內購。
-- **複習放在哪**：Migaku 有自己的複習系統；Fushi 不做複習，卡片全部進 Anki，用你自己的牌組、模板和 FSRS。
+- **複習放在哪**：Migaku 有自己的複習系統；Fushi 也有內建的 [Fushi 複習](/faq/srs.zh-HK)（RWKV / FSRS-7 排程，能匯入匯出 Anki 的 .apkg），也可以把卡全部送進 Anki，用你自己的牌組、模板和 FSRS。
 - **內容範圍**：Fushi 側重本地內容——本地番劇、EPUB 輕小說、漫畫 OCR、有聲書、Windows 上的 Galgame 文本 Hook。
 - **資料**：Fushi 不要求註冊，資料預設只在你的裝置上（見[我的資料存在哪裡](/faq/data.zh-HK)）。
 
-如果你已經在 Migaku 裡攢了一套複習，沒有必要為了 Fushi 搬走；兩者的卡片體系是分開的，Fushi 做的卡只進 Anki。
+如果你已經在 Migaku 裡攢了一套複習，沒有必要為了 Fushi 搬走；兩者的卡片體系是分開的，Fushi 做的卡進 Fushi 複習或 Anki。
 
 ## Fushi 和 Anki 本身
 
-Anki 是間隔重複複習軟體，Fushi 不替代它，而是給它供卡：
+Anki 是間隔重複複習軟體。Fushi 自帶一套複習（[Fushi 複習](/faq/srs.zh-HK)），不想裝 Anki 可以直接用它；已經習慣 Anki 的，Fushi 照樣給它供卡：
 
 - 桌面端通過 AnkiConnect 外掛連 Anki，Android 連 AnkiDroid，iOS 連 AnkiMobile；還可以不裝 Anki，直接同步到 Anki 同步伺服器（見[怎麼連線 Anki](/faq/anki.zh-HK)）。
 - 查詞彈窗裡點加號就做成一張卡，帶原句、截圖 / 影片片段、原聲和單詞發音；內建的 Lapis 模板可以一鍵建好。
 - 查詞時能認出 Anki 裡已經有的詞，避免重複做卡。
-- 複習、排程、FSRS 都在 Anki 裡完成；Fushi 的新手引導會提醒你在 Anki 裡開啟 FSRS。
+- 選 Anki 當挖詞目標時，複習、排程、FSRS 都在 Anki 裡完成；Fushi 的新手引導會提醒你在 Anki 裡開啟 FSRS。
 
-所以「Fushi 還是 Anki」不是二選一：Fushi 負責輸入和制卡，Anki 負責複習。
+所以「Fushi 還是 Anki」不是二選一：Fushi 負責輸入和制卡，複習在 Fushi 複習或 Anki 裡都行（制卡時二選一，也能用 .apkg 互相搬）。
 
 ## 什麼時候 Fushi 不是最合適的
 
@@ -79,6 +79,5 @@ Anki 是間隔重複複習軟體，Fushi 不替代它，而是給它供卡：
 
 - **只在瀏覽器裡讀網頁文章**：Yomitan 就夠了，不需要裝一個完整的應用。
 - **主要看 Netflix、只用桌面瀏覽器**：你已經習慣的 asbplayer / Language Reactor 照樣好用；Fushi 的瀏覽器擴充套件可以試試，但不是必須。
-- **想要內建複習、不想碰 Anki**：Fushi 沒有自己的複習系統，這種需求更適合自帶 SRS 的工具。
 
 反過來，如果你的內容大多是本地番劇、輕小說、漫畫、Galgame，或者想在手機上做到和電腦一樣的查詞制卡，Fushi 就是為這個設計的。從[下載頁](/zh-hk/download)裝好後，跟著[新手引導](/faq/onboarding.zh-HK)幾分鐘就能做出第一張卡。

@@ -1,9 +1,9 @@
 ---
-title: "名詞解釋：這些文章裡的詞都是什麼意思？"
+title: "名詞解釋：SRS、制卡、生肉、振假名、音調、hook 這些詞是什麼意思？"
 description: "沉浸、SRS、制卡、生肉、振假名、音調、詞頻、日日詞典、OCR、轉錄、hook、刮削、做種、擴充套件 / 源 / 倉庫、互聯、除錯版……按主題分組，一句話一個，看別的文章遇到不懂的詞回來查。"
 category: "關於 Fushi"
 order: 35
-date: 2026-10-07
+date: 2026-11-30
 lang: zh-HK
 ---
 
@@ -14,10 +14,11 @@ lang: zh-HK
 - **沉浸（immersion）**：大量看、聽、讀自己感興趣的目標語言內容，從中習得語言，而不是背規則做題。Fushi 整個 app 就是為這件事造的，理論看[沉浸學習指南](/zh-hk/immersion)。
 - **可理解輸入 / i+1**：內容難度剛好比你當前水平高一點點——大部分能懂、少數不懂——這種輸入最有效。選語料的標準。
 - **主動學習 / 被動沉浸**：主動 = 查詞、做卡、複習；被動 = 開著番當背景聽。兩者都要，前者少而精，後者量大。
-- **SRS（間隔重複）**：快忘的時候再複習的記憶法；實現它的軟體就是 Anki。
-- **Anki**：免費的 SRS 軟體，Fushi 做的卡都送到這裡複習。[是什麼、裝哪個](/faq/anki-intro.zh-HK)。
-- **FSRS**：Anki 內建的新一代排程演算法，預設沒開，[要手動開啟](/faq/anki-basics.zh-HK)。
-- **制卡（mining / 挖詞）**：從正在看的內容裡把不認識的詞做成 Anki 卡片。Fushi 裡就是查詞彈窗上的加號。
+- **SRS（間隔重複）**：快忘的時候再複習的記憶法；Fushi 內建的 [Fushi 複習](/faq/srs.zh-HK) 和 Anki 都是這類軟體。
+- **Anki**：免費的 SRS 軟體，Fushi 做的卡可以送到這裡複習（也可以留在 Fushi 複習裡）。[是什麼、裝哪個](/faq/anki-intro.zh-HK)。
+- **FSRS**：Anki 內建的新一代排程演算法，預設沒開，[要手動開啟](/faq/anki-basics.zh-HK)；Fushi 複習也能用 FSRS-7。
+- **RWKV**：Fushi 複習預設的排程演算法，用神經網路根據全部複習記錄估計每張卡此刻還記得多少。
+- **制卡（mining / 挖詞）**：從正在看的內容裡把不認識的詞做成卡片，進 Fushi 複習或 Anki。Fushi 裡就是查詞彈窗上的加號。[什麼是句子挖掘](/faq/sentence-mining.zh-HK)。
 - **牌組 / 卡組（deck）**：Anki 裡一組卡片；**筆記型別（note type）/ 模板**：決定一張卡有哪些欄位、正反面怎麼顯示。Fushi 預設用 **Lapis** 模板。
 - **Kaishi 1.5k**：給零基礎準備的 1500 詞啟動卡組，背到能看懂簡單句子就開始沉浸。
 
@@ -39,7 +40,7 @@ lang: zh-HK
 - **Yomitan 詞典 / MDX / DSL / StarDict**：Fushi 認的幾種詞典格式，[怎麼匯入](/faq/dictionaries.zh-HK)。
 - **推薦包**：新手引導裡一鍵下載的那 9.5 GB：詞典、音調、詞頻、發音庫。[能不能不裝](/faq/pack.zh-HK)。
 - **發音庫 / 音訊來源**：查詞時點喇叭放的單詞讀音從哪來；本地發音庫和線上來源都可以配。
-- **全域性查詞**：在別的應用裡選中文字，用快捷鍵（Windows / macOS）或文字選單、懸浮球（Android）叫出 Fushi 查詞。
+- **全域性查詞**：在別的應用裡選中文字，用快捷鍵（Windows / macOS / Linux）或系統文字選單、懸浮球（Android）叫出 Fushi 查詞。[怎麼用](/faq/global-lookup.zh-HK)。
 - **變形還原**：把「食べなかった」還原成「食べる」再查。詞典按原形收詞，點到哪個形態都能查到靠的是它。
 
 ## 字幕與影片
@@ -70,7 +71,7 @@ lang: zh-HK
 - **擴充套件（extension）/ 源（source）/ 倉庫（repo）**：擴充套件是一個 APK 檔案，裡面裝著若干線上源（某網站的介面卡）；倉庫是列出可安裝擴充套件的地址。Fushi 相容 **Mihon**（漫畫）和 **Aniyomi**（影片）的擴充套件，小說用 **LNReader** 外掛。[怎麼裝](/faq/mihon.zh-HK)。
 - **線路（hoster）**：影片源裡同一集的不同播放來源，畫質、可用性各異。
 - **BT / 種子 / 磁力連結 / 做種 / Tracker / DHT**：[BT 那篇](/faq/bittorrent.zh-HK)全講了。
-- **Nyaa**：最大的日本動漫資源索引站，Fushi 搜番劇資源的預設來源；**Torznab**：統一的索引站介面，Jackett / Prowlarr 提供。
+- **BT 站**：列出種子的索引網站。Fushi 不內建任何 BT 站，要在 設定 → 線上服務 → 資源索引器 裡自己新增；**Torznab**：統一的索引站介面，Jackett / Prowlarr 提供，也在那裡新增。
 - **瀏覽**：底欄的一個模組，發現、線上源、擴充套件、下載任務都在這裡（iOS 版沒有）。
 - **AI 下載**：跟 AI 說作品名，讓它找作品、挑版本、下載或訂閱，用的是你自己配的 AI 提供商。[怎麼用](/faq/ai-download.zh-HK)。
 - **qBittorrent**：常見的 BT 客戶端，Fushi 可以外接它。
@@ -88,8 +89,10 @@ lang: zh-HK
 ## Fushi 自己的
 
 - **互聯**：Fushi 裝置之間的直連，一臺當**主機**開放庫，其他當**客戶端**；在家走區域網，出門也能自動選路或經 P2P 隧道連回來。[怎麼配](/faq/interconnect.zh-HK)。
-- **fushi_server / Fushi 服務端**：沒有介面的 Fushi 主機，跑在 NAS 或伺服器上，能替你的裝置下載、轉錄、OCR。
+- **fushi_server / Fushi 服務端**：沒有介面的 Fushi 主機，跑在 NAS 或伺服器上，能替你的裝置下載、轉錄、OCR、跑 Fushi 複習。[怎麼部署](/faq/server.zh-HK)。
 - **正式版 / 除錯版**：兩個下載渠道，除錯版先拿到新功能。[區別](/faq/channels.zh-HK)。
-- **新手引導**：第一次啟動的配置嚮導，設定 → 系統與關於 裡能重跑。
+- **新手引導**：第一次啟動的配置嚮導，設定 → 通用 → 新手引導 裡能重跑。[步驟](/faq/onboarding.zh-HK)。
+- **有聲漫畫**：把一卷漫畫做成多角色配音的有聲版，邊看邊聽。[怎麼做](/faq/voiced-manga.zh-HK)。
+- **媒體記錄**：可選模組，把在 Fushi 裡看過、讀過的進度同步到 AniList、MangaBaka、Bangumi。[怎麼開](/faq/media-tracking.zh-HK)。
 - **瀏覽器擴充套件**：Fushi 自帶的、在任意網頁查詞的擴充套件。[Shift 查詞](/faq/browser-lookup.zh-HK)。
 - **雲備份 / 同步與備份**：把資料備份到 Google Drive / WebDAV 或本地檔案，[資料存在哪](/faq/data.zh-HK)。

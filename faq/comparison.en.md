@@ -1,15 +1,15 @@
 ---
 title: "How is Fushi different from asbplayer, Language Reactor, Migaku, Yomitan and Anki? Can I use them together?"
-description: "Yomitan is a browser lookup extension, asbplayer and Language Reactor mainly add lookup-ready subtitles to videos in the browser, Migaku is a paid all-in-one subscription, and Anki does spaced-repetition review. Fushi is a free, open-source standalone app that brings anime watching, light novel reading, manga OCR, galgame lookup and Anki card mining together — and it works alongside all of these tools."
+description: "Yomitan is a browser lookup extension, asbplayer and Language Reactor mainly add lookup-ready subtitles to videos in the browser, Migaku is a paid all-in-one subscription, and Anki does spaced-repetition review. Fushi is a free, open-source standalone app that brings anime watching, light novel reading, manga OCR, galgame lookup, card mining and review (built-in or Anki) together — and it works alongside all of these tools."
 category: "About Fushi"
 order: 25
-date: 2026-10-18
+date: 2026-11-30
 lang: en
 ---
 
 If you learn a language through immersion (see [What is immersion learning?](/immersion)), your toolbox probably already holds a few things: Yomitan in the browser, Language Reactor or asbplayer for Netflix, and Anki for your cards. Fushi isn't asking you to replace all of them; it fills in what they don't cover. This page goes through each tool, what the difference is, and how to combine them.
 
-First, what Fushi is: **a standalone app you install** (Windows, macOS, Android, iOS and Linux — see [Which platforms are supported?](/faq/platforms.en)), not a browser extension. It puts a local video player, an EPUB reader, a manga reader, audiobooks, a galgame text hook and dictionary lookup in one program, and turns a looked-up word into an Anki card with one tap. It is open source under GPLv3 and completely free (see [Is Fushi free?](/faq/free.en)).
+First, what Fushi is: **a standalone app you install** (Windows, macOS, Android, iOS and Linux — see [Which platforms are supported?](/faq/platforms.en)), not a browser extension. It puts a local video player, an EPUB reader, a manga reader, audiobooks, music, a galgame text hook and dictionary lookup in one program, and turns a looked-up word into a card with one tap, for the built-in Fushi review or for Anki. It is open source under GPLv3 and completely free (see [Is Fushi free?](/faq/free.en)).
 
 What follows about the other tools is based on their public materials. Features and prices change, so check each tool's own site.
 
@@ -17,7 +17,7 @@ What follows about the other tools is based on their public materials. Features 
 
 | | Form | Main use | Cost | Review (SRS) |
 |---|---|---|---|---|
-| **Fushi** | Standalone app (desktop + mobile), plus a browser extension | Local anime / video, light novel EPUBs, manga, audiobooks, galgames, web pages | Free, open source | Handed to Anki |
+| **Fushi** | Standalone app (desktop + mobile), plus a browser extension | Local anime / video, light novel EPUBs, manga, audiobooks, galgames, web pages | Free, open source | Built-in Fushi review, or hand it to Anki |
 | **Yomitan** | Browser extension | Hover lookup on web pages | Free, open source | Handed to Anki |
 | **asbplayer** | Browser extension + web player | Subtitles and sentence mining on streaming sites and local video | Free, open source | Handed to Anki |
 | **Language Reactor** | Browser extension | Dual subtitles and lookup on Netflix and YouTube | Free tier plus paid Pro | See its site |
@@ -56,22 +56,22 @@ The biggest difference from Fushi is **where you watch**:
 How Fushi differs:
 
 - **Cost and openness**: Migaku is a paid, commercial subscription; Fushi is free with public source code and no in-app purchases.
-- **Where review happens**: Migaku has its own review system; Fushi doesn't do review at all — every card goes to Anki, with your own decks, templates and FSRS.
+- **Where review happens**: Migaku has its own review system; Fushi has built-in [Fushi review](/faq/srs.en) too (RWKV / FSRS-7 scheduling, importing and exporting Anki .apkg), or every card can go to Anki, with your own decks, templates and FSRS.
 - **Content focus**: Fushi leans toward local content — local anime, EPUB light novels, manga OCR, audiobooks, and a galgame text hook on Windows.
 - **Data**: Fushi needs no account, and your data stays on your devices by default (see [Where is my data stored?](/faq/data.en)).
 
-If you've already built up reviews in Migaku, there's no need to move them for Fushi; the two card systems are separate, and the cards Fushi makes go only to Anki.
+If you've already built up reviews in Migaku, there's no need to move them for Fushi; the two card systems are separate, and the cards Fushi makes go to Fushi review or Anki.
 
 ## Fushi and Anki itself
 
-Anki is spaced-repetition review software. Fushi doesn't replace it — it feeds it cards:
+Anki is spaced-repetition review software. Fushi has its own review built in ([Fushi review](/faq/srs.en)), which you can use without installing Anki; if you're used to Anki, Fushi still feeds it cards:
 
 - On desktop Fushi connects to Anki through the AnkiConnect add-on, to AnkiDroid on Android and to AnkiMobile on iOS; you can even skip installing Anki and sync straight to an Anki sync server (see [How do I connect Anki?](/faq/anki.en)).
 - Tap the plus in the lookup popup and you have a card with the original sentence, a screenshot / video clip, the original audio and the word's pronunciation; the built-in Lapis template can be set up in one tap.
 - Lookups recognize words that are already in Anki, so you don't make duplicates.
-- Reviewing, scheduling and FSRS all happen in Anki; Fushi's onboarding reminds you to turn FSRS on there.
+- With Anki as the mining target, reviewing, scheduling and FSRS all happen in Anki; Fushi's onboarding reminds you to turn FSRS on there.
 
-So "Fushi or Anki" isn't a choice: Fushi handles input and card making, Anki handles review.
+So "Fushi or Anki" isn't a choice: Fushi handles input and card making, and review happens in Fushi review or Anki (you pick one as the mining target, and .apkg moves cards between them).
 
 ## When Fushi isn't the best fit
 
@@ -79,6 +79,5 @@ To be honest, some situations suit other tools better:
 
 - **You only read articles in the browser**: Yomitan is enough; there's no need to install a whole app.
 - **You mostly watch Netflix in a desktop browser**: the asbplayer / Language Reactor setup you're used to still works well; Fushi's browser extension is worth a try but not required.
-- **You want review built in and don't want to touch Anki**: Fushi has no review system of its own, so a tool with built-in SRS fits that better.
 
 On the other hand, if your content is mostly local anime, light novels, manga or galgames, or you want the same lookup and mining on your phone as on your computer, that's exactly what Fushi is built for. Install it from the [download page](/download) and follow the [onboarding](/faq/onboarding.en) — your first card is a few minutes away.

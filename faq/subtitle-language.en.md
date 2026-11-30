@@ -3,7 +3,7 @@ title: "Japanese subtitles, native-language subtitles, dual subtitles, or none w
 description: "Which subtitles to use when learning Japanese from anime, stage by stage: start with Japanese subtitles you can tap to look up words, keeping your native language only as a blurred secondary subtitle; drop the translation once you can follow the plot; blur the Japanese for listening practice once it reads smoothly; finally go without. Pros and cons of each option, when to step back, and how to set it up in Fushi."
 category: "Learning method"
 order: 402
-date: 2026-10-12
+date: 2026-11-30
 lang: en
 ---
 
@@ -60,7 +60,7 @@ When should you move down a stage? A simple test: **if you notice you rarely use
 
 - **Load a secondary subtitle**: in the player's subtitle menu there's a "Secondary subtitle" entry besides the primary one; pick a track in another language (an external file next to the video or an embedded track both work). The secondary subtitle has its own position and timing offset — see [How do I use a secondary subtitle as a bridge?](/faq/secondary-subtitle.en)
 - **Blur / hide**: under **Video settings → Subtitles**, "Obscure subtitles" for the primary track and "Obscure secondary subtitle" for the secondary each offer Off / Blur / Hide.
-- **Showing when paused**: with "Reveal when paused or hovered" on, a blurred or hidden subtitle shows temporarily when you pause, look up, hover (desktop) or tap (mobile); turn it off to keep it obscured even when paused.
+- **Showing when paused**: with "Primary: reveal when paused or hovered" on, a blurred or hidden primary subtitle shows temporarily when you pause, look up, hover (desktop) or tap (mobile); turn it off to keep it obscured even when paused. The secondary subtitle has its own "Secondary: reveal when paused or hovered" switch, independent of the primary one.
 - **Quick toggles**: during playback, the shortcuts "Cycle subtitle obscure mode", "Cycle secondary subtitle obscure" and "Toggle hide secondary subtitle" switch on the fly without opening settings.
 - **Revisit a line**: open the "Subtitle list" to see the whole episode's dialogue and jump to any line.
 
@@ -69,7 +69,7 @@ When should you move down a stage? A simple test: **if you notice you rarely use
 Japanese subtitles can be hard to find, especially for older or less popular shows. Things to try:
 
 - "**Search subtitles online**" in the subtitle menu: looks for Japanese subtitles on Jimaku by title (you'll need to enter a free Jimaku API key in settings);
-- "**Generate subtitles with speech recognition**" in the subtitle menu: transcribes the audio track on your device into text subtitles you can look up and mine from (it needs the whole audio track: local videos and Interconnect remote videos work, other online streams don't);
+- "**Generate subtitles**" in the subtitle menu's "Subtitle workbench": transcribes the audio track on your device into text subtitles you can look up and mine from (since 3.4.0 local videos, Interconnect remote videos, online streams, web videos and DVD / Blu-ray all work);
 - if the timing is off, see [What if subtitles are out of sync?](/faq/subtitle-sync.en)
 
 ## Common questions

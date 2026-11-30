@@ -1,11 +1,20 @@
 ---
-title: "遇到 bug 或有建议，去哪反馈？"
-description: "GitHub Issue，或 Discord。"
+title: "Fushi 遇到 bug 或有建议，去哪反馈？"
+description: "最方便的是用应用内反馈：设置 → 系统与关于 → 关于 → 反馈（首页工具栏和悬浮球上也有入口），可以附截图、视频、日志和设备信息，之后能在反馈中心看到开发者的回复和修复进度。也可以在 GitHub 提 Issue、到 Discord 讨论，不便公开的发邮件到 contact@fushi.moe。"
 category: "遇到问题"
 order: 320
-date: 2026-10-07
+date: 2026-11-30
 ---
 
-在 GitHub 提 [Issue](https://github.com/hajisensai/Fushi/issues)，或到 [Discord](https://discord.gg/WhjwyGmm7f) 聊。不方便公开的事可以发邮件到 [contact@fushi.moe](mailto:contact@fushi.moe)。
+最方便的是**应用内反馈**，五个平台都有：
 
-反馈 bug 时请带上平台、版本号（设置 → 系统与关于）和复现步骤，能附截图或日志更好；错误日志、崩溃转储和调试日志都在 **设置 → 系统与关于 → 诊断** 里。
+- 入口在 **设置 → 系统与关于 → 关于 → 反馈**；首页工具栏和悬浮球上也有反馈按钮。
+- 填标题和详细描述（发生了什么、你期望的结果、怎么复现），可以附截图、视频和样本文件，勾选「附带日志」「附带设备信息」（App 版本、系统版本、机型等）。
+- 提交后在反馈中心能看到状态、开发者的回复，以及「已修复，将随下个正式版发布」「当前版本已修复」这类修复进度；打开「反馈有新回复时通知我」就不用自己回来看。
+- 闪退后下次启动时，Fushi 会问你要不要把闪退日志发给开发者；在 **设置 → 系统与关于 → 隐私** 打开「自动发送闪退日志」就不再询问。
+
+反馈内容只发给 fushi.moe 上的 Fushi 开发者、只用于排查问题，详见[我的数据存在哪里？会上传吗？](/faq/data)。
+
+也可以走公开渠道：在 GitHub 提 [Issue](https://github.com/hajisensai/Fushi/issues)，或到 [Discord](https://discord.gg/WhjwyGmm7f) 讨论。不方便公开的事可以发邮件到 [contact@fushi.moe](mailto:contact@fushi.moe)。
+
+不管走哪条路，报 bug 时请写清平台、版本号（**设置 → 系统与关于 → 关于**）和复现步骤。需要手动找日志的话，错误日志、闪退转储和调试日志都在 **设置 → 系统与关于 → 诊断** 里。用的是调试版的，先更新到最新的包再试一次，见[正式版、测试版和调试版有什么区别？](/faq/channels)。

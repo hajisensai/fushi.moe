@@ -3,11 +3,11 @@ title: "Raw, subbed, BDRip, WEB-DL… how do I read an anime release name?"
 description: "Raw = the original with no translation, what you want for Japanese; subbed = with translated subtitles. BDRip comes from Blu-ray, WEB-DL from streaming, TVRip from broadcast. What each part of a release name says, so you can pick."
 category: "Subtitles & video basics"
 order: 230
-date: 2026-10-07
+date: 2026-11-30
 lang: en
 ---
 
-Search a show on Nyaa or in Fushi's anime downloads and you get a long list of near-identical titles trailing bracketed tags. This explains what they say and which to pick for Japanese.
+Search a show on a BT site, or in Fushi's anime downloads (through the BT sites or Torznab indexers you added yourself under "Settings → Online services → Resource indexers"), and you get a long list of near-identical titles trailing bracketed tags. This explains what they say and which to pick for Japanese.
 
 ## Raw / subbed
 
@@ -50,7 +50,7 @@ The first bracketed tag is usually the release group. Veteran BDRip groups (VCB-
 
 - **Batch**: a whole season in one torrent, marked "Batch" in Fushi's anime downloads. For finished shows a batch is the least hassle.
 - **Seeders**: more means faster; releases from years ago may have none and won't download — pick another.
-- **Trusted**: uploaders vetted by Nyaa; tick "Trusted only" in Fushi's "Anime download" dialog to see only those.
+- **Trusted**: some BT sites mark vetted uploaders as trusted; tick "Trusted only" in Fushi's "Anime download" dialog to see only those (the site you use has to provide that flag).
 
 ## Picking for Japanese
 

@@ -7,7 +7,8 @@ import { LANGS, PAGES, SITE, routeFor } from '../.vitepress/theme/lang-routes.mj
 import { renderHome } from './build_lang_routes.mjs';
 import { readFaqArticles } from './build_sitemap.mjs';
 import {
-  externalizeScripts, faqArticleJsonLd, faqEntries, faqPageJsonLd, faqPath, homeJsonLd, langRouteEntries, ldScript, llmsTxt, localizeFaqHref, sitemapXml,
+  externalizeScripts, faqArticleJsonLd, faqEntries, faqPageJsonLd, faqPath, homeJsonLd, langRouteEntries, ldScript, llmsFullTxt, llmsTxt,
+  localizeFaqHref, OVERVIEW_SHOTS, preferredArticles, sitemapXml,
 } from './seo.mjs';
 
 const HERE = dirname(fileURLToPath(import.meta.url));
@@ -214,4 +215,55 @@ test('不走语言路由、也不是常见问题文章的独立页自带 canonic
 test('meta description 服务端渲染时转义属性值', () => {
   // VitePress 1.6 原样拼 description，描述里的英文双引号会截断属性（BUG：faq/*.en 摘要只剩前几个词）
   assert.match(read('.vitepress/config.mts'), /transformHtml\([^)]*\)\s*\{[\s\S]*?escapeAttr\(raw\)/);
+});
+
+test('首页 JSON-LD：五个平台、功能清单取自功能详解区标题、截图都在 public/overview', () => {
+  const [, app] = homeJsonLd('en', { title: 'T', description: 'D', features: ['A', 'B'] });
+  assert.equal(app.operatingSystem, 'Windows, macOS, Linux, Android, iOS');
+  assert.deepEqual(app.featureList, ['A', 'B']);
+  for (const u of app.screenshot) assert.ok(existsSync(join(ROOT, 'public', new URL(u).pathname.slice(1))), u + ' 不存在');
+  const [, bare] = homeJsonLd('en', { title: 'T', description: 'D' });
+  assert.ok(!('featureList' in bare), '没给功能就不写空清单');
+  // 烤出来的英文首页：featureList 就是页面上功能详解区的 h3
+  const html = renderHome(read('public/index.html'), dictOf('en'), 'en');
+  const ld = [...html.matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g)].map((m) => JSON.parse(m[1]));
+  const sw = ld.find((o) => o['@type'] === 'SoftwareApplication');
+  const guide = /<section class="feature alt-band" id="guide">([\s\S]*?)<\/section>/.exec(html)[1];
+  const h3 = [...guide.matchAll(/<h3[^>]*>([\s\S]*?)<\/h3>/g)].map((m) => m[1].replace(/<[^>]*>/g, ''));
+  assert.deepEqual(sw.featureList.map((s) => s.replace(/&amp;/g, '&')), h3.map((s) => s.replace(/&amp;/g, '&')));
+});
+
+test('llms-full.txt：每节标题 + 来源地址，正文标题降一级，代码块里的 # 不动，页面一级标题去掉', () => {
+  const txt = llmsFullTxt({
+    description: 'Fushi is an app.',
+    sections: [{
+      url: SITE + '/faq/x.en',
+      markdown: '---\ntitle: "How? \\"x\\""\nurl: ' + SITE + '/faq/x.en\n---\n\n# How?\n\nIntro.\n\n## Step\n\n```sh\n# comment\n```\n',
+    }],
+  });
+  assert.match(txt, /^# Fushi — full text\n\n> Fushi is an app\.\n/);
+  assert.ok(txt.includes('## How? "x"\n\nSource: ' + SITE + '/faq/x.en\n\nIntro.\n\n### Step\n\n```sh\n# comment\n```'));
+  assert.ok(!/^# How\?/m.test(txt));
+});
+
+test('preferredArticles：英文优先、其次简体，草稿不收，按 order 排', () => {
+  const got = preferredArticles([
+    { slug: 'b', lang: 'zh-HK', draft: false, order: 1 }, { slug: 'b', lang: 'zh-CN', draft: false, order: 1 },
+    { slug: 'a', lang: 'en', draft: false, order: 2 }, { slug: 'a', lang: 'zh-CN', draft: false, order: 2 },
+    { slug: 'c', lang: 'en', draft: true, order: 0 },
+  ]);
+  assert.deepEqual(got.map((a) => a.slug + ':' + a.lang), ['b:zh-CN', 'a:en']);
+});
+
+test('App 全貌：页签 / 截图 / 说明三处同一组模块，且每个模块都有 M3E 与 Cupertino 两张图', () => {
+  const html = read('public/index.html');
+  const ids = (re) => [...html.matchAll(re)].map((m) => m[1]);
+  const tabs = ids(/<button class="ov-tab"[^>]*data-ov="(\w+)"/g);
+  assert.deepEqual(tabs, OVERVIEW_SHOTS, '页签顺序与 OVERVIEW_SHOTS 一致');
+  assert.deepEqual(ids(/<img src="\/overview\/\w+\.jpg"[^>]*data-ov="(\w+)"/g), tabs);
+  assert.deepEqual(ids(/<p class="ov-cap" data-ov="(\w+)"/g), tabs);
+  for (const id of tabs) {
+    for (const dir of ['overview', 'overview/apple']) assert.ok(existsSync(join(ROOT, 'public', dir, id + '.jpg')), dir + '/' + id + '.jpg 不存在');
+    for (const k of ['tab', 'desc', 'alt']) for (const c of LANGS) assert.equal(typeof dictOf(c)['home.overview.' + k + '.' + id], 'string', c + ' 缺 home.overview.' + k + '.' + id);
+  }
 });

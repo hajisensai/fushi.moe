@@ -3,7 +3,7 @@ title: "How do I install word audio in Fushi? How do I hear it in lookups and pu
 description: "Word pronunciation comes from audio sources: the local pronunciation library in the recommended pack (Japanese + English), an audio database in the same format as Yomitan's Local Audio Server, a custom online link, or your computer's library through Fushi Interconnect. Once set up, tap the speaker in the lookup popup to listen, and mined Anki cards get the word audio automatically."
 category: "Lookup & dictionaries"
 order: 123
-date: 2026-10-12
+date: 2026-11-30
 lang: en
 ---
 
@@ -41,7 +41,7 @@ If you ever see "Audio database unavailable. Select the original DB file again."
 
 ### Remote audio (custom link)
 
-Enter an http(s) address using `{term}` (headword) and `{reading}` as placeholders; they are replaced with the current word at lookup time. The link must be http(s) and contain a term or reading placeholder, or it can't be saved. It has to return an audio file.
+Enter an http(s) address using `{term}` (headword) and `{reading}` as placeholders; they are replaced with the current word at lookup time. The link must be http(s) and contain a term or reading placeholder, or it can't be saved. The link may return the audio file itself or a Yomitan-style audio source list JSON (the kind Yomitan's local audio server returns); both work.
 
 Links pointing at this device (`127.0.0.1`, `localhost` and so on) get a warning: re-point after switching machines. You could, for example, plug in a Yomitan Local Audio Server you run yourself this way — but since Fushi can read that database directly, "Local audio" above is simpler.
 
@@ -53,11 +53,15 @@ Don't want several GB of audio on your phone? Once your computer runs a [Fushi I
 
 - **Tap the speaker**: plays the default source — the first source in your list that has the word.
 - **Long-press the speaker (touch) / right-click it (desktop)**: opens a "choose audio source" menu listing every recording each enabled source found for this word (source name + speaker / variant); tap one to play it. With keyboard focus on the speaker, Shift+F10 or the menu key opens it too. The choice **only affects that playback**.
-- **Shortcut**: "Play word audio" in the "Dictionary popup" group works while the pointer is over the popup; rebind it in Settings → Keyboard shortcuts.
+- **Shortcut**: "Play word audio" in the "Dictionary popup" group works while the pointer is over the popup; rebind it in Settings → General → Keyboard and gamepad → Shortcuts.
 - **Auto read word on lookup** (Settings → Lookup → Pronunciation & feedback, on by default): plays the first source's audio as soon as the popup opens. Turn it off if it's too noisy.
 - **Lookup audio volume**: a slider in the same group that sets the volume of word audio only, independent of videos and audiobooks.
 
 When nothing is found, "No audio available" appears next to the speaker. That's not a malfunction: the database doesn't contain the word, or the headword / reading doesn't match (common for proper nouns, new words and unusual readings).
+
+### Text-to-speech as a last resort
+
+When neither local nor online audio has the word, Fushi falls back to text-to-speech (TTS) to generate the word pronunciation, and cards use it too. By default it uses the **System voice** (each platform's built-in speech engine); in the "Pronunciation fallback" group of **Settings → On-device models → Speech synthesis (TTS)** you can pick another voice you've set up under "Read-aloud voices", or "Don't use TTS", and set a separate "Fallback voice speed". With an online voice, the entry text is sent to that service. Synthesised readings are no match for real recordings — pitch accent in particular may be off — so treat it as a fallback only.
 
 ## How word audio gets onto Anki cards
 

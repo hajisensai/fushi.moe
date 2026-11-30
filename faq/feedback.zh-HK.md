@@ -1,12 +1,21 @@
 ---
-title: "遇到 bug 或有建議，去哪反饋？"
-description: "GitHub Issue，或 Discord。"
+title: "Fushi 遇到 bug 或有建議，去哪反饋？"
+description: "最方便的是用應用內反饋：設定 → 系統與關於 → 關於 → 反饋（首頁工具欄和懸浮球上也有入口），可以附截圖、影片、日誌和裝置資訊，之後能在反饋中心看到開發者的回覆和修復進度。也可以在 GitHub 提 Issue、到 Discord 討論，不便公開的發郵件到 contact@fushi.moe。"
 category: "遇到問題"
 order: 320
-date: 2026-10-07
+date: 2026-11-30
 lang: zh-HK
 ---
 
-在 GitHub 提 [Issue](https://github.com/hajisensai/Fushi/issues)，或到 [Discord](https://discord.gg/WhjwyGmm7f) 聊。不方便公開的事可以發郵件到 [contact@fushi.moe](mailto:contact@fushi.moe)。
+最方便的是**應用內反饋**，五個平臺都有：
 
-反饋 bug 時請帶上平臺、版本號（設定 → 系統與關於）和復現步驟，能附截圖或日誌更好；錯誤日誌、崩潰轉儲和除錯日誌都在 **設定 → 系統與關於 → 診斷** 裡。
+- 入口在 **設定 → 系統與關於 → 關於 → 反饋**；首頁工具欄和懸浮球上也有反饋按鈕。
+- 填標題和詳細描述（發生了什麼、你期望的結果、怎麼復現），可以附截圖、影片和樣本檔案，勾選「附帶日誌」「附帶裝置資訊」（App 版本、系統版本、機型等）。
+- 提交後在反饋中心能看到狀態、開發者的回覆，以及「已修復，將隨下個正式版釋出」「當前版本已修復」這類修復進度；開啟「反饋有新回覆時通知我」就不用自己回來看。
+- 閃退後下次啟動時，Fushi 會問你要不要把閃退日誌發給開發者；在 **設定 → 系統與關於 → 隱私** 開啟「自動傳送閃退日誌」就不再詢問。
+
+反饋內容只發給 fushi.moe 上的 Fushi 開發者、只用於排查問題，詳見[我的資料存在哪裡？會上傳嗎？](/faq/data.zh-HK)。
+
+也可以走公開渠道：在 GitHub 提 [Issue](https://github.com/hajisensai/Fushi/issues)，或到 [Discord](https://discord.gg/WhjwyGmm7f) 討論。不方便公開的事可以發郵件到 [contact@fushi.moe](mailto:contact@fushi.moe)。
+
+不管走哪條路，報 bug 時請寫清平臺、版本號（**設定 → 系統與關於 → 關於**）和復現步驟。需要手動找日誌的話，錯誤日誌、閃退轉儲和除錯日誌都在 **設定 → 系統與關於 → 診斷** 裡。用的是除錯版的，先更新到最新的包再試一次，見[正式版、測試版和除錯版有什麼區別？](/faq/channels.zh-HK)。

@@ -1,25 +1,25 @@
 ---
 title: "What are Mihon / Aniyomi extensions? How do I add repositories and install sources?"
-description: "Manga, video and novels share one online-source extension system: Mihon extensions for manga and Aniyomi extensions for video (both APKs), LNReader plugins for novels. All are installed under Browse → Extensions: Fushi ships no repositories, so first add a repository URL yourself (or import a local APK), then install from the list. Windows / macOS / Android."
+description: "Manga, video and novels share one online-source extension system: Mihon extensions for manga and Aniyomi extensions for video (both APKs), LNReader plugins for novels. All are installed under Browse → Sources → Extensions: Fushi ships no repositories, so first add a repository URL yourself (or import a local APK), then install from the list. Available on Windows, macOS, Linux and Android, not on iOS."
 category: "Extensions (Mihon / Aniyomi)"
 order: 100
-date: 2026-10-12
+date: 2026-11-30
 lang: en
 ---
 
 Fushi has a built-in extension system compatible with [Mihon](https://mihon.app/), used by both manga and video, plus a separate one for novels:
 
 - **Manga**: install Mihon (Tachiyomi-family) manga source extension APKs;
-- **Video**: install Aniyomi video source extension APKs (extensions-lib 14–16); episodes play in the built-in player;
+- **Video**: install Aniyomi video source extension APKs (extensions-lib 14–17); episodes play in the built-in player;
 - **Novels**: install [LNReader](https://github.com/LNReader/lnreader-plugins) plugins to read online or download chapters as an EPUB onto your shelf.
 
 An **extension** is one APK containing one or more **sources** (adapters for a particular website). Install an extension and its sources appear in the online source list; searching and fetching chapter / episode lists are done by the source against the site. Extensions aren't maintained by Fushi — they come from community **extension repositories**.
 
-**Windows, macOS and Android are supported; the iOS build has no online source features per App Store rules.**
+**Windows, macOS, Linux and Android are supported; the iOS build has no online source features per App Store rules.**
 
 ## Step 1: open the extension list
 
-Bottom bar **Browse → Extensions**, then pick novels / manga / video at the top. The "Extensions" tab of the manga library, video library and bookshelf is the same page.
+Bottom bar **Browse → Sources**, switch to **Extensions** on the right, then pick novels / manga / video at the top. The "Sources" tab at the top of the manga library, video library and bookshelf is the same page.
 
 None of the three **ships with a built-in extension repository** (on a fresh install the repository list is empty; repositories you used before upgrading are kept as ordinary entries you can delete). To install a source, tap **Stores** in the header and take one of two routes:
 
@@ -34,7 +34,7 @@ The extension list can be filtered by **language** (learning Japanese: filter fo
 - Unsure? **Preview** first: run the source before installing and see its search results and chapter / episode lists; the preview is read-only and writes nothing to your library until you choose to install.
 - Several at once? Use **Bulk install**; when the repository has newer versions, **Update all**.
 
-Installed sources appear under **Browse → Sources**; disable or uninstall extensions you don't use. Preferences such as quality and language live in each extension's own "Source preferences".
+Installed sources appear under **Browse → Sources → Sources**; disable or uninstall extensions you don't use. Preferences such as quality and language live in each extension's own "Source preferences".
 
 ## Once installed
 

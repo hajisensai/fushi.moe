@@ -3,7 +3,7 @@ title: "iOS 版怎麼裝？為什麼 iPhone 上沒有「發現」和線上源？
 description: "iPhone / iPad 通過 TestFlight 安裝 Fushi，需 iOS 15.1 及以上。按 App Store 稽核規定，iOS 版沒有「瀏覽」模組：發現頁、線上漫畫 / 影片 / 小說源和下載中心都不提供；本地匯入的輕小說、漫畫、番劇照常看，查詞、Anki 制卡、媒體伺服器、互聯都在，遊戲頁是串流接收端。"
 category: "安裝與配置"
 order: 41.4
-date: 2026-10-12
+date: 2026-11-30
 lang: zh-HK
 ---
 
@@ -26,11 +26,12 @@ iOS 版沒有「瀏覽」模組。具體來說，下面這幾類在 iPhone / iPa
 
 | 少了什麼 | 其他平臺上它是什麼 |
 |---|---|
-| **發現** | 「瀏覽」模組的「發現」頁籤，以及各庫頁（書架、漫畫庫、影片庫、遊戲）裡的「發現」子標籤；內建的外部發現源、影片資源索引器，連你自己配置的 OPDS 伺服器也在這裡 |
+| **發現** | 「瀏覽」模組的「發現」頁籤，以及各庫頁（書架、漫畫庫、影片庫、遊戲）裡的「發現」子標籤；內建的外部發現源、影片資源索引器（你自己填地址的 OPDS、AList / OpenList、Kavita、Audiobookshelf 伺服器不受影響，照常瀏覽、閱讀和下載到本機） |
 | **線上漫畫源** | Mihon 擴充套件、mokuro.moe 卷下載，見[怎麼線上看漫畫並識別文字制卡？](/faq/manga-online.zh-HK) |
 | **線上影片源** | Aniyomi 擴充套件，見[怎麼用影片源線上看番劇？](/faq/anime-online.zh-HK) |
 | **線上小說源** | LNReader 外掛 |
 | **下載中心** | BT / 磁力 / 直鏈下載佇列，以及外接 qBittorrent |
+| **線上音源** | 音樂模組裡接第三方音樂平臺的外掛音源，以及 YouTube 內建音源（本地曲庫和你自己的 Jellyfin / Subsonic 伺服器照常） |
 | **藍光 AACS 解密** | 加密的藍光原盤不能直接播（已解密的副本、未加密的原盤照常播放） |
 
 依附在發現頁上的「AI 下載」也隨之沒有，見[AI 下載是什麼？](/faq/ai-download.zh-HK)。
@@ -46,6 +47,8 @@ iOS 版沒有「瀏覽」模組。具體來說，下面這幾類在 iPhone / iPa
 除了上面那張表，其他功能和別的平臺一樣：
 
 - **本地匯入和閱讀 / 播放**：EPUB 輕小說、漫畫、本地影片和番劇、有聲書都能匯入，閱讀器、影片播放器、點詞查詞、雙語字幕都在。
+- **從「檔案」App 匯入**（3.4.0 起）：在「檔案」App 裡把檔案放進 我的 iPhone（或 iPad）› Fushi 下對應的 Books / Manga / Video 資料夾，回到 Fushi 在匯入頁點「從『檔案』App 匯入」就整批匯入；用電腦上 iTunes 檔案共享拷到 Fushi 資料夾最外層的，匯入前會先問你。
+- **Fushi 複習**：內建間隔複習在 iOS 上同樣可用，見[不裝 Anki 能複習嗎？](/faq/srs.zh-HK)。
 - **詞典與制卡**：匯入詞典、推薦包、查詞彈窗、連 AnkiMobile 一鍵制卡（帶原句、截圖、原聲音訊），見[裝好之後怎麼邊看番邊制卡？](/faq/first-card.zh-HK)。
 - **媒體伺服器**：Jellyfin / Emby / Plex 照常連線、瀏覽、播放，見[Jellyfin、Emby、Plex 是什麼？](/faq/media-servers.zh-HK)。
 - **Fushi 互聯**：和電腦或 [Fushi 服務端](/faq/server.zh-HK)配對，瀏覽對方的媒體庫、拉流播放、同步進度和備份。
@@ -56,7 +59,7 @@ iOS 版沒有「瀏覽」模組。具體來說，下面這幾類在 iPhone / iPa
 最順的辦法是讓另一臺裝置當「源頭」，iPhone 只負責看：
 
 1. 在 Windows / Mac 電腦上的 Fushi 裡用線上源或下載功能把書、漫畫、番劇拿到本地媒體庫；家裡有 NAS 的，也可以交給 NAS 上的 [Fushi 服務端](/faq/server.zh-HK)代下載併入庫。
-2. 讓那臺電腦或服務端當主機，用 [Fushi 互聯](/faq/interconnect.zh-HK)把 iPhone 和它配對（iOS 只能當客戶端），iPhone 上直接瀏覽對方的庫、拉流播放、同步進度。
+2. 讓那臺電腦或服務端當主機，用 [Fushi 互聯](/faq/interconnect.zh-HK)把 iPhone 和它配對（iPhone 當客戶端），iPhone 上直接瀏覽對方的庫、拉流播放、同步進度。
 3. 或者把內容放進你自己的 Jellyfin / Emby / Plex，在 iPhone 上當媒體伺服器看。
 
 這樣 iPhone 上用的都是「你自己的庫」，不觸碰稽核限制，查詞制卡體驗也完全一樣。全平臺差異總覽見[支援哪些平臺？](/faq/platforms.zh-HK)，其他平臺的裝法見 [Android 怎麼安裝 Fushi？](/faq/android-install.zh-HK)、[macOS 怎麼安裝 Fushi？](/faq/macos-install.zh-HK)。

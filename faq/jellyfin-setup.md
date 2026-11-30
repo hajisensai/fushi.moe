@@ -1,9 +1,9 @@
 ---
 title: "怎么让 Fushi 播 Jellyfin / Emby / Plex 服务器上的番剧？"
-description: "设置 → 在线服务 → Jellyfin · Emby（或 Plex）：填服务器地址登录。之后在视频库的「媒体服务器」分区按服务器自己的目录浏览，点了直接串流，字幕轨照样能点词制卡，Jellyfin / Emby 的进度和服务器双向同步。"
+description: "设置 → 在线服务 → Jellyfin · Emby（或 Plex）：填服务器地址登录。之后在视频库的「媒体服务器」分区按服务器自己的目录浏览，点了直接串流，字幕轨照样能点词制卡，观看进度和服务器双向同步。Windows、macOS、Linux、Android、iOS 都能用。"
 category: "视频"
 order: 82
-date: 2026-10-07
+date: 2026-11-30
 ---
 
 家里有 Jellyfin、Emby 或 Plex 的话，不用把番剧再拷一份到 Fushi 里：登录一次，服务器上的视频直接在 Fushi 里播，该点词点词、该制卡制卡。Jellyfin 和 Emby 的接口是一套，下面的步骤两家通用；Plex 见文末。（不知道它们是什么？先看[Jellyfin、Emby、Plex 是什么](/faq/media-servers)。）
@@ -44,7 +44,11 @@ date: 2026-10-07
 
 ## Plex
 
-**设置 → 在线服务 → Plex**：**使用 Plex 账号登录**（浏览器里授权 Fushi，账号下能连上的服务器自动加进来），或者 **手动连接**，填服务器地址和 X-Plex-Token。之后同样在「媒体服务器」分区里浏览；播放直接串流原文件，不用 Plex 转码。
+**设置 → 在线服务 → Plex**：**使用 Plex 账号登录**（浏览器里授权 Fushi，账号下能连上的服务器自动加进来），或者 **手动连接**，填服务器地址和 X-Plex-Token。之后同样在「媒体服务器」分区里浏览；播放直接串流原文件，不用 Plex 转码。观看进度同样和 Plex 服务器同步：看到哪记到哪，看过 90% 标为已看。
+
+## 音乐也能听
+
+这篇讲的是视频。服务器上的音乐库也能在 Fushi 的音乐模块里听：这里登录过的 Jellyfin / Emby 服务器会自动列进音乐的服务器设置，打开开关就把专辑显示在曲库里；Navidrome 这类 OpenSubsonic 服务器在那里另外添加。3.4.0 起专辑、离线下载、收藏和服务器歌词都补齐了，见[音乐](/faq/music)。
 
 ## 常见状况
 

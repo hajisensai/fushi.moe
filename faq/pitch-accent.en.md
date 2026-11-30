@@ -3,7 +3,7 @@ title: "How does Fushi show Japanese pitch accent? Which dictionary do I need?"
 description: "Pitch accent comes from a pitch dictionary: install a Yomitan-format pitch dictionary and the lookup popup draws high/low lines over the reading plus the accent position such as [0] or [1]. When you mine an Anki card, the pitch and its heiban / atamadaka / nakadaka / odaka category go onto the card, and Lapis cards colour the word by type."
 category: "Lookup & dictionaries"
 order: 121
-date: 2026-10-12
+date: 2026-11-30
 lang: en
 ---
 
@@ -46,7 +46,7 @@ With a pitch dictionary installed, each entry gets a "pitch" section under its r
 - **Words with several accepted pitches** (older and newer readings, say) get several rows.
 - **Each row is labelled with its source dictionary.** When several pitch dictionaries give exactly the same result they merge into one row with a single "Pitch · N" tag (N = number of dictionaries); hover to see which ones, or tap on a touchscreen to expand each dictionary's name.
 
-"**Deduplicate pitch accents**" under **Settings → Lookup → Entry content** (on by default) decides how repeats are handled: while on, each pitch pattern is shown once, and a second dictionary that also says `[0]` doesn't draw another row; turn it off and each dictionary shows its own. With a single pitch dictionary the switch makes no difference.
+"**Deduplicate pitch accents**" under **Settings → Lookup → Entry display** (on by default) decides how repeats are handled: while on, each pitch pattern is shown once, and a second dictionary that also says `[0]` doesn't draw another row; turn it off and each dictionary shows its own. With a single pitch dictionary the switch makes no difference.
 
 The pitch section's font and colours can be changed separately in **Settings → Lookup → Dictionary styling** (the style editor has a "Pitch accent" part).
 

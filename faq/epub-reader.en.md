@@ -3,7 +3,7 @@ title: "How do I read EPUB light novels in Fushi, look up words with a tap and m
 description: "Import an EPUB light novel into Books and it opens in a vertical-text reader: tap any word for a dictionary popup, tap the plus to turn it into an Anki card with the sentence and the book cover (plus narration audio for audiobooks). Paginated, scroll and visual-novel modes; progress and reading speed are tracked automatically."
 category: "Books"
 order: 61
-date: 2026-10-18
+date: 2026-11-30
 lang: en
 ---
 
@@ -11,7 +11,7 @@ The annoying part of reading Japanese light novels isn't the number of unknown w
 
 ## Step 1: put the book in Books
 
-In the bottom bar go to **Books → Import**, tap **Import book**, choose your `.epub` under **Pick book file**, fill in the title and import. A whole folder of books can be scanned in one go with **Import folder**; on desktop you can also drag files straight into the window. Besides EPUB you can import PDF and plain text such as TXT — details in [Which book formats can Fushi import?](/faq/book-import.en).
+In the bottom bar go to **Books → Import**, tap **Import book**, choose your `.epub` under **Pick book file**, fill in the title and import. A whole folder of books can be scanned in one go with **Import folder**; on desktop you can also drag files straight into the window. Besides EPUB you can import PDF, plain text such as TXT and whole archives, and when all you have is some text you can "Paste text" and read it directly — details in [Which book formats can Fushi import?](/faq/book-import.en).
 
 Fushi can only open files **without DRM**. If a book you bought from an e-book store is DRM-protected (encrypted), the reader can't open it, and that is not something Fushi can get around; when buying, prefer stores that sell DRM-free EPUB.
 
@@ -19,7 +19,7 @@ No books yet and want some free web novels to practise on? See [How do I read we
 
 ## Step 2: open the book and get to know the reader
 
-Tap a book in Books to open the reader. The default is **vertical text, paginated**, read right to left just like a paper bunkobon.
+Tap a book in Books to open the reader. The default is **paginated** mode with "Follow the book's layout" on: Japanese light-novel EPUBs usually declare vertical text turning right to left, so they open just like a paper bunkobon; books that declare nothing use the writing direction from your reader settings. On wide screens and unfolded foldables, **Page spread** lets you pick Single, Two pages or Auto.
 
 Control bars sit at the top and bottom of the screen. The "Floating control bar" is on by default: leave it alone for a few seconds and it hides itself; tap an empty spot in the text to bring it back. The buttons you'll use most:
 
@@ -39,7 +39,7 @@ This is the heart of the reader. You need at least one dictionary installed (for
 - **Computer**: clicking works the same way; you can also hold **Shift** and move the mouse over the text to get the popup directly. If holding Shift is a chore, turn on "Look up on hover" under **Reader settings → Lookup** and simply resting the mouse on a character looks it up (desktop only).
 - **Keyboard / gamepad**: the "Enter lookup cursor" shortcut puts a cursor into the text; move it one character at a time with the arrow keys and press confirm to look up — you can finish a whole book without touching the mouse.
 
-Unknown words inside a definition? **Keep tapping inside the popup** and look them up layer by layer; when you're done, tap outside the popup or swipe it away. If the floating popup covers the text while reading novels, enable "Dock only in novels" in the lookup settings: the popup becomes a full-width panel pinned to the bottom of the screen, for novels only — manga, video and games are unaffected. With "Auto read word on lookup" on, each lookup also plays the word's pronunciation.
+Unknown words inside a definition? **Keep tapping inside the popup** and look them up layer by layer; when you're done, tap outside the popup or swipe it away. If the floating popup covers the text while reading novels, enable "Dock in novels" in the lookup settings: the popup becomes a full-width panel pinned to the bottom of the screen. This switch only affects novels; manga and games have their own switches. With "Auto read word on lookup" on, each lookup also plays the word's pronunciation.
 
 If the book has furigana (ruby readings) and you've set furigana to "Toggle", tapping a hidden reading only reveals that word's reading without triggering a lookup — handy for guessing the reading first and then checking.
 
@@ -60,7 +60,7 @@ Cards use the built-in Lapis template by default. For which words are worth mini
 
 - **Reading position is saved automatically**, down to the character; close the app, reopen it, and you're back on the same sentence.
 - **Reading statistics**: reading time and reading speed (chars/h) are logged per book and per day; the reader's "Reading statistics" shows this book, the statistics page shows long-term trends.
-- **Multiple devices**: with [Fushi interconnect](/faq/interconnect.en) or sync set up, pick up on your computer where you left off on your phone.
+- **Multiple devices**: with [Fushi Interconnect](/faq/interconnect.en) or sync set up, pick up on your computer where you left off on your phone.
 
 ## Common situations
 

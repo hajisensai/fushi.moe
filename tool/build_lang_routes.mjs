@@ -149,7 +149,12 @@ export function renderHome(template, dict, code) {
   const inline = {};
   for (const k of inlineKeys(template)) if (typeof dict[k] === 'string') inline[k] = dict[k];
   const dictTag = '<script id="fushi-dict" type="application/json">' + JSON.stringify(inline).replace(/<\//g, '<\\/') + '</script>';
-  const ld = homeJsonLd(code, { title: stripTags(dict['meta.title']), description: stripTags(dict['meta.description']) }).map(ldScript).join('\n');
+  // 功能清单 = 「功能详解」区各段标题（按模板里的顺序，取该语言的字典文字）
+  const features = [...template.matchAll(/data-i18n="(home\.guide\.\w+\.title)"/g)]
+    .map(([, k]) => dict[k]).filter((v) => typeof v === 'string').map(stripTags);
+  const ld = homeJsonLd(code, {
+    title: stripTags(dict['meta.title']), description: stripTags(dict['meta.description']), features,
+  }).map(ldScript).join('\n');
   head = once(head, /<script src="\/site\.js"><\/script>/, seo + '\n' + ld + '\n' + dictTag + '\n$&', 'site.js tag');
 
   let html = head + template.slice(headEnd);

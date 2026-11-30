@@ -1,9 +1,9 @@
 ---
 title: "Can I learn Japanese from YouTube with Fushi? Can I look up words in online videos?"
-description: "Yes. Paste a YouTube link into Fushi's \"Import video\" and it plays in the built-in player, up to 4K; the video's own Japanese subtitles (auto-generated ones included) can be tapped for word lookup and mined into Anki cards with the line's original audio and clip. For Netflix, Bilibili and other video sites, use the Fushi browser extension in your browser."
+description: "Yes. Paste a YouTube link into Fushi's \"Import video\" and it plays in the built-in player, up to 4K; the video's own Japanese subtitles (auto-generated ones included) can be tapped for word lookup and mined into Anki cards with the line's original audio and clip. Netflix, Bilibili and other web videos play in Fushi's own player by default and can generate subtitles; YouTube live replays can show their chat replay."
 category: "Video"
 order: 89
-date: 2026-10-12
+date: 2026-11-30
 lang: en
 ---
 
@@ -45,20 +45,19 @@ A few tips:
 
 When you mine, the card's sentence audio and animated image / clip are cut straight from YouTube's real video and audio streams using the line's timing — not screen-recorded — so sound and picture are at original quality. More on mining: [making your first card](/faq/first-card.en); on the lookup popup: [how to use the lookup popup](/faq/lookup-popup.en).
 
-## What doesn't work on YouTube videos
+## No Japanese subtitles? Generate them
 
-YouTube is a network stream and Fushi can't get the complete audio file, so the following features that depend on a local audio track **aren't offered** for YouTube videos:
+Since 3.4.0, online streams like YouTube can also **Generate subtitles** in the **Subtitle workbench**: Fushi pulls the episode's audio to your device, transcribes it with the on-device speech model, and deletes the temporary audio once the subtitle is saved; see [no Japanese subtitles — what now?](/faq/asr-subtitles.en). **Align to embedded subtitles** in the workbench needs to extract a reference track from a local video file, so it doesn't work on YouTube; whenever a tool can't get the audio or file it needs, the workbench says why under it.
 
-- **Generate subtitles with speech recognition** and **Retime with speech model** — these are only available for local videos and videos played over interconnect; see [no Japanese subtitles — what now?](/faq/asr-subtitles.en);
-- **Align to embedded subtitles** — it needs to extract a reference track from a local video file.
+For **live replays** that come with chat replay, the player can open a **Chat replay** panel whose messages follow the playback position, with "Back to now" to return to the present; under **Settings → Video** you can choose to open the chat panel automatically when a replay has chat, and whether to show user names.
 
 Everything else in the player — jumping line by line, replaying the current line, auto-pause, the subtitle list, speed — works as usual; see [efficient controls for learning from video](/faq/video-shortcuts.en).
 
 ## What about Netflix, Bilibili and other video sites
 
-Video sites other than YouTube (Netflix, Bilibili, niconico, Prime Video, TVer and so on) serve a web player page rather than a video file, which Fushi's player can't open. Pasting such an address into "Import video" shows a notice that the built-in web video player is temporarily disabled and the address can't be played in the app for now — opening these web player pages inside the app is currently switched off.
+Video sites other than YouTube (Netflix, Bilibili, niconico, Prime Video, TVer and so on) serve a web player page rather than a video file. Since 3.4.0 such web videos **play in Fushi's own player by default**: open the site in Fushi's **Browser** (the "Browser" tab, on all five platforms) and the watch page is handed to Fushi's player, with Fushi subtitles, lookups and watch progress, and Fushi controls fullscreen and rotation; if you don't want that for a site, choose "Stop playing this site's videos in Fushi" in the site menu. On Windows, pasting such an address into "Import video" also opens it in the built-in web player (on other platforms, open it from the Browser). Web videos can generate subtitles in the subtitle workbench too, and the mining queue shows why a card failed and lets you retry it individually.
 
-For these sites, use the **Fushi browser extension**: play the video in your browser as usual, and the extension overlays subtitles on the video so you can tap a word or hover with Shift to look it up, with a whole-episode subtitle sidebar, while mining is handled by the Fushi desktop app. You can watch YouTube in the browser this way too, which suits videos you'd rather watch on the web than import. See [looking up words with the browser extension](/faq/browser-lookup.en).
+You can still use the **Fushi browser extension**: play the video in your computer's browser as usual, and the extension overlays subtitles on the video so you can tap a word or hover with Shift to look it up, with a whole-episode subtitle sidebar, while mining is handled by the Fushi desktop app. You can watch YouTube in the browser this way too, which suits videos you'd rather watch on the web than import. See [looking up words with the browser extension](/faq/browser-lookup.en).
 
 For sites where you can get the video file's address directly (mp4, HLS / m3u8 direct links), paste it into **Video stream URL** just like a YouTube link, filling in Referer / User-Agent under "Advanced (anti-leech headers)" if needed.
 
@@ -73,7 +72,7 @@ For sites where you can get the video file's address directly (mp4, HLS / m3u8 d
 
 - **Start with content you already enjoy**: gameplay, cooking, travel vlogs, channels of voice actors or VTubers you like — being able to keep watching matters more than anything;
 - **Start with videos that have manual Japanese subtitles**, and move on to auto-subtitle-only videos once your listening improves;
-- For fast speakers, press **[** to slow down one step and combine it with "Subtitle pause playback mode" to listen line by line;
+- For fast speakers, press **[** to slow down one step and combine it with **Ctrl+Shift+P** "Pause after each line" to listen line by line;
 - Mining a few of the most useful lines per video is plenty — don't make a card for every new word.
 
 If you don't have Fushi yet, get it from the [download page](/download); for more on immersion learning see [immersion](/immersion).

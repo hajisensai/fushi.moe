@@ -45,7 +45,7 @@ const ZH = {
   "dl.history": "历史版本见<a href=\"https://github.com/hajisensai/Fushi/releases\">全部 Releases</a>。",
   "dl.after_eyebrow": "装好之后",
   "dl.guide_title": "跟着新手引导走就行",
-  "dl.guide_p1": "第一次启动 Fushi 会自动打开新手引导：先问你想用哪些功能，再一步步把推荐词典包、Anki、备份同步和阅读字体配好。中途关掉了想重来，路径是 <strong>设置 → 系统 → 新手引导</strong>。",
+  "dl.guide_p1": "第一次启动 Fushi 会自动打开新手引导：先问你想用哪些功能，再一步步把推荐词典包、Anki、备份同步和阅读字体配好。中途关掉了想重来，路径是 <strong>设置 → 通用 → 性能与上手 → 新手引导</strong>。",
   "dl.guide_th_step": "引导步骤",
   "dl.guide_th_what": "做什么",
   "dl.guide_r1_a": "欢迎",
@@ -97,10 +97,10 @@ const CHANNELS = [
 
 /** 平台行。channels 标明哪个通道会有这个槽位：调试版 Android 只出一个 arm64 包（槽位名 android-universal 是历史名，统计与清单都认它，不改）。 */
 const PLATFORMS = [
-  { slot: 'android-arm64',     nameZh: 'Android (arm64)',   noteKey: 'dl.p_android_arm64',     noteZh: '绝大多数手机选这个，需 Android 7.0+', channels: ['stable'] },
+  { slot: 'android-arm64',     nameZh: 'Android (arm64)',   noteKey: 'dl.p_android_arm64',     noteZh: '绝大多数手机选这个，需 Android 8.0+', channels: ['stable'] },
   { slot: 'android-arm32',     nameZh: 'Android (arm32)',   noteKey: 'dl.p_android_arm32',     noteZh: '较老的 32 位机型',                    channels: ['stable'] },
   { slot: 'android-x64',       nameZh: 'Android (x86_64)',  noteKey: 'dl.p_android_x64',       noteZh: '模拟器 / x86 平板',                   channels: ['stable'] },
-  { slot: 'android-universal', nameZh: 'Android (arm64)',   noteKey: 'dl.p_android_universal', noteZh: '仅 arm64，绝大多数手机，需 Android 7.0+', channels: ['debug'] },
+  { slot: 'android-universal', nameZh: 'Android (arm64)',   noteKey: 'dl.p_android_universal', noteZh: '仅 arm64，绝大多数手机，需 Android 8.0+', channels: ['debug'] },
   { slot: 'windows',           nameZh: 'Windows',           noteKey: 'dl.p_windows',           noteZh: '含 Galgame 语音挖掘、桌面划词',        channels: ['stable', 'debug'] },
   { slot: 'macos',             nameZh: 'macOS',             noteKey: 'dl.p_macos',             noteZh: '仅支持 Apple Silicon（M 系列芯片）',  channels: ['stable', 'debug'] },
   { slot: 'linux',             nameZh: 'Linux (x86_64)',    noteKey: 'dl.p_linux',             noteZh: 'Flatpak 包（x86_64），阅读器 WebKit 与播放器已随包', channels: ['stable', 'debug'] },

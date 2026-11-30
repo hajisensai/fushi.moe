@@ -15,6 +15,8 @@ import { fileURLToPath } from 'node:url';
 import TurndownService from 'turndown';
 import { gfm } from 'turndown-plugin-gfm';
 import { SITE } from '../.vitepress/theme/lang-routes.mjs';
+import { readFaqArticles } from './build_sitemap.mjs';
+import { faqPath, llmsFullTxt, preferredArticles } from './seo.mjs';
 
 const HERE = dirname(fileURLToPath(import.meta.url));
 const DIST = join(HERE, '..', '.vitepress', 'dist');
@@ -126,6 +128,24 @@ export function main() {
     bytes += Buffer.byteLength(md);
   }
   console.log('Markdown 副本：' + pages.length + ' 页，共 ' + Math.round(bytes / 1024) + ' KB');
+  writeLlmsFull();
+}
+
+/**
+ * /llms-full.txt：英文首页、下载页、沉浸指南，加上每个 slug 一篇常见问题（与 llms.txt 同一套挑法：英文优先），
+ * 正文取上面刚写好的 Markdown 副本。缺副本就是页面没构建出来——构建失败，不发残缺的全文。
+ */
+function writeLlmsFull() {
+  const en = JSON.parse(readFileSync(join(HERE, '..', 'public', 'i18n', 'en.json'), 'utf8'));
+  const rels = ['index.md', 'download.md', 'immersion.md',
+    ...preferredArticles(readFaqArticles()).map((a) => faqPath(a.slug, a.lang).slice(1) + '.md')];
+  const sections = rels.map((rel) => ({
+    url: pageUrl(rel.replace(/.md$/, '.html')),
+    markdown: readFileSync(join(DIST, rel), 'utf8'),
+  }));
+  const txt = llmsFullTxt({ description: en['meta.description'], sections });
+  writeFileSync(join(DIST, 'llms-full.txt'), txt, 'utf8');
+  console.log('llms-full.txt：' + sections.length + ' 节，' + Math.round(Buffer.byteLength(txt) / 1024) + ' KB');
 }
 
 if (process.argv[1] && fileURLToPath(import.meta.url) === process.argv[1]) main();

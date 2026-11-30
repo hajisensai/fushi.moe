@@ -1,9 +1,9 @@
 ---
 title: "External, embedded, burned-in subtitles: which ones can Fushi look up?"
-description: "External = a separate subtitle file next to the video; embedded = a switchable subtitle track packed inside the mkv / mp4; burned-in = text painted into the picture. The first two are text and support lookups and mining; burned-in is just pixels."
+description: "External = a separate subtitle file next to the video; embedded = a switchable subtitle track packed inside the mkv / mp4; burned-in = text painted into the picture. External files and embedded text tracks can be tapped for lookups and mining in Fushi right away; graphic tracks and burned-in subtitles are just pixels and need \"Recognize on-screen text when paused\" (OCR) turned on before you can tap words."
 category: "Subtitles & video basics"
 order: 200
-date: 2026-10-07
+date: 2026-11-30
 lang: en
 ---
 
@@ -13,7 +13,7 @@ Where a subtitle lives decides whether it is "text" or "picture" — and that is
 |---|---|---|---|---|
 | **External** | A separate file next to the video (`.srt` / `.ass`…) | Yes | Yes | ✅ |
 | **Embedded** | A subtitle track packed inside the mkv / mp4 container | Yes | Usually | ✅ (text track) / OCR lookup when paused (graphic track) |
-| **Burned-in** | Painted into the video frames | No | No — pixels | ❌ |
+| **Burned-in** | Painted into the video frames | No | No — pixels | Not directly; OCR lookup when paused once enabled |
 
 ## External subtitles
 
@@ -36,7 +36,7 @@ The subtitle is **a track packed inside the container**, alongside the video and
 There are two kinds of embedded track, and the difference is big:
 
 - **Text tracks** (ASS / SRT / WebVTT / mov_text): still text underneath. When Fushi opens a video it enumerates every subtitle track in the container; select one and it's extracted with ffmpeg and behaves exactly like an external file, lookups included.
-- **Graphic tracks** (PGS, VobSub): Blu-ray and DVD subtitles are **bitmap images**, one per line, with no text. Fushi shows them as on-screen subtitles, and the subtitle menu labels such tracks "Graphic subtitle · shown on video · pause to look up words (OCR)": **pause** and Fushi OCRs the text on screen so you can tap it to look up; to look up while playing, "Convert to text subtitles (OCR)" recognises the whole track once, after which it works like a text track. "Generate subtitles with speech recognition" in the subtitle menu can also build a text subtitle from the audio.
+- **Graphic tracks** (PGS, VobSub): Blu-ray and DVD subtitles are **bitmap images**, one per line, with no text. Fushi shows them as on-screen subtitles, and the subtitle menu labels such tracks "Graphic subtitle · shown on video · pause to look up words (OCR)": **pause** and Fushi OCRs the text on screen so you can tap it to look up. This recognition is off by default: the first time you pause on a graphic subtitle Fushi offers to "Turn on", or set "Recognize on-screen text when paused" to "Image subtitles only" in the "Burned-in subtitles" group of **Settings → Video → Subtitles**. To look up while playing, "Convert to text subtitles (OCR)" recognises the whole track once, after which it works like a text track. "Generate subtitles" in the subtitle menu's "Subtitle workbench" can also build a text subtitle from the audio.
 
 Self-made BDRips and fansub mkvs mostly carry text tracks; files remuxed straight from a Blu-ray often have only PGS.
 
@@ -44,7 +44,7 @@ Self-made BDRips and fansub mkvs mostly carry text tracks; files remuxed straigh
 
 The subtitle was **painted into the frames during encoding** and is as much a part of the picture as the characters and backgrounds: can't be turned off, swapped or extracted, and there's no text to get. Streaming rips with translation subs and many online sites' videos are like this.
 
-To Fushi a burned-in subtitle is just an image, no lookups. To look words up on such a video you need a separate text subtitle: an external subtitle ([Jimaku](https://jimaku.cc) has Japanese subtitles for most anime), or one generated from the audio with "Generate subtitles with speech recognition" in the subtitle menu. The original text stays in the picture and the two layers overlap.
+To Fushi a burned-in subtitle is just an image, so you can't tap it like a text subtitle. For the occasional line, set **Settings → Video → Subtitles → "Recognize on-screen text when paused"** to "All videos": when you pause, Fushi OCRs the text in the picture and you can tap it to look up (the player's "Recognize on-screen text" button or the **O** key runs it once on demand). To look words up while playing you need a separate text subtitle: an external subtitle ([Jimaku](https://jimaku.cc) has Japanese subtitles for most anime), or one generated from the audio with "Generate subtitles" in the subtitle menu's "Subtitle workbench". The original text stays in the picture; if it's in the way, the "Subtitle mask" in the same group can cover it, and its "Smart" positioning only covers it while text is there. More in [can graphic subtitles be looked up](/faq/graphic-subtitles.en).
 
 ## Why the names get mixed up
 

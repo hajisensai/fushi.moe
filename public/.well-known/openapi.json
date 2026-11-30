@@ -97,10 +97,10 @@
     "schemas": {
       "Slot": {
         "type": "string",
-        "description": "Platform slot. windows is the installer, windows-portable the no-install zip; macos is Apple Silicon only; android-universal exists on the debug channel only; bridge-* are the companion Bridge APKs.",
+        "description": "Platform slot. windows is the installer, windows-portable the no-install zip; macos is Apple Silicon only; linux is the x86_64 Flatpak; android-universal exists on the debug channel only; bridge-* are the companion Bridge APKs.",
         "enum": [
           "android-arm64", "android-arm32", "android-x64", "android-universal",
-          "windows", "windows-portable", "macos", "ios",
+          "windows", "windows-portable", "macos", "linux", "ios",
           "bridge-arm64", "bridge-arm32", "bridge-x64"
         ]
       },

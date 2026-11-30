@@ -1,9 +1,9 @@
 ---
 title: "What is Anki? Which one do I install? What does a card look like and how do I review?"
-description: "Anki is free spaced-repetition software: Fushi turns words you look up into cards, Anki schedules the reviews around how you forget. On desktop install the official build from apps.ankiweb.net (outdated third-party downloads break imports), AnkiDroid on Android, the paid AnkiMobile on iOS. Includes what the Lapis card front and back show and the daily review routine."
+description: "Anki is free spaced-repetition (SRS) software: Fushi turns words you look up into cards, Anki schedules the reviews around how you forget (if you'd rather not install Anki, Fushi has its own built-in review). On desktop install the official build from apps.ankiweb.net (outdated third-party downloads break imports), AnkiDroid on Android, the paid AnkiMobile on iOS. Includes what the Lapis card front and back show and the daily review routine."
 category: "Anki & mining"
 order: 56
-date: 2026-10-07
+date: 2026-11-30
 lang: en
 ---
 
@@ -11,7 +11,9 @@ lang: en
 
 **Anki** (from the Japanese 暗記, "memorisation") is free **spaced-repetition** (SRS) software: you turn things you want to remember into cards, and it shows each card again right before you'd forget it — cards you know well come up less and less, cards you keep missing come back often. Maximum retention for minimum review time, and the one piece of "active study" immersion learning can't do without.
 
-How it relates to Fushi: **Fushi makes cards, Anki reviews them.** While watching or reading, a word you look up becomes — with one tap on the plus — a card with the sentence, the audio and a screenshot, sent to Anki; each day you open Anki and work through what's due. The two apps do their own jobs; Fushi doesn't do reviews.
+How it relates to Fushi: when you use Anki, **Fushi makes cards and Anki reviews them.** While watching or reading, a word you look up becomes — with one tap on the plus — a card with the sentence, the audio and a screenshot, sent to Anki; each day you open Anki and work through what's due.
+
+Anki is optional: since 3.4 Fushi has its own spaced-repetition review (the "Review" tab). Set the mining target to "Fushi review" and you don't need Anki at all; see [Can I review without Anki?](/faq/srs.en). If you're used to Anki and want AnkiWeb and shared decks, install it as below.
 
 ## Which one to install
 
@@ -31,20 +33,21 @@ Once installed, connect it to Fushi: [How do I connect Anki?](/faq/anki.en)
 
 The deck Fushi creates with one tap uses the **Lapis** note type (one of the most common Japanese card templates in the immersion community). A card has two sides:
 
-**Front**: just one word.
+**Front**: one word, with the sentence you mined it from shown below it as a hint (Fushi's default "word + sentence" card type).
 
 ```
    気配
+ （ふと誰かの気配を感じた。）
 ```
 
-Your job: look at the word and recall its reading and meaning. **The front is deliberately bare** — no sentence, no audio — because when you meet the word in subtitles or a book, that is all you get too.
+Your job: look at the word and recall its reading and meaning; the sentence only reminds you where you met it. **The front deliberately has no audio and no definition** — when you meet the word in subtitles or a book, the word and its sentence are all you get too. For a word-only front, see the card types in [the Lapis template](/faq/lapis-template.en).
 
 **Back** (after flipping, top to bottom):
 
 - the word + furigana + **pitch accent** marks (where the pitch rises and falls);
 - **pronunciation**: the word's audio, from your pronunciation library;
 - **the sentence**: the line of dialogue or text you mined it from, with the word highlighted, next to the **screenshot** of that moment and the **audio** of that line;
-- **definition**: the entry from the dictionary you picked (monolingual first by default);
+- **definition**: the entry from the dictionary you selected in the lookup popup, or the first one if you didn't pick one;
 - frequency and other helper info.
 
 Where the sentence, picture and audio sit on the back and how they're highlighted is adjusted in Fushi's **Settings → Card creation** under "Lapis card style" — no need to touch Anki's template code. Lapis itself also supports "sentence cards" (the whole sentence on the front, guess the bolded word); that's a template-field switch for later.

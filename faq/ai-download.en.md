@@ -1,9 +1,9 @@
 ---
-title: "What is AI download? Do I need my own AI?"
-description: "Tell the AI a title; it finds the work, picks a release, then downloads or subscribes, with subtitles matched automatically. You first set up your own AI provider under Settings → Models → LLM (billed at that provider's prices; a local model works too). Without one, everything else still works. Not available on iOS."
+title: "What is AI download in Fushi? How do I get AI to download anime for me, and do I need my own AI?"
+description: "Tell the AI a title; it finds the work, picks a release, then downloads or subscribes, with subtitles matched automatically. You first set up your own AI provider under Settings → AI (billed at that provider's prices; a local model works too). Without one, everything else still works. Not available on iOS."
 category: "Downloads"
 order: 92
-date: 2026-10-18
+date: 2026-11-30
 lang: en
 ---
 
@@ -13,7 +13,7 @@ Fushi doesn't provide an AI service; it uses **an AI provider you configure your
 
 ## Step 1: set up an AI provider
 
-**Settings → Models → LLM** (if that row is missing, turn on "LLM" under **Settings → Appearance and interaction → Feature modules** first — switching it off hides every AI entry and stops all AI requests):
+**Settings → AI** (if that row is missing, turn on "AI" under **Settings → Navigation and home → Feature modules** first — switching it off hides every AI entry and stops all AI requests):
 
 1. **Provider configuration** → **Add provider**: there are several built-in presets, or enter any Chat Completions–compatible API endpoint. Fill in the API key, tap "Fetch models", pick a model and run "Test connection". For a model server on your own machine (`http://localhost`), turn on "Allow plain HTTP".
 2. **Feature providers** → set it as the **Default provider**. Every AI feature uses it unless assigned otherwise; to use a different provider for one feature, or no AI at all, change that feature on its own.
@@ -21,6 +21,9 @@ Fushi doesn't provide an AI service; it uses **an AI provider you configure your
 The provider you choose bills you at its own prices; Fushi isn't involved. If no provider is set up, tapping an AI entry first sends you here.
 
 ## Step 2: tell the AI what you want
+
+The AI picks releases from the resource sources you set up yourself: Fushi ships no BT sites, so before downloading video, add a BT site or Torznab indexer under **Settings → Online services → Resource indexers** (see [the BitTorrent article](/faq/bittorrent.en)); otherwise the AI can find the work but has no releases to choose from.
+
 
 - **Video**: the ✨ button next to the search box in **Browse → Discover** (the video library's "Discover" tab works the same), or **Ask AI to download a work** in the "⋯" menu of a work's detail page.
 - **Novels, manga, games**: the ✨ **AI download** button at the end of the search row on their Discover pages. It recommends up to three results and you confirm each with "Download".
@@ -35,11 +38,11 @@ To identify works, Fushi itself fetches articles from Wikipedia, Moegirlpedia, A
 
 ## Default quality, source and subtitles
 
-All under **Settings → Models → LLM → AI download**: default quality ("highest available" or "ask every time" are options), preferred source (e.g. Blu-ray first), bitrate, subtitle language (defaults to the work's original language) and skip extras (PVs, CMs, NCOP/NCED and the like are not downloaded).
+All under **Settings → AI → AI video download**: default quality ("highest available" or "ask every time" are options), preferred source (e.g. Blu-ray first), bitrate, subtitle language (defaults to the work's original language) and skip extras (PVs, CMs, NCOP/NCED and the like are not downloaded).
 
 ## Let your computer do the downloading
 
-Once your phone is paired through [Fushi interconnect](/faq/interconnect.en), pick a paired computer or Fushi server under "Run on a paired computer" in **Settings → Models → LLM** (the same setting as "Download on device" in the download settings) and AI download runs there: it uses that device's AI assignment and downloads, the files land there, and the phone only holds the conversation.
+Once your phone is paired through [Fushi Interconnect](/faq/interconnect.en), pick a paired computer or Fushi server under "Run on a paired computer" in **Settings → AI** (the same setting as "Download on device" in the download settings) and AI download runs there: it uses that device's AI assignment and downloads, the files land there, and the phone only holds the conversation.
 
 ## Other AI features
 

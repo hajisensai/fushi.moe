@@ -1,9 +1,9 @@
 ---
-title: "Does Fushi support keyboard shortcuts and gamepads? What are the default keys?"
-description: "Yes. The reader, manga, video, home screen and dictionary popup all have default keyboard and gamepad bindings, and every one of them can be remapped, looked up by key and de-conflicted in Keyboard shortcuts. Turn on keyboard & gamepad focus navigation and you can skip the mouse and touchscreen entirely — watch anime, read light novels, look up words and mine cards from the couch with a controller. Includes default key tables and platform differences."
+title: "Does Fushi support keyboard shortcuts and gamepads? How do I remap keys and look up words with a controller?"
+description: "Yes. The reader, manga, video, home screen and dictionary popup all have default keyboard and gamepad bindings, and every one of them can be remapped, looked up by key and de-conflicted under Settings → General → Keyboard and gamepad → Shortcuts. Hold L1 on a controller for \"Controller lookup mode\" to move a lookup cursor and press X to mine a card; turn on keyboard & gamepad focus navigation and you can skip the mouse and touchscreen entirely — watch anime and read light novels from the couch. Includes default key tables and platform differences."
 category: "Setup"
 order: 57.9
-date: 2026-10-18
+date: 2026-11-30
 lang: en
 ---
 
@@ -11,9 +11,9 @@ Yes. Fushi's shortcuts are one unified registry: keyboard, gamepad, mouse button
 
 ## Where to change bindings
 
-**Settings → System and about → General → Keyboard shortcuts**.
+**Settings → General → Keyboard and gamepad → Shortcuts**.
 
-The page is grouped by scope: **Back / Exit**, **Global**, **Global (app-external)**, **Home**, **Reader**, **Audiobook**, **Manga**, **Video**, **Gamepad**, **Dictionary popup**. Each action lists its current keyboard, gamepad and mouse bindings; tap one to record a new binding (Esc cancels).
+The page is grouped by scope: **Global**, **Back / Exit**, **Global (app-external)**, **Home**, **Reader**, **Audiobook**, **Manga**, **Video**, the built-in browser, **Music**, **Music player**, **SRS review**, **Focus navigation**, **Controller lookup mode**, **Dictionary popup**. Each action lists its current keyboard, gamepad and mouse bindings; tap one to record a new binding (Esc cancels).
 
 A few handy features:
 
@@ -34,7 +34,7 @@ On **macOS**, Ctrl in the default bindings becomes Cmd automatically, and a few 
 | Next page | PageDown / → / ↓ / Space | RB, D-pad right |
 | Previous page | PageUp / ← / ↑ / Shift+Space | LB, D-pad left |
 | Show / hide controls | M | Y |
-| Enter the lookup cursor / look up | Enter | A |
+| Enter the lookup cursor / look up | Enter | Use controller lookup mode (below) |
 | Create a card from the popup | Ctrl+Enter | — |
 | Open the settings menu | T | — |
 | Open navigation (table of contents) | Ctrl+F | — |
@@ -46,7 +46,25 @@ On **macOS**, Ctrl in the default bindings becomes Cmd automatically, and a few 
 
 In vertical right-to-left books (the Japanese default), ← is the next page and → the previous one, matching the direction the book turns.
 
-The lookup cursor is for when there's no mouse: press Enter or gamepad A to bring up the cursor, move it onto the word with the arrow keys, and confirm to look it up — no tapping needed. While the cursor is on the dictionary popup, `]` / `[` jump to the next / previous dictionary and `.` / `,` to the next / previous entry; on a gamepad these are RT / LT.
+The lookup cursor is for keyboard users without a mouse: press Enter to bring up the cursor, move it onto the word with the arrow keys, and confirm to look it up — no tapping needed. While the cursor is on the dictionary popup, `]` / `[` jump to the next / previous dictionary and `.` / `,` to the next / previous entry.
+
+### Controller lookup mode (reader, manga, video, lyrics and more)
+
+Controller lookup works the same everywhere through "Controller lookup mode": by default you **hold L1** to enter it (or switch it to "Select toggles" or "Off" under **Settings → General → Keyboard and gamepad**). Default keys inside the mode:
+
+| Action | Gamepad |
+|---|---|
+| Move the cursor one word left / right (looks up as soon as it stops) | D-pad ← / → |
+| Previous / next line (subtitle line, text line, lyric line, OCR block) | D-pad ↑ / ↓ |
+| Switch between moving by word and by character | L3 |
+| Shrink / extend the selection end by one character | Right stick ← / → |
+| Mine a card | X |
+| Play pronunciation | Y |
+| Next / previous entry | RT / LT |
+| Enter the results (pick a word in the popup, nested lookup) | A |
+| Close the results / leave the mode | B |
+
+All of these can be remapped in the "Controller lookup mode" group of the shortcuts page. With "Hold L1", a short tap of L1 on pages with something to look up performs its normal action only when released (for example LB page turns in the reader); if that bothers you, switch to "Select toggles".
 
 ### Audiobook (listening inside the reader)
 
@@ -70,7 +88,7 @@ Left and right are corrected automatically for the manga's reading direction (ri
 
 ### Video
 
-The video page has a lot of bindings and mostly follows asbplayer's conventions: Space / P play-pause, ← / → seek, Ctrl+← / Ctrl+→ previous / next subtitle, R replay the current line, F fullscreen, L subtitle list, B subtitle blur, S screenshot. On a gamepad: A play-pause, X / Y previous / next line, LB / RB seek, D-pad up / down volume, RT fullscreen, Start opens the subtitle list, Select enters the subtitle word cursor, LT replays the current line. The full list is in [What are the video shortcuts?](/faq/video-shortcuts.en)
+The video page has a lot of bindings and mostly follows asbplayer's conventions: Space / P play-pause, ← / → seek, Ctrl+← / Ctrl+→ previous / next subtitle, R replay the current line, F fullscreen, L subtitle list, B subtitle blur, S screenshot. On a gamepad: A play-pause, X / Y previous / next line, LB / RB seek, D-pad up / down volume, RT fullscreen, Start opens the subtitle list, LT replays the current line; for lookups use controller lookup mode (hold L1). The full list is in [What are the video shortcuts?](/faq/video-shortcuts.en)
 
 ### Home and global
 
@@ -79,7 +97,8 @@ The video page has a lot of bindings and mostly follows asbplayer's conventions:
 | Back / exit one level | Esc / Alt+← | B |
 | Bookshelf / Dictionary / Settings tab | Ctrl+1 / Ctrl+2 / Ctrl+3 | — |
 | Previous / next tab | — | LT / RT |
-| Focus search | Ctrl+F | Y |
+| Focus home search | Ctrl+K | Y |
+| Search within a library page | Ctrl+F or / | — |
 | Scroll down / up one screen | PageDown / PageUp | RB / LB |
 | Scroll down / up one line | ↓ / ↑ | — |
 | Scroll to top / bottom | Home / End | — |
@@ -97,13 +116,13 @@ There is exactly one "Back / exit one level" action: in the reader and manga it 
 
 These work while the pointer is over the popup. The bare wheel is always reserved for scrolling the popup's content, so wheel bindings need a modifier key.
 
-### Lookup outside the app (Windows / macOS)
+### Lookup outside the app (Windows / macOS / Linux)
 
-Select text in any program and press the "App-external lookup shortcut" (Ctrl+Alt+D by default), and a lookup card appears next to the mouse; "Bring to front and open lookup page" defaults to Ctrl+Alt+F (on macOS Ctrl again becomes Cmd). Mouse triggers in this group accept side buttons only. On phones it's triggered by the system (text selection menu, share, floating ball) and can't be remapped. See [global lookup](/faq/global-lookup.en).
+Select text in any program and press the "App-external lookup shortcut" (Ctrl+Alt+D by default), and a lookup card appears next to the mouse; "Bring to front and open lookup page" defaults to Ctrl+Alt+F and "Screen OCR (anywhere)" to Ctrl+Alt+O (on macOS Ctrl again becomes Cmd). Mouse triggers in this group accept side buttons only. On phones it's triggered by the system (text selection menu, share, floating ball) and can't be remapped. See [global lookup](/faq/global-lookup.en).
 
 ## Focus navigation: no mouse at all
 
-**Settings → System and about → General → Keyboard & gamepad focus navigation**, off by default. When it's on:
+**Settings → General → Keyboard and gamepad → Keyboard & gamepad focus navigation**, off by default. When it's on:
 
 - Arrow keys or the gamepad stick move the focus, and the selected control shows a focus ring;
 - **Enter or gamepad A confirms** (presses buttons, flips switches); sliders and segmented controls are adjusted with the arrow keys;

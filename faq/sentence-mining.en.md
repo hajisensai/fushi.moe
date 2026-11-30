@@ -1,9 +1,9 @@
 ---
 title: "What is sentence mining? Why should Anki cards include the original sentence, picture and audio?"
-description: "Sentence mining means taking sentences from the anime, books and games you already enjoy — the ones you'd understand if not for one word — and turning them, with the scene and the original audio, into Anki cards. How it differs from word lists, why context matters, how to pick sentences, and how to do it in Fushi."
+description: "Sentence mining means taking sentences from the anime, books and games you already enjoy — the ones you'd understand if not for one word — and turning them, with the scene and the original audio, into spaced-repetition cards. A card with its sentence gives you context when reviewing and trains grammar and collocations along the way, while the picture and audio are extra memory hooks. In Fushi you tap a word to look it up and tap the plus to make the whole card at once, for Anki or for Fushi's built-in review."
 category: "Learning method"
 order: 400
-date: 2026-10-12
+date: 2026-11-30
 lang: en
 ---
 
@@ -49,7 +49,7 @@ Fushi is designed to squash all of the above into two steps — tap the word, ta
 
 1. **Watch or read something you like**: videos, EPUB novels, manga, audiobooks and web pages all work; on Windows you can also hook text from [visual novels](/faq/galgame.en).
 2. **Tap words you don't know**: subtitles and body text are tappable and open the dictionary popup; tap words inside the definitions to keep looking things up.
-3. **Tap the plus on words worth keeping**: Fushi writes the headword, reading, definitions, original sentence (target word in bold), sentence audio, screenshot or animation, word audio, pitch accent, frequency and source into Anki in one go.
+3. **Tap the plus on words worth keeping**: Fushi writes the headword, reading, definitions, original sentence (target word in bold), sentence audio, screenshot or animation, word audio, pitch accent, frequency and source in one go into Anki or Fushi review (whichever you chose as the "Mining target" under Settings → Card creation).
 
 A few details that make mining smoother:
 

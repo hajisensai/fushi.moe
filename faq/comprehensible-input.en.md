@@ -1,9 +1,9 @@
 ---
 title: "What is comprehensible input (i+1)? How do I pick anime and books at the right difficulty?"
-description: "Comprehensible input is linguist Stephen Krashen's idea that languages are acquired by understanding lots of content you mostly follow; i+1 means just a little above your current level. How to tell whether a show, light novel or manga is the right difficulty for you, how content roughly ranks from easy to hard, and how to use it while looking up words and mining cards in Fushi."
+description: "Comprehensible input is linguist Stephen Krashen's idea that languages are acquired by understanding lots of content you mostly follow; i+1 means just a little above your current level. Pick shows and books you can keep watching without understanding everything: you follow the rough plot, can carry on without looking things up, and want the next episode; needing several lookups per line means it's too hard. When mining, take only sentences with exactly one unknown word."
 category: "Learning method"
 order: 404
-date: 2026-10-12
+date: 2026-11-30
 lang: en
 ---
 
@@ -70,7 +70,7 @@ What Fushi does is pull content that's a bit too hard for you back into the comp
 - **Tap to look up**: words in subtitles, novel text and manga (via OCR) can be tapped for their definitions, turning "that one word I didn't get" into one you do. If you're looking things up constantly, every line, that's a sign the content is on the hard side.
 - **Use frequency to decide what's worth keeping**: with frequency dictionaries installed (the [recommended pack](/faq/pack.en) in onboarding includes Japanese ones), the lookup popup shows each word's frequency. Common words are worth a card; very rare ones can wait — they'll turn up again in a better place. More on reading frequencies in [What is word frequency?](/faq/frequency.en)
 - **Mine only i+1 sentences**: on a sentence that's "just this one word short", tap the plus to make a card with the sentence, the scene and the original audio; skip sentences you don't understand at all.
-- **Reorder new cards by frequency**: "Reorder new cards by frequency" in **Settings → Card creation** puts common words first (AnkiConnect only), so your "i" grows first across the most frequently used words.
+- **Common words first**: with Anki, "Reorder new cards by frequency" in **Settings → Card creation** puts common words first (AnkiConnect only); with Fushi review, set the deck's "New card order" to "By frequency". Either way your "i" grows first across the most frequently used words.
 - **Tune difficulty with a secondary subtitle**: put your native language in the secondary subtitle and blur it, glancing only when completely stuck — see [How do I use a secondary subtitle as a bridge?](/faq/secondary-subtitle.en)
 - **Audiobook plus text**: a book you struggle to read becomes easier when you listen to its audiobook while following the text, compared with reading or listening alone — see [Audiobooks](/faq/audiobook.en).
 
