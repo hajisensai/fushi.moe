@@ -9,8 +9,8 @@
 import { createHash } from 'node:crypto';
 import { DEFAULT_LANG, LANGS, PAGES, SITE, routeFor } from '../.vitepress/theme/lang-routes.mjs';
 
-/** 常见问题文章的语言 → 文件名后缀（原文 zh-CN 没有后缀）。只有这三种语言写了文章。 */
-export const FAQ_LANGS = ['zh-CN', 'en', 'zh-HK'];
+/** 常见问题文章的语言 → 文件名后缀（原文 zh-CN 没有后缀）：站点的 17 种语言每篇都有。 */
+export { LANGS as FAQ_LANGS } from '../.vitepress/theme/lang-routes.mjs';
 
 /** @param {string} slug @param {string} lang FAQ_LANGS 之一 @returns {string} 站内路径 */
 export const faqPath = (slug, lang) => '/faq/' + slug + (lang === 'zh-CN' ? '' : '.' + lang);

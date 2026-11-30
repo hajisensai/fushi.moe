@@ -9,7 +9,7 @@
  *   D. 目录里的链接走客户端路由（window 上的标记不丢），高亮和「本页内容」跟着换页
  *   E. 搜索：正文命中给出上下文片段；没命中给空态
  *   F. 非常见问题页没有目录
- *   G. 访客语言：中文访客看到中文页壳文案，英文访客看英文；列表按语言挑文章（en / zh-HK 各自的版本，德语等退回英文）
+ *   G. 访客语言：中文访客看到中文页壳文案，英文访客看英文；列表按语言挑文章（17 种语言各有自己的版本）
  *   H. 窄屏：目录收成一条「目录」按钮，点开列表、换页自动收起；「本页内容」不显示；不出横向滚动
  */
 
@@ -233,7 +233,7 @@ async function main() {
   await go(last.href + '?lang=en');
   s = await evj(`({ home: document.querySelector('.faq-side-home').textContent.trim(), out: document.querySelector('.faq-outline-title').textContent, toc: document.querySelector('.faq-side-toggle span').textContent })`);
   check('英文访客：页壳文案是英文', s.home === 'FAQ' && s.out === 'On this page' && s.toc === 'Contents', JSON.stringify(s));
-  // 列表按界面语言挑文章：英文访客只看英文版，繁体访客只看繁体版，没有翻译的语言（德语）退回英文版
+  // 列表按界面语言挑文章：每种语言的访客只看自己语言的版本（缺译退英文的规则由 lang-routes.test 的 translationOf 单测守）
   const langsOf = () => evj(`[...new Set([...document.querySelectorAll('.faq-list li')].map((li) => li.getAttribute('lang')))]`);
   await go('/faq?lang=en');
   s = await langsOf();
@@ -243,7 +243,7 @@ async function main() {
   check('繁体访客：列表只有繁体文章', s.length === 1 && s[0] === 'zh-HK', JSON.stringify(s));
   await go('/faq?lang=de');
   s = await langsOf();
-  check('没有翻译的语言（德语）：退回英文文章', s.length === 1 && s[0] === 'en', JSON.stringify(s));
+  check('德语访客：列表只有德语文章', s.length === 1 && s[0] === 'de', JSON.stringify(s));
   await go('/faq?lang=zh-CN');
   s = await langsOf();
   check('中文访客：列表只有简体文章', s.length === 1 && s[0] === 'zh-CN', JSON.stringify(s));
@@ -257,7 +257,8 @@ async function main() {
     await ev(`document.querySelector('.site-nav-lang-menu button[data-lang=${JSON.stringify(code)}]').click()`);
     for (let i = 0; i < 60; i++) {
       await sleep(100);
-      if (await ev(`location.pathname === ${JSON.stringify(path)} && window.fushiI18n.lang === ${JSON.stringify(code)} && !!document.querySelector('.faq-article h1')`)) break;
+      // 换语言是整页加载：新文档的 site.js 还没跑时 fushiI18n 不存在，求值可能落在导航中途
+      if (await ev(`location.pathname === ${JSON.stringify(path)} && !!window.fushiI18n && window.fushiI18n.lang === ${JSON.stringify(code)} && !!document.querySelector('.faq-article h1')`).catch(() => false)) break;
     }
     await sleep(400);
   };
@@ -271,16 +272,18 @@ async function main() {
   await pickLang('zh-HK', '/faq/srs.zh-HK');
   s = await evj(art);
   check('再切繁体：路由到繁体版', s.path === '/faq/srs.zh-HK' && s.article === 'zh-HK' && s.ui === 'zh-HK', JSON.stringify(s));
-  await pickLang('de', '/faq/srs.en');
+  await pickLang('de', '/faq/srs.de');
   s = await evj(art);
-  check('切到没有文章的语言（德语）：正文退英文版，界面是德语', s.path === '/faq/srs.en' && s.article === 'en' && s.ui === 'de', JSON.stringify(s));
+  check('切德语：整页打开德语版，正文与页壳都是德语', s.path === '/faq/srs.de' && s.article === 'de' && s.ui === 'de', JSON.stringify(s));
   await go('/faq/srs.en');
   s = await evj(art);
-  check('德语偏好打开英文文章（它的退路）：界面留在德语', s.ui === 'de' && s.article === 'en', JSON.stringify(s));
+  check('德语偏好打开英文文章：页壳跟文章走英文、不改写偏好', s.ui === 'en' && s.article === 'en' && s.stored === 'de', JSON.stringify(s));
   // 打开文章立刻切：页壳 hydrate 之前菜单就点了，挂载时要补上路由
   await cdp.send('Page.navigate', { url: 'http://127.0.0.1:' + PORT + '/faq/srs' });
   for (let i = 0; i < 200; i++) {
-    if (await ev("!!(window.fushiI18n && document.querySelector('.site-nav-lang-menu button[data-lang=\"en\"]'))").catch(() => false)) break;
+    // 等的是新文档：Page.navigate 返回时旧页（/faq/srs.en）可能还在；site.js 在 DOMContentLoaded 才接上菜单
+    // （接上时 syncLangMenus 给每项写 aria-selected），在那之前访客连菜单都打不开
+    if (await ev("location.pathname === '/faq/srs' && !!window.fushiI18n && document.querySelector('.site-nav-lang-menu button[data-lang=\"en\"]')?.getAttribute('aria-selected') != null").catch(() => false)) break;
     await sleep(10);
   }
   await ev(`document.querySelector('.site-nav-lang-menu button[data-lang="en"]').click()`);

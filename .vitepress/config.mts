@@ -81,7 +81,7 @@ export default defineConfig({
   },
   /*
    * 常见问题的文章（faq/<slug>.md）的链接预览 head：canonical / og / 更新时间。
-   * 常见问题不走语言路由；文章的翻译是同目录的 faq/<slug>.<lang>.md（frontmatter lang 同值，目前 en / zh-HK），
+   * 常见问题不走语言路由；文章的翻译是同目录的 faq/<slug>.<lang>.md（frontmatter lang 同值，站点 17 种语言每篇都有），
    * 中文原文与翻译之间互相挂 hreflang（x-default 指英文版，没有英文版就指原文）。
    * 标题 / 描述 VitePress 已按 frontmatter 出 <title> 与 description。
    */
@@ -107,7 +107,7 @@ export default defineConfig({
     if (m && m[2] && fm.lang && fm.lang !== m[2]) throw new Error(pageData.relativePath + ': frontmatter lang must be ' + m[2])
     const alternates: [string, string][] = []
     if (slug && existsSync(join(HERE, '..', 'faq', slug + '.md'))) alternates.push(['zh-CN', SITE + '/faq/' + slug])
-    for (const l of ['en', 'zh-HK']) {
+    for (const l of LANGS.filter((x) => x !== 'zh-CN')) {
       if (slug && existsSync(join(HERE, '..', 'faq', slug + '.' + l + '.md'))) alternates.push([l, SITE + '/faq/' + slug + '.' + l])
     }
     const xDefault = alternates.find(([l]) => l === 'en') || alternates[0]
