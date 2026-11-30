@@ -42,7 +42,7 @@ L'impostazione predefinita di Fushi è un modello più piccolo della stessa line
 I costi, detti chiaramente:
 
 - Le schede di ripasso **non hanno una scadenza fissa**; quando compaiono cambia con il tuo stato generale, quindi «quante domani» è meno evidente che con FSRS.
-- **La ritenzione obiettivo ha un significato diverso che in FSRS, e copiare la tua impostazione FSRS può far esplodere i ripassi**: la maggior parte delle domande qui sotto nasce da questo.
+- **La ritenzione obiettivo ha un significato diverso che in FSRS, e copiare la tua impostazione FSRS può far esplodere i ripassi in brevissimo tempo**: la maggior parte delle domande qui sotto nasce da questo.
 
 ## Come decide RWKV quali schede mostrare?
 

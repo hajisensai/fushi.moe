@@ -42,7 +42,7 @@ Le modèle par défaut de Fushi est un modèle plus petit de la même famille, d
 Les inconvénients, dits franchement :
 
 - Les cartes de révision **n'ont pas d'échéance fixe** ; le moment où elles apparaissent varie avec votre état global, donc « combien demain » est moins évident qu'avec FSRS.
-- **La rétention cible n'a pas le même sens qu'avec FSRS, et recopier votre réglage FSRS peut faire exploser les révisions** — la plupart des questions ci-dessous viennent de là.
+- **La rétention cible n'a pas le même sens qu'avec FSRS, et recopier votre réglage FSRS peut faire exploser les révisions en très peu de temps** — la plupart des questions ci-dessous viennent de là.
 
 ## Comment RWKV décide-t-il quelles cartes afficher ?
 

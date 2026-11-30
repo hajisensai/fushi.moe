@@ -42,7 +42,7 @@ Fushi'nin varsayılanı, aynı ailenin telefonlarda bellek tasarrufu için boyut
 Bedeller, açıkça:
 
 - Tekrar kartlarının **sabit bir son tarihi yoktur**; ne zaman çıkacakları genel durumunuzla değişir, dolayısıyla “yarın kaç tane” FSRS'ye göre daha az belirgindir.
-- **Hedef hatırlama oranı FSRS'dekinden farklı bir anlama gelir ve FSRS ayarınızı kopyalamak tekrarların patlamasına yol açabilir** — aşağıdaki soruların çoğu bundan kaynaklanır.
+- **Hedef hatırlama oranı FSRS'dekinden farklı bir anlama gelir ve FSRS ayarınızı kopyalamak tekrarların çok kısa sürede patlamasına yol açabilir** — aşağıdaki soruların çoğu bundan kaynaklanır.
 
 ## RWKV hangi kartları göstereceğine nasıl karar verir?
 

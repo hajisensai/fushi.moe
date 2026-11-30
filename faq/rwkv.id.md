@@ -42,7 +42,7 @@ Bawaan Fushi adalah model yang lebih kecil dari keluarga yang sama, berukuran he
 Biayanya, dinyatakan apa adanya:
 
 - Kartu ulasan **tidak punya tanggal jatuh tempo tetap**; kapan muncul bergeser mengikuti kondisi keseluruhan Anda, jadi “berapa banyak besok” kurang jelas dibanding FSRS.
-- **Retensi target berarti lain daripada di FSRS, dan menyalin pengaturan FSRS Anda dapat membuat ulasan meledak** — sebagian besar pertanyaan di bawah berasal dari sini.
+- **Retensi target berarti lain daripada di FSRS, dan menyalin pengaturan FSRS Anda dapat membuat ulasan meledak dalam waktu yang sangat singkat** — sebagian besar pertanyaan di bawah berasal dari sini.
 
 ## Bagaimana RWKV memutuskan kartu mana yang ditampilkan?
 

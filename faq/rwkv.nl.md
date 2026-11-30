@@ -42,7 +42,7 @@ De standaard van Fushi is een kleiner model uit dezelfde lijn, afgestemd op gehe
 De nadelen, eerlijk gezegd:
 
 - Herhaalkaarten **hebben geen vaste vervaldatum**; wanneer ze verschijnen verschuift met je algehele toestand, dus „hoeveel morgen” is minder duidelijk dan bij FSRS.
-- **Beoogde retentie betekent iets anders dan in FSRS, en je FSRS-instelling overnemen kan de herhalingen laten exploderen** — de meeste vragen hieronder komen hieruit voort.
+- **Beoogde retentie betekent iets anders dan in FSRS, en je FSRS-instelling overnemen kan de herhalingen in zeer korte tijd laten exploderen** — de meeste vragen hieronder komen hieruit voort.
 
 ## Hoe beslist RWKV welke kaarten het toont?
 

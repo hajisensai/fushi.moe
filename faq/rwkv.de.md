@@ -42,7 +42,7 @@ Der Standard in Fushi ist ein kleineres Modell aus derselben Linie, auf Speicher
 Die Nachteile, offen gesagt:
 
 - Wiederholungskarten **haben kein festes Fälligkeitsdatum**; wann sie auftauchen, verschiebt sich mit deinem Gesamtzustand, daher ist „wie viele sind es morgen“ weniger offensichtlich als bei FSRS.
-- **Die Ziel-Behaltensrate bedeutet etwas anderes als bei FSRS, und die FSRS-Einstellung zu übernehmen kann die Wiederholungen explodieren lassen.** Die meisten Fragen unten kommen daher.
+- **Die Ziel-Behaltensrate bedeutet etwas anderes als bei FSRS, und die FSRS-Einstellung zu übernehmen kann die Wiederholungen innerhalb kürzester Zeit explodieren lassen.** Die meisten Fragen unten kommen daher.
 
 ## Wie entscheidet RWKV, welche Karten gezeigt werden?
 

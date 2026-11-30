@@ -42,7 +42,7 @@ O padrão do Fushi é um modelo menor da mesma linha, dimensionado para economiz
 Os custos, ditos com clareza:
 
 - Os cartões de revisão **não têm data de vencimento fixa**; quando aparecem muda com o seu estado geral, então “quantos amanhã” é menos óbvio do que com o FSRS.
-- **A retenção desejada significa algo diferente do que no FSRS, e copiar a sua configuração do FSRS pode fazer as revisões explodirem** — a maioria das perguntas abaixo vem daí.
+- **A retenção desejada significa algo diferente do que no FSRS, e copiar a sua configuração do FSRS pode fazer as revisões explodirem em pouquíssimo tempo** — a maioria das perguntas abaixo vem daí.
 
 ## Como o RWKV decide quais cartões mostrar?
 
