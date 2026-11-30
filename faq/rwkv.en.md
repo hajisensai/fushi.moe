@@ -42,7 +42,7 @@ Fushi's default is a smaller model from the same line, sized to save memory on p
 The costs, stated plainly:
 
 - Review cards **have no fixed due date**; when they show up shifts with your overall state, so "how many tomorrow" is less obvious than with FSRS.
-- **Target retention means something different than in FSRS, and copying your FSRS setting can make reviews explode** — most of the questions below come from this.
+- **Target retention means something different than in FSRS, and copying your FSRS setting can make reviews explode within a very short time** — most of the questions below come from this.
 
 ## How does RWKV decide which cards to show?
 

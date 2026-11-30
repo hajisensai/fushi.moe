@@ -42,7 +42,7 @@ El modelo predeterminado de Fushi es uno más pequeño de la misma línea, dimen
 Los inconvenientes, dichos con claridad:
 
 - Las tarjetas de repaso **no tienen una fecha de vencimiento fija**; cuándo aparecen cambia con tu estado general, así que «cuántas tengo mañana» es menos evidente que con FSRS.
-- **La retención objetivo significa algo distinto que en FSRS, y copiar tu ajuste de FSRS puede hacer que los repasos exploten**; la mayoría de las preguntas siguientes vienen de aquí.
+- **La retención objetivo significa algo distinto que en FSRS, y copiar tu ajuste de FSRS puede hacer que los repasos exploten en muy poco tiempo**; la mayoría de las preguntas siguientes vienen de aquí.
 
 ## ¿Cómo decide RWKV qué tarjetas mostrar?
 

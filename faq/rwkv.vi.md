@@ -42,7 +42,7 @@ Mặc định của Fushi là một mô hình nhỏ hơn cùng dòng, được c
 Cái giá phải trả, nói thẳng:
 
 - Thẻ ôn tập **không có ngày đến hạn cố định**; lúc xuất hiện thay đổi theo trạng thái chung của bạn, nên “ngày mai bao nhiêu thẻ” khó thấy trước hơn so với FSRS.
-- **Tỷ lệ ghi nhớ mục tiêu mang nghĩa khác so với trong FSRS, và sao chép thiết lập FSRS của bạn có thể khiến lượt ôn tập bùng nổ** — phần lớn các câu hỏi dưới đây xuất phát từ đây.
+- **Tỷ lệ ghi nhớ mục tiêu mang nghĩa khác so với trong FSRS, và sao chép thiết lập FSRS của bạn có thể khiến lượt ôn tập bùng nổ chỉ trong thời gian rất ngắn** — phần lớn các câu hỏi dưới đây xuất phát từ đây.
 
 ## RWKV quyết định hiển thị thẻ nào như thế nào?
 
