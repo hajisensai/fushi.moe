@@ -61,7 +61,7 @@ Als er niets wordt gevonden, verschijnt naast de luidspreker "Geen audio beschik
 
 ### Spraaksynthese als laatste redmiddel
 
-Als noch lokale noch online audio het woord heeft, valt Fushi terug op spraaksynthese (TTS) om de uitspraak te genereren, en kaarten gebruiken die ook. Standaard wordt de **Systeemstem** gebruikt (de ingebouwde spraakengine van elk platform); in de groep "Uitspraakterugval" onder **Instellingen → Modellen → Spraaksynthese (TTS)** kun je een andere stem kiezen die je bij "Voorleesstemmen" hebt ingesteld, of "Geen TTS gebruiken", en een aparte "Snelheid van reservestem" instellen. Bij een online stem wordt de tekst van het item naar die dienst gestuurd. Gesynthetiseerde uitspraak haalt het niet bij echte opnames – vooral de toonhoogteaccent kan afwijken – beschouw het dus alleen als terugval.
+Als noch lokale noch online audio het woord heeft, valt Fushi terug op spraaksynthese (TTS) om de uitspraak te genereren, en kaarten gebruiken die ook. Standaard wordt de **Systeemstem** gebruikt (de ingebouwde spraakengine van elk platform); in de groep "Uitspraakterugval" onder **Instellingen → Kaart aanmaken** kun je een andere stem kiezen die je bij "Voorleesstemmen" hebt ingesteld, of "Geen TTS gebruiken", en een aparte "Snelheid van reservestem" instellen. Bij een online stem wordt de tekst van het item naar die dienst gestuurd. Gesynthetiseerde uitspraak haalt het niet bij echte opnames – vooral de toonhoogteaccent kan afwijken – beschouw het dus alleen als terugval.
 
 ## Hoe woordaudio op kaarten komt
 

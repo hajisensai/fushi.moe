@@ -61,7 +61,7 @@ Jika tidak ditemukan apa pun, "Tidak ada audio tersedia" muncul di sebelah speak
 
 ### Text-to-speech sebagai pilihan terakhir
 
-Jika audio lokal maupun online tidak memiliki kata itu, Fushi beralih ke text-to-speech (TTS) untuk menghasilkan pelafalan kata, dan kartu juga memakainya. Secara default dipakai **Suara sistem** (mesin ucapan bawaan tiap platform); di grup "Pelafalan cadangan" pada **Pengaturan → Model → Sintesis suara (TTS)** Anda dapat memilih suara lain yang disiapkan di "Suara pembaca", atau "Jangan gunakan TTS", dan mengatur "Kecepatan suara cadangan" tersendiri. Dengan suara online, teks entri dikirim ke layanan tersebut. Bacaan sintetis tidak sebanding dengan rekaman asli, terutama pitch accent bisa meleset, jadi anggap hanya sebagai cadangan.
+Jika audio lokal maupun online tidak memiliki kata itu, Fushi beralih ke text-to-speech (TTS) untuk menghasilkan pelafalan kata, dan kartu juga memakainya. Secara default dipakai **Suara sistem** (mesin ucapan bawaan tiap platform); di grup "Pelafalan cadangan" pada **Pengaturan → Pembuatan Kartu** Anda dapat memilih suara lain yang disiapkan di "Suara pembaca", atau "Jangan gunakan TTS", dan mengatur "Kecepatan suara cadangan" tersendiri. Dengan suara online, teks entri dikirim ke layanan tersebut. Bacaan sintetis tidak sebanding dengan rekaman asli, terutama pitch accent bisa meleset, jadi anggap hanya sebagai cadangan.
 
 ## Bagaimana audio kata masuk ke kartu
 
