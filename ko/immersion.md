@@ -229,7 +229,7 @@ head:
 
 <h3 data-i18n="imm.s0.h">0단계: Fushi 사용하기</h3>
 <blockquote><p data-i18n="imm.s0.side">시작 가이드의 추천 팩에는 자주 쓰는 사전과 음성 라이브러리가 이미 묶여 있어 직접 찾아다닐 필요가 없습니다.</p></blockquote>
-<p data-i18n="imm.s0.p"><a href="/ko/download">Fushi 다운로드</a>하고 시작 가이드에 따라 사전, 단어 음성 데이터베이스를 설정한 뒤 <span class="term" tabindex="0">Anki<span class="term-tip" role="tooltip"><a href="https://apps.ankiweb.net/">Anki</a>는 「암기(暗記)」에서 이름을 딴, 세계에서 가장 널리 쓰이는 <a href="https://en.wikipedia.org/wiki/Spaced_repetition">간격 반복 시스템(SRS)</a>이며 Fushi가 기본으로 연동하는 도구입니다. 외우고 싶은 자료를 맡기면 최소한의 학습 시간으로 최고의 기억 효과를 내도록 복습을 짜 줍니다.</span></span>를 설치하고 연결하세요. 설정 후에는 애니메이션이나 소설을 보다가 한 번 탭하면 단어 검색, 한 번 더 탭하면 원문·음성·화면이 담긴 <span class="term" tabindex="0">Anki<span class="term-tip" role="tooltip"><a href="https://apps.ankiweb.net/">Anki</a>는 「암기(暗記)」에서 이름을 딴, 세계에서 가장 널리 쓰이는 <a href="https://en.wikipedia.org/wiki/Spaced_repetition">간격 반복 시스템(SRS)</a>이며 Fushi가 기본으로 연동하는 도구입니다. 외우고 싶은 자료를 맡기면 최소한의 학습 시간으로 최고의 기억 효과를 내도록 복습을 짜 줍니다.</span></span> 카드가 됩니다.</p>
+<p data-i18n="imm.s0.p"><a href="/ko/download">Fushi 다운로드</a>하고 시작 가이드에 따라 사전, 단어 음성 데이터베이스를 설정한 뒤, 「복습 방식」에서는 기본값인 <span class="term" tabindex="0" data-tip="Fushi에 내장된 간격 반복 복습으로, 다섯 개 플랫폼 모두에서 쓸 수 있습니다. 만든 카드가 바로 들어가고, 일정은 기본적으로 RWKV(FSRS-7 선택 가능)로 잡히며, 진도는 기기 간에 동기화되고, Anki 덱(.apkg)도 가져올 수 있습니다.">Fushi 복습</span>를 그대로 두세요. Fushi에 내장되어 있어 설치도 설정도 필요 없습니다(이미 <span class="term" tabindex="0">Anki<span class="term-tip" role="tooltip"><a href="https://apps.ankiweb.net/">Anki</a>는 「암기(暗記)」에서 이름을 딴, 세계에서 가장 널리 쓰이는 <a href="https://en.wikipedia.org/wiki/Spaced_repetition">간격 반복 시스템(SRS)</a>입니다. 이미 쓰고 있거나 AnkiDroid·AnkiMobile·데스크톱 Anki로 복습하고 싶다면, Fushi 복습 대신 Anki로 카드를 보낼 수도 있습니다.</span></span>를 쓰고 있다면 「대신 Anki 사용…」을 고르세요). 설정 후에는 애니메이션이나 소설을 보다가 한 번 탭하면 단어 검색, 한 번 더 탭하면 원문·음성·화면이 담긴 카드가 만들어져 바로 복습에 들어갑니다.</p>
 
 <h3 data-i18n="imm.s1.h">1단계: <span class="term" tabindex="0" data-tip="히라가나·가타카나 각 46개 기본음을 あ・い・う・え・お 다섯 단과 열 행으로 배열한 표. 일본어 표기의 기초이자 단어 암기 전에 반드시 거쳐야 할 유일한 관문입니다.">가나</span> 외우기</h3>
 <ul>
@@ -239,8 +239,8 @@ head:
 <p data-i18n="imm.s1.p">히라가나를 한 번 훑으면 충분합니다. 완벽하지 않아도 이후 학습에서 반복해 다져집니다.</p>
 
 <h3 data-i18n="imm.s2.h">2단계: 기초 단어와 문법</h3>
-<blockquote><p data-i18n="imm.s2.side">새 카드는 하루 5–20장이면 충분하고, <span class="term" tabindex="0" data-tip="Anki FSRS 알고리즘의 「목표 기억 유지율」, 기본값 90%. 70–80%로 낮추면 하루 복습량이 눈에 띄게 줄고 대신 조금 더 잊게 됩니다. 초반엔 몰입이 받쳐 주니 남는 거래입니다.">목표 기억 유지율</span>은 70–80%로 낮춰도 됩니다. <span class="term" tabindex="0">Anki<span class="term-tip" role="tooltip"><a href="https://apps.ankiweb.net/">Anki</a>는 「암기(暗記)」에서 이름을 딴, 세계에서 가장 널리 쓰이는 <a href="https://en.wikipedia.org/wiki/Spaced_repetition">간격 반복 시스템(SRS)</a>이며 Fushi가 기본으로 연동하는 도구입니다. 외우고 싶은 자료를 맡기면 최소한의 학습 시간으로 최고의 기억 효과를 내도록 복습을 짜 줍니다.</span></span> 복습은 2–3주 뒤에 쌓이기 시작하므로, 새 카드를 너무 많이 여는 것이 대부분의 사람이 <span class="term" tabindex="0">Anki<span class="term-tip" role="tooltip"><a href="https://apps.ankiweb.net/">Anki</a>는 「암기(暗記)」에서 이름을 딴, 세계에서 가장 널리 쓰이는 <a href="https://en.wikipedia.org/wiki/Spaced_repetition">간격 반복 시스템(SRS)</a>이며 Fushi가 기본으로 연동하는 도구입니다. 외우고 싶은 자료를 맡기면 최소한의 학습 시간으로 최고의 기억 효과를 내도록 복습을 짜 줍니다.</span></span>를 그만두는 이유입니다.</p></blockquote>
-<p data-i18n="imm.s2.lead">추천 <span class="term" tabindex="0">Anki<span class="term-tip" role="tooltip"><a href="https://apps.ankiweb.net/">Anki</a>는 「암기(暗記)」에서 이름을 딴, 세계에서 가장 널리 쓰이는 <a href="https://en.wikipedia.org/wiki/Spaced_repetition">간격 반복 시스템(SRS)</a>이며 Fushi가 기본으로 연동하는 도구입니다. 외우고 싶은 자료를 맡기면 최소한의 학습 시간으로 최고의 기억 효과를 내도록 복습을 짜 줍니다.</span></span> 덱:</p>
+<blockquote><p data-i18n="imm.s2.side">새 카드는 하루 5–20장이면 충분하고, <span class="term" tabindex="0" data-tip="카드 기한이 됐을 때 아직 기억하고 있을 확률로, Fushi 복습 설정의 「목표 기억 유지율」, Anki FSRS의 desired retention에 해당합니다. 70–80%로 낮추면 하루 복습량이 눈에 띄게 줄고 대신 조금 더 잊게 됩니다. 초반엔 몰입이 받쳐 주니 남는 거래입니다.">목표 기억 유지율</span>은 70–80%로 낮춰도 됩니다. 복습은 2–3주 뒤에 쌓이기 시작하므로, 새 카드를 너무 많이 여는 것이 대부분의 사람이 간격 반복을 그만두는 이유입니다.</p></blockquote>
+<p data-i18n="imm.s2.lead">추천 덱(Anki .apkg 형식이며 <span class="term" tabindex="0" data-tip="Fushi에 내장된 간격 반복 복습으로, 다섯 개 플랫폼 모두에서 쓸 수 있습니다. 만든 카드가 바로 들어가고, 일정은 기본적으로 RWKV(FSRS-7 선택 가능)로 잡히며, 진도는 기기 간에 동기화되고, Anki 덱(.apkg)도 가져올 수 있습니다.">Fushi 복습</span>에서 바로 가져올 수 있습니다):</p>
 <ul>
 <li data-i18n="imm.s2.li1"><span class="term" tabindex="0" data-tip="초보자용 Anki 단어 덱. 빈도순으로 고른 약 1,500개 고빈도 단어에 예문·음성·악센트가 붙어 있습니다. The Moe Way 커뮤니티 제작. Kaishi는 「시작(開始)」이라는 뜻입니다."><b>Kaishi 1.5k</b></span>: <a href="https://github.com/donkuri/Kaishi">원본 덱</a>(같은 저장소에 여러 언어 번역판 링크가 있습니다).</li>
 <li data-i18n="imm.s2.li2"><span class="term" tabindex="0" data-tip="aiueo.cc(오니기리군의 일본어 발음 교실) 문법 특집을 바탕으로 한 JLPT 문법 자료. N5–N1 757개 항목에 일본어 교사가 녹음한 예문 음성이 붙어 있습니다."><b>오니기리 문법</b></span>: Anki 덱은 중국어판뿐이므로 대신 aiueo.cc의 <a href="https://aiueo.cc/pages_v2/ko/grammars.php">오니기리군 문법 목록</a>을 쓰세요. <span class="term" tabindex="0" data-tip="JLPT(일본어능력시험)의 등급. N5가 가장 쉽고 N1이 가장 어렵습니다. 초급 문법은 대략 N5–N4, N3은 중급의 문턱. 몰입을 시작하려면 N4 안팎의 문법 틀이면 충분합니다.">N3/N4</span>까지면 충분합니다.</li>
@@ -252,16 +252,16 @@ head:
 <p data-i18n="imm.faq.a1a">정상이고, 거의 모두가 그렇게 느낍니다.</p>
 <p data-i18n="imm.faq.a1b">「가나 외우기가 좋아질 때」까지 기다릴 필요는 없습니다 — 그날은 영영 안 올지도 모릅니다. 필요한 건 먼저 움직이는 것. 하루 5분이라도, 오늘 「あ」 하나만 외웠더라도 괜찮습니다.</p>
 <p data-i18n="imm.faq.a1c">진보 자체가 동기를 만듭니다. 어느 날 애니메이션에서 단어 하나가 갑자기 들리면, 그동안의 지루한 축적이 전부 보람 있게 느껴집니다. 하지만 그날은 저절로 오지 않습니다. 「아무것도 모르겠는」 시기를 먼저 견뎌야 합니다.</p>
-<h4 data-i18n="imm.faq.q2">Q: <span class="term" tabindex="0">Anki<span class="term-tip" role="tooltip"><a href="https://apps.ankiweb.net/">Anki</a>는 「암기(暗記)」에서 이름을 딴, 세계에서 가장 널리 쓰이는 <a href="https://en.wikipedia.org/wiki/Spaced_repetition">간격 반복 시스템(SRS)</a>이며 Fushi가 기본으로 연동하는 도구입니다. 외우고 싶은 자료를 맡기면 최소한의 학습 시간으로 최고의 기억 효과를 내도록 복습을 짜 줍니다.</span></span>에 매일 얼마나 시간을 써야 하나요?</h4>
+<h4 data-i18n="imm.faq.q2">Q: 매일 복습에 얼마나 시간을 써야 하나요?</h4>
 <p data-i18n="imm.faq.a2a">생각보다 적게.</p>
 <p data-i18n="imm.faq.a2b">감당할 수 있는 만큼 하루 15–30분을 제대로 하는 것이 가끔 두 시간 하는 것보다 훨씬 효과적입니다. 이유는 단순합니다. 강도보다 습관이 중요하니까요. 매일 지킬 수 있는 계획이 작심삼일 「고강도 계획」보다 훨씬 낫습니다.</p>
 <p data-i18n="imm.faq.a2c">컨디션이 나쁜 날은 5분만 하세요. 5분도 셉니다. <b>마차가 느려도 괜찮습니다. 중요한 건 떨어지지 않는 것.</b> 습관이 끊기면 다시 시작하는 심리적 비용이 생각보다 훨씬 큽니다.</p>
 <h4 data-i18n="imm.faq.q3">Q: 기억력이 나빠서 자꾸 잊어버려요. 어떡하죠?</h4>
-<p data-i18n="imm.faq.a3a">잊는 건 정상입니다. <span class="term" tabindex="0">Anki<span class="term-tip" role="tooltip"><a href="https://apps.ankiweb.net/">Anki</a>는 「암기(暗記)」에서 이름을 딴, 세계에서 가장 널리 쓰이는 <a href="https://en.wikipedia.org/wiki/Spaced_repetition">간격 반복 시스템(SRS)</a>이며 Fushi가 기본으로 연동하는 도구입니다. 외우고 싶은 자료를 맡기면 최소한의 학습 시간으로 최고의 기억 효과를 내도록 복습을 짜 줍니다.</span></span>는 바로 망각과 싸우기 위해 존재합니다.</p>
+<p data-i18n="imm.faq.a3a">잊는 건 정상입니다. 간격 반복은 바로 망각과 싸우기 위해 존재합니다.</p>
 <p data-i18n="imm.faq.a3b">오늘 못 외우고 내일 못 외워도, 언젠가는 반드시 외워집니다.</p>
 </aside>
 
-<h3 data-i18n="imm.s3.h">3단계: 몰입하면서 <span class="term" tabindex="0" data-tip="몰입 중 만난 새 단어를 그 문장·음성·화면과 함께 Anki 카드로 만드는 것. Fushi에서는 한 번 탭해 검색하고 한 번 더 탭하면 완성됩니다.">카드 만들기</span>·단어 외우기</h3>
+<h3 data-i18n="imm.s3.h">3단계: 몰입하면서 <span class="term" tabindex="0" data-tip="몰입 중 만난 새 단어를 그 문장·음성·화면과 함께 카드로 만드는 것. Fushi에서는 한 번 탭해 검색하고 한 번 더 탭하면 완성되며, 카드는 Fushi 복습(Anki를 골랐다면 Anki)으로 들어갑니다.">카드 만들기</span>·단어 외우기</h3>
 <aside class="callout">
 <p data-i18n="imm.s3.c1">언어를 배우려면 한 가지 사실을 받아들여야 합니다. 모든 것을 이해할 수는 없다는 것.</p>
 <p data-i18n="imm.s3.c2">많은 사람이 「준비가 안 됐다」고 느끼며 더 공부한 뒤에 몰입하려 하지만, 그건 절대 효과가 없습니다. 아무리 준비해도 진짜 자료를 처음 접하면 다 이해할 수 없습니다. 불편함을 피하기보다 뛰어드세요. 모호함을 견딜수록 뇌는 언어를 더 빨리 익힙니다.</p>
@@ -269,7 +269,7 @@ head:
 <ul data-i18n="imm.s3.c4"><li><b>스포일러 먼저</b>: 보기 전에 줄거리를 읽거나, 모국어로 이미 본 작품을 다시 보세요.</li><li><b>최후의 수단은 모국어 자막</b>: 보통은 권하지 않지만(별로 배우는 게 없습니다), 완전히 길을 잃었다면 자막 없이 버티다가 정말 안 될 때만 잠깐 켜세요.</li></ul>
 </aside>
 <p data-i18n="imm.s3.p1">처음에는 가벼운 내용부터. 일상물이 배틀물보다, 라이트노벨이 순문학보다 이해하기 쉽습니다.</p>
-<p data-i18n="imm.s3.p2">좋아하는 콘텐츠를 보다가 모르는 단어는 탭해서 찾고, 필요하다 싶으면 <span class="term" tabindex="0" data-tip="몰입 중 만난 새 단어를 그 문장·음성·화면과 함께 Anki 카드로 만드는 것. Fushi에서는 한 번 탭해 검색하고 한 번 더 탭하면 완성됩니다.">카드 만들기</span>하세요.</p>
+<p data-i18n="imm.s3.p2">좋아하는 콘텐츠를 보다가 모르는 단어는 탭해서 찾고, 필요하다 싶으면 <span class="term" tabindex="0" data-tip="몰입 중 만난 새 단어를 그 문장·음성·화면과 함께 카드로 만드는 것. Fushi에서는 한 번 탭해 검색하고 한 번 더 탭하면 완성되며, 카드는 Fushi 복습(Anki를 골랐다면 Anki)으로 들어갑니다.">카드 만들기</span>하세요.</p>
 <p data-i18n="imm.s3.p3">단어 암기는 몰입 외에 유일하게 중요한 능동적 학습으로, 초반 어휘를 빠르게 쌓아 줍니다.</p>
 
 </div>

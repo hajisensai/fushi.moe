@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Fushi 语言习得</title>
-<meta name="description" content="Fushi 是免费开源的沉浸式语言学习应用：看动漫、日剧时点字幕里的词即查，读轻小说、漫画 OCR、听有声书和日语歌、玩 Galgame 都能查词典，一键做成带原句、截图和原声的 Anki 卡片，也能直接用内置复习背。支持 Windows / macOS / Linux / Android / iOS。">
+<meta name="description" content="Fushi 是免费开源的沉浸式语言学习应用：看动漫、日剧时点字幕里的词即查，读轻小说、漫画 OCR、听有声书和日语歌、玩 Galgame 都能查词典，一键做成带原句、截图和原声的卡片，直接用内置的 Fushi 复习背，也能发到 Anki。支持 Windows / macOS / Linux / Android / iOS。">
 <link rel="icon" type="image/png" href="/fushi-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -967,9 +967,9 @@
 
 <section class="black-band center">
   <div class="tight rev">
-    <h2 class="eyebrow" data-i18n="home.sec.anki">Anki 制卡</h2>
+    <h2 class="eyebrow" data-i18n="home.sec.anki">一键制卡</h2>
     
-    <p class="copy copy-2" style="margin-top:22px" data-i18n="home.sec.anki_copy">每张卡都带着它出生的地方：原句、动图/截图、原声音频。经 AnkiDroid / AnkiMobile / AnkiConnect 写入，内置 Lapis 模板一键建牌组。</p>
+    <p class="copy copy-2" style="margin-top:22px" data-i18n="home.sec.anki_copy">每张卡都带着它出生的地方：原句、动图/截图、原声音频。默认直接进 Fushi 复习；用 Anki 的也能经 AnkiDroid / AnkiMobile / AnkiConnect 写入，内置 Lapis 模板一键建牌组。</p>
   </div>
   <div class="lapis-demo rev">
     <iframe id="anki-demo-frame" title="Lapis 卡片" data-i18n-attr="title=home.a11y.lapis_card"></iframe>
@@ -979,9 +979,9 @@
 
 <section class="feature" id="sec-srs">
   <div class="head rev">
-    <h2 class="eyebrow" data-i18n="home.sec.srs">内置复习</h2>
+    <h2 class="eyebrow" data-i18n="home.sec.srs">Fushi 复习</h2>
 
-    <p class="copy copy-2" data-i18n="home.sec.srs_copy">制好的卡直接进内置复习，不装 Anki 也行。默认用 RWKV 神经网络按你全部的复习记录估计每张卡此刻还记得多少，也能改用 FSRS-7；可导入 Anki 牌组，多设备同步。</p>
+    <p class="copy copy-2" data-i18n="home.sec.srs_copy">制好的卡直接进 Fushi 复习，五个平台都内置，不用另装 Anki。默认用 RWKV 神经网络按你全部的复习记录估计每张卡此刻还记得多少，也能改用 FSRS-7；可导入 Anki 牌组，多设备同步。</p>
   </div>
   <div class="stage rev">
     <div class="stage-card"><div class="m-srs">
@@ -1063,13 +1063,13 @@
 <section class="feature" id="guide">
   <div class="head rev">
     <h2 class="h-section" data-i18n="home.guide.title">看番、读书、玩游戏，<br>顺手学会外语</h2>
-    <p class="copy copy-2" data-i18n="home.guide.lead">Fushi 是一款免费开源的沉浸式语言学习应用：把动画、日剧、轻小说、漫画、有声书、日语歌和 Galgame 变成教材，遇到生词点一下查词典，再点一下做成带原句、截图和原声的 Anki 卡片，或者直接放进内置复习。</p>
+    <p class="copy copy-2" data-i18n="home.guide.lead">Fushi 是一款免费开源的沉浸式语言学习应用：把动画、日剧、轻小说、漫画、有声书、日语歌和 Galgame 变成教材，遇到生词点一下查词典，再点一下做成带原句、截图和原声的卡片，直接进内置的 Fushi 复习；习惯用 Anki 的也能发到 Anki。</p>
   </div>
   <div class="guide-grid rev">
     <article class="guide-item"><h3 data-i18n="home.guide.video.title">看动漫学日语：字幕上点词就能查</h3><p data-i18n="home.guide.video.body">用 Fushi 打开本地视频、Jellyfin / Emby / Plex 媒体服务器或在线视频源，播放时直接点字幕里的单词，弹出词典释义、读音和音调。ASS、SRT、VTT 外挂字幕和内封字幕都能点，还能逐句跳转、重复本句、打开字幕列表回看。</p><a class="more" href="/faq/first-card" data-i18n="home.guide.video.link">装好之后怎么边看番边制卡</a></article>
     <article class="guide-item"><h3 data-i18n="home.guide.subs.title">双语字幕过渡，没有字幕也能自己生成</h3><p data-i18n="home.guide.subs.body">刚起步看不懂？打开副字幕，日语原文和中文翻译上下对照，熟练后再关掉。手上只有生肉时，在全屏的字幕工作台里用设备端语音识别（ASR）从音轨生成日语字幕，还能拆分双语字幕、逐句对轴；在线视频、网页视频和 DVD / 蓝光也能生成。蓝光 PGS 图形字幕可以识别成能点词的文字，画面上烧进去的硬字幕可以用智能遮布挡住。</p><a class="more" href="/faq/secondary-subtitle" data-i18n="home.guide.subs.link">怎么用副字幕（双语）过渡</a></article>
-    <article class="guide-item"><h3 data-i18n="home.guide.anki.title">一键制作 Anki 卡片：原句、截图、原声全带上</h3><p data-i18n="home.guide.anki.body">查到的词点加号就成卡：单词、释义、原句、视频截图或动图、句子音频和单词发音自动填好。电脑端经 AnkiConnect 写入 Anki，安卓用 AnkiDroid，iPhone 用 AnkiMobile；内置 Lapis 模板一键建牌组，Anki 没开时卡片先进待发送队列，不会丢。</p><a class="more" href="/faq/anki" data-i18n="home.guide.anki.link">怎么连接 Anki</a></article>
-    <article class="guide-item"><h3 data-i18n="home.guide.srs.title">不装 Anki 也能复习：内置间隔重复</h3><p data-i18n="home.guide.srs.body">做好的卡可以直接进 Fushi 内置复习，排程默认用 RWKV 神经网络模型，也可以在牌组设置里改用 FSRS-7。能导入 Anki 牌组（.apkg）和 CSV / TSV / TXT，每日上限可按次数、卡片数或分钟计，复习库可以在多台设备之间同步。习惯在 Anki 里复习也照样可以。</p><a class="more" href="/faq/srs" data-i18n="home.guide.srs.link">不装 Anki 能复习吗</a></article>
+    <article class="guide-item"><h3 data-i18n="home.guide.anki.title">一键制卡：原句、截图、原声全带上</h3><p data-i18n="home.guide.anki.body">查到的词点加号就成卡：单词、释义、原句、视频截图或动图、句子音频和单词发音自动填好，默认直接进 Fushi 复习。想用 Anki 的，在「设置 → 制卡」把「挖词目标」改成 Anki：电脑端经 AnkiConnect 写入 Anki，安卓用 AnkiDroid，iPhone 用 AnkiMobile；内置 Lapis 模板一键建牌组，Anki 没开时卡片先进待发送队列，不会丢。</p><a class="more" href="/faq/anki" data-i18n="home.guide.anki.link">改用 Anki 的话怎么连接</a></article>
+    <article class="guide-item"><h3 data-i18n="home.guide.srs.title">Fushi 复习：五个平台都内置的间隔重复</h3><p data-i18n="home.guide.srs.body">做好的卡直接进 Fushi 复习：Windows、macOS、Linux、Android、iOS 都内置，备好了默认牌组和「Fushi 卡片」笔记类型，不用装 Anki，也不用配置。排程默认用 RWKV 神经网络模型，也可以在牌组设置里改用 FSRS-7。能导入 Anki 牌组（.apkg / .colpkg）和 CSV / TSV / TXT，也能导出 .apkg；每日上限可按次数、卡片数或分钟计，复习库可以在多台设备之间同步。</p><a class="more" href="/faq/srs" data-i18n="home.guide.srs.link">Fushi 复习是什么，怎么用</a></article>
     <article class="guide-item"><h3 data-i18n="home.guide.books.title">读日语轻小说和 EPUB，有声书逐句同步</h3><p data-i18n="home.guide.books.body">导入 EPUB、PDF、TXT，或者直接粘贴一段文本来读；支持竖排、注音，翻页、滚动、视觉小说三种阅读模式，单页 / 双页自动适配平板和折叠屏，正文里点词即查。配上有声书音频和字幕（PDF 也可以），朗读会逐句高亮跟随，精听、跟读、查词制卡一气呵成。</p><a class="more" href="/faq/audiobook" data-i18n="home.guide.books.link">有声书怎么用</a></article>
     <article class="guide-item"><h3 data-i18n="home.guide.manga.title">漫画 OCR：点对话框里的字直接查词</h3><p data-i18n="home.guide.manga.body">本地漫画和在线漫画源都能读，内置 OCR 识别气泡里的竖排、横排日文，点一下就能查词典、做卡片，卡片附带那一格的画面截图。还可以逐格阅读并显示台词文字条、在原位放大气泡，低清页用 AI 超分变清楚。</p><a class="more" href="/faq/manga-online" data-i18n="home.guide.manga.link">怎么在线看漫画并识别文字制卡</a></article>
     <article class="guide-item"><h3 data-i18n="home.guide.vmanga.title">有声漫画：给漫画台词配上声音</h3><p data-i18n="home.guide.vmanga.body">有声漫画工作台用 AI 标出每句台词是谁说的，按系列或单卷给角色指派声音，整卷生成后逐句复核、单句重做；台词也可以复用匹配的有声书，或者从广播剧、动画音轨里剪出来。在阅读器里边看边听，制卡时带上这一句的配音。</p><a class="more" href="/faq/voiced-manga" data-i18n="home.guide.vmanga.link">有声漫画是什么，怎么做</a></article>
@@ -1094,7 +1094,7 @@
     <p data-i18n="home.method.p2"><b>选择你喜欢的内容，这比什么都重要。</b></p>
     <p data-i18n="home.method.p3">去听、去读母语者给母语者做的内容——不是教材，不是简化读物。和「先学会再用」相反，沉浸是在用的过程中自然学会。以日语为例，分四步：</p>
     <div class="tips">
-      <div class="tip" data-i18n="home.method.tip1"><b>第 0 步：使用 Fushi</b><a class="ilink" href="/download">下载 Fushi</a>，根据新手引导配好词典、单词音频数据库，下载并连接 Anki。之后看动画、读小说时点一下就能查词，再点一下就是一张带原句和音频的 Anki 卡。</div>
+      <div class="tip" data-i18n="home.method.tip1"><b>第 0 步：使用 Fushi</b><a class="ilink" href="/download">下载 Fushi</a>，根据新手引导配好词典、单词音频数据库，「复习方式」选「Fushi 复习」，不用另装软件（已经在用 Anki 的点「改用 Anki…」去连接 Anki）。之后看动画、读小说时点一下就能查词，再点一下就是一张带原句和音频的卡片，直接进复习。</div>
       <div class="tip" data-i18n="home.method.tip2"><b>第 1 步：背五十音</b>用 <a href="https://kanabr.vercel.app/zh-hans">kanabr</a> 或 Anki 卡组把平假名记完即可，不用记特别牢，后面背单词时会反复强化。</div>
       <div class="tip" data-i18n="home.method.tip3"><b>第 2 步：背基础单词和语法</b><a href="https://github.com/maimemo/kaishi-zh-cn/">Kaishi 1.5k</a> 配 <a href="https://ankiweb.net/shared/info/1567144169">おにぎり文法</a>，语法背到 N3/N4 即可。每天新卡 5–20 张就够；背单词的同时就开始下一步。</div>
       <div class="tip" data-i18n="home.method.tip4"><b>第 3 步：沉浸同时制卡 + 背单词</b>看你喜欢的内容，遇到不认识的词点击查词，有必要时制卡。你无法理解所有内容——越能容忍模糊，大脑掌握语言就越快。</div>
