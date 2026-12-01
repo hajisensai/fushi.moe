@@ -43,6 +43,7 @@ Cái giá phải trả, nói thẳng:
 
 - Thẻ ôn tập **không có ngày đến hạn cố định**; lúc xuất hiện thay đổi theo trạng thái chung của bạn, nên “ngày mai bao nhiêu thẻ” khó thấy trước hơn so với FSRS.
 - **Tỷ lệ ghi nhớ mục tiêu mang nghĩa khác so với trong FSRS, và sao chép thiết lập FSRS của bạn có thể khiến lượt ôn tập bùng nổ chỉ trong thời gian rất ngắn** — phần lớn các câu hỏi dưới đây xuất phát từ đây.
+- **Dự đoán chính xác không có nghĩa là ít lượt ôn tập hơn.** Bộ đánh giá chỉ đo mỗi thuật toán đoán giỏi đến đâu, nên RWKV không thể nâng điểm bằng cách xếp thêm lượt ôn. Nó cũng không hứa sẽ ít lượt ôn hơn FSRS, và không có phép quy đổi kiểu “RWKV ở 80% bằng FSRS ở 80%”.
 
 ## RWKV quyết định hiển thị thẻ nào như thế nào?
 
@@ -69,7 +70,7 @@ Cần làm gì:
 
 ## Có phải vì tôi chỉ bấm “Tốt” mà không bao giờ bấm “Dễ”?
 
-**Về cơ bản là không.** RWKV học từ thói quen bấm nút của chính bạn: nếu bạn chỉ dùng “Lại” và “Tốt”, nó đọc bạn qua hai nút đó. Đó là lý do Fushi có tùy chọn “Ẩn nút ‘Khó’ và ‘Dễ’” — chỉ dùng hai nút là hoàn toàn ổn. Quy tắc là: **nhớ được thì bấm “Tốt”, không nhớ thì bấm “Lại”**. Đừng bấm “Dễ” chỉ để thẻ biến mất; làm vậy khiến nó đánh giá bạn quá cao.
+**Về cơ bản là không.** RWKV học từ thói quen bấm nút của chính bạn: nếu bạn chỉ dùng “Lại” và “Tốt”, nó đọc bạn qua hai nút đó. Đó là lý do Fushi có tùy chọn “Ẩn nút ‘Khó’ và ‘Dễ’” — chỉ dùng hai nút là hoàn toàn ổn. Quy tắc là: **nhớ được thì bấm “Tốt”, không nhớ thì bấm “Lại”**. Đừng bấm “Dễ” chỉ để thẻ biến mất; làm vậy khiến nó đánh giá bạn quá cao. Tương tự, **đừng dùng “Khó” thay cho “Lại”**: “Khó” nghĩa là bạn nhớ được nhưng phải cố gắng. Nếu bạn bấm “Khó” khi thực ra bạn không nhớ được thẻ, mô hình sẽ nghĩ rằng bạn đã nhớ.
 
 Nguyên nhân thật sự khiến thẻ quay lại nằm ở phần trước.
 
@@ -101,6 +102,14 @@ Cần làm gì:
 - Giữ giới hạn ôn tập hằng ngày (mặc định 200 câu trả lời), **đừng bật “Bỏ qua giới hạn ôn tập hằng ngày”**, và mỗi ngày dừng khi chạm giới hạn. Phần tồn đọng sẽ hết sau vài ngày, và các thẻ ở đầu hàng luôn là những thẻ bạn dễ quên nhất.
 - “Lượt ôn tập tối thiểu mỗi ngày” (mặc định 40 cho bộ thẻ mới) bù thêm lượt ôn khi RWKV cho rằng bạn nhớ hết; nó không liên quan đến việc ồ ạt xuất hiện đột ngột.
 
+## Số thẻ đến hạn thay đổi sau mỗi câu trả lời, và đôi khi còn tăng lên. Vì sao?
+
+Điều đó là bình thường. Số thẻ đến hạn là **ảnh chụp tại thời điểm hiện tại**: sau mỗi câu trả lời, RWKV ước tính lại khả năng nhớ của các thẻ khác dựa trên cách bạn vừa trả lời (“Cập nhật hàng đợi RWKV sau mỗi N câu trả lời” trong cài đặt bộ thẻ mặc định là 1, nên nó tính lại ngầm sau mỗi câu trả lời và ước tính mới áp dụng từ thẻ kế tiếp). Trả lời tốt hơn dự kiến thì một số thẻ vượt lên trên mục tiêu và tự rời khỏi hàng đợi; trả lời kém hơn thì nhiều thẻ hơn rơi xuống dưới mục tiêu và vào hàng đợi.
+
+Vì vậy 3.000 thẻ đến hạn không có nghĩa là bạn phải trả lời 3.000 lần mới hết: số này có thể giảm nhanh hơn nhiều so với một thẻ mỗi câu trả lời, hoặc ngược lại tăng lên. Việc nhảy từ 1.000 lên 3.000 cũng không có nghĩa khối lượng thực tế của bạn đã tăng gấp ba.
+
+Hãy xem số thẻ đến hạn là chỉ dẫn, không phải con số bắt buộc phải về 0 trong hôm nay: dừng khi đạt “Lượt ôn tập mỗi ngày” và để phần còn lại sang ngày mai. Ôn ít hơn có thể nghĩa là bạn nhớ được tỷ lệ thẻ nhỏ hơn; cân bằng giữa thời gian ôn và khả năng ghi nhớ là quyết định của bạn.
+
 ## Tôi nhớ hết rồi, vậy sao vẫn hiện thẻ?
 
 Hãy kiểm tra **Lượt ôn tập tối thiểu mỗi ngày** trong cài đặt bộ thẻ: cho đến khi bạn ôn đủ số đó trong hôm nay, nó bù thêm từ các thẻ có khả năng nhớ thấp nhất, kể cả khi mọi thẻ đều trên mục tiêu. Bộ thẻ mới mặc định là 40 (một phần năm giới hạn ôn tập hằng ngày); đặt 0 nếu bạn không muốn vậy.
@@ -120,6 +129,18 @@ Thường là bình thường. Trước hết hãy kiểm tra các trường h�
 “Dưới mục tiêu” trong bảng RWKV ở trang chủ là **hiện có bao nhiêu thẻ đang dưới mục tiêu** — một phép đo. Số thẻ đến hạn của bộ thẻ là **những gì thực sự nằm trong hàng đợi hôm nay**: cộng thêm các thẻ được bù bởi “Lượt ôn tập tối thiểu mỗi ngày”, trừ đi các thẻ bạn vừa trả lời đang chờ và các thẻ bị giới hạn hằng ngày cắt bớt. Hai con số này vốn được thiết kế để khác nhau.
 
 Khi hai thiết bị lệch nhau một hai thẻ, thường đó là một thẻ nằm ngay trên đường mục tiêu mà chênh lệch thời gian rất nhỏ đẩy sang bên kia. Hãy cũng kiểm tra cả hai thiết bị dùng cùng **Kích thước mô hình** trong cài đặt bộ thẻ.
+
+## RWKV có đọc nội dung trên thẻ của tôi không?
+
+Không. Nó chỉ đọc hồ sơ ôn tập của bạn: bạn bấm nút nào, đã bao lâu kể từ lần ôn trước, bạn mất bao lâu để trả lời, thẻ đang ở giai đoạn học hay ôn tập, và mỗi câu trả lời thuộc thẻ, ghi chú, bộ thẻ và preset nào. Văn bản, hình ảnh và âm thanh trên thẻ không bao giờ được đưa cho nó.
+
+Nó cũng không “huấn luyện” trên thiết bị của bạn. Trọng số của mô hình đã được huấn luyện từ trước; Fushi chỉ đọc lịch sử ôn tập của bạn để cập nhật bức tranh về trí nhớ của bạn. Vì vậy không cần chờ nó thu thập đủ dữ liệu hay “làm quen” với bạn trước.
+
+## Các lượt ôn tập ở một bộ thẻ có ảnh hưởng đến các bộ thẻ khác không?
+
+Có. RWKV đọc mọi lượt ôn tập ở mọi bộ thẻ trong cùng một hồ sơ, và biết mỗi lượt đến từ bộ thẻ và preset nào. Nhờ vậy nó dùng được trạng thái chung của bạn (ví dụ một đợt sa sút gần đây trên mọi mặt trận) mà vẫn phân biệt được bộ thẻ khó với bộ thẻ dễ. Đó cũng là lý do bấm “Lại” nhiều làm giảm khả năng nhớ của các thẻ khác trong cùng bộ thẻ, như đã nói ở trên.
+
+Đây là một phần lý do nó chính xác, và thông thường bạn không cần tách riêng gì cả. Nếu bạn thực sự muốn hai nhóm thẻ hoàn toàn không ảnh hưởng nhau, hãy đặt chúng vào các hồ sơ khác nhau: mỗi hồ sơ có thẻ, lịch sử ôn tập và trạng thái RWKV riêng.
 
 ## Nếu tạm thời quay lại FSRS-7, tôi có mất gì không?
 

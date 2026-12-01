@@ -43,6 +43,7 @@ Bedeller, açıkça:
 
 - Tekrar kartlarının **sabit bir son tarihi yoktur**; ne zaman çıkacakları genel durumunuzla değişir, dolayısıyla “yarın kaç tane” FSRS'ye göre daha az belirgindir.
 - **Hedef hatırlama oranı FSRS'dekinden farklı bir anlama gelir ve FSRS ayarınızı kopyalamak tekrarların çok kısa sürede patlamasına yol açabilir** — aşağıdaki soruların çoğu bundan kaynaklanır.
+- **Doğru tahmin, daha az tekrar demek değildir.** Kıyaslama yalnızca her algoritmanın ne kadar iyi tahmin ettiğini ölçer; bu yüzden RWKV fazladan tekrar planlayarak puanını yükseltemez. FSRS'den daha az tekrar vaat etmez ve “%80'deki RWKV, %80'deki FSRS'ye eşittir” gibi bir dönüşüm de yoktur.
 
 ## RWKV hangi kartları göstereceğine nasıl karar verir?
 
@@ -69,7 +70,7 @@ Ne yapmalı:
 
 ## Sadece “İyi”ye basıp hiç “Kolay”a basmadığım için mi?
 
-**Temelde hayır.** RWKV kendi düğme alışkanlıklarınızdan öğrenir: yalnızca “Tekrar” ve “İyi” kullanıyorsanız sizi bu iki düğme üzerinden okur. Fushi'nin “‘Zor’ ve ‘Kolay’ düğmelerini gizle” seçeneğini sunmasının nedeni budur — yalnızca iki düğme kullanmak tamamen sorunsuzdur. Kural şudur: **hatırladıysanız “İyi”, hatırlamadıysanız “Tekrar”**. Kart gitsin diye “Kolay”a basmayın; bu, sizi olduğundan iyi sanmasına yol açar.
+**Temelde hayır.** RWKV kendi düğme alışkanlıklarınızdan öğrenir: yalnızca “Tekrar” ve “İyi” kullanıyorsanız sizi bu iki düğme üzerinden okur. Fushi'nin “‘Zor’ ve ‘Kolay’ düğmelerini gizle” seçeneğini sunmasının nedeni budur — yalnızca iki düğme kullanmak tamamen sorunsuzdur. Kural şudur: **hatırladıysanız “İyi”, hatırlamadıysanız “Tekrar”**. Kart gitsin diye “Kolay”a basmayın; bu, sizi olduğundan iyi sanmasına yol açar. Aynı şekilde, **“Zor”u “Tekrar” yerine kullanmayın**: “Zor”, kartı güçlükle hatırladığınız anlamına gelir. Kartı aslında hatırlayamadığınızda “Zor”a basarsanız, model hatırladığınızı düşünür.
 
 Kartların geri gelmesinin asıl nedeni önceki bölümdedir.
 
@@ -101,6 +102,14 @@ Ne yapmalı:
 - Günlük tekrar sınırını (varsayılan 200 cevap) koruyun, **“Günlük tekrar sınırını yok say” seçeneğini açmayın** ve her gün sınıra ulaşınca durun. Birikim birkaç günde erir ve kuyruğun başındaki kartlar her zaman unutma ihtimaliniz en yüksek olanlardır.
 - “Günlük minimum tekrar” (yeni desteler için varsayılan 40), RWKV her şeyi hatırladığınızı düşündüğünde tekrarları tamamlar; ani bir yığılmayla ilgisi yoktur.
 
+## Vadesi gelen sayısı her cevaptan sonra değişiyor, bazen de artıyor. Neden?
+
+Bu beklenen bir durum. Vadesi gelen sayısı **şu anın bir anlık görüntüsüdür**: her cevaptan sonra RWKV, o cevabın nasıl geçtiğine bakarak diğer kartlarınızın hatırlanma durumunu yeniden tahmin eder (deste ayarlarındaki “RWKV kuyruğunu her N cevapta bir güncelle” varsayılan olarak 1'dir; yani her cevaptan sonra arka planda yeniden hesaplanır ve yeni tahminler bir sonraki karttan itibaren uygulanır). Beklediğinizden iyi cevap verirseniz bazı kartlar hedefin üzerine çıkıp kuyruktan kendiliğinden düşer; daha kötü cevap verirseniz daha fazla kart hedefin altına inip kuyruğa katılır.
+
+Dolayısıyla vadesi gelen 3.000 kart, hepsini bitirmek için 3.000 cevap vermeniz gerektiği anlamına gelmez: sayı cevap başına bir düşüşten çok daha hızlı azalabilir ya da tersine artabilir. 1.000'den 3.000'e sıçrama da gerçek iş yükünüzün üç katına çıktığı anlamına gelmez.
+
+Vadesi gelen sayısını bugün sıfırlamanız gereken bir rakam olarak değil, bir kılavuz olarak görün: “Günlük tekrar” sınırına ulaşınca durun, kalanı yarına bırakın. Daha az tekrar yapmak, kartlarınızın daha küçük bir bölümünü hatırlamak anlamına gelebilir; tekrar süresiyle hatırlama arasındaki dengeyi siz belirlersiniz.
+
 ## Her şeyi hatırlıyorum, neden hâlâ kart çıkıyor?
 
 Deste ayarlarındaki **Günlük minimum tekrar** değerine bakın: bugün o kadar tekrar yapana dek, tüm kartlar hedefin üzerinde olsa bile hatırlaması en düşük kartlardan tamamlar. Yeni desteler için varsayılan 40'tır (günlük tekrar sınırının beşte biri); istemiyorsanız 0 yapın.
@@ -120,6 +129,18 @@ Genellikle evet. Önce şu durumlara bakın:
 Ana sayfadaki RWKV panelinde “Hedefin altında”, **şu an hedefin altındaki kart sayısıdır** — bir ölçümdür. Destenin vadesi gelen sayısı ise **bugün gerçekte kuyruğa alınan**dır: “Günlük minimum tekrar” ile tamamlanan kartları ekler, az önce cevapladığınız ve bekleyen kartları ile günlük sınırla kesilen kartları çıkarır. İki sayının farklı olması tasarım gereğidir.
 
 İki cihaz bir iki kart farklıysa, genellikle tam hedef çizgisinde duran ve küçücük bir zaman farkının öbür tarafa ittiği bir karttır. Ayrıca iki cihazın deste ayarlarında aynı **Model boyutu**nu kullandığını kontrol edin.
+
+## RWKV kartlarımın üzerinde yazanı okur mu?
+
+Hayır. Yalnızca tekrar kayıtlarınızı okur: hangi düğmeye bastığınızı, son tekrardan bu yana ne kadar geçtiğini, cevap vermenin ne kadar sürdüğünü, kartın öğrenme veya tekrar aşamasında olup olmadığını ve her cevabın hangi karta, nota, desteye ve ön ayara ait olduğunu. Kartlarınızdaki metin, görsel ve ses ona hiçbir zaman verilmez.
+
+Cihazınızda “eğitim” de yapmaz. Modelin ağırlıkları önceden eğitilmiştir; Fushi yalnızca belleğinize dair resmi güncellemek için tekrar geçmişinizi okur. Yani yeterli veri toplamasını veya sizi “öğrenmesini” beklemeniz gerekmez.
+
+## Bir destedeki tekrarlar diğer desteleri etkiler mi?
+
+Evet. RWKV, aynı profildeki tüm desteler boyunca her tekrarı okur ve her birinin hangi desteden ve hangi ön ayardan geldiğini bilir. Bu sayede genel durumunuzu (örneğin son zamanlarda her yerde yaşanan bir düşüşü) kullanabilir, yine de zor bir desteyle kolay bir desteyi ayırt edebilir. Çok “Tekrar”a basmanın aynı destedeki diğer kartların hatırlanmasını düşürmesinin nedeni de budur; yukarıda anlatıldığı gibi.
+
+Doğruluğunun bir kısmı buradan gelir ve normalde hiçbir şeyi ayırmanız gerekmez. İki kart grubunun birbirini hiç etkilememesini gerçekten istiyorsanız, onları farklı profillere koyun: her profilin kendi kartları, tekrar geçmişi ve RWKV durumu vardır.
 
 ## Şimdilik FSRS-7'ye dönersem bir şey kaybeder miyim?
 

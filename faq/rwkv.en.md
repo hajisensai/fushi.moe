@@ -70,7 +70,7 @@ What to do:
 
 ## Is it because I only press "Good" and never "Easy"?
 
-**Basically no.** RWKV learns from your own button habits: if you only ever use "Again" and "Good", it reads you through those two buttons. That's why Fushi offers "Hide ‘Hard’ and ‘Easy’ buttons" — using just two buttons is completely fine. The rule is **press "Good" if you recalled it, "Again" if you didn't**. Don't press "Easy" just to make a card go away; that makes it overestimate you. Likewise, **don't use "Hard" in place of "Again"**: "Hard" means you recalled it with effort. Press it when you actually failed and the model thinks you remembered.
+**Basically no.** RWKV learns from your own button habits: if you only ever use "Again" and "Good", it reads you through those two buttons. That's why Fushi offers "Hide ‘Hard’ and ‘Easy’ buttons" — using just two buttons is completely fine. The rule is **press "Good" if you recalled it, "Again" if you didn't**. Don't press "Easy" just to make a card go away; that makes it overestimate you. Likewise, **don't use "Hard" in place of "Again"**: "Hard" means you recalled it with effort. Pressing it when you actually failed makes the model think you remembered.
 
 The real reason cards keep coming back is in the previous section.
 

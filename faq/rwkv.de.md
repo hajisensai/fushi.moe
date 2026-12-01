@@ -43,6 +43,7 @@ Die Nachteile, offen gesagt:
 
 - Wiederholungskarten **haben kein festes Fälligkeitsdatum**; wann sie auftauchen, verschiebt sich mit deinem Gesamtzustand, daher ist „wie viele sind es morgen“ weniger offensichtlich als bei FSRS.
 - **Die Ziel-Behaltensrate bedeutet etwas anderes als bei FSRS, und die FSRS-Einstellung zu übernehmen kann die Wiederholungen innerhalb kürzester Zeit explodieren lassen.** Die meisten Fragen unten kommen daher.
+- **Genaue Vorhersagen heißen nicht weniger Wiederholungen.** Der Benchmark misst nur, wie gut jeder Algorithmus rät; RWKV kann seine Punktzahl also nicht steigern, indem es zusätzliche Wiederholungen einplant. Er verspricht auch nicht weniger Wiederholungen als FSRS, und es gibt keine Umrechnung wie „RWKV bei 80 % entspricht FSRS bei 80 %“.
 
 ## Wie entscheidet RWKV, welche Karten gezeigt werden?
 
@@ -69,7 +70,7 @@ Was du tun kannst:
 
 ## Liegt es daran, dass ich nur „Gut“ drücke und nie „Einfach“?
 
-**Im Grunde nein.** RWKV lernt aus deinen eigenen Tastengewohnheiten: Wenn du nur „Nochmal“ und „Gut“ benutzt, liest es dich über diese beiden Tasten. Deshalb gibt es in Fushi „Schaltflächen ‚Schwer‘ und ‚Einfach‘ ausblenden“ – nur zwei Tasten zu benutzen ist völlig in Ordnung. Die Regel lautet: **„Gut“, wenn du dich erinnert hast, „Nochmal“, wenn nicht.** Drücke nicht „Einfach“, nur damit eine Karte verschwindet; dann überschätzt es dich.
+**Im Grunde nein.** RWKV lernt aus deinen eigenen Tastengewohnheiten: Wenn du nur „Nochmal“ und „Gut“ benutzt, liest es dich über diese beiden Tasten. Deshalb gibt es in Fushi „Schaltflächen ‚Schwer‘ und ‚Einfach‘ ausblenden“ – nur zwei Tasten zu benutzen ist völlig in Ordnung. Die Regel lautet: **„Gut“, wenn du dich erinnert hast, „Nochmal“, wenn nicht.** Drücke nicht „Einfach“, nur damit eine Karte verschwindet; dann überschätzt es dich. Ebenso gilt: **Nimm „Schwer“ nicht anstelle von „Nochmal“.** „Schwer“ heißt, du hast dich mit Mühe erinnert. Wenn du „Schwer“ drückst, obwohl du die Karte tatsächlich nicht abrufen konntest, glaubt das Modell, du hättest dich erinnert.
 
 Der wahre Grund, warum Karten immer wieder kommen, steht im vorigen Abschnitt.
 
@@ -101,6 +102,14 @@ Was du tun kannst:
 - Behalte das tägliche Wiederholungslimit bei (standardmäßig 200 Antworten), **schalte „Tägliches Wiederholungslimit ignorieren“ nicht ein** und höre jeden Tag auf, wenn du es erreichst. Der Rückstand baut sich in ein paar Tagen ab, und vorn stehen immer die Karten, die du am ehesten vergisst.
 - „Mindestwiederholungen pro Tag“ (bei neuen Stapeln standardmäßig 40) füllt die Wiederholungen auf, wenn RWKV denkt, dass du alles weißt; das hat nichts mit einer plötzlichen Flut zu tun.
 
+## Die Fälligkeitszahl ändert sich nach jeder Antwort und steigt manchmal. Warum?
+
+Das ist normal. Die Fälligkeitszahl ist **eine Momentaufnahme des Jetzt**: Nach jeder Antwort schätzt RWKV die Erinnerung deiner übrigen Karten anhand dieser Antwort neu (die Einstellung „RWKV-Warteschlange alle N Antworten aktualisieren“ in den Stapeleinstellungen steht standardmäßig auf 1, also wird nach jeder Antwort im Hintergrund neu berechnet und die neuen Schätzungen gelten ab der nächsten Karte). Antwortest du besser als erwartet, steigen manche Karten über das Ziel und fallen von selbst aus der Warteschlange; antwortest du schlechter, fallen mehr Karten darunter und kommen hinzu.
+
+Wenn 3.000 Karten fällig sind, musst du also nicht 3.000-mal antworten, um sie abzubauen: Die Zahl kann viel schneller als eine pro Antwort sinken oder stattdessen steigen. Ein Sprung von 1.000 auf 3.000 heißt auch nicht, dass sich deine tatsächliche Arbeitslast verdreifacht hat.
+
+Sieh die Fälligkeitszahl als Orientierung, nicht als Zahl, die du heute auf null bringen musst: Höre auf, wenn du die „Wiederholungen pro Tag“ erreicht hast, und lass den Rest für morgen. Weniger zu wiederholen kann bedeuten, einen kleineren Anteil deiner Karten zu behalten; wie du Wiederholungszeit und Behaltensrate abwägst, entscheidest du.
+
 ## Ich weiß alles, warum werden trotzdem Karten gezeigt?
 
 Prüfe **Mindestwiederholungen pro Tag** in den Stapeleinstellungen: Bis du heute so viele wiederholt hast, wird aus den Karten mit der niedrigsten Erinnerung aufgefüllt, auch wenn alle Karten über dem Ziel liegen. Neue Stapel haben standardmäßig 40 (ein Fünftel des täglichen Wiederholungslimits); setze es auf 0, wenn du das nicht möchtest.
@@ -120,6 +129,18 @@ Meistens ja. Prüfe zuerst diese Fälle:
 „Unter dem Ziel“ im RWKV-Panel der Startseite ist **die Zahl der Karten, die gerade jetzt unter dem Ziel liegen** – eine Messung. Die Fälligkeitszahl des Stapels ist **das, was heute tatsächlich in der Warteschlange steht**: Sie addiert die durch „Mindestwiederholungen pro Tag“ aufgefüllten Karten und zieht gerade beantwortete, wartende Karten und durch das Tageslimit abgeschnittene Karten ab. Die beiden Zahlen sollen sich unterscheiden.
 
 Wenn zwei Geräte um eine oder zwei Karten abweichen, liegt meist eine Karte genau auf der Ziellinie, die ein winziger Zeitunterschied darüber schiebt. Prüfe außerdem, dass beide Geräte in den Stapeleinstellungen dieselbe **Modellgröße** verwenden.
+
+## Liest RWKV, was auf meinen Karten steht?
+
+Nein. Es liest nur deine Wiederholungsdaten: welche Taste du gedrückt hast, wie lange die letzte Wiederholung zurücklag, wie lange du für die Antwort gebraucht hast, ob die Karte im Lernen oder in der Wiederholung war und zu welcher Karte, Notiz, welchem Stapel und welcher Voreinstellung jede Antwort gehört. Text, Bilder und Audio deiner Karten bekommt es nie zu sehen.
+
+Es „trainiert“ auch nicht auf deinem Gerät. Die Gewichte des Modells wurden vorab trainiert; Fushi liest nur deinen Wiederholungsverlauf, um sein Bild von deinem Gedächtnis zu aktualisieren. Du musst also nicht warten, bis es genug Daten gesammelt oder dich erst „gelernt“ hat.
+
+## Beeinflussen Wiederholungen in einem Stapel andere Stapel?
+
+Ja. RWKV liest alle Wiederholungen in allen Stapeln desselben Profils und weiß, aus welchem Stapel und welcher Voreinstellung jede stammt. So kann es deinen Gesamtzustand nutzen (etwa ein aktuelles Tief auf ganzer Linie) und trotzdem einen schweren von einem leichten Stapel unterscheiden. Deshalb senkt häufiges „Nochmal“ auch die Erinnerung anderer Karten im selben Stapel, wie oben beschrieben.
+
+Das gehört zu seiner Genauigkeit, und normalerweise musst du nichts trennen. Wenn zwei Kartenmengen sich wirklich gar nicht beeinflussen sollen, lege sie in verschiedene Profile: Jedes Profil hat eigene Karten, einen eigenen Wiederholungsverlauf und einen eigenen RWKV-Zustand.
 
 ## Wenn ich vorerst zu FSRS-7 zurückgehe, verliere ich etwas?
 
