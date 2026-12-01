@@ -43,6 +43,7 @@ De nadelen, eerlijk gezegd:
 
 - Herhaalkaarten **hebben geen vaste vervaldatum**; wanneer ze verschijnen verschuift met je algehele toestand, dus „hoeveel morgen” is minder duidelijk dan bij FSRS.
 - **Beoogde retentie betekent iets anders dan in FSRS, en je FSRS-instelling overnemen kan de herhalingen in zeer korte tijd laten exploderen** — de meeste vragen hieronder komen hieruit voort.
+- **Nauwkeurige voorspellingen betekenen geen minder herhalingen.** De benchmark meet alleen hoe goed elk algoritme raadt, dus RWKV kan zijn score niet verhogen door extra herhalingen in te plannen. Het belooft ook geen minder herhalingen dan FSRS, en er bestaat geen omrekening als „RWKV op 80% is gelijk aan FSRS op 80%”.
 
 ## Hoe beslist RWKV welke kaarten het toont?
 
@@ -69,7 +70,7 @@ Wat je kunt doen:
 
 ## Komt het doordat ik alleen „Goed” druk en nooit „Makkelijk”?
 
-**In principe niet.** RWKV leert van je eigen knopgewoonten: als je alleen „Opnieuw” en „Goed” gebruikt, leest het je via die twee knoppen. Daarom biedt Fushi „Knoppen ‘Moeilijk’ en ‘Makkelijk’ verbergen” — met maar twee knoppen werken is helemaal prima. De regel is: **druk „Goed” als je het wist, „Opnieuw” als je het niet wist.** Druk niet op „Makkelijk” alleen om een kaart kwijt te raken; dan overschat het je.
+**In principe niet.** RWKV leert van je eigen knopgewoonten: als je alleen „Opnieuw” en „Goed” gebruikt, leest het je via die twee knoppen. Daarom biedt Fushi „Knoppen ‘Moeilijk’ en ‘Makkelijk’ verbergen” — met maar twee knoppen werken is helemaal prima. De regel is: **druk „Goed” als je het wist, „Opnieuw” als je het niet wist.** Druk niet op „Makkelijk” alleen om een kaart kwijt te raken; dan overschat het je. Gebruik evenmin „Moeilijk” in plaats van „Opnieuw”: „Moeilijk” betekent dat je het met moeite wist. Als je „Moeilijk” indrukt terwijl je de kaart eigenlijk niet wist, denkt het model dat je het onthouden had.
 
 De echte reden dat kaarten blijven terugkomen staat in de vorige paragraaf.
 
@@ -101,6 +102,14 @@ Wat je kunt doen:
 - Houd de daglimiet voor herhalingen aan (standaard 200 antwoorden), **schakel „Daglimiet voor herhalingen negeren” niet in** en stop elke dag als je de limiet haalt. De achterstand is in een paar dagen weg, en de kaarten vooraan zijn altijd degene die je het meest waarschijnlijk vergeet.
 - „Minimum aantal herhalingen per dag” (standaard 40 voor nieuwe stapels) vult herhalingen aan wanneer RWKV denkt dat je alles weet; het heeft niets te maken met een plotselinge vloed.
 
+## Het aantal verschuldigde kaarten verandert na elk antwoord en gaat soms omhoog. Waarom?
+
+Dat is normaal. Het aantal verschuldigde kaarten is **een momentopname van nu**: na elk antwoord schat RWKV de herinnering van je andere kaarten opnieuw in aan de hand van hoe dat antwoord ging („RWKV-wachtrij elke N antwoorden bijwerken” in de stapelinstellingen staat standaard op 1, dus het rekent na elk antwoord op de achtergrond opnieuw en de nieuwe schattingen gelden vanaf de volgende kaart). Antwoord je beter dan verwacht, dan stijgen sommige kaarten boven het doel en vallen vanzelf uit de wachtrij; antwoord je slechter, dan zakken er meer onder het doel en komen erbij.
+
+Dus 3.000 verschuldigde kaarten betekent niet dat je 3.000 keer moet antwoorden om ze weg te werken: het kan veel sneller dan één per antwoord dalen, of juist stijgen. Een sprong van 1.000 naar 3.000 betekent ook niet dat je werkelijke werklast verdrievoudigd is.
+
+Zie het aantal verschuldigde kaarten als richtlijn, niet als een getal dat je vandaag op nul moet brengen: stop als je „Herhalingen per dag” haalt en laat de rest voor morgen. Minder herhalen kan betekenen dat je een kleiner deel van je kaarten onthoudt; hoe je herhaaltijd en retentie afweegt, is aan jou.
+
 ## Ik weet alles, waarom worden er toch kaarten getoond?
 
 Controleer **Minimum aantal herhalingen per dag** in de stapelinstellingen: tot je vandaag zoveel hebt herhaald, vult het aan vanaf de kaarten met het laagste onthouden, ook als alle kaarten boven het doel liggen. Nieuwe stapels hebben standaard 40 (een vijfde van de daglimiet voor herhalingen); zet het op 0 als je dit niet wilt.
@@ -120,6 +129,18 @@ Meestal wel. Controleer eerst deze gevallen:
 „Onder doel” in het RWKV-paneel op de startpagina is **hoeveel kaarten nu onder het doel liggen** — een meting. Het aantal verschuldigde kaarten van de stapel is **wat vandaag daadwerkelijk in de wachtrij staat**: het telt de kaarten op die door „Minimum aantal herhalingen per dag” zijn aangevuld en trekt kaarten af die je net hebt beantwoord en die wachten, en kaarten die door de daglimiet zijn afgekapt. De twee getallen zijn bedoeld om te verschillen.
 
 Als twee apparaten een kaart of twee verschillen, is dat meestal een kaart die precies op de doellijn zit en door een klein tijdverschil eroverheen gaat. Controleer ook of beide apparaten in de stapelinstellingen dezelfde **Modelgrootte** gebruiken.
+
+## Leest RWKV wat er op mijn kaarten staat?
+
+Nee. Het leest alleen je herhalingsgegevens: welke knop je indrukte, hoe lang het sinds de vorige herhaling was, hoe lang je over het antwoord deed, of de kaart in de leer- of herhaalfase zat, en bij welke kaart, notitie, stapel en preset elk antwoord hoort. De tekst, afbeeldingen en audio op je kaarten worden er nooit aan gegeven.
+
+Het „traint” ook niet op je apparaat. De gewichten van het model zijn vooraf getraind; Fushi leest alleen je herhalingsgeschiedenis om zijn beeld van je geheugen bij te werken. Je hoeft dus niet te wachten tot het genoeg gegevens heeft verzameld of je eerst „leert kennen”.
+
+## Hebben herhalingen in de ene stapel invloed op andere stapels?
+
+Ja. RWKV leest elke herhaling in elke stapel van hetzelfde profiel en weet uit welke stapel en preset elke herhaling komt. Zo kan het je algehele toestand gebruiken (bijvoorbeeld een recente dip over de hele linie) en toch een moeilijke stapel van een makkelijke onderscheiden. Het is ook de reden waarom vaak „Opnieuw” drukken de herinnering van andere kaarten in dezelfde stapel verlaagt, zoals hierboven beschreven.
+
+Dit is een deel van waarom het nauwkeurig is, en normaal hoef je niets te scheiden. Wil je echt dat twee sets kaarten elkaar helemaal niet beïnvloeden, zet ze dan in verschillende profielen: elk profiel heeft zijn eigen kaarten, herhalingsgeschiedenis en RWKV-status.
 
 ## Als ik voorlopig terugga naar FSRS-7, verlies ik dan iets?
 

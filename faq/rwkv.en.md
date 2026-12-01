@@ -43,6 +43,7 @@ The costs, stated plainly:
 
 - Review cards **have no fixed due date**; when they show up shifts with your overall state, so "how many tomorrow" is less obvious than with FSRS.
 - **Target retention means something different than in FSRS, and copying your FSRS setting can make reviews explode within a very short time** — most of the questions below come from this.
+- **Accurate predictions don't mean fewer reviews.** The benchmark only measures how well each algorithm guesses, so RWKV can't raise its score by scheduling extra reviews. It also doesn't promise fewer reviews than FSRS, and there is no conversion like "RWKV at 80% equals FSRS at 80%".
 
 ## How does RWKV decide which cards to show?
 
@@ -69,7 +70,7 @@ What to do:
 
 ## Is it because I only press "Good" and never "Easy"?
 
-**Basically no.** RWKV learns from your own button habits: if you only ever use "Again" and "Good", it reads you through those two buttons. That's why Fushi offers "Hide ‘Hard’ and ‘Easy’ buttons" — using just two buttons is completely fine. The rule is **press "Good" if you recalled it, "Again" if you didn't**. Don't press "Easy" just to make a card go away; that makes it overestimate you.
+**Basically no.** RWKV learns from your own button habits: if you only ever use "Again" and "Good", it reads you through those two buttons. That's why Fushi offers "Hide ‘Hard’ and ‘Easy’ buttons" — using just two buttons is completely fine. The rule is **press "Good" if you recalled it, "Again" if you didn't**. Don't press "Easy" just to make a card go away; that makes it overestimate you. Likewise, **don't use "Hard" in place of "Again"**: "Hard" means you recalled it with effort. Pressing it when you actually failed makes the model think you remembered.
 
 The real reason cards keep coming back is in the previous section.
 
@@ -101,6 +102,14 @@ What to do:
 - Keep the daily review limit (200 answers by default), **don't turn on "Ignore the daily review limit"**, and stop each day when you hit it. The backlog clears in a few days, and the cards at the front are always the ones you're most likely to forget.
 - "Minimum reviews per day" (40 by default for new decks) tops reviews up when RWKV thinks you remember everything; it's unrelated to a sudden flood.
 
+## The due count changes after every answer, and sometimes goes up. Why?
+
+That's expected. The due count is **a snapshot of right now**: after each answer, RWKV re-estimates the recall of your other cards from how that answer went ("Update the RWKV queue every N answers" in the deck settings defaults to 1, so it recomputes in the background after every answer and the new estimates apply from the next card). Answer better than expected and some cards rise above the target and drop out of the queue on their own; answer worse and more cards fall below it and join.
+
+So 3,000 due doesn't mean you have to answer 3,000 times to clear it: it can fall much faster than one per answer, or go up instead. A jump from 1,000 to 3,000 doesn't mean your actual workload has tripled either.
+
+Treat the due count as a guide, not a number you must bring to zero today: stop when you reach "Reviews per day" and leave the rest for tomorrow. Reviewing less may mean remembering a smaller share of your cards; how to trade review time against retention is your call.
+
 ## I remember everything, so why are cards still showing?
 
 Check **Minimum reviews per day** in the deck settings: until you've reviewed that much today, it tops up from the cards with the lowest recall even when every card is above the target. New decks default to 40 (one fifth of the daily review limit); set it to 0 if you don't want this.
@@ -120,6 +129,18 @@ Usually, yes. Check these first:
 "Below target" in the home page's RWKV panel is **how many cards are below the target right now** — a measurement. The deck's due count is **what is actually queued today**: it adds cards topped up by "Minimum reviews per day" and subtracts cards you just answered that are waiting and cards cut by the daily limit. The two numbers are meant to differ.
 
 When two devices differ by a card or two, it's usually a card sitting right on the target line that a tiny time difference pushes across. Also check that both devices use the same **Model size** in the deck settings.
+
+## Does RWKV read what's on my cards?
+
+No. It only reads your review records: which button you pressed, how long it had been since the last review, how long you took to answer, whether the card was in learning or review, and which card, note, deck and preset each answer belongs to. The text, images and audio on your cards are never given to it.
+
+It doesn't "train" on your device either. The model's weights were trained in advance; Fushi just reads your review history in order to update its picture of your memory. So there's no waiting for it to collect enough data or "learn" you first.
+
+## Do reviews in one deck affect other decks?
+
+Yes. RWKV reads every review in every deck of the same profile, and it knows which deck and preset each one came from. That lets it use your overall state (say, a recent slump across the board) while still telling a hard deck from an easy one. It's also why pressing "Again" a lot lowers the recall of other cards in the same deck, as described above.
+
+This is part of why it's accurate, and normally you don't need to separate anything. If you really want two sets of cards not to affect each other at all, put them in different profiles: each profile has its own cards, review history and RWKV state.
 
 ## If I go back to FSRS-7 for now, do I lose anything?
 

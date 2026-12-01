@@ -43,6 +43,7 @@ I costi, detti chiaramente:
 
 - Le schede di ripasso **non hanno una scadenza fissa**; quando compaiono cambia con il tuo stato generale, quindi «quante domani» è meno evidente che con FSRS.
 - **La ritenzione obiettivo ha un significato diverso che in FSRS, e copiare la tua impostazione FSRS può far esplodere i ripassi in brevissimo tempo**: la maggior parte delle domande qui sotto nasce da questo.
+- **Previsioni accurate non significano meno ripassi.** Il benchmark misura solo quanto bene ogni algoritmo indovina, quindi RWKV non può alzare il proprio punteggio pianificando ripassi in più. Non promette nemmeno meno ripassi di FSRS, e non esiste una conversione del tipo «RWKV all'80% equivale a FSRS all'80%».
 
 ## Come decide RWKV quali schede mostrare?
 
@@ -69,7 +70,7 @@ Cosa fare:
 
 ## È perché premo solo «Bene» e mai «Facile»?
 
-**Sostanzialmente no.** RWKV impara dalle tue abitudini con i pulsanti: se usi solo «Ancora» e «Bene», ti legge attraverso quei due pulsanti. Per questo Fushi offre «Nascondi i pulsanti «Difficile» e «Facile»»: usare solo due pulsanti va benissimo. La regola è **premi «Bene» se l'hai ricordata, «Ancora» se no**. Non premere «Facile» solo per far sparire una scheda; così ti sopravvaluta.
+**Sostanzialmente no.** RWKV impara dalle tue abitudini con i pulsanti: se usi solo «Ancora» e «Bene», ti legge attraverso quei due pulsanti. Per questo Fushi offre «Nascondi i pulsanti «Difficile» e «Facile»»: usare solo due pulsanti va benissimo. La regola è **premi «Bene» se l'hai ricordata, «Ancora» se no**. Non premere «Facile» solo per far sparire una scheda; così ti sopravvaluta. Allo stesso modo, **non usare «Difficile» al posto di «Ancora»**: «Difficile» significa che l'hai ricordata con fatica. Se premi «Difficile» quando in realtà non ricordavi la scheda, il modello penserà che tu l'abbia ricordata.
 
 Il vero motivo per cui le schede continuano a tornare è nella sezione precedente.
 
@@ -101,6 +102,14 @@ Cosa fare:
 - Mantieni il limite giornaliero di ripassi (200 risposte per impostazione predefinita), **non attivare «Ignora il limite giornaliero di ripassi»** e fermati ogni giorno quando lo raggiungi. L'arretrato si smaltisce in pochi giorni e le schede in testa sono sempre quelle che hai più probabilità di dimenticare.
 - «Ripassi minimi al giorno» (40 per impostazione predefinita per i mazzi nuovi) integra i ripassi quando RWKV pensa che tu ricordi tutto; non ha nulla a che fare con un'ondata improvvisa.
 
+## Il numero da ripassare cambia dopo ogni risposta, e a volte sale. Perché?
+
+È normale. Il numero da ripassare è **un'istantanea del momento**: dopo ogni risposta, RWKV rivaluta il richiamo delle altre schede in base a come è andata quella risposta («Aggiorna la coda RWKV ogni N risposte» nelle impostazioni del mazzo vale 1 per impostazione predefinita, quindi ricalcola in background dopo ogni risposta e le nuove stime valgono dalla scheda successiva). Se rispondi meglio del previsto, alcune schede salgono sopra l'obiettivo ed escono da sole dalla coda; se rispondi peggio, più schede scendono sotto l'obiettivo e vi entrano.
+
+Quindi 3.000 da ripassare non significa che devi rispondere 3.000 volte per svuotarle: il numero può scendere molto più in fretta di uno per risposta, oppure salire. Un salto da 1.000 a 3.000 non vuol dire nemmeno che il tuo carico reale si sia triplicato.
+
+Considera il numero una guida, non un valore da portare a zero oggi: fermati quando raggiungi «Ripassi al giorno» e lascia il resto a domani. Ripassare meno può voler dire ricordare una quota minore delle tue schede; come bilanciare tempo di ripasso e ritenzione sta a te.
+
 ## Ricordo tutto, perché vengono comunque mostrate delle schede?
 
 Controlla **Ripassi minimi al giorno** nelle impostazioni del mazzo: finché oggi non hai ripassato quel numero, integra con le schede dal ricordo più basso anche se tutte sono sopra l'obiettivo. I mazzi nuovi hanno 40 per impostazione predefinita (un quinto del limite giornaliero di ripassi); imposta 0 se non lo vuoi.
@@ -120,6 +129,18 @@ Di solito sì. Controlla prima questi casi:
 «Sotto l'obiettivo» nel pannello RWKV della pagina iniziale è **quante schede sono sotto l'obiettivo in questo momento**: una misurazione. Il numero da ripassare del mazzo è **ciò che è effettivamente in coda oggi**: aggiunge le schede integrate da «Ripassi minimi al giorno» e sottrae le schede a cui hai appena risposto e che sono in attesa e quelle tagliate dal limite giornaliero. I due numeri sono fatti per differire.
 
 Quando due dispositivi differiscono di una o due schede, di solito c'è una scheda proprio sulla linea dell'obiettivo che una minima differenza di tempo fa passare dall'altra parte. Controlla anche che entrambi i dispositivi usino la stessa **Dimensione del modello** nelle impostazioni del mazzo.
+
+## RWKV legge il contenuto delle mie schede?
+
+No. Legge solo i tuoi registri di ripasso: quale pulsante hai premuto, quanto tempo era passato dall'ultimo ripasso, quanto hai impiegato a rispondere, se la scheda era in apprendimento o in ripasso, e a quale scheda, nota, mazzo e preset appartiene ogni risposta. Il testo, le immagini e l'audio delle tue schede non gli vengono mai passati.
+
+Non «si addestra» nemmeno sul tuo dispositivo. I pesi del modello sono stati addestrati in anticipo; Fushi si limita a leggere in ordine la tua cronologia di ripassi per aggiornare la sua immagine della tua memoria. Quindi non c'è da aspettare che raccolga abbastanza dati o che prima ti «impari».
+
+## I ripassi di un mazzo influenzano gli altri mazzi?
+
+Sì. RWKV legge ogni ripasso di ogni mazzo dello stesso profilo e sa da quale mazzo e da quale preset proviene. Così può usare il tuo stato generale (per esempio un calo recente su tutta la linea) continuando a distinguere un mazzo difficile da uno facile. È anche il motivo per cui premere spesso «Ancora» abbassa il richiamo delle altre schede dello stesso mazzo, come descritto sopra.
+
+Fa parte di ciò che lo rende accurato e di norma non serve separare nulla. Se vuoi davvero che due insiemi di schede non si influenzino affatto, mettili in profili diversi: ogni profilo ha le sue schede, la sua cronologia di ripassi e il suo stato RWKV.
 
 ## Se per ora torno a FSRS-7, perdo qualcosa?
 

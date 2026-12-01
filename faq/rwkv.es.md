@@ -43,6 +43,7 @@ Los inconvenientes, dichos con claridad:
 
 - Las tarjetas de repaso **no tienen una fecha de vencimiento fija**; cuándo aparecen cambia con tu estado general, así que «cuántas tengo mañana» es menos evidente que con FSRS.
 - **La retención objetivo significa algo distinto que en FSRS, y copiar tu ajuste de FSRS puede hacer que los repasos exploten en muy poco tiempo**; la mayoría de las preguntas siguientes vienen de aquí.
+- **Predicciones precisas no significan menos repasos.** El benchmark solo mide lo bien que cada algoritmo adivina, así que RWKV no puede subir su puntuación programando repasos extra. Tampoco promete menos repasos que FSRS, y no existe una conversión del tipo «RWKV al 80 % equivale a FSRS al 80 %».
 
 ## ¿Cómo decide RWKV qué tarjetas mostrar?
 
@@ -69,7 +70,7 @@ Qué hacer:
 
 ## ¿Es porque solo pulso «Bien» y nunca «Fácil»?
 
-**Básicamente no.** RWKV aprende de tus propios hábitos con los botones: si solo usas «Otra vez» y «Bien», te lee a través de esos dos botones. Por eso Fushi ofrece «Ocultar los botones ‘Difícil’ y ‘Fácil’»: usar solo dos botones está perfectamente bien. La regla es **pulsa «Bien» si lo recordaste y «Otra vez» si no**. No pulses «Fácil» solo para que una tarjeta desaparezca; hace que te sobrestime.
+**Básicamente no.** RWKV aprende de tus propios hábitos con los botones: si solo usas «Otra vez» y «Bien», te lee a través de esos dos botones. Por eso Fushi ofrece «Ocultar los botones ‘Difícil’ y ‘Fácil’»: usar solo dos botones está perfectamente bien. La regla es **pulsa «Bien» si lo recordaste y «Otra vez» si no**. No pulses «Fácil» solo para que una tarjeta desaparezca; hace que te sobrestime. Del mismo modo, **no uses «Difícil» en lugar de «Otra vez»**: «Difícil» significa que lo recordaste con esfuerzo. Si pulsas «Difícil» cuando en realidad fallaste la tarjeta, el modelo pensará que la recordaste.
 
 El verdadero motivo por el que las tarjetas siguen volviendo está en la sección anterior.
 
@@ -101,6 +102,14 @@ Qué hacer:
 - Mantén el límite diario de repasos (200 respuestas por defecto), **no actives «Ignorar el límite diario de repasos»** y para cada día cuando lo alcances. El atraso se despeja en unos días y las tarjetas del principio son siempre las que más probablemente olvidarás.
 - «Repasos mínimos al día» (40 por defecto en mazos nuevos) completa los repasos cuando RWKV cree que lo recuerdas todo; no tiene relación con una avalancha repentina.
 
+## El número de pendientes cambia tras cada respuesta y a veces sube. ¿Por qué?
+
+Es lo esperado. El número de pendientes es **una instantánea del momento actual**: tras cada respuesta, RWKV vuelve a estimar el recuerdo de tus demás tarjetas a partir de cómo fue esa respuesta («Actualizar la cola de RWKV cada N respuestas» en los ajustes del mazo vale 1 por defecto, así que se recalcula en segundo plano tras cada respuesta y las nuevas estimaciones se aplican desde la siguiente tarjeta). Si respondes mejor de lo esperado, algunas tarjetas suben por encima del objetivo y salen solas de la cola; si respondes peor, más tarjetas caen por debajo y entran.
+
+Por eso 3000 pendientes no significan que tengas que responder 3000 veces para vaciarlas: pueden bajar mucho más rápido que una por respuesta, o subir en su lugar. Un salto de 1000 a 3000 tampoco quiere decir que tu carga real se haya triplicado.
+
+Toma el número de pendientes como una guía, no como una cifra que debas dejar en cero hoy: para al llegar a «Repasos por día» y deja el resto para mañana. Repasar menos puede significar recordar una proporción menor de tus tarjetas; cómo equilibrar el tiempo de repaso y la retención lo decides tú.
+
 ## Lo recuerdo todo, ¿por qué siguen saliendo tarjetas?
 
 Revisa **Repasos mínimos al día** en los ajustes del mazo: hasta que hayas repasado esa cantidad hoy, completa con las tarjetas de menor recuerdo aunque todas estén por encima del objetivo. Los mazos nuevos usan 40 por defecto (una quinta parte del límite diario de repasos); ponlo en 0 si no lo quieres.
@@ -120,6 +129,18 @@ Normalmente, sí. Revisa primero estos casos:
 «Por debajo del objetivo» en el panel RWKV de la página de inicio es **cuántas tarjetas están por debajo del objetivo ahora mismo**: una medición. El número de pendientes del mazo es **lo que realmente está en cola hoy**: suma las tarjetas añadidas por «Repasos mínimos al día» y resta las tarjetas que acabas de responder y están esperando y las que recorta el límite diario. Los dos números están pensados para diferir.
 
 Cuando dos dispositivos difieren en una o dos tarjetas, suele ser una tarjeta justo sobre la línea del objetivo que una diferencia mínima de tiempo hace cruzar. Comprueba también que ambos dispositivos usan el mismo **Tamaño del modelo** en los ajustes del mazo.
+
+## ¿RWKV lee lo que hay en mis tarjetas?
+
+No. Solo lee tus registros de repaso: qué botón pulsaste, cuánto tiempo pasó desde el repaso anterior, cuánto tardaste en responder, si la tarjeta estaba en aprendizaje o en repaso, y a qué tarjeta, nota, mazo y preajuste pertenece cada respuesta. El texto, las imágenes y el audio de tus tarjetas nunca se le entregan.
+
+Tampoco «entrena» en tu dispositivo. Los pesos del modelo se entrenaron de antemano; Fushi solo lee tu historial de repasos para actualizar su idea de tu memoria. Así que no hay que esperar a que reúna datos suficientes ni a que te «aprenda» primero.
+
+## ¿Los repasos de un mazo afectan a otros mazos?
+
+Sí. RWKV lee todos los repasos de todos los mazos del mismo perfil y sabe de qué mazo y de qué preajuste viene cada uno. Eso le permite usar tu estado general (por ejemplo, una mala racha reciente en todo) y aun así distinguir un mazo difícil de uno fácil. También es la razón por la que pulsar mucho «Otra vez» baja el recuerdo de otras tarjetas del mismo mazo, como se describe arriba.
+
+Es parte de por qué es preciso y, normalmente, no necesitas separar nada. Si de verdad quieres que dos conjuntos de tarjetas no se afecten en absoluto, ponlos en perfiles distintos: cada perfil tiene sus propias tarjetas, su propio historial de repasos y su propio estado de RWKV.
 
 ## Si vuelvo a FSRS-7 por ahora, ¿pierdo algo?
 

@@ -43,6 +43,7 @@ Os custos, ditos com clareza:
 
 - Os cartões de revisão **não têm data de vencimento fixa**; quando aparecem muda com o seu estado geral, então “quantos amanhã” é menos óbvio do que com o FSRS.
 - **A retenção desejada significa algo diferente do que no FSRS, e copiar a sua configuração do FSRS pode fazer as revisões explodirem em pouquíssimo tempo** — a maioria das perguntas abaixo vem daí.
+- **Previsões precisas não significam menos revisões.** O benchmark mede apenas o quanto cada algoritmo acerta, então o RWKV não consegue aumentar sua nota agendando revisões extras. Ele também não promete menos revisões do que o FSRS, e não existe uma conversão do tipo “RWKV a 80% equivale a FSRS a 80%”.
 
 ## Como o RWKV decide quais cartões mostrar?
 
@@ -69,7 +70,7 @@ O que fazer:
 
 ## É porque eu só aperto “Bom” e nunca “Fácil”?
 
-**Basicamente não.** O RWKV aprende com os seus próprios hábitos de botão: se você só usa “De novo” e “Bom”, ele lê você por esses dois botões. Por isso o Fushi oferece “Ocultar os botões ‘Difícil’ e ‘Fácil’” — usar só dois botões é totalmente aceitável. A regra é: **aperte “Bom” se lembrou, “De novo” se não lembrou**. Não aperte “Fácil” só para o cartão sumir; isso o faz superestimar você.
+**Basicamente não.** O RWKV aprende com os seus próprios hábitos de botão: se você só usa “De novo” e “Bom”, ele lê você por esses dois botões. Por isso o Fushi oferece “Ocultar os botões ‘Difícil’ e ‘Fácil’” — usar só dois botões é totalmente aceitável. A regra é: **aperte “Bom” se lembrou, “De novo” se não lembrou**. Não aperte “Fácil” só para o cartão sumir; isso o faz superestimar você. Do mesmo modo, **não use “Difícil” no lugar de “De novo”**: “Difícil” significa que você lembrou com esforço. Se você apertar “Difícil” quando na verdade não lembrou do cartão, o modelo vai achar que você lembrou.
 
 O verdadeiro motivo de os cartões voltarem está na seção anterior.
 
@@ -101,6 +102,14 @@ O que fazer:
 - Mantenha o limite diário de revisões (200 respostas por padrão), **não ative “Ignorar o limite diário de revisões”** e pare a cada dia ao atingi-lo. O acúmulo se resolve em poucos dias, e os cartões do início da fila são sempre os que você tem mais chance de esquecer.
 - “Mínimo de revisões por dia” (40 por padrão em baralhos novos) completa as revisões quando o RWKV acha que você lembra de tudo; não tem relação com uma enxurrada repentina.
 
+## O número de vencidos muda a cada resposta e às vezes sobe. Por quê?
+
+É esperado. O número de vencidos é **um retrato de agora**: após cada resposta, o RWKV reestima a recordação dos seus outros cartões a partir de como aquela resposta foi (“Atualizar a fila do RWKV a cada N respostas” nas configurações do baralho vem como 1, então ele recalcula em segundo plano após cada resposta e as novas estimativas valem a partir do próximo cartão). Responda melhor do que o esperado e alguns cartões sobem acima da meta e saem da fila sozinhos; responda pior e mais cartões caem abaixo dela e entram.
+
+Então 3.000 vencidos não significa que você precisa responder 3.000 vezes para zerar: ele pode cair bem mais rápido que um por resposta, ou subir. Um salto de 1.000 para 3.000 também não quer dizer que sua carga real triplicou.
+
+Trate o número de vencidos como uma referência, não como um número que você precisa zerar hoje: pare ao atingir “Revisões por dia” e deixe o resto para amanhã. Revisar menos pode significar lembrar de uma parcela menor dos seus cartões; como equilibrar tempo de revisão e retenção é decisão sua.
+
 ## Eu lembro de tudo, então por que ainda aparecem cartões?
 
 Verifique **Mínimo de revisões por dia** nas configurações do baralho: até você revisar essa quantidade hoje, ele completa a partir dos cartões de menor lembrança mesmo que todos estejam acima da meta. Baralhos novos têm 40 por padrão (um quinto do limite diário de revisões); defina 0 se não quiser isso.
@@ -120,6 +129,18 @@ Normalmente, sim. Confira primeiro estes casos:
 “Abaixo da meta” no painel RWKV da tela inicial é **quantos cartões estão abaixo da meta agora** — uma medição. O número de vencidos do baralho é **o que de fato está na fila hoje**: soma os cartões completados por “Mínimo de revisões por dia” e subtrai os cartões que você acabou de responder e estão em espera e os cortados pelo limite diário. Os dois números foram feitos para diferir.
 
 Quando dois dispositivos diferem por um ou dois cartões, geralmente é um cartão exatamente sobre a linha da meta que uma pequena diferença de tempo empurra para o outro lado. Verifique também se os dois dispositivos usam o mesmo **Tamanho do modelo** nas configurações do baralho.
+
+## O RWKV lê o que está nos meus cartões?
+
+Não. Ele lê apenas seus registros de revisão: qual botão você apertou, quanto tempo se passou desde a revisão anterior, quanto tempo você levou para responder, se o cartão estava em aprendizado ou em revisão, e a qual cartão, nota, baralho e predefinição cada resposta pertence. O texto, as imagens e o áudio dos seus cartões nunca são passados a ele.
+
+Ele também não “treina” no seu dispositivo. Os pesos do modelo foram treinados antecipadamente; o Fushi apenas lê o seu histórico de revisões para atualizar o retrato da sua memória. Portanto não há espera para ele juntar dados suficientes nem para “aprender” você primeiro.
+
+## As revisões de um baralho afetam outros baralhos?
+
+Sim. O RWKV lê todas as revisões de todos os baralhos do mesmo perfil e sabe de qual baralho e predefinição cada uma veio. Isso permite usar o seu estado geral (por exemplo, uma fase ruim recente em tudo) e ainda distinguir um baralho difícil de um fácil. É também por isso que apertar “De novo” muitas vezes reduz a recordação de outros cartões do mesmo baralho, como descrito acima.
+
+Isso faz parte do motivo de ele ser preciso, e normalmente você não precisa separar nada. Se você realmente quer que dois conjuntos de cartões não se afetem de jeito nenhum, coloque-os em perfis diferentes: cada perfil tem seus próprios cartões, histórico de revisões e estado do RWKV.
 
 ## Se eu voltar ao FSRS-7 por enquanto, perco alguma coisa?
 

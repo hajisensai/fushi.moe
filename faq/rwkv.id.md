@@ -43,6 +43,7 @@ Biayanya, dinyatakan apa adanya:
 
 - Kartu ulasan **tidak punya tanggal jatuh tempo tetap**; kapan muncul bergeser mengikuti kondisi keseluruhan Anda, jadi “berapa banyak besok” kurang jelas dibanding FSRS.
 - **Retensi target berarti lain daripada di FSRS, dan menyalin pengaturan FSRS Anda dapat membuat ulasan meledak dalam waktu yang sangat singkat** — sebagian besar pertanyaan di bawah berasal dari sini.
+- **Prediksi akurat tidak berarti lebih sedikit ulasan.** Tolok ukur hanya mengukur seberapa baik tiap algoritma menebak, sehingga RWKV tidak bisa menaikkan skornya dengan menjadwalkan ulasan tambahan. Ia juga tidak menjanjikan ulasan yang lebih sedikit daripada FSRS, dan tidak ada konversi seperti “RWKV 80% sama dengan FSRS 80%”.
 
 ## Bagaimana RWKV memutuskan kartu mana yang ditampilkan?
 
@@ -69,7 +70,7 @@ Yang perlu dilakukan:
 
 ## Apakah karena saya hanya menekan “Baik” dan tidak pernah “Mudah”?
 
-**Pada dasarnya tidak.** RWKV belajar dari kebiasaan tombol Anda sendiri: jika Anda hanya memakai “Lagi” dan “Baik”, ia membaca Anda lewat dua tombol itu. Itulah sebabnya Fushi menyediakan “Sembunyikan tombol ‘Sulit’ dan ‘Mudah’” — memakai dua tombol saja sepenuhnya baik-baik saja. Aturannya: **tekan “Baik” jika ingat, “Lagi” jika tidak**. Jangan menekan “Mudah” hanya supaya kartu hilang; itu membuatnya menaksir Anda terlalu tinggi.
+**Pada dasarnya tidak.** RWKV belajar dari kebiasaan tombol Anda sendiri: jika Anda hanya memakai “Lagi” dan “Baik”, ia membaca Anda lewat dua tombol itu. Itulah sebabnya Fushi menyediakan “Sembunyikan tombol ‘Sulit’ dan ‘Mudah’” — memakai dua tombol saja sepenuhnya baik-baik saja. Aturannya: **tekan “Baik” jika ingat, “Lagi” jika tidak**. Jangan menekan “Mudah” hanya supaya kartu hilang; itu membuatnya menaksir Anda terlalu tinggi. Demikian pula, **jangan memakai “Sulit” sebagai pengganti “Lagi”**: “Sulit” berarti Anda mengingatnya dengan susah payah. Jika Anda menekan “Sulit” padahal sebenarnya gagal mengingat kartu itu, model akan mengira Anda mengingatnya.
 
 Alasan sebenarnya kartu terus kembali ada di bagian sebelumnya.
 
@@ -101,6 +102,14 @@ Yang perlu dilakukan:
 - Pertahankan batas ulasan harian (bawaan 200 jawaban), **jangan aktifkan “Abaikan batas ulasan harian”**, dan berhenti setiap hari saat mencapainya. Timbunan habis dalam beberapa hari, dan kartu di depan selalu yang paling mungkin Anda lupakan.
 - “Ulasan minimum per hari” (bawaan 40 untuk dek baru) menambah ulasan saat RWKV mengira Anda mengingat semuanya; ini tidak terkait dengan banjir mendadak.
 
+## Jumlah jatuh tempo berubah setelah setiap jawaban, dan kadang malah naik. Mengapa?
+
+Itu wajar. Jumlah jatuh tempo adalah **potret kondisi saat ini**: setelah setiap jawaban, RWKV memperkirakan ulang kemampuan mengingat kartu Anda yang lain berdasarkan hasil jawaban itu (“Perbarui antrean RWKV setiap N jawaban” di pengaturan dek bernilai bawaan 1, sehingga ia menghitung ulang di latar belakang setelah setiap jawaban dan perkiraan baru dipakai mulai kartu berikutnya). Jika Anda menjawab lebih baik dari perkiraan, sebagian kartu naik di atas target dan keluar dari antrean dengan sendirinya; jika lebih buruk, makin banyak kartu jatuh di bawah target dan masuk antrean.
+
+Jadi 3.000 jatuh tempo tidak berarti Anda harus menjawab 3.000 kali untuk menghabiskannya: jumlahnya bisa turun jauh lebih cepat daripada satu per jawaban, atau malah naik. Lonjakan dari 1.000 ke 3.000 juga tidak berarti beban kerja sebenarnya Anda menjadi tiga kali lipat.
+
+Anggap jumlah jatuh tempo sebagai panduan, bukan angka yang harus dihabiskan hari ini: berhentilah saat mencapai “Ulasan per hari” dan sisakan sisanya untuk besok. Mengulas lebih sedikit bisa berarti mengingat porsi kartu yang lebih kecil; bagaimana menyeimbangkan waktu ulasan dengan retensi adalah pilihan Anda.
+
 ## Saya ingat semuanya, jadi mengapa kartu masih muncul?
 
 Periksa **Ulasan minimum per hari** di pengaturan dek: sampai Anda mengulas sebanyak itu hari ini, ia menambah dari kartu dengan ingatan terendah meskipun semua kartu berada di atas target. Dek baru bawaannya 40 (seperlima dari batas ulasan harian); atur ke 0 jika Anda tidak menginginkannya.
@@ -120,6 +129,18 @@ Biasanya normal. Periksa dulu kasus-kasus berikut:
 “Di bawah target” pada panel RWKV di beranda adalah **berapa banyak kartu yang di bawah target saat ini** — sebuah pengukuran. Jumlah jatuh tempo dek adalah **apa yang benar-benar diantrekan hari ini**: ditambah kartu yang ditambahkan oleh “Ulasan minimum per hari” dan dikurangi kartu yang baru Anda jawab dan sedang menunggu serta kartu yang dipotong batas harian. Kedua angka ini memang dirancang berbeda.
 
 Ketika dua perangkat berbeda satu dua kartu, biasanya itu kartu yang tepat di garis target yang didorong melewatinya oleh selisih waktu yang kecil. Periksa juga bahwa kedua perangkat memakai **Ukuran model** yang sama di pengaturan dek.
+
+## Apakah RWKV membaca isi kartu saya?
+
+Tidak. Ia hanya membaca catatan ulasan Anda: tombol mana yang ditekan, berapa lama sejak ulasan sebelumnya, berapa lama Anda menjawab, apakah kartu sedang dalam pembelajaran atau ulasan, serta kartu, catatan, dek, dan preset mana yang memiliki setiap jawaban. Teks, gambar, dan audio pada kartu Anda tidak pernah diberikan kepadanya.
+
+Ia juga tidak “dilatih” di perangkat Anda. Bobot modelnya sudah dilatih sebelumnya; Fushi hanya membaca riwayat ulasan Anda secara berurutan untuk memperbarui gambaran tentang ingatan Anda. Jadi tidak perlu menunggu ia mengumpulkan cukup data atau “mempelajari” Anda dulu.
+
+## Apakah ulasan di satu dek memengaruhi dek lain?
+
+Ya. RWKV membaca setiap ulasan di semua dek pada profil yang sama, dan ia tahu dari dek serta preset mana tiap ulasan berasal. Dengan begitu ia dapat memakai kondisi keseluruhan Anda (misalnya penurunan performa baru-baru ini di semua dek) sambil tetap membedakan dek yang sulit dari yang mudah. Itu juga sebabnya sering menekan “Lagi” menurunkan peluang ingat kartu lain di dek yang sama, seperti dijelaskan di atas.
+
+Ini bagian dari alasan ia akurat, dan biasanya Anda tidak perlu memisahkan apa pun. Jika Anda benar-benar ingin dua kelompok kartu tidak saling memengaruhi sama sekali, letakkan di profil yang berbeda: setiap profil punya kartu, riwayat ulasan, dan status RWKV sendiri.
 
 ## Jika saya kembali ke FSRS-7 untuk sementara, apakah ada yang hilang?
 

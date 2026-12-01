@@ -43,6 +43,7 @@ Les inconvénients, dits franchement :
 
 - Les cartes de révision **n'ont pas d'échéance fixe** ; le moment où elles apparaissent varie avec votre état global, donc « combien demain » est moins évident qu'avec FSRS.
 - **La rétention cible n'a pas le même sens qu'avec FSRS, et recopier votre réglage FSRS peut faire exploser les révisions en très peu de temps** — la plupart des questions ci-dessous viennent de là.
+- **Des prédictions précises ne veulent pas dire moins de révisions.** Le benchmark ne mesure que la qualité des prédictions de chaque algorithme, donc RWKV ne peut pas améliorer son score en planifiant des révisions en plus. Il ne promet pas non plus moins de révisions que FSRS, et il n'existe pas de conversion du type « RWKV à 80 % équivaut à FSRS à 80 % ».
 
 ## Comment RWKV décide-t-il quelles cartes afficher ?
 
@@ -69,7 +70,7 @@ Que faire :
 
 ## Est-ce parce que je n'appuie que sur « Bien » et jamais sur « Facile » ?
 
-**En gros, non.** RWKV apprend de vos propres habitudes de boutons : si vous n'utilisez que « À revoir » et « Bien », il vous lit à travers ces deux boutons. C'est pourquoi Fushi propose « Masquer les boutons « Difficile » et « Facile » » : n'utiliser que deux boutons est tout à fait correct. La règle : **« Bien » si vous vous en souveniez, « À revoir » sinon**. N'appuyez pas sur « Facile » juste pour faire disparaître une carte ; cela lui fait vous surestimer.
+**En gros, non.** RWKV apprend de vos propres habitudes de boutons : si vous n'utilisez que « À revoir » et « Bien », il vous lit à travers ces deux boutons. C'est pourquoi Fushi propose « Masquer les boutons « Difficile » et « Facile » » : n'utiliser que deux boutons est tout à fait correct. La règle : **« Bien » si vous vous en souveniez, « À revoir » sinon**. N'appuyez pas sur « Facile » juste pour faire disparaître une carte ; cela lui fait vous surestimer. De même, **n'utilisez pas « Difficile » à la place de « À revoir »** : « Difficile » signifie que vous vous en souveniez, mais avec effort. Si vous appuyez sur « Difficile » alors que vous avez réellement échoué à vous rappeler la carte, le modèle croira que vous vous en souveniez.
 
 La vraie raison pour laquelle les cartes reviennent est dans la section précédente.
 
@@ -101,6 +102,14 @@ Que faire :
 - Gardez la limite quotidienne de révisions (200 réponses par défaut), **n'activez pas « Ignorer la limite quotidienne de révisions »** et arrêtez-vous chaque jour quand vous l'atteignez. L'arriéré se résorbe en quelques jours, et les cartes en tête sont toujours celles que vous risquez le plus d'oublier.
 - « Révisions minimales par jour » (40 par défaut pour les nouveaux paquets) complète les révisions quand RWKV pense que vous vous souvenez de tout ; cela n'a rien à voir avec un afflux soudain.
 
+## Le nombre à réviser change après chaque réponse, et monte parfois. Pourquoi ?
+
+C'est normal. Le nombre à réviser est **un instantané de l'instant présent** : après chaque réponse, RWKV réestime le rappel de vos autres cartes d'après la façon dont cette réponse s'est passée (« Mettre à jour la file RWKV toutes les N réponses » dans les réglages du paquet vaut 1 par défaut : il recalcule donc en arrière-plan après chaque réponse, et les nouvelles estimations s'appliquent dès la carte suivante). Si vous répondez mieux que prévu, certaines cartes passent au-dessus de la cible et sortent d'elles-mêmes de la file ; si vous répondez moins bien, d'autres cartes passent sous la cible et la rejoignent.
+
+Donc 3 000 à réviser ne veut pas dire qu'il faut répondre 3 000 fois pour les vider : le nombre peut baisser bien plus vite qu'une carte par réponse, ou au contraire monter. Un passage de 1 000 à 3 000 ne signifie pas non plus que votre charge réelle a triplé.
+
+Prenez ce nombre comme un repère, pas comme un chiffre à ramener à zéro aujourd'hui : arrêtez-vous en atteignant « Révisions par jour » et laissez le reste pour demain. Réviser moins peut vouloir dire se souvenir d'une part plus faible de vos cartes ; arbitrer entre temps de révision et rétention vous appartient.
+
 ## Je me souviens de tout, pourquoi des cartes s'affichent-elles quand même ?
 
 Vérifiez **Révisions minimales par jour** dans les réglages du paquet : tant que vous n'avez pas révisé ce nombre aujourd'hui, il complète avec les cartes au rappel le plus bas même si toutes sont au-dessus de la cible. Les nouveaux paquets ont 40 par défaut (un cinquième de la limite quotidienne de révisions) ; mettez 0 si vous n'en voulez pas.
@@ -120,6 +129,18 @@ En général, oui. Vérifiez d'abord ces cas :
 « Sous la cible » dans le panneau RWKV de la page d'accueil est **le nombre de cartes actuellement sous la cible** — une mesure. Le nombre à réviser du paquet est **ce qui est réellement en file aujourd'hui** : il ajoute les cartes complétées par « Révisions minimales par jour » et retire les cartes auxquelles vous venez de répondre et qui attendent, ainsi que celles coupées par la limite quotidienne. Les deux nombres sont faits pour différer.
 
 Quand deux appareils diffèrent d'une carte ou deux, c'est en général une carte pile sur la ligne de la cible qu'un infime décalage de temps fait passer de l'autre côté. Vérifiez aussi que les deux appareils utilisent la même **Taille du modèle** dans les réglages du paquet.
+
+## RWKV lit-il le contenu de mes cartes ?
+
+Non. Il ne lit que vos historiques de révision : le bouton sur lequel vous avez appuyé, le temps écoulé depuis la dernière révision, le temps mis à répondre, si la carte était en apprentissage ou en révision, et à quelle carte, note, paquet et préréglage appartient chaque réponse. Le texte, les images et l'audio de vos cartes ne lui sont jamais transmis.
+
+Il ne « s'entraîne » pas non plus sur votre appareil. Les poids du modèle ont été entraînés à l'avance ; Fushi se contente de lire votre historique de révisions, dans l'ordre, pour mettre à jour son image de votre mémoire. Inutile donc d'attendre qu'il ait accumulé assez de données ou qu'il vous « apprenne » d'abord.
+
+## Les révisions d'un paquet influencent-elles les autres paquets ?
+
+Oui. RWKV lit toutes les révisions de tous les paquets du même profil, et sait de quel paquet et de quel préréglage chacune provient. Cela lui permet de tenir compte de votre état global (par exemple une baisse de forme récente sur l'ensemble) tout en distinguant un paquet difficile d'un paquet facile. C'est aussi pourquoi appuyer souvent sur « À revoir » abaisse le rappel des autres cartes du même paquet, comme décrit plus haut.
+
+Cela fait partie de ce qui le rend précis, et en général il n'y a rien à séparer. Si vous tenez vraiment à ce que deux ensembles de cartes ne s'influencent pas du tout, mettez-les dans des profils différents : chaque profil a ses propres cartes, son propre historique de révisions et son propre état RWKV.
 
 ## Si je reviens à FSRS-7 pour l'instant, est-ce que je perds quelque chose ?
 
