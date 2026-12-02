@@ -1,6 +1,6 @@
 ---
-title: "Cosa rende migliore la pianificazione RWKV? Perché le schede continuano a tornare e i ripassi si accumulano?"
-description: "RWKV è lo scheduler predefinito del ripasso di Fushi. Prevede il ricordo in modo nettamente migliore di FSRS e SM-2 e non richiede alcun addestramento dei parametri. Schede che ripassano in loop tutto il giorno, nessun posto per le schede nuove, migliaia di ripassi subito dopo il passaggio: quasi sempre la ritenzione obiettivo è impostata troppo alta (per esempio copiando il 90% predefinito di Anki). Questo articolo spiega perché e cosa cambiare."
+title: "Cosa rende migliore la pianificazione RWKV? Perché i ripassi si accumulano?"
+description: "RWKV è lo scheduler predefinito del ripasso di Fushi. Prevede il ricordo in modo nettamente migliore di FSRS e SM-2 e non richiede alcun addestramento dei parametri. Questo articolo spiega perché e cosa cambiare."
 category: "Ripasso e creazione di schede"
 order: 55.6
 date: 2026-11-30
@@ -42,7 +42,7 @@ L'impostazione predefinita di Fushi è un modello più piccolo della stessa line
 I costi, detti chiaramente:
 
 - Le schede di ripasso **non hanno una scadenza fissa**; quando compaiono cambia con il tuo stato generale, quindi «quante domani» è meno evidente che con FSRS.
-- **La ritenzione obiettivo ha un significato diverso che in FSRS, e copiare la tua impostazione FSRS può far esplodere i ripassi in brevissimo tempo**: la maggior parte delle domande qui sotto nasce da questo.
+- **La ritenzione obiettivo ha un significato diverso che in FSRS, e copiare la tua impostazione FSRS può far esplodere i ripassi in brevissimo tempo**. Però si riprende da solo dopo qualche giorno di ripassi normali; non fa niente se oggi non finisci, non serve smaltire tutte le schede in un solo giorno.
 - **Previsioni accurate non significano meno ripassi.** Il benchmark misura solo quanto bene ogni algoritmo indovina, quindi RWKV non può alzare il proprio punteggio pianificando ripassi in più. Non promette nemmeno meno ripassi di FSRS, e non esiste una conversione del tipo «RWKV all'80% equivale a FSRS all'80%».
 
 ## Come decide RWKV quali schede mostrare?
@@ -55,30 +55,19 @@ Capisci questo e il resto della pagina ne segue:
 4. Per impostazione predefinita vengono **prima i ripassi, poi le schede nuove**: le schede nuove arrivano solo quando i ripassi finiscono.
 5. «Ripassi al giorno» è il punto di arresto di oggi, contato per impostazione predefinita in risposte.
 
-La chiave è il punto 1: la stima del ricordo di RWKV **non parte dal 100% per poi decadere.** Anche subito dopo una risposta corretta, stima un ricordo vicino alla tua percentuale reale di successo su schede come questa.
+## Ci sono alcune schede che proprio non riesco a ricordare. Cosa faccio?
 
-## Le stesse dodici schede tornano tutto il giorno e non arrivo mai alle nuove. Perché?
-
-Quasi sempre perché **la tua ritenzione obiettivo è più alta della tua percentuale reale di successo su quelle schede**.
-
-Cosa fare:
-
-1. **Imposta la ritenzione obiettivo al 60–80%.** Il vantaggio del 90% è per lo più psicologico: incontri raramente una scheda che non ricordi, quindi ti chiedi meno se ci sia qualcosa che non va nella tua memoria o nell'app. Ma non ricordare da due a quattro schede su dieci durante il ripasso è normale e deve succedere: è esattamente il momento giusto per ripassare. Se ricordi ogni singola scheda, stai ripassando troppo presto e spendendo più tempo del necessario.
-2. **Imposta «Carte nuove e ripassi» su «Mista» o «Prima le nuove»** (impostazioni del mazzo) in modo che le schede nuove escano anche nei giorni di molti ripassi. I mazzi RWKV non tagliano le schede nuove per il carico di ripassi; mostrano sempre il totale di «Carte nuove al giorno».
-3. **Considera «Ripassi al giorno» come il punto di arresto di oggi**: fermati quando lo raggiungi e lascia il resto a domani.
-4. Per la scheda che proprio non riesci a ricordare, **Sospendila** o **Eliminala**. Ogni mazzo ha qualche scheda che non si fissa mai; è normale e capita a tutti.
+Intervieni con decisione: **Sospendile** o **Eliminale**, senza continuare a combatterci.
 
 ## È perché premo solo «Bene» e mai «Facile»?
 
 **Sostanzialmente no.** RWKV impara dalle tue abitudini con i pulsanti: se usi solo «Ancora» e «Bene», ti legge attraverso quei due pulsanti. Per questo Fushi offre «Nascondi i pulsanti «Difficile» e «Facile»»: usare solo due pulsanti va benissimo. La regola è **premi «Bene» se l'hai ricordata, «Ancora» se no**. Non premere «Facile» solo per far sparire una scheda; così ti sopravvaluta. Allo stesso modo, **non usare «Difficile» al posto di «Ancora»**: «Difficile» significa che l'hai ricordata con fatica. Se premi «Difficile» quando in realtà non ricordavi la scheda, il modello penserà che tu l'abbia ricordata.
 
-Il vero motivo per cui le schede continuano a tornare è nella sezione precedente.
-
 ## Premo spesso «Ancora». RWKV pensa che io sia scarso e mi sommerge di ripassi?
 
 A metà vero. Oltre a ogni scheda, RWKV tiene traccia anche dell'intero mazzo e del tuo rendimento complessivo recente. Molti «Ancora» in un mazzo gli dicono che il mazzo è difficile in generale, quindi **anche il ricordo delle altre schede di quel mazzo viene stimato più basso**, più schede scendono sotto l'obiettivo e i ripassi aumentano.
 
-Non ti sta punendo; sta stimando onestamente che la tua probabilità di rispondere bene a queste schede è bassa in questo momento. Premi «Ancora» quando sbagli. Premere «Bene» per ridurre il carico rende le sue stime sbagliate e ti sfuggiranno schede proprio quando hanno bisogno di ripasso. Per il carico di lavoro in sé, vedi la sezione precedente.
+Non ti sta punendo; sta stimando onestamente che la tua probabilità di rispondere bene a queste schede è bassa in questo momento. Premi «Ancora» quando sbagli. Premere «Bene» per ridurre il carico rende le sue stime sbagliate e ti sfuggiranno schede proprio quando hanno bisogno di ripasso.
 
 ## Con FSRS due «Bene» chiudono una scheda per la giornata. Perché RWKV la mostra ancora dopo quattro o cinque?
 
@@ -88,7 +77,7 @@ Nel momento in cui si diploma, la curva dell'oblio di FSRS parte dal 100%: non c
 
 RWKV non usa i passi. Stima onestamente quanto è probabile che tu risponda ancora bene alla scheda poco più tardi. Finché quella stima è sotto l'obiettivo, la scheda può tornare lo stesso giorno (ogni volta con almeno 5 altre risposte e 30 secondi di distanza). Vederla ancora dopo quattro o cinque «Bene» significa che, per quanto può capire, non l'hai ancora davvero acquisita.
 
-Quindi la radice del problema non è l'algoritmo, ma quelle poche schede: troppo difficili, troppo simili ad altre o con una frase d'esempio debole. Invece di abbassare ancora e ancora la ritenzione obiettivo, occupati delle schede: **Sospendile**, **Eliminale** o rifalle con un esempio migliore. Mantieni la ritenzione obiettivo al 60–80%.
+Quindi la radice del problema non è l'algoritmo, ma quelle poche schede: troppo difficili, troppo simili ad altre o con una frase d'esempio debole. Occupati delle schede: **Sospendile**, **Eliminale** o rifalle con un esempio migliore. Mantieni la ritenzione obiettivo al 60–80%.
 
 Inoltre, per i mazzi RWKV si consiglia di lasciare vuoti i **Passi di apprendimento** e i **Passi di riapprendimento** e lasciare che sia RWKV a decidere quando torna una scheda sbagliata; i mazzi che hanno portato con sé dei passi da un preset di Anki mostrano un avviso nelle impostazioni.
 
@@ -150,7 +139,7 @@ No. I mazzi RWKV mantengono aggiornati in background lo stato di memoria FSRS-7 
 
 | Impostazione (impostazioni del mazzo) | Consiglio | Perché |
 |---|---|---|
-| Ritenzione obiettivo | 60–80%; non usare il 90% predefinito di Anki | Il richiamo di RWKV non parte dal 100% per poi calare; anche subito dopo una risposta corretta si colloca vicino al tuo tasso di successo reale. Se imposti l'obiettivo più in alto, le schede appena risposte restano sotto l'obiettivo, lo stesso gruppo ritorna di continuo e i ripassi esplodono. Dimenticare da due a quattro schede su dieci al ripasso è il ritmo normale |
-| Ripassi al giorno | 200 risposte per impostazione predefinita, 10 volte le carte nuove al giorno predefinite (20); se cambi il limite delle carte nuove, scala questo valore nella stessa proporzione | Il numero di schede da ripassare di RWKV cambia a ogni risposta e le schede continuano a scendere sotto l'obiettivo, quindi senza un tetto potresti andare avanti senza mai fermarti. Il limite è il punto di arresto di oggi: le schede escono dal richiamo più basso al più alto; fermati quando lo raggiungi e lascia il resto a domani |
+| Ritenzione obiettivo | 60–80%; non usare il 90% predefinito di Anki | Se l'obiettivo è troppo alto, le stesse schede continuano a tornare. A parità di conoscenza, un obiettivo un po' più basso richiede meno fatica nel complesso, ma non abbassarlo troppo: se dimentichi troppo, ogni scheda richiede molto tempo per essere ricordata e alla fine è più lento |
+| Ripassi al giorno | 200 risposte per impostazione predefinita, 10 volte le carte nuove al giorno predefinite (20); se cambi il limite delle carte nuove, scala questo valore nella stessa proporzione | Il numero di schede da ripassare di RWKV cambia a ogni risposta; se continuano a scendere schede sotto l'obiettivo, senza un tetto potresti andare avanti all'infinito. Fermati quando raggiungi il limite e lascia il resto a più tardi; non serve smaltire tutte le schede in un solo giorno |
 | Passi di apprendimento / Passi di riapprendimento | Lasciare vuoti | I passi sono una regola fissa: rispondi abbastanza volte e la scheda si laurea. In genere servono solo ai pianificatori basati sulla scadenza come FSRS. RWKV stima da sé quando una scheda sbagliata deve tornare; lasciare i passi vuoti gli affida del tutto questo momento |
-| Ripassi minimi al giorno | Predefinito 40, un quinto del limite giornaliero di ripassi. Finché oggi non hai fatto questo numero di ripassi, integra con le schede a richiamo più basso anche se tutte sono sopra l'obiettivo; imposta `0` se non lo vuoi | RWKV aggiorna le sue stime solo in base a nuove risposte. Subito dopo aver smaltito un arretrato, per esempio, può mostrare solo una dozzina o due di schede al giorno; se rispondi a troppo poche, non riceve informazioni nuove e anche le schede successive non emergono. Rispondere ogni giorno ad almeno 25–50 schede a richiamo più basso gli dà un campione fresco, e le schede da ripassare iniziano a uscire |
+| Ripassi minimi al giorno | Predefinito 40, un quinto del limite giornaliero di ripassi. Finché oggi non hai fatto questo numero di ripassi, integra con le schede a richiamo più basso anche se tutte sono sopra l'obiettivo; imposta `0` se non lo vuoi | RWKV aggiorna le sue stime solo in base a nuove risposte. Subito dopo aver smaltito un arretrato, per esempio, può mostrare solo una dozzina o due di schede al giorno; se rispondi a troppo poche, RWKV potrebbe non aggiornarsi del tutto e anche le schede successive non emergono. Rispondere ogni giorno ad almeno 25–50 schede a richiamo più basso gli dà un campione fresco, e le schede da ripassare iniziano a uscire |

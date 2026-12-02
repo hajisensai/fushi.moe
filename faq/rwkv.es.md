@@ -1,6 +1,6 @@
 ---
-title: "¿Qué hace mejor la programación de RWKV? ¿Por qué las tarjetas siguen volviendo y los repasos se acumulan?"
-description: "RWKV es el programador predeterminado del repaso de Fushi. Predice el recuerdo claramente mejor que FSRS y SM-2 y no necesita entrenar parámetros. Tarjetas que se repiten todo el día, sin espacio para tarjetas nuevas, miles de repasos justo después de cambiar: casi siempre la retención objetivo está demasiado alta (por ejemplo, copiando el 90 % predeterminado de Anki). Este artículo explica por qué y qué cambiar."
+title: "¿Qué hace mejor la programación de RWKV? ¿Por qué se acumulan los repasos?"
+description: "RWKV es el programador predeterminado del repaso de Fushi. Predice el recuerdo claramente mejor que FSRS y SM-2 y no necesita entrenar parámetros. Este artículo explica por qué y qué cambiar."
 category: "Repaso y creación de tarjetas"
 order: 55.6
 date: 2026-11-30
@@ -42,7 +42,7 @@ El modelo predeterminado de Fushi es uno más pequeño de la misma línea, dimen
 Los inconvenientes, dichos con claridad:
 
 - Las tarjetas de repaso **no tienen una fecha de vencimiento fija**; cuándo aparecen cambia con tu estado general, así que «cuántas tengo mañana» es menos evidente que con FSRS.
-- **La retención objetivo significa algo distinto que en FSRS, y copiar tu ajuste de FSRS puede hacer que los repasos exploten en muy poco tiempo**; la mayoría de las preguntas siguientes vienen de aquí.
+- **La retención objetivo significa algo distinto que en FSRS, y copiar tu ajuste de FSRS puede hacer que los repasos exploten en muy poco tiempo**. Sin embargo, se recupera solo tras unos días de repasos normales; no pasa nada por no terminar hoy, no hace falta repasar todas las tarjetas en un solo día.
 - **Predicciones precisas no significan menos repasos.** El benchmark solo mide lo bien que cada algoritmo adivina, así que RWKV no puede subir su puntuación programando repasos extra. Tampoco promete menos repasos que FSRS, y no existe una conversión del tipo «RWKV al 80 % equivale a FSRS al 80 %».
 
 ## ¿Cómo decide RWKV qué tarjetas mostrar?
@@ -55,30 +55,19 @@ Entiende esto y el resto de la página se sigue solo:
 4. Por defecto va **primero los repasos y luego las tarjetas nuevas**: las nuevas solo llegan cuando se acaban los repasos.
 5. «Repasos por día» es el punto de parada de hoy, contado por defecto en respuestas.
 
-La clave es el punto 1: la estimación de recuerdo de RWKV **no empieza en el 100 % y decae.** Incluso justo después de acertar, estima el recuerdo cerca de tu tasa real de acierto en tarjetas como esta.
+## Hay unas pocas tarjetas que no logro recordar. ¿Qué hago?
 
-## Las mismas doce tarjetas vuelven todo el día y nunca llego a las nuevas. ¿Por qué?
-
-Casi siempre porque **tu retención objetivo es mayor que tu tasa real de acierto en esas tarjetas**.
-
-Qué hacer:
-
-1. **Pon la retención objetivo entre el 60 y el 80 %.** El beneficio del 90 % es sobre todo psicológico: rara vez te encuentras una tarjeta que no recuerdas, así que te preguntas menos si le pasa algo a tu memoria o a la app. Pero no recordar de dos a cuatro tarjetas de cada diez al repasar es normal y debe ocurrir: es justo el momento adecuado para repasar. Si recuerdas absolutamente todas las tarjetas, estás repasando demasiado pronto y gastando más tiempo del necesario.
-2. **Pon «Tarjetas nuevas y repasos» en «Mixta» o «Nuevas primero»** (ajustes del mazo) para que sigan saliendo tarjetas nuevas en los días de muchos repasos. Los mazos RWKV no recortan las tarjetas nuevas por la carga de repasos; siempre muestran el total de «Tarjetas nuevas por día».
-3. **Trata «Repasos por día» como el punto de parada de hoy**: para cuando lo alcances y deja el resto para mañana.
-4. Para esa tarjeta que simplemente no consigues recordar, **Suspéndela** o **Elimínala**. Todos los mazos tienen unas pocas tarjetas que nunca se quedan; es normal y le pasa a todo el mundo.
+Actúa con decisión: **Suspéndelas** o **Elimínalas**; no sigas peleándote con ellas.
 
 ## ¿Es porque solo pulso «Bien» y nunca «Fácil»?
 
 **Básicamente no.** RWKV aprende de tus propios hábitos con los botones: si solo usas «Otra vez» y «Bien», te lee a través de esos dos botones. Por eso Fushi ofrece «Ocultar los botones ‘Difícil’ y ‘Fácil’»: usar solo dos botones está perfectamente bien. La regla es **pulsa «Bien» si lo recordaste y «Otra vez» si no**. No pulses «Fácil» solo para que una tarjeta desaparezca; hace que te sobrestime. Del mismo modo, **no uses «Difícil» en lugar de «Otra vez»**: «Difícil» significa que lo recordaste con esfuerzo. Si pulsas «Difícil» cuando en realidad fallaste la tarjeta, el modelo pensará que la recordaste.
 
-El verdadero motivo por el que las tarjetas siguen volviendo está en la sección anterior.
-
 ## Pulso mucho «Otra vez». ¿RWKV piensa que soy malo y me ahoga en repasos?
 
 A medias. Además de cada tarjeta, RWKV también sigue el mazo entero y tu rendimiento global reciente. Muchos «Otra vez» en un mazo le dicen que el mazo es difícil en general, así que **el recuerdo de las demás tarjetas de ese mazo también se estima más bajo**, más tarjetas caen por debajo del objetivo y los repasos aumentan.
 
-No te está castigando; está estimando con honestidad que ahora mismo tu probabilidad de acertar estas tarjetas es baja. Pulsa «Otra vez» cuando falles. Pulsar «Bien» para reducir la carga hace que sus estimaciones sean erróneas y se te escaparán tarjetas justo cuando necesitan repaso. Sobre la carga de trabajo en sí, mira la sección anterior.
+No te está castigando; está estimando con honestidad que ahora mismo tu probabilidad de acertar estas tarjetas es baja. Pulsa «Otra vez» cuando falles. Pulsar «Bien» para reducir la carga hace que sus estimaciones sean erróneas y se te escaparán tarjetas justo cuando necesitan repaso.
 
 ## Con FSRS dos «Bien» terminan una tarjeta por hoy. ¿Por qué RWKV la sigue mostrando tras cuatro o cinco?
 
@@ -88,7 +77,7 @@ En el momento de graduarse, la curva de olvido de FSRS empieza en el 100 %: no t
 
 RWKV no usa pasos. Estima con honestidad cuán probable es que sigas acertando la tarjeta un poco más tarde. Mientras esa estimación esté por debajo del objetivo, la tarjeta puede volver el mismo día (cada vez con al menos 5 respuestas a otras tarjetas y 30 segundos de separación). Si todavía la ves tras cuatro o cinco «Bien», significa que, hasta donde puede saber, de verdad aún no la tienes.
 
-Así que la raíz del problema no es el algoritmo, sino esas pocas tarjetas: demasiado difíciles, demasiado parecidas a otras o con una frase de ejemplo floja. En vez de bajar la retención objetivo una y otra vez, ocúpate de las tarjetas: **Suspéndelas**, **Elimínalas** o rehazlas con un ejemplo mejor. Mantén la retención objetivo entre el 60 y el 80 %.
+Así que la raíz del problema no es el algoritmo, sino esas pocas tarjetas: demasiado difíciles, demasiado parecidas a otras o con una frase de ejemplo floja. Ocúpate de las tarjetas: **Suspéndelas**, **Elimínalas** o rehazlas con un ejemplo mejor. Mantén la retención objetivo entre el 60 y el 80 %.
 
 Además, para los mazos RWKV se recomienda dejar vacíos los **Pasos de aprendizaje** y los **Pasos de reaprendizaje** y dejar que RWKV decida cuándo vuelve una tarjeta fallada; los mazos que trajeron pasos de un preajuste de Anki muestran una advertencia en los ajustes.
 
@@ -150,7 +139,7 @@ No. Los mazos RWKV mantienen al día en segundo plano el estado de memoria FSRS-
 
 | Ajuste (ajustes del mazo) | Recomendación | Por qué |
 |---|---|---|
-| Retención objetivo | 60–80 %; no uses el 90 % predeterminado de Anki | El recuerdo de RWKV no empieza en 100 % y decae; incluso justo después de una respuesta correcta se sitúa cerca de tu tasa real de aciertos. Si pones el objetivo por encima, las tarjetas que acabas de responder siguen por debajo, el mismo grupo vuelve una y otra vez y los repasos se disparan. Olvidar de dos a cuatro de cada diez al repasar es el ritmo normal |
-| Repasos por día | 200 respuestas por defecto, 10 veces las tarjetas nuevas por día predeterminadas (20); si cambias el límite de tarjetas nuevas, escala este con la misma proporción | El número de pendientes de RWKV cambia al responder y siempre hay tarjetas que caen por debajo del objetivo, así que sin tope podrías seguir sin parar. El límite es el punto de parada de hoy: las tarjetas salen de menor a mayor recuerdo; para al alcanzarlo y deja el resto para mañana |
+| Retención objetivo | 60–80 %; no uses el 90 % predeterminado de Anki | Si el objetivo es demasiado alto, las mismas tarjetas siguen volviendo. Con el mismo nivel de conocimiento, un objetivo algo más bajo supone menos esfuerzo en conjunto, pero no lo bajes demasiado: si olvidas demasiado, cada tarjeta cuesta mucho recordarla y al final resulta más lento |
+| Repasos por día | 200 respuestas por defecto, 10 veces las tarjetas nuevas por día predeterminadas (20); si cambias el límite de tarjetas nuevas, escala este con la misma proporción | El número de pendientes de RWKV cambia al responder; si siguen cayendo tarjetas por debajo del objetivo, sin tope podrías seguir indefinidamente. Para al alcanzar el límite y deja el resto para después; no hace falta repasar todas las tarjetas en un solo día |
 | Pasos de aprendizaje / Pasos de reaprendizaje | Déjalos vacíos | Los pasos son una regla fija: responde suficientes veces y la tarjeta se gradúa. Por lo general solo los usan los planificadores por fecha de vencimiento como FSRS. RWKV estima por su cuenta cuándo debe volver una tarjeta fallada; dejar los pasos vacíos le entrega ese momento por completo |
-| Repasos mínimos al día | 40 por defecto, una quinta parte del límite diario de repasos. Hasta que hayas hecho esa cantidad de repasos hoy, se completa con las tarjetas de menor recuerdo aunque todas estén por encima del objetivo; pon `0` si no lo quieres | RWKV solo actualiza sus estimaciones con respuestas nuevas. Justo después de despejar un atraso, por ejemplo, puede mostrar apenas una docena o dos de tarjetas al día; si respondes muy pocas, no recibe información nueva y las tarjetas siguientes tampoco aparecen. Responder cada día al menos 25–50 tarjetas de menor recuerdo le da una muestra fresca, y las tarjetas que necesitan repaso empiezan a salir |
+| Repasos mínimos al día | 40 por defecto, una quinta parte del límite diario de repasos. Hasta que hayas hecho esa cantidad de repasos hoy, se completa con las tarjetas de menor recuerdo aunque todas estén por encima del objetivo; pon `0` si no lo quieres | RWKV solo actualiza sus estimaciones con respuestas nuevas. Justo después de despejar un atraso, por ejemplo, puede mostrar apenas una docena o dos de tarjetas al día; si respondes muy pocas, es posible que RWKV no se actualice del todo y las tarjetas siguientes tampoco aparecen. Responder cada día al menos 25–50 tarjetas de menor recuerdo le da una muestra fresca, y las tarjetas que necesitan repaso empiezan a salir |

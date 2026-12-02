@@ -1,6 +1,6 @@
 ---
-title: "Was macht die RWKV-Planung besser? Warum kommen Karten immer wieder und die Wiederholungen stauen sich?"
-description: "RWKV ist der Standard-Scheduler der Fushi-Wiederholung. Er sagt das Erinnern deutlich besser voraus als FSRS und SM-2 und braucht kein Training von Parametern. Karten, die den ganzen Tag in Schleife laufen, kein Platz für neue Karten, Tausende Wiederholungen direkt nach dem Wechsel: Fast immer ist die Ziel-Behaltensrate zu hoch eingestellt (zum Beispiel die 90 % von Anki übernommen). Dieser Artikel erklärt, warum, und was du ändern solltest."
+title: "Was macht die RWKV-Planung besser? Warum stauen sich die Wiederholungen?"
+description: "RWKV ist der Standard-Scheduler der Fushi-Wiederholung. Er sagt das Erinnern deutlich besser voraus als FSRS und SM-2 und braucht kein Training von Parametern. Dieser Artikel erklärt, warum, und was du ändern solltest."
 category: "Wiederholen & Karten erstellen"
 order: 55.6
 date: 2026-11-30
@@ -42,7 +42,7 @@ Der Standard in Fushi ist ein kleineres Modell aus derselben Linie, auf Speicher
 Die Nachteile, offen gesagt:
 
 - Wiederholungskarten **haben kein festes Fälligkeitsdatum**; wann sie auftauchen, verschiebt sich mit deinem Gesamtzustand, daher ist „wie viele sind es morgen“ weniger offensichtlich als bei FSRS.
-- **Die Ziel-Behaltensrate bedeutet etwas anderes als bei FSRS, und die FSRS-Einstellung zu übernehmen kann die Wiederholungen innerhalb kürzester Zeit explodieren lassen.** Die meisten Fragen unten kommen daher.
+- **Die Ziel-Behaltensrate bedeutet etwas anderes als bei FSRS, und die FSRS-Einstellung zu übernehmen kann die Wiederholungen innerhalb kürzester Zeit explodieren lassen.** Das erholt sich aber von selbst, wenn du ein paar Tage normal wiederholst; es ist in Ordnung, heute nicht fertig zu werden – du musst nicht an einem Tag alle Karten schaffen.
 - **Genaue Vorhersagen heißen nicht weniger Wiederholungen.** Der Benchmark misst nur, wie gut jeder Algorithmus rät; RWKV kann seine Punktzahl also nicht steigern, indem es zusätzliche Wiederholungen einplant. Er verspricht auch nicht weniger Wiederholungen als FSRS, und es gibt keine Umrechnung wie „RWKV bei 80 % entspricht FSRS bei 80 %“.
 
 ## Wie entscheidet RWKV, welche Karten gezeigt werden?
@@ -55,30 +55,19 @@ Wenn du das verstanden hast, ergibt sich der Rest der Seite von selbst:
 4. Standardmäßig gilt **erst Wiederholungen, dann neue Karten**: Neue Karten kommen erst, wenn die Wiederholungen aufgebraucht sind.
 5. „Wiederholungen pro Tag“ ist der Haltepunkt für heute und wird standardmäßig in Antworten gezählt.
 
-Der Schlüssel ist Punkt 1: Die Erinnerungsschätzung von RWKV **beginnt nicht bei 100 % und fällt dann ab.** Selbst direkt nach einer richtigen Antwort schätzt es die Erinnerung nahe an deiner tatsächlichen Erfolgsquote bei solchen Karten.
+## Ein paar Karten kann ich mir einfach nicht merken. Was tun?
 
-## Dieselben zwölf Karten kommen den ganzen Tag wieder und ich komme nie zu neuen Karten. Warum?
-
-Fast immer, weil **deine Ziel-Behaltensrate höher ist als deine tatsächliche Erfolgsquote bei diesen Karten.**
-
-Was du tun kannst:
-
-1. **Setze die Ziel-Behaltensrate auf 60–80 %.** Der Vorteil von 90 % ist überwiegend psychologisch: Du triffst selten eine Karte, an die du dich nicht erinnerst, und fragst dich daher seltener, ob mit deinem Gedächtnis oder mit der App etwas nicht stimmt. Aber bei zwei bis vier von zehn Karten beim Wiederholen nicht zu wissen, ist normal und soll so sein – genau das ist der richtige Zeitpunkt zum Wiederholen. Wenn du dich an jede einzelne Karte erinnerst, wiederholst du zu früh und verbringst mehr Zeit als nötig.
-2. **Stelle „Neue Karten und Wiederholungen“ auf „Gemischt“ oder „Neue zuerst“** (Stapeleinstellungen), damit auch an Tagen mit vielen Wiederholungen neue Karten kommen. RWKV-Stapel kürzen neue Karten nicht wegen der Wiederholungslast; sie zeigen immer die volle Zahl von „Neue Karten pro Tag“.
-3. **Betrachte „Wiederholungen pro Tag“ als Haltepunkt für heute**: Hör auf, wenn du ihn erreichst, und lass den Rest für morgen.
-4. Eine Karte, die du einfach nicht behältst, **setze aus** oder **lösche** sie. In jedem Stapel gibt es ein paar Karten, die nie haften bleiben; das ist normal und passiert jedem.
+Geh konsequent damit um: **Setze sie aus** oder **lösche** sie; kämpfe nicht ständig gegen sie an.
 
 ## Liegt es daran, dass ich nur „Gut“ drücke und nie „Einfach“?
 
 **Im Grunde nein.** RWKV lernt aus deinen eigenen Tastengewohnheiten: Wenn du nur „Nochmal“ und „Gut“ benutzt, liest es dich über diese beiden Tasten. Deshalb gibt es in Fushi „Schaltflächen ‚Schwer‘ und ‚Einfach‘ ausblenden“ – nur zwei Tasten zu benutzen ist völlig in Ordnung. Die Regel lautet: **„Gut“, wenn du dich erinnert hast, „Nochmal“, wenn nicht.** Drücke nicht „Einfach“, nur damit eine Karte verschwindet; dann überschätzt es dich. Ebenso gilt: **Nimm „Schwer“ nicht anstelle von „Nochmal“.** „Schwer“ heißt, du hast dich mit Mühe erinnert. Wenn du „Schwer“ drückst, obwohl du die Karte tatsächlich nicht abrufen konntest, glaubt das Modell, du hättest dich erinnert.
 
-Der wahre Grund, warum Karten immer wieder kommen, steht im vorigen Abschnitt.
-
 ## Ich drücke oft „Nochmal“. Hält RWKV mich für schlecht und überschwemmt mich mit Wiederholungen?
 
 Zur Hälfte richtig. Neben jeder einzelnen Karte verfolgt RWKV auch den ganzen Stapel und deine jüngste Gesamtleistung. Viele „Nochmal“ in einem Stapel sagen ihm, dass der Stapel insgesamt schwierig ist, daher **wird auch die Erinnerung der anderen Karten in diesem Stapel niedriger geschätzt**, mehr Karten fallen unter das Ziel, und die Wiederholungen nehmen zu.
 
-Es bestraft dich nicht, sondern schätzt ehrlich, dass deine Chance, diese Karten gerade richtig zu beantworten, niedrig ist. Drücke „Nochmal“, wenn du es nicht wusstest. Wenn du „Gut“ drückst, um die Arbeit zu verringern, werden seine Schätzungen falsch, und dir entgehen Karten genau dann, wenn sie wiederholt werden müssten. Zur Arbeitslast selbst siehe den vorigen Abschnitt.
+Es bestraft dich nicht, sondern schätzt ehrlich, dass deine Chance, diese Karten gerade richtig zu beantworten, niedrig ist. Drücke „Nochmal“, wenn du es nicht wusstest. Wenn du „Gut“ drückst, um die Arbeit zu verringern, werden seine Schätzungen falsch, und dir entgehen Karten genau dann, wenn sie wiederholt werden müssten.
 
 ## Bei FSRS beenden zwei „Gut“ eine Karte für den Tag. Warum zeigt RWKV sie nach vier oder fünf noch?
 
@@ -88,7 +77,7 @@ In dem Moment, in dem sie abschließt, beginnt die Vergessenskurve von FSRS bei 
 
 RWKV verwendet keine Schritte. Es schätzt ehrlich, wie wahrscheinlich du die Karte etwas später noch richtig beantwortest. Solange diese Schätzung unter dem Ziel liegt, kann die Karte noch am selben Tag zurückkommen (jedes Mal mindestens 5 andere Antworten und 30 Sekunden Abstand). Wenn du sie nach vier oder fünf „Gut“ noch siehst, heißt das, dass du sie nach seiner Einschätzung wirklich noch nicht beherrschst.
 
-Die Wurzel des Problems ist also nicht der Algorithmus, sondern diese paar Karten: zu schwer, anderen Karten zu ähnlich oder ein schwacher Beispielsatz. Statt die Ziel-Behaltensrate immer weiter zu senken, kümmere dich um die Karten – **setze sie aus**, **lösche** sie oder erstelle sie mit einem besseren Beispiel neu. Halte die Ziel-Behaltensrate bei 60–80 %.
+Die Wurzel des Problems ist also nicht der Algorithmus, sondern diese paar Karten: zu schwer, anderen Karten zu ähnlich oder ein schwacher Beispielsatz. Kümmere dich um die Karten – **setze sie aus**, **lösche** sie oder erstelle sie mit einem besseren Beispiel neu. Halte die Ziel-Behaltensrate bei 60–80 %.
 
 Außerdem wird für RWKV-Stapel empfohlen, **Lernschritte** und **Neulernschritte** leer zu lassen und RWKV entscheiden zu lassen, wann eine falsch beantwortete Karte zurückkehrt; Stapel, die Schritte aus einer Anki-Voreinstellung übernommen haben, zeigen in den Einstellungen eine Warnung.
 
@@ -150,7 +139,7 @@ Nein. RWKV-Stapel halten den FSRS-7-Gedächtniszustand und die Fälligkeit jeder
 
 | Einstellung (Stapeleinstellungen) | Empfehlung | Warum |
 |---|---|---|
-| Ziel-Behaltensrate | 60–80 %; nicht Ankis Standard von 90 % | Die Abrufwahrscheinlichkeit von RWKV startet nicht bei 100 % und fällt dann ab; selbst direkt nach einer richtigen Antwort liegt sie nahe deiner echten Erfolgsquote. Setzt du das Ziel darüber, liegen gerade beantwortete Karten weiter darunter, dieselbe Gruppe kommt immer wieder und die Wiederholungen explodieren. Dass du bei zwei bis vier von zehn Karten nicht mehr weißt, ist der normale Rhythmus |
-| Wiederholungen pro Tag | Standard 200 Antworten, das Zehnfache der standardmäßigen neuen Karten pro Tag (20); ändere das Limit für neue Karten, skaliere diesen Wert im gleichen Verhältnis | Die Fälligkeitszahl von RWKV ändert sich mit jeder Antwort, und immer wieder fallen Karten unter das Ziel; ohne Limit machst du womöglich endlos weiter. Das Limit ist der Haltepunkt für heute: Die Karten kommen nach niedrigster Abrufwahrscheinlichkeit zuerst; hör auf, wenn du es erreichst, und lass den Rest für morgen |
+| Ziel-Behaltensrate | 60–80 %; nicht Ankis Standard von 90 % | Ist das Ziel zu hoch, kommen dieselben Karten immer wieder. Bei gleichem Wissensstand ist ein etwas niedrigeres Ziel insgesamt weniger Aufwand, aber senke es nicht zu stark: Vergisst du zu viel, braucht jede Karte lange zum Erinnern, und es wird am Ende langsamer |
+| Wiederholungen pro Tag | Standard 200 Antworten, das Zehnfache der standardmäßigen neuen Karten pro Tag (20); ändere das Limit für neue Karten, skaliere diesen Wert im gleichen Verhältnis | Die Fälligkeitszahl von RWKV ändert sich mit jeder Antwort; fallen immer wieder Karten unter das Ziel, machst du ohne Limit womöglich endlos weiter. Hör auf, wenn du das Limit erreichst, und lass den Rest für später; du musst nicht an einem Tag alle Karten schaffen |
 | Lernschritte / Neulernschritte | Leer lassen | Schritte sind eine feste Regel: Antworte oft genug, und die Karte schließt ab. Sie werden meist nur von Fälligkeitsplanern wie FSRS genutzt. RWKV schätzt selbst, wann eine falsch beantwortete Karte wiederkommen soll; lässt du die Schritte leer, überlässt du diesen Zeitpunkt ganz ihm |
-| Mindestwiederholungen pro Tag | Standard 40, ein Fünftel des täglichen Wiederholungslimits. Bis du heute so viele Wiederholungen gemacht hast, wird aus den Karten mit der niedrigsten Abrufwahrscheinlichkeit aufgefüllt, auch wenn alle Karten über dem Ziel liegen; setze auf `0`, wenn du das nicht willst | RWKV aktualisiert seine Schätzungen nur anhand neuer Antworten. Direkt nach dem Abbau eines Rückstaus zeigt es zum Beispiel vielleicht nur ein bis zwei Dutzend Karten pro Tag; antwortest du zu wenig, bekommt es keine neuen Informationen, und auch spätere Karten tauchen nicht auf. Wenn du täglich mindestens 25–50 Karten mit der niedrigsten Abrufwahrscheinlichkeit beantwortest, erhält es eine frische Stichprobe, und die Karten, die wiederholt werden müssen, kommen nach und nach durch |
+| Mindestwiederholungen pro Tag | Standard 40, ein Fünftel des täglichen Wiederholungslimits. Bis du heute so viele Wiederholungen gemacht hast, wird aus den Karten mit der niedrigsten Abrufwahrscheinlichkeit aufgefüllt, auch wenn alle Karten über dem Ziel liegen; setze auf `0`, wenn du das nicht willst | RWKV aktualisiert seine Schätzungen nur anhand neuer Antworten. Direkt nach dem Abbau eines Rückstaus zeigt es zum Beispiel vielleicht nur ein bis zwei Dutzend Karten pro Tag; antwortest du zu wenig, wird RWKV womöglich nicht vollständig aktualisiert, und auch spätere Karten tauchen nicht auf. Wenn du täglich mindestens 25–50 Karten mit der niedrigsten Abrufwahrscheinlichkeit beantwortest, erhält es eine frische Stichprobe, und die Karten, die wiederholt werden müssen, kommen nach und nach durch |

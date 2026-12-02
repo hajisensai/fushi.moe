@@ -1,6 +1,6 @@
 ---
-title: "O que torna o agendamento RWKV melhor? Por que os cartões voltam toda hora e as revisões se acumulam?"
-description: "O RWKV é o agendador padrão da revisão do Fushi. Ele prevê a lembrança claramente melhor que o FSRS e o SM-2 e não precisa de treino de parâmetros. Cartões que voltam o dia todo, sem espaço para cartões novos, milhares de revisões logo após a troca: quase sempre a retenção desejada está alta demais (por exemplo, copiada dos 90% padrão do Anki). Este artigo explica o porquê e o que mudar."
+title: "O que torna o agendamento RWKV melhor? Por que as revisões se acumulam?"
+description: "O RWKV é o agendador padrão da revisão do Fushi. Ele prevê a lembrança claramente melhor que o FSRS e o SM-2 e não precisa de treino de parâmetros. Este artigo explica o porquê e o que mudar."
 category: "Revisão e criação de cartões"
 order: 55.6
 date: 2026-11-30
@@ -42,7 +42,7 @@ O padrão do Fushi é um modelo menor da mesma linha, dimensionado para economiz
 Os custos, ditos com clareza:
 
 - Os cartões de revisão **não têm data de vencimento fixa**; quando aparecem muda com o seu estado geral, então “quantos amanhã” é menos óbvio do que com o FSRS.
-- **A retenção desejada significa algo diferente do que no FSRS, e copiar a sua configuração do FSRS pode fazer as revisões explodirem em pouquíssimo tempo** — a maioria das perguntas abaixo vem daí.
+- **A retenção desejada significa algo diferente do que no FSRS, e copiar a sua configuração do FSRS pode fazer as revisões explodirem em pouquíssimo tempo**. Mas ele se recupera sozinho depois de alguns dias de revisões normais; não tem problema não terminar hoje, você não precisa passar por todos os cartões em um só dia.
 - **Previsões precisas não significam menos revisões.** O benchmark mede apenas o quanto cada algoritmo acerta, então o RWKV não consegue aumentar sua nota agendando revisões extras. Ele também não promete menos revisões do que o FSRS, e não existe uma conversão do tipo “RWKV a 80% equivale a FSRS a 80%”.
 
 ## Como o RWKV decide quais cartões mostrar?
@@ -55,30 +55,19 @@ Entenda isto e o resto da página se encaixa:
 4. Por padrão é **primeiro as revisões, depois os cartões novos**: os novos só vêm quando as revisões acabam.
 5. “Revisões por dia” é o ponto de parada de hoje, contado em respostas por padrão.
 
-O ponto-chave é o 1: a estimativa de lembrança do RWKV **não começa em 100% e decai**. Mesmo logo depois de você acertar, ele estima a lembrança perto da sua taxa real de acerto em cartões como esse.
+## Há alguns cartões que simplesmente não consigo lembrar. O que fazer?
 
-## Os mesmos doze cartões voltam o dia todo e nunca chego aos novos. Por quê?
-
-Quase sempre porque **a sua retenção desejada é maior do que a sua taxa real de acerto nesses cartões**.
-
-O que fazer:
-
-1. **Defina a retenção desejada entre 60% e 80%.** O benefício dos 90% é sobretudo psicológico: você raramente encontra um cartão que não consegue lembrar, então tem menos chance de se perguntar se há algo errado com a sua memória ou com o app. Mas não lembrar de dois a quatro cartões em dez na hora da revisão é normal, e deve acontecer — é exatamente o momento certo de revisar. Se você lembra de todos os cartões, está revisando cedo demais e gastando mais tempo do que precisa.
-2. **Defina “Cartões novos e revisões” como “Misturado” ou “Novos primeiro”** (configurações do baralho) para que cartões novos continuem saindo em dias de muitas revisões. Os baralhos RWKV não cortam cartões novos por causa da carga de revisões; sempre mostram o “Cartões novos por dia” completo.
-3. **Trate “Revisões por dia” como o ponto de parada de hoje**: pare ao atingi-lo e deixe o resto para amanhã.
-4. Para o cartão ocasional que você simplesmente não consegue lembrar, **Suspenda** ou **Exclua**. Todo baralho tem alguns cartões que nunca fixam; isso é normal e acontece com todo mundo.
+Resolva com firmeza: **Suspenda** ou **Exclua**, sem ficar brigando com eles.
 
 ## É porque eu só aperto “Bom” e nunca “Fácil”?
 
 **Basicamente não.** O RWKV aprende com os seus próprios hábitos de botão: se você só usa “De novo” e “Bom”, ele lê você por esses dois botões. Por isso o Fushi oferece “Ocultar os botões ‘Difícil’ e ‘Fácil’” — usar só dois botões é totalmente aceitável. A regra é: **aperte “Bom” se lembrou, “De novo” se não lembrou**. Não aperte “Fácil” só para o cartão sumir; isso o faz superestimar você. Do mesmo modo, **não use “Difícil” no lugar de “De novo”**: “Difícil” significa que você lembrou com esforço. Se você apertar “Difícil” quando na verdade não lembrou do cartão, o modelo vai achar que você lembrou.
 
-O verdadeiro motivo de os cartões voltarem está na seção anterior.
-
 ## Aperto “De novo” muito. O RWKV acha que sou ruim e me afoga em revisões?
 
 Meio certo. Além de cada cartão, o RWKV também acompanha o baralho inteiro e o seu desempenho geral recente. Muitos “De novo” em um baralho indicam a ele que o baralho é em geral difícil, então **a lembrança dos outros cartões desse baralho também é estimada mais baixa**, mais cartões ficam abaixo da meta e as revisões aumentam.
 
-Ele não está punindo você; está estimando com honestidade que a sua chance de acertar esses cartões é baixa agora. Aperte “De novo” quando errar. Apertar “Bom” para reduzir a carga faz as estimativas dele ficarem erradas, e você perderá cartões justamente quando precisam de revisão. Quanto à carga em si, veja a seção anterior.
+Ele não está punindo você; está estimando com honestidade que a sua chance de acertar esses cartões é baixa agora. Aperte “De novo” quando errar. Apertar “Bom” para reduzir a carga faz as estimativas dele ficarem erradas, e você perderá cartões justamente quando precisam de revisão.
 
 ## Com o FSRS, dois “Bom” encerram um cartão no dia. Por que o RWKV continua mostrando depois de quatro ou cinco?
 
@@ -88,7 +77,7 @@ No momento em que se forma, a curva de esquecimento do FSRS começa em 100%: ele
 
 O RWKV não usa etapas. Ele estima com honestidade a chance de você ainda acertar o cartão um pouco mais tarde. Enquanto essa estimativa estiver abaixo da meta, o cartão pode voltar no mesmo dia (com pelo menos 5 outras respostas e 30 segundos de intervalo a cada vez). Ainda ver o cartão depois de quatro ou cinco “Bom” significa que, até onde ele consegue avaliar, você realmente ainda não o dominou.
 
-Então a raiz do problema não é o algoritmo; são esses poucos cartões: difíceis demais, parecidos demais com outros ou com uma frase de exemplo fraca. Em vez de baixar a retenção desejada vez após vez, resolva os cartões — **Suspenda** ou **Exclua**, ou refaça com um exemplo melhor. Mantenha a retenção desejada entre 60% e 80%.
+Então a raiz do problema não é o algoritmo; são esses poucos cartões: difíceis demais, parecidos demais com outros ou com uma frase de exemplo fraca. Resolva os cartões — **Suspenda** ou **Exclua**, ou refaça com um exemplo melhor. Mantenha a retenção desejada entre 60% e 80%.
 
 Além disso, para baralhos RWKV recomenda-se deixar **Etapas de aprendizado** e **Etapas de reaprendizado** vazias e deixar o RWKV decidir quando um cartão errado volta; baralhos que trouxeram etapas de uma predefinição do Anki mostram um aviso nas configurações.
 
@@ -150,7 +139,7 @@ Não. Os baralhos RWKV mantêm atualizados em segundo plano o estado de memória
 
 | Configuração (configurações do baralho) | Recomendação | Por quê |
 |---|---|---|
-| Retenção desejada | 60–80%; não use os 90% padrão do Anki | A recordação do RWKV não começa em 100% e decai; mesmo logo após uma resposta certa, ela fica perto da sua taxa real de acerto. Se você põe a meta acima disso, os cartões que acabou de responder continuam abaixo dela, o mesmo lote volta sem parar e as revisões explodem. Esquecer de dois a quatro em cada dez na revisão é o ritmo normal |
-| Revisões por dia | Padrão 200 respostas, 10 vezes os cartões novos por dia padrão (20); se mudar o limite de cartões novos, ajuste este na mesma proporção | A contagem de pendentes do RWKV muda conforme você responde e cartões continuam caindo abaixo da meta; sem um limite, você pode seguir sem parar. O limite é o ponto de parada de hoje: os cartões saem do menor para o maior recall; pare ao atingi-lo e deixe o resto para amanhã |
+| Retenção desejada | 60–80%; não use os 90% padrão do Anki | Se a meta for alta demais, os mesmos cartões ficam voltando. Com o mesmo nível de conhecimento, uma meta um pouco mais baixa dá menos trabalho no conjunto, mas não a reduza demais: se esquecer demais, cada cartão leva muito tempo para ser lembrado e, no fim, fica mais lento |
+| Revisões por dia | Padrão 200 respostas, 10 vezes os cartões novos por dia padrão (20); se mudar o limite de cartões novos, ajuste este na mesma proporção | A contagem de pendentes do RWKV muda conforme você responde; se os cartões continuam caindo abaixo da meta, sem um limite você pode seguir para sempre. Pare ao atingir o limite e deixe o resto para depois; você não precisa passar por todos os cartões em um só dia |
 | Etapas de aprendizado / Etapas de reaprendizado | Deixe vazio | As etapas são uma regra fixa: responda vezes suficientes e o cartão se gradua. Em geral só são usadas por agendadores por data de vencimento, como o FSRS. O RWKV estima por conta própria quando um cartão errado deve voltar; deixar as etapas vazias entrega esse momento totalmente a ele |
-| Mínimo de revisões por dia | Padrão 40, um quinto do limite diário de revisões. Até fazer essa quantidade de revisões hoje, ele complementa com os cartões de menor recall, mesmo que todos estejam acima da meta; defina `0` se não quiser isso | O RWKV só atualiza suas estimativas a partir de novas respostas. Logo depois de zerar um acúmulo, por exemplo, ele pode mostrar apenas uma ou duas dezenas de cartões por dia; se você responder poucos, ele não recebe informação nova e os cartões seguintes também não aparecem. Responder pelo menos 25–50 cartões de menor recall por dia dá a ele uma amostra nova, e os cartões que precisam de revisão passam a surgir |
+| Mínimo de revisões por dia | Padrão 40, um quinto do limite diário de revisões. Até fazer essa quantidade de revisões hoje, ele complementa com os cartões de menor recall, mesmo que todos estejam acima da meta; defina `0` se não quiser isso | O RWKV só atualiza suas estimativas a partir de novas respostas. Logo depois de zerar um acúmulo, por exemplo, ele pode mostrar apenas uma ou duas dezenas de cartões por dia; se você responder poucos, o RWKV pode não ser totalmente atualizado e os cartões seguintes também não aparecem. Responder pelo menos 25–50 cartões de menor recall por dia dá a ele uma amostra nova, e os cartões que precisam de revisão passam a surgir |
