@@ -65,7 +65,7 @@ Cần làm gì:
 
 1. **Đặt tỷ lệ ghi nhớ mục tiêu ở mức 60–80%.** Lợi ích của 90% chủ yếu là tâm lý: bạn hiếm khi gặp thẻ không nhớ nổi, nên ít tự hỏi trí nhớ hay ứng dụng có vấn đề gì không. Nhưng việc không nhớ được hai đến bốn thẻ trong mười thẻ lúc ôn tập là bình thường, và nên như thế — đó chính là thời điểm đúng để ôn. Nếu bạn nhớ mọi thẻ, nghĩa là bạn đang ôn quá sớm và tốn nhiều thời gian hơn mức cần thiết.
 2. **Đặt “Thẻ mới và ôn tập” thành “Trộn lẫn” hoặc “Thẻ mới trước”** (cài đặt bộ thẻ) để thẻ mới vẫn xuất hiện vào những ngày nhiều lượt ôn. Các bộ thẻ RWKV không cắt thẻ mới vì khối lượng ôn tập; chúng luôn hiển thị đủ “Thẻ mới mỗi ngày”.
-3. **Coi “Lượt ôn tập mỗi ngày” là điểm dừng của hôm nay**: chạm mức đó thì dừng, phần còn lại để mai. Đừng bật “Bỏ qua giới hạn ôn tập hằng ngày”.
+3. **Coi “Lượt ôn tập mỗi ngày” là điểm dừng của hôm nay**: chạm mức đó thì dừng, phần còn lại để mai.
 4. Với những thẻ lẻ tẻ bạn không tài nào nhớ nổi, hãy **Tạm ngưng** hoặc **Xóa**. Bộ thẻ nào cũng có vài thẻ không bao giờ thấm; điều đó bình thường và ai cũng gặp.
 
 ## Có phải vì tôi chỉ bấm “Tốt” mà không bao giờ bấm “Dễ”?
@@ -99,7 +99,7 @@ RWKV **bỏ qua các ngày đến hạn cũ**. Ngay lúc bạn chuyển, mọi t
 Cần làm gì:
 
 - Trước hết hạ tỷ lệ ghi nhớ mục tiêu xuống 60–80%; con số giảm ngay.
-- Giữ giới hạn ôn tập hằng ngày (mặc định 200 câu trả lời), **đừng bật “Bỏ qua giới hạn ôn tập hằng ngày”**, và mỗi ngày dừng khi chạm giới hạn. Phần tồn đọng sẽ hết sau vài ngày, và các thẻ ở đầu hàng luôn là những thẻ bạn dễ quên nhất.
+- Giữ giới hạn ôn tập hằng ngày (mặc định 200 câu trả lời), và mỗi ngày dừng khi chạm giới hạn. Phần tồn đọng sẽ hết sau vài ngày, và các thẻ ở đầu hàng luôn là những thẻ bạn dễ quên nhất.
 - “Lượt ôn tập tối thiểu mỗi ngày” (mặc định 40 cho bộ thẻ mới) bù thêm lượt ôn khi RWKV cho rằng bạn nhớ hết; nó không liên quan đến việc ồ ạt xuất hiện đột ngột.
 
 ## Số thẻ đến hạn thay đổi sau mỗi câu trả lời, và đôi khi còn tăng lên. Vì sao?
@@ -151,7 +151,6 @@ Không. Các bộ thẻ RWKV luôn giữ trạng thái trí nhớ FSRS-7 và ng�
 | Thiết lập (cài đặt bộ thẻ) | Khuyến nghị |
 |---|---|
 | Tỷ lệ ghi nhớ mục tiêu | 60–80%; đừng dùng mức 90% mặc định của Anki |
-| Thẻ mới và ôn tập | Nhiều lượt ôn nhưng muốn thẻ mới đều đặn: “Trộn lẫn” hoặc “Thẻ mới trước” |
-| Lượt ôn tập mỗi ngày | Coi là điểm dừng của hôm nay; đừng bật “Bỏ qua giới hạn ôn tập hằng ngày” |
+| Lượt ôn tập mỗi ngày | Mặc định 200 câu trả lời, gấp 10 lần số thẻ mới mỗi ngày mặc định (20); nếu đổi giới hạn thẻ mới, hãy điều chỉnh mục này theo cùng tỷ lệ |
 | Các bước học / Các bước học lại | Để trống |
-| Lượt ôn tập tối thiểu mỗi ngày | Mặc định 40; đặt 0 nếu không muốn bù thêm khi bạn nhớ hết |
+| Lượt ôn tập tối thiểu mỗi ngày | Mặc định 40, bằng một phần năm giới hạn ôn tập hằng ngày. Cho đến khi hôm nay bạn ôn đủ số này, hệ thống sẽ bù từ những thẻ có tỷ lệ nhớ thấp nhất dù mọi thẻ đều trên mục tiêu; đặt `0` nếu bạn không muốn vậy |

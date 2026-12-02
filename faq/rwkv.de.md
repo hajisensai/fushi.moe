@@ -65,7 +65,7 @@ Was du tun kannst:
 
 1. **Setze die Ziel-Behaltensrate auf 60–80 %.** Der Vorteil von 90 % ist überwiegend psychologisch: Du triffst selten eine Karte, an die du dich nicht erinnerst, und fragst dich daher seltener, ob mit deinem Gedächtnis oder mit der App etwas nicht stimmt. Aber bei zwei bis vier von zehn Karten beim Wiederholen nicht zu wissen, ist normal und soll so sein – genau das ist der richtige Zeitpunkt zum Wiederholen. Wenn du dich an jede einzelne Karte erinnerst, wiederholst du zu früh und verbringst mehr Zeit als nötig.
 2. **Stelle „Neue Karten und Wiederholungen“ auf „Gemischt“ oder „Neue zuerst“** (Stapeleinstellungen), damit auch an Tagen mit vielen Wiederholungen neue Karten kommen. RWKV-Stapel kürzen neue Karten nicht wegen der Wiederholungslast; sie zeigen immer die volle Zahl von „Neue Karten pro Tag“.
-3. **Betrachte „Wiederholungen pro Tag“ als Haltepunkt für heute**: Hör auf, wenn du ihn erreichst, und lass den Rest für morgen. Schalte „Tägliches Wiederholungslimit ignorieren“ nicht ein.
+3. **Betrachte „Wiederholungen pro Tag“ als Haltepunkt für heute**: Hör auf, wenn du ihn erreichst, und lass den Rest für morgen.
 4. Eine Karte, die du einfach nicht behältst, **setze aus** oder **lösche** sie. In jedem Stapel gibt es ein paar Karten, die nie haften bleiben; das ist normal und passiert jedem.
 
 ## Liegt es daran, dass ich nur „Gut“ drücke und nie „Einfach“?
@@ -99,7 +99,7 @@ RWKV **ignoriert die alten Fälligkeitsdaten**. In dem Moment, in dem du wechsel
 Was du tun kannst:
 
 - Senke zuerst die Ziel-Behaltensrate auf 60–80 %; die Zahl sinkt sofort.
-- Behalte das tägliche Wiederholungslimit bei (standardmäßig 200 Antworten), **schalte „Tägliches Wiederholungslimit ignorieren“ nicht ein** und höre jeden Tag auf, wenn du es erreichst. Der Rückstand baut sich in ein paar Tagen ab, und vorn stehen immer die Karten, die du am ehesten vergisst.
+- Behalte das tägliche Wiederholungslimit bei (standardmäßig 200 Antworten) und höre jeden Tag auf, wenn du es erreichst. Der Rückstand baut sich in ein paar Tagen ab, und vorn stehen immer die Karten, die du am ehesten vergisst.
 - „Mindestwiederholungen pro Tag“ (bei neuen Stapeln standardmäßig 40) füllt die Wiederholungen auf, wenn RWKV denkt, dass du alles weißt; das hat nichts mit einer plötzlichen Flut zu tun.
 
 ## Die Fälligkeitszahl ändert sich nach jeder Antwort und steigt manchmal. Warum?
@@ -151,7 +151,6 @@ Nein. RWKV-Stapel halten den FSRS-7-Gedächtniszustand und die Fälligkeit jeder
 | Einstellung (Stapeleinstellungen) | Empfehlung |
 |---|---|
 | Ziel-Behaltensrate | 60–80 %; nicht Ankis Standard von 90 % |
-| Neue Karten und Wiederholungen | Viele Wiederholungen, aber du willst gleichmäßig neue Karten: „Gemischt“ oder „Neue zuerst“ |
-| Wiederholungen pro Tag | Als Haltepunkt für heute behandeln; „Tägliches Wiederholungslimit ignorieren“ nicht einschalten |
+| Wiederholungen pro Tag | Standard 200 Antworten, das Zehnfache der standardmäßigen neuen Karten pro Tag (20); ändere das Limit für neue Karten, skaliere diesen Wert im gleichen Verhältnis |
 | Lernschritte / Neulernschritte | Leer lassen |
-| Mindestwiederholungen pro Tag | Standard 40; auf 0 setzen, wenn du kein Auffüllen willst, wenn du alles weißt |
+| Mindestwiederholungen pro Tag | Standard 40, ein Fünftel des täglichen Wiederholungslimits. Bis du heute so viele Wiederholungen gemacht hast, wird aus den Karten mit der niedrigsten Abrufwahrscheinlichkeit aufgefüllt, auch wenn alle Karten über dem Ziel liegen; setze auf `0`, wenn du das nicht willst |

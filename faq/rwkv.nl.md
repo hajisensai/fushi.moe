@@ -65,7 +65,7 @@ Wat je kunt doen:
 
 1. **Zet de beoogde retentie op 60–80%.** Het voordeel van 90% is vooral psychologisch: je komt zelden een kaart tegen die je niet kunt oproepen, dus je vraagt je minder af of er iets mis is met je geheugen of met de app. Maar bij het herhalen twee tot vier van de tien kaarten niet weten is normaal en hoort zo te zijn — dat is precies het juiste moment om te herhalen. Als je elke kaart onthoudt, herhaal je te vroeg en besteed je meer tijd dan nodig.
 2. **Zet „Nieuwe kaarten en herhalingen” op „Gemengd” of „Nieuw eerst”** (stapelinstellingen), zodat er ook op dagen met veel herhalingen nieuwe kaarten komen. RWKV-stapels korten nieuwe kaarten niet in vanwege de herhaallast; ze tonen altijd het volledige aantal van „Nieuwe kaarten per dag”.
-3. **Zie „Herhalingen per dag” als het stoppunt van vandaag**: stop als je het haalt en laat de rest voor morgen. Schakel „Daglimiet voor herhalingen negeren” niet in.
+3. **Zie „Herhalingen per dag” als het stoppunt van vandaag**: stop als je het haalt en laat de rest voor morgen.
 4. Voor die ene kaart die je gewoon niet kunt onthouden: **Opschorten** of **Verwijderen**. Elke stapel heeft een paar kaarten die nooit blijven hangen; dat is normaal en overkomt iedereen.
 
 ## Komt het doordat ik alleen „Goed” druk en nooit „Makkelijk”?
@@ -99,7 +99,7 @@ RWKV **negeert de oude vervaldata**. Op het moment dat je overschakelt, komen al
 Wat je kunt doen:
 
 - Verlaag eerst de beoogde retentie naar 60–80%; het aantal daalt meteen.
-- Houd de daglimiet voor herhalingen aan (standaard 200 antwoorden), **schakel „Daglimiet voor herhalingen negeren” niet in** en stop elke dag als je de limiet haalt. De achterstand is in een paar dagen weg, en de kaarten vooraan zijn altijd degene die je het meest waarschijnlijk vergeet.
+- Houd de daglimiet voor herhalingen aan (standaard 200 antwoorden) en stop elke dag als je de limiet haalt. De achterstand is in een paar dagen weg, en de kaarten vooraan zijn altijd degene die je het meest waarschijnlijk vergeet.
 - „Minimum aantal herhalingen per dag” (standaard 40 voor nieuwe stapels) vult herhalingen aan wanneer RWKV denkt dat je alles weet; het heeft niets te maken met een plotselinge vloed.
 
 ## Het aantal verschuldigde kaarten verandert na elk antwoord en gaat soms omhoog. Waarom?
@@ -151,7 +151,6 @@ Nee. RWKV-stapels houden de FSRS-7-geheugentoestand en vervaldatum van elke kaar
 | Instelling (stapelinstellingen) | Aanbeveling |
 |---|---|
 | Beoogde retentie | 60–80%; niet de standaard 90% van Anki |
-| Nieuwe kaarten en herhalingen | Veel herhalingen maar je wilt gestage nieuwe kaarten: „Gemengd” of „Nieuw eerst” |
-| Herhalingen per dag | Zie het als het stoppunt van vandaag; schakel „Daglimiet voor herhalingen negeren” niet in |
+| Herhalingen per dag | Standaard 200 antwoorden, 10 keer de standaard nieuwe kaarten per dag (20); als je de limiet voor nieuwe kaarten wijzigt, schaal je deze in dezelfde verhouding mee |
 | Leerstappen / Herleerstappen | Leeg laten |
-| Minimum aantal herhalingen per dag | Standaard 40; zet op 0 als je geen aanvulling wilt wanneer je alles weet |
+| Minimum aantal herhalingen per dag | Standaard 40, een vijfde van de daglimiet voor herhalingen. Totdat je vandaag zoveel herhalingen hebt gedaan, wordt aangevuld met de kaarten met de laagste herinnering, ook als alle kaarten boven het doel liggen; zet op `0` als je dat niet wilt |

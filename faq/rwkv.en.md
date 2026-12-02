@@ -65,7 +65,7 @@ What to do:
 
 1. **Set the target retention to 60–80%.** The benefit of 90% is mostly psychological: you rarely meet a card you can't recall, so you're less likely to wonder whether something is wrong with your memory or with the app. But failing to recall two to four cards in ten at review time is normal, and it should happen — that is exactly the right moment to review. If you remember every single card, you're reviewing too early and spending more time than you need to.
 2. **Set "New cards and reviews" to "Mixed" or "New first"** (deck settings) so new cards still come out on heavy review days. RWKV decks don't cut new cards for review load; they always show the full "New cards per day".
-3. **Treat "Reviews per day" as today's stopping point**: stop when you hit it and leave the rest for tomorrow. Don't turn on "Ignore the daily review limit".
+3. **Treat "Reviews per day" as today's stopping point**: stop when you hit it and leave the rest for tomorrow.
 4. For the odd card you just can't remember, **Suspend** or **Delete** it. Every deck has a few cards that never stick; that's normal and happens to everyone.
 
 ## Is it because I only press "Good" and never "Easy"?
@@ -99,7 +99,7 @@ RWKV **ignores the old due dates**. The moment you switch, every review card wit
 What to do:
 
 - First lower the target retention to 60–80%; the number drops right away.
-- Keep the daily review limit (200 answers by default), **don't turn on "Ignore the daily review limit"**, and stop each day when you hit it. The backlog clears in a few days, and the cards at the front are always the ones you're most likely to forget.
+- Keep the daily review limit (200 answers by default), and stop each day when you hit it. The backlog clears in a few days, and the cards at the front are always the ones you're most likely to forget.
 - "Minimum reviews per day" (40 by default for new decks) tops reviews up when RWKV thinks you remember everything; it's unrelated to a sudden flood.
 
 ## The due count changes after every answer, and sometimes goes up. Why?
@@ -151,7 +151,6 @@ No. RWKV decks keep every card's FSRS-7 memory state and due date up to date in 
 | Setting (deck settings) | Recommendation |
 |---|---|
 | Target retention | 60–80%; don't use Anki's default 90% |
-| New cards and reviews | Heavy reviews but you want steady new cards: "Mixed" or "New first" |
-| Reviews per day | Treat it as today's stopping point; don't turn on "Ignore the daily review limit" |
+| Reviews per day | Default 200 answers, 10× the default new cards per day (20); if you change the new card limit, scale this by the same ratio |
 | Learning steps / Relearning steps | Leave empty |
-| Minimum reviews per day | Default 40; set 0 if you don't want top-ups when you remember everything |
+| Minimum reviews per day | Default 40, one fifth of the daily review limit. Until you've done this many reviews today, it tops up from the lowest-recall cards even when every card is above the target; set it to `0` if you don't want that |

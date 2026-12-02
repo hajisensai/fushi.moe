@@ -65,7 +65,7 @@ Yang perlu dilakukan:
 
 1. **Atur retensi target ke 60–80%.** Manfaat 90% sebagian besar bersifat psikologis: Anda jarang bertemu kartu yang tak bisa diingat, jadi lebih kecil kemungkinan bertanya-tanya apakah ada yang salah dengan ingatan atau aplikasinya. Tetapi gagal mengingat dua sampai empat dari sepuluh kartu saat ulasan itu normal, dan memang seharusnya terjadi — itu tepat saat yang benar untuk mengulas. Jika Anda mengingat setiap kartu, Anda mengulas terlalu dini dan menghabiskan waktu lebih banyak daripada perlu.
 2. **Atur “Kartu baru dan ulasan” ke “Campur” atau “Baru dulu”** (pengaturan dek) agar kartu baru tetap keluar pada hari ulasan menumpuk. Dek RWKV tidak memotong kartu baru karena beban ulasan; ia selalu menampilkan “Kartu baru per hari” secara penuh.
-3. **Anggap “Ulasan per hari” sebagai titik berhenti hari ini**: berhenti saat mencapainya dan sisakan sisanya untuk besok. Jangan aktifkan “Abaikan batas ulasan harian”.
+3. **Anggap “Ulasan per hari” sebagai titik berhenti hari ini**: berhenti saat mencapainya dan sisakan sisanya untuk besok.
 4. Untuk kartu sesekali yang benar-benar tak bisa Anda ingat, **Tangguhkan** atau **Hapus**. Setiap dek punya beberapa kartu yang tak pernah menempel; itu normal dan dialami semua orang.
 
 ## Apakah karena saya hanya menekan “Baik” dan tidak pernah “Mudah”?
@@ -99,7 +99,7 @@ RWKV **mengabaikan tanggal jatuh tempo lama**. Begitu Anda beralih, setiap kartu
 Yang perlu dilakukan:
 
 - Turunkan dulu retensi target ke 60–80%; angkanya langsung turun.
-- Pertahankan batas ulasan harian (bawaan 200 jawaban), **jangan aktifkan “Abaikan batas ulasan harian”**, dan berhenti setiap hari saat mencapainya. Timbunan habis dalam beberapa hari, dan kartu di depan selalu yang paling mungkin Anda lupakan.
+- Pertahankan batas ulasan harian (bawaan 200 jawaban), dan berhenti setiap hari saat mencapainya. Timbunan habis dalam beberapa hari, dan kartu di depan selalu yang paling mungkin Anda lupakan.
 - “Ulasan minimum per hari” (bawaan 40 untuk dek baru) menambah ulasan saat RWKV mengira Anda mengingat semuanya; ini tidak terkait dengan banjir mendadak.
 
 ## Jumlah jatuh tempo berubah setelah setiap jawaban, dan kadang malah naik. Mengapa?
@@ -151,7 +151,6 @@ Tidak. Dek RWKV terus memperbarui status ingatan FSRS-7 dan tanggal jatuh tempo 
 | Pengaturan (pengaturan dek) | Rekomendasi |
 |---|---|
 | Retensi target | 60–80%; jangan pakai 90% bawaan Anki |
-| Kartu baru dan ulasan | Ulasan banyak tetapi ingin kartu baru stabil: “Campur” atau “Baru dulu” |
-| Ulasan per hari | Anggap sebagai titik berhenti hari ini; jangan aktifkan “Abaikan batas ulasan harian” |
+| Ulasan per hari | Bawaan 200 jawaban, 10 kali kartu baru per hari bawaan (20); jika Anda mengubah batas kartu baru, skalakan nilai ini dengan rasio yang sama |
 | Langkah belajar / Langkah belajar ulang | Biarkan kosong |
-| Ulasan minimum per hari | Bawaan 40; atur 0 jika tidak ingin tambahan saat Anda mengingat semuanya |
+| Ulasan minimum per hari | Bawaan 40, seperlima dari batas ulasan harian. Sebelum Anda menyelesaikan sebanyak ini ulasan hari ini, ia menambah dari kartu dengan recall terendah meskipun semua kartu di atas target; atur `0` jika tidak ingin itu |

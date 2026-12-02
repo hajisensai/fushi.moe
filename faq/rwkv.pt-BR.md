@@ -65,7 +65,7 @@ O que fazer:
 
 1. **Defina a retenção desejada entre 60% e 80%.** O benefício dos 90% é sobretudo psicológico: você raramente encontra um cartão que não consegue lembrar, então tem menos chance de se perguntar se há algo errado com a sua memória ou com o app. Mas não lembrar de dois a quatro cartões em dez na hora da revisão é normal, e deve acontecer — é exatamente o momento certo de revisar. Se você lembra de todos os cartões, está revisando cedo demais e gastando mais tempo do que precisa.
 2. **Defina “Cartões novos e revisões” como “Misturado” ou “Novos primeiro”** (configurações do baralho) para que cartões novos continuem saindo em dias de muitas revisões. Os baralhos RWKV não cortam cartões novos por causa da carga de revisões; sempre mostram o “Cartões novos por dia” completo.
-3. **Trate “Revisões por dia” como o ponto de parada de hoje**: pare ao atingi-lo e deixe o resto para amanhã. Não ative “Ignorar o limite diário de revisões”.
+3. **Trate “Revisões por dia” como o ponto de parada de hoje**: pare ao atingi-lo e deixe o resto para amanhã.
 4. Para o cartão ocasional que você simplesmente não consegue lembrar, **Suspenda** ou **Exclua**. Todo baralho tem alguns cartões que nunca fixam; isso é normal e acontece com todo mundo.
 
 ## É porque eu só aperto “Bom” e nunca “Fácil”?
@@ -99,7 +99,7 @@ O RWKV **ignora as datas de vencimento antigas**. No instante da troca, todo car
 O que fazer:
 
 - Primeiro reduza a retenção desejada para 60–80%; o número cai na hora.
-- Mantenha o limite diário de revisões (200 respostas por padrão), **não ative “Ignorar o limite diário de revisões”** e pare a cada dia ao atingi-lo. O acúmulo se resolve em poucos dias, e os cartões do início da fila são sempre os que você tem mais chance de esquecer.
+- Mantenha o limite diário de revisões (200 respostas por padrão) e pare a cada dia ao atingi-lo. O acúmulo se resolve em poucos dias, e os cartões do início da fila são sempre os que você tem mais chance de esquecer.
 - “Mínimo de revisões por dia” (40 por padrão em baralhos novos) completa as revisões quando o RWKV acha que você lembra de tudo; não tem relação com uma enxurrada repentina.
 
 ## O número de vencidos muda a cada resposta e às vezes sobe. Por quê?
@@ -151,7 +151,6 @@ Não. Os baralhos RWKV mantêm atualizados em segundo plano o estado de memória
 | Configuração (configurações do baralho) | Recomendação |
 |---|---|
 | Retenção desejada | 60–80%; não use os 90% padrão do Anki |
-| Cartões novos e revisões | Muitas revisões, mas você quer cartões novos constantes: “Misturado” ou “Novos primeiro” |
-| Revisões por dia | Trate como o ponto de parada de hoje; não ative “Ignorar o limite diário de revisões” |
+| Revisões por dia | Padrão 200 respostas, 10 vezes os cartões novos por dia padrão (20); se mudar o limite de cartões novos, ajuste este na mesma proporção |
 | Etapas de aprendizado / Etapas de reaprendizado | Deixe vazio |
-| Mínimo de revisões por dia | Padrão 40; defina 0 se não quiser complementos quando lembrar de tudo |
+| Mínimo de revisões por dia | Padrão 40, um quinto do limite diário de revisões. Até fazer essa quantidade de revisões hoje, ele complementa com os cartões de menor recall, mesmo que todos estejam acima da meta; defina `0` se não quiser isso |

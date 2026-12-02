@@ -65,7 +65,7 @@ Que faire :
 
 1. **Réglez la rétention cible entre 60 et 80 %.** L'intérêt des 90 % est surtout psychologique : vous rencontrez rarement une carte que vous ne retrouvez pas, donc vous vous demandez moins si quelque chose cloche avec votre mémoire ou avec l'appli. Mais ne pas se rappeler deux à quatre cartes sur dix pendant la révision est normal, et c'est bien ce qui doit arriver : c'est exactement le bon moment pour réviser. Si vous vous souvenez de chaque carte, vous révisez trop tôt et vous passez plus de temps que nécessaire.
 2. **Réglez « Nouvelles cartes et révisions » sur « Mixte » ou « Nouvelles d'abord »** (réglages du paquet) pour que de nouvelles cartes sortent encore les jours de grosses révisions. Les paquets RWKV ne réduisent pas les nouvelles cartes à cause de la charge de révision ; ils affichent toujours le total de « Nouvelles cartes par jour ».
-3. **Considérez « Révisions par jour » comme le point d'arrêt du jour** : arrêtez-vous quand vous l'atteignez et laissez le reste pour demain. N'activez pas « Ignorer la limite quotidienne de révisions ».
+3. **Considérez « Révisions par jour » comme le point d'arrêt du jour** : arrêtez-vous quand vous l'atteignez et laissez le reste pour demain.
 4. Pour la carte que vous n'arrivez vraiment pas à retenir, **Suspendre** ou **Supprimer**. Chaque paquet a quelques cartes qui ne tiennent jamais ; c'est normal et cela arrive à tout le monde.
 
 ## Est-ce parce que je n'appuie que sur « Bien » et jamais sur « Facile » ?
@@ -99,7 +99,7 @@ RWKV **ignore les anciennes échéances**. Au moment où vous changez, toutes le
 Que faire :
 
 - Commencez par baisser la rétention cible à 60–80 % ; le nombre baisse aussitôt.
-- Gardez la limite quotidienne de révisions (200 réponses par défaut), **n'activez pas « Ignorer la limite quotidienne de révisions »** et arrêtez-vous chaque jour quand vous l'atteignez. L'arriéré se résorbe en quelques jours, et les cartes en tête sont toujours celles que vous risquez le plus d'oublier.
+- Gardez la limite quotidienne de révisions (200 réponses par défaut) et arrêtez-vous chaque jour quand vous l'atteignez. L'arriéré se résorbe en quelques jours, et les cartes en tête sont toujours celles que vous risquez le plus d'oublier.
 - « Révisions minimales par jour » (40 par défaut pour les nouveaux paquets) complète les révisions quand RWKV pense que vous vous souvenez de tout ; cela n'a rien à voir avec un afflux soudain.
 
 ## Le nombre à réviser change après chaque réponse, et monte parfois. Pourquoi ?
@@ -151,7 +151,6 @@ Non. Les paquets RWKV tiennent à jour en arrière-plan l'état de mémoire FSRS
 | Réglage (réglages du paquet) | Recommandation |
 |---|---|
 | Rétention cible | 60–80 % ; pas les 90 % par défaut d'Anki |
-| Nouvelles cartes et révisions | Beaucoup de révisions mais vous voulez des nouvelles cartes régulières : « Mixte » ou « Nouvelles d'abord » |
-| Révisions par jour | À traiter comme le point d'arrêt du jour ; n'activez pas « Ignorer la limite quotidienne de révisions » |
+| Révisions par jour | 200 réponses par défaut, soit 10 fois les nouvelles cartes par jour par défaut (20) ; si vous changez la limite de nouvelles cartes, ajustez celle-ci dans le même rapport |
 | Étapes d'apprentissage / Étapes de réapprentissage | Laisser vides |
-| Révisions minimales par jour | 40 par défaut ; mettez 0 si vous ne voulez pas de complément quand vous vous souvenez de tout |
+| Révisions minimales par jour | 40 par défaut, soit un cinquième de la limite quotidienne de révisions. Tant que vous n'avez pas fait ce nombre de révisions aujourd'hui, le complément est pris parmi les cartes au rappel le plus bas, même si toutes sont au-dessus de la cible ; mettez `0` si vous ne le voulez pas |

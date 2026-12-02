@@ -65,7 +65,7 @@ Cosa fare:
 
 1. **Imposta la ritenzione obiettivo al 60–80%.** Il vantaggio del 90% è per lo più psicologico: incontri raramente una scheda che non ricordi, quindi ti chiedi meno se ci sia qualcosa che non va nella tua memoria o nell'app. Ma non ricordare da due a quattro schede su dieci durante il ripasso è normale e deve succedere: è esattamente il momento giusto per ripassare. Se ricordi ogni singola scheda, stai ripassando troppo presto e spendendo più tempo del necessario.
 2. **Imposta «Carte nuove e ripassi» su «Mista» o «Prima le nuove»** (impostazioni del mazzo) in modo che le schede nuove escano anche nei giorni di molti ripassi. I mazzi RWKV non tagliano le schede nuove per il carico di ripassi; mostrano sempre il totale di «Carte nuove al giorno».
-3. **Considera «Ripassi al giorno» come il punto di arresto di oggi**: fermati quando lo raggiungi e lascia il resto a domani. Non attivare «Ignora il limite giornaliero di ripassi».
+3. **Considera «Ripassi al giorno» come il punto di arresto di oggi**: fermati quando lo raggiungi e lascia il resto a domani.
 4. Per la scheda che proprio non riesci a ricordare, **Sospendila** o **Eliminala**. Ogni mazzo ha qualche scheda che non si fissa mai; è normale e capita a tutti.
 
 ## È perché premo solo «Bene» e mai «Facile»?
@@ -99,7 +99,7 @@ RWKV **ignora le vecchie scadenze**. Nel momento in cui passi, tutte le schede d
 Cosa fare:
 
 - Prima abbassa la ritenzione obiettivo al 60–80%; il numero scende subito.
-- Mantieni il limite giornaliero di ripassi (200 risposte per impostazione predefinita), **non attivare «Ignora il limite giornaliero di ripassi»** e fermati ogni giorno quando lo raggiungi. L'arretrato si smaltisce in pochi giorni e le schede in testa sono sempre quelle che hai più probabilità di dimenticare.
+- Mantieni il limite giornaliero di ripassi (200 risposte per impostazione predefinita) e fermati ogni giorno quando lo raggiungi. L'arretrato si smaltisce in pochi giorni e le schede in testa sono sempre quelle che hai più probabilità di dimenticare.
 - «Ripassi minimi al giorno» (40 per impostazione predefinita per i mazzi nuovi) integra i ripassi quando RWKV pensa che tu ricordi tutto; non ha nulla a che fare con un'ondata improvvisa.
 
 ## Il numero da ripassare cambia dopo ogni risposta, e a volte sale. Perché?
@@ -151,7 +151,6 @@ No. I mazzi RWKV mantengono aggiornati in background lo stato di memoria FSRS-7 
 | Impostazione (impostazioni del mazzo) | Consiglio |
 |---|---|
 | Ritenzione obiettivo | 60–80%; non usare il 90% predefinito di Anki |
-| Carte nuove e ripassi | Molti ripassi ma vuoi schede nuove costanti: «Mista» o «Prima le nuove» |
-| Ripassi al giorno | Trattalo come il punto di arresto di oggi; non attivare «Ignora il limite giornaliero di ripassi» |
+| Ripassi al giorno | 200 risposte per impostazione predefinita, 10 volte le carte nuove al giorno predefinite (20); se cambi il limite delle carte nuove, scala questo valore nella stessa proporzione |
 | Passi di apprendimento / Passi di riapprendimento | Lasciare vuoti |
-| Ripassi minimi al giorno | Predefinito 40; imposta 0 se non vuoi integrazioni quando ricordi tutto |
+| Ripassi minimi al giorno | Predefinito 40, un quinto del limite giornaliero di ripassi. Finché oggi non hai fatto questo numero di ripassi, integra con le schede a richiamo più basso anche se tutte sono sopra l'obiettivo; imposta `0` se non lo vuoi |

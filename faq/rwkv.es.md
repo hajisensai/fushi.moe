@@ -65,7 +65,7 @@ Qué hacer:
 
 1. **Pon la retención objetivo entre el 60 y el 80 %.** El beneficio del 90 % es sobre todo psicológico: rara vez te encuentras una tarjeta que no recuerdas, así que te preguntas menos si le pasa algo a tu memoria o a la app. Pero no recordar de dos a cuatro tarjetas de cada diez al repasar es normal y debe ocurrir: es justo el momento adecuado para repasar. Si recuerdas absolutamente todas las tarjetas, estás repasando demasiado pronto y gastando más tiempo del necesario.
 2. **Pon «Tarjetas nuevas y repasos» en «Mixta» o «Nuevas primero»** (ajustes del mazo) para que sigan saliendo tarjetas nuevas en los días de muchos repasos. Los mazos RWKV no recortan las tarjetas nuevas por la carga de repasos; siempre muestran el total de «Tarjetas nuevas por día».
-3. **Trata «Repasos por día» como el punto de parada de hoy**: para cuando lo alcances y deja el resto para mañana. No actives «Ignorar el límite diario de repasos».
+3. **Trata «Repasos por día» como el punto de parada de hoy**: para cuando lo alcances y deja el resto para mañana.
 4. Para esa tarjeta que simplemente no consigues recordar, **Suspéndela** o **Elimínala**. Todos los mazos tienen unas pocas tarjetas que nunca se quedan; es normal y le pasa a todo el mundo.
 
 ## ¿Es porque solo pulso «Bien» y nunca «Fácil»?
@@ -99,7 +99,7 @@ RWKV **ignora las fechas de vencimiento antiguas**. En el momento en que cambias
 Qué hacer:
 
 - Primero baja la retención objetivo al 60–80 %; la cifra baja de inmediato.
-- Mantén el límite diario de repasos (200 respuestas por defecto), **no actives «Ignorar el límite diario de repasos»** y para cada día cuando lo alcances. El atraso se despeja en unos días y las tarjetas del principio son siempre las que más probablemente olvidarás.
+- Mantén el límite diario de repasos (200 respuestas por defecto) y para cada día cuando lo alcances. El atraso se despeja en unos días y las tarjetas del principio son siempre las que más probablemente olvidarás.
 - «Repasos mínimos al día» (40 por defecto en mazos nuevos) completa los repasos cuando RWKV cree que lo recuerdas todo; no tiene relación con una avalancha repentina.
 
 ## El número de pendientes cambia tras cada respuesta y a veces sube. ¿Por qué?
@@ -151,7 +151,6 @@ No. Los mazos RWKV mantienen al día en segundo plano el estado de memoria FSRS-
 | Ajuste (ajustes del mazo) | Recomendación |
 |---|---|
 | Retención objetivo | 60–80 %; no uses el 90 % predeterminado de Anki |
-| Tarjetas nuevas y repasos | Muchos repasos pero quieres tarjetas nuevas constantes: «Mixta» o «Nuevas primero» |
-| Repasos por día | Trátalo como el punto de parada de hoy; no actives «Ignorar el límite diario de repasos» |
+| Repasos por día | 200 respuestas por defecto, 10 veces las tarjetas nuevas por día predeterminadas (20); si cambias el límite de tarjetas nuevas, escala este con la misma proporción |
 | Pasos de aprendizaje / Pasos de reaprendizaje | Déjalos vacíos |
-| Repasos mínimos al día | 40 por defecto; pon 0 si no quieres que se complete cuando lo recuerdas todo |
+| Repasos mínimos al día | 40 por defecto, una quinta parte del límite diario de repasos. Hasta que hayas hecho esa cantidad de repasos hoy, se completa con las tarjetas de menor recuerdo aunque todas estén por encima del objetivo; pon `0` si no lo quieres |

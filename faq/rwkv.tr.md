@@ -65,7 +65,7 @@ Ne yapmalı:
 
 1. **Hedef hatırlama oranını %60–80 yapın.** %90'ın yararı çoğunlukla psikolojiktir: hatırlayamadığınız bir karta nadiren rastlarsınız, bu yüzden hafızanızda ya da uygulamada bir sorun olup olmadığını daha az merak edersiniz. Ancak tekrar sırasında on kartın ikisini ila dördünü hatırlayamamak normaldir ve olmalıdır — tam da tekrar için doğru andır. Her kartı hatırlıyorsanız çok erken tekrar ediyor ve gerekenden fazla zaman harcıyorsunuz demektir.
 2. **“Yeni kartlar ve tekrarlar” ayarını “Karışık” veya “Önce yeniler” yapın** (deste ayarları); böylece tekrarın yoğun olduğu günlerde de yeni kartlar çıkmaya devam eder. RWKV desteleri tekrar yükü yüzünden yeni kartları kesmez; her zaman “Günlük yeni kart” sayısının tamamını gösterir.
-3. **“Günlük tekrar” ayarını bugünün durma noktası olarak görün**: ona ulaşınca durun, kalanı yarına bırakın. “Günlük tekrar sınırını yok say” seçeneğini açmayın.
+3. **“Günlük tekrar” ayarını bugünün durma noktası olarak görün**: ona ulaşınca durun, kalanı yarına bırakın.
 4. Bir türlü hatırlayamadığınız tek tük kart için **Askıya al** veya **Sil** kullanın. Her destede hiç oturmayan birkaç kart vardır; bu normaldir ve herkesin başına gelir.
 
 ## Sadece “İyi”ye basıp hiç “Kolay”a basmadığım için mi?
@@ -99,7 +99,7 @@ RWKV **eski son tarihleri yok sayar**. Geçtiğiniz anda, hatırlaması hedefin 
 Ne yapmalı:
 
 - Önce hedef hatırlama oranını %60–80'e düşürün; sayı hemen azalır.
-- Günlük tekrar sınırını (varsayılan 200 cevap) koruyun, **“Günlük tekrar sınırını yok say” seçeneğini açmayın** ve her gün sınıra ulaşınca durun. Birikim birkaç günde erir ve kuyruğun başındaki kartlar her zaman unutma ihtimaliniz en yüksek olanlardır.
+- Günlük tekrar sınırını (varsayılan 200 cevap) koruyun ve her gün sınıra ulaşınca durun. Birikim birkaç günde erir ve kuyruğun başındaki kartlar her zaman unutma ihtimaliniz en yüksek olanlardır.
 - “Günlük minimum tekrar” (yeni desteler için varsayılan 40), RWKV her şeyi hatırladığınızı düşündüğünde tekrarları tamamlar; ani bir yığılmayla ilgisi yoktur.
 
 ## Vadesi gelen sayısı her cevaptan sonra değişiyor, bazen de artıyor. Neden?
@@ -151,7 +151,6 @@ Hayır. RWKV desteleri her kartın FSRS-7 bellek durumunu ve son tarihini arka p
 | Ayar (deste ayarları) | Öneri |
 |---|---|
 | Hedef hatırlama oranı | %60–80; Anki'nin varsayılan %90'ını kullanmayın |
-| Yeni kartlar ve tekrarlar | Tekrarlar yoğun ama düzenli yeni kart istiyorsanız: “Karışık” veya “Önce yeniler” |
-| Günlük tekrar | Bugünün durma noktası olarak görün; “Günlük tekrar sınırını yok say” seçeneğini açmayın |
+| Günlük tekrar | Varsayılan 200 cevap, günlük yeni kart varsayılanının (20) 10 katı; yeni kart sınırını değiştirirseniz bunu da aynı oranda ayarlayın |
 | Öğrenme adımları / Yeniden öğrenme adımları | Boş bırakın |
-| Günlük minimum tekrar | Varsayılan 40; her şeyi hatırlayınca tamamlama istemiyorsanız 0 yapın |
+| Günlük minimum tekrar | Varsayılan 40, günlük tekrar sınırının beşte biri. Bugün bu kadar tekrar yapmadıysanız, tüm kartlar hedefin üzerinde olsa bile hatırlama oranı en düşük kartlardan tamamlanır; istemiyorsanız `0` yapın |
