@@ -1,6 +1,6 @@
 ---
-title: "Apa yang membuat penjadwalan RWKV lebih baik? Mengapa kartu terus kembali dan ulasan menumpuk?"
-description: "RWKV adalah penjadwal bawaan ulasan Fushi. Ia memprediksi ingatan jauh lebih baik daripada FSRS dan SM-2, dan tidak perlu pelatihan parameter. Kartu berputar seharian, tak ada ruang untuk kartu baru, ribuan ulasan muncul setelah berpindah: hampir selalu retensi target diatur terlalu tinggi (misalnya menyalin 90% bawaan Anki). Artikel ini menjelaskan sebabnya dan apa yang perlu diubah."
+title: "Apa yang membuat penjadwalan RWKV lebih baik? Mengapa ulasan menumpuk?"
+description: "RWKV adalah penjadwal bawaan ulasan Fushi. Ia memprediksi ingatan jauh lebih baik daripada FSRS dan SM-2, dan tidak perlu pelatihan parameter. Artikel ini menjelaskan sebabnya dan apa yang perlu diubah."
 category: "Ulasan & pembuatan kartu"
 order: 55.6
 date: 2026-11-30
@@ -42,7 +42,7 @@ Bawaan Fushi adalah model yang lebih kecil dari keluarga yang sama, berukuran he
 Biayanya, dinyatakan apa adanya:
 
 - Kartu ulasan **tidak punya tanggal jatuh tempo tetap**; kapan muncul bergeser mengikuti kondisi keseluruhan Anda, jadi “berapa banyak besok” kurang jelas dibanding FSRS.
-- **Retensi target berarti lain daripada di FSRS, dan menyalin pengaturan FSRS Anda dapat membuat ulasan meledak dalam waktu yang sangat singkat** — sebagian besar pertanyaan di bawah berasal dari sini.
+- **Retensi target berarti lain daripada di FSRS, dan menyalin pengaturan FSRS Anda dapat membuat ulasan meledak dalam waktu yang sangat singkat**. Namun ini pulih sendiri setelah beberapa hari mengulas seperti biasa; tidak apa-apa jika hari ini tidak selesai, Anda tidak perlu menyelesaikan semua kartu dalam satu hari.
 - **Prediksi akurat tidak berarti lebih sedikit ulasan.** Tolok ukur hanya mengukur seberapa baik tiap algoritma menebak, sehingga RWKV tidak bisa menaikkan skornya dengan menjadwalkan ulasan tambahan. Ia juga tidak menjanjikan ulasan yang lebih sedikit daripada FSRS, dan tidak ada konversi seperti “RWKV 80% sama dengan FSRS 80%”.
 
 ## Bagaimana RWKV memutuskan kartu mana yang ditampilkan?
@@ -55,30 +55,19 @@ Pahami ini dan sisa halaman akan jelas:
 4. Secara bawaan **ulasan dulu, baru kartu baru**: kartu baru baru muncul setelah ulasan habis.
 5. “Ulasan per hari” adalah titik berhenti hari ini, secara bawaan dihitung dalam jumlah jawaban.
 
-Kuncinya ada pada poin 1: perkiraan ingatan RWKV **tidak mulai dari 100% lalu menurun**. Bahkan tepat setelah Anda menjawab benar, ia memperkirakan ingatan mendekati tingkat lulus nyata Anda pada kartu seperti ini.
+## Ada beberapa kartu yang tidak bisa saya ingat. Apa yang harus dilakukan?
 
-## Selusin kartu yang sama terus kembali seharian dan saya tak pernah sampai ke kartu baru. Mengapa?
-
-Hampir selalu karena **retensi target Anda lebih tinggi daripada tingkat lulus nyata Anda pada kartu-kartu itu**.
-
-Yang perlu dilakukan:
-
-1. **Atur retensi target ke 60–80%.** Manfaat 90% sebagian besar bersifat psikologis: Anda jarang bertemu kartu yang tak bisa diingat, jadi lebih kecil kemungkinan bertanya-tanya apakah ada yang salah dengan ingatan atau aplikasinya. Tetapi gagal mengingat dua sampai empat dari sepuluh kartu saat ulasan itu normal, dan memang seharusnya terjadi — itu tepat saat yang benar untuk mengulas. Jika Anda mengingat setiap kartu, Anda mengulas terlalu dini dan menghabiskan waktu lebih banyak daripada perlu.
-2. **Atur “Kartu baru dan ulasan” ke “Campur” atau “Baru dulu”** (pengaturan dek) agar kartu baru tetap keluar pada hari ulasan menumpuk. Dek RWKV tidak memotong kartu baru karena beban ulasan; ia selalu menampilkan “Kartu baru per hari” secara penuh.
-3. **Anggap “Ulasan per hari” sebagai titik berhenti hari ini**: berhenti saat mencapainya dan sisakan sisanya untuk besok. Jangan aktifkan “Abaikan batas ulasan harian”.
-4. Untuk kartu sesekali yang benar-benar tak bisa Anda ingat, **Tangguhkan** atau **Hapus**. Setiap dek punya beberapa kartu yang tak pernah menempel; itu normal dan dialami semua orang.
+Tangani dengan tegas: **Tangguhkan** atau **Hapus**, jangan terus bergulat dengannya.
 
 ## Apakah karena saya hanya menekan “Baik” dan tidak pernah “Mudah”?
 
 **Pada dasarnya tidak.** RWKV belajar dari kebiasaan tombol Anda sendiri: jika Anda hanya memakai “Lagi” dan “Baik”, ia membaca Anda lewat dua tombol itu. Itulah sebabnya Fushi menyediakan “Sembunyikan tombol ‘Sulit’ dan ‘Mudah’” — memakai dua tombol saja sepenuhnya baik-baik saja. Aturannya: **tekan “Baik” jika ingat, “Lagi” jika tidak**. Jangan menekan “Mudah” hanya supaya kartu hilang; itu membuatnya menaksir Anda terlalu tinggi. Demikian pula, **jangan memakai “Sulit” sebagai pengganti “Lagi”**: “Sulit” berarti Anda mengingatnya dengan susah payah. Jika Anda menekan “Sulit” padahal sebenarnya gagal mengingat kartu itu, model akan mengira Anda mengingatnya.
 
-Alasan sebenarnya kartu terus kembali ada di bagian sebelumnya.
-
 ## Saya sering menekan “Lagi”. Apakah RWKV mengira saya buruk lalu menenggelamkan saya dalam ulasan?
 
 Setengah benar. Selain tiap kartu, RWKV juga melacak seluruh dek dan performa keseluruhan Anda belakangan ini. Banyak “Lagi” dalam satu dek memberitahunya bahwa dek itu secara umum sulit, sehingga **ingatan kartu lain di dek itu juga diperkirakan lebih rendah**, lebih banyak kartu jatuh di bawah target, dan ulasan bertambah.
 
-Ia tidak menghukum Anda; ia memperkirakan dengan jujur bahwa peluang Anda menjawab benar kartu-kartu ini sedang rendah. Tekan “Lagi” saat Anda gagal. Menekan “Baik” untuk mengurangi beban membuat perkiraannya salah, dan Anda akan melewatkan kartu justru saat perlu diulas. Soal beban kerjanya sendiri, lihat bagian sebelumnya.
+Ia tidak menghukum Anda; ia memperkirakan dengan jujur bahwa peluang Anda menjawab benar kartu-kartu ini sedang rendah. Tekan “Lagi” saat Anda gagal. Menekan “Baik” untuk mengurangi beban membuat perkiraannya salah, dan Anda akan melewatkan kartu justru saat perlu diulas.
 
 ## Dengan FSRS dua kali “Baik” menyelesaikan kartu untuk hari itu. Mengapa RWKV masih menampilkannya setelah empat atau lima kali?
 
@@ -88,7 +77,7 @@ Saat lulus, kurva lupa FSRS mulai dari 100%: ia tidak mempertimbangkan apakah ka
 
 RWKV tidak memakai langkah. Ia memperkirakan dengan jujur seberapa besar peluang Anda masih menjawab kartu itu dengan benar sebentar lagi. Selama perkiraan itu di bawah target, kartu dapat kembali di hari yang sama (setiap kali minimal berjarak 5 jawaban lain dan 30 detik). Masih melihatnya setelah empat atau lima “Baik” berarti, sejauh yang bisa ia nilai, Anda memang belum menguasainya.
 
-Jadi akar masalahnya bukan algoritma, melainkan beberapa kartu itu: terlalu sulit, terlalu mirip kartu lain, atau kalimat contohnya lemah. Daripada berulang kali menurunkan retensi target, tangani kartunya — **Tangguhkan** atau **Hapus**, atau buat ulang dengan contoh yang lebih baik. Pertahankan retensi target di 60–80%.
+Jadi akar masalahnya bukan algoritma, melainkan beberapa kartu itu: terlalu sulit, terlalu mirip kartu lain, atau kalimat contohnya lemah. Tangani kartunya — **Tangguhkan** atau **Hapus**, atau buat ulang dengan contoh yang lebih baik. Pertahankan retensi target di 60–80%.
 
 Selain itu, untuk dek RWKV disarankan mengosongkan **Langkah belajar** dan **Langkah belajar ulang** dan membiarkan RWKV menentukan kapan kartu yang gagal kembali; dek yang membawa langkah dari preset Anki menampilkan peringatan di pengaturan.
 
@@ -99,7 +88,7 @@ RWKV **mengabaikan tanggal jatuh tempo lama**. Begitu Anda beralih, setiap kartu
 Yang perlu dilakukan:
 
 - Turunkan dulu retensi target ke 60–80%; angkanya langsung turun.
-- Pertahankan batas ulasan harian (bawaan 200 jawaban), **jangan aktifkan “Abaikan batas ulasan harian”**, dan berhenti setiap hari saat mencapainya. Timbunan habis dalam beberapa hari, dan kartu di depan selalu yang paling mungkin Anda lupakan.
+- Pertahankan batas ulasan harian (bawaan 200 jawaban), dan berhenti setiap hari saat mencapainya. Timbunan habis dalam beberapa hari, dan kartu di depan selalu yang paling mungkin Anda lupakan.
 - “Ulasan minimum per hari” (bawaan 40 untuk dek baru) menambah ulasan saat RWKV mengira Anda mengingat semuanya; ini tidak terkait dengan banjir mendadak.
 
 ## Jumlah jatuh tempo berubah setelah setiap jawaban, dan kadang malah naik. Mengapa?
@@ -148,10 +137,9 @@ Tidak. Dek RWKV terus memperbarui status ingatan FSRS-7 dan tanggal jatuh tempo 
 
 ## Pengaturan yang disarankan sekilas
 
-| Pengaturan (pengaturan dek) | Rekomendasi |
-|---|---|
-| Retensi target | 60–80%; jangan pakai 90% bawaan Anki |
-| Kartu baru dan ulasan | Ulasan banyak tetapi ingin kartu baru stabil: “Campur” atau “Baru dulu” |
-| Ulasan per hari | Anggap sebagai titik berhenti hari ini; jangan aktifkan “Abaikan batas ulasan harian” |
-| Langkah belajar / Langkah belajar ulang | Biarkan kosong |
-| Ulasan minimum per hari | Bawaan 40; atur 0 jika tidak ingin tambahan saat Anda mengingat semuanya |
+| Pengaturan (pengaturan dek) | Rekomendasi | Mengapa |
+|---|---|---|
+| Retensi target | 60–80%; jangan pakai 90% bawaan Anki | Jika target terlalu tinggi, kartu yang sama terus kembali. Pada tingkat penguasaan yang sama, target yang sedikit lebih rendah secara keseluruhan lebih ringan, tetapi jangan terlalu rendah: jika terlalu banyak lupa, setiap kartu butuh waktu lama untuk diingat sehingga justru lebih lambat |
+| Ulasan per hari | Bawaan 200 jawaban, 10 kali kartu baru per hari bawaan (20); atur sesuai keinginan Anda | Jumlah jatuh tempo RWKV berubah saat Anda menjawab; jika kartu terus turun di bawah target, tanpa batas Anda bisa terus selamanya. Berhenti saat mencapai batas dan sisakan sisanya untuk nanti; Anda tidak perlu menyelesaikan semua kartu dalam satu hari |
+| Langkah belajar / Langkah belajar ulang | Biarkan kosong | Langkah adalah aturan tetap: jawab cukup kali, maka kartu lulus. Biasanya hanya dipakai penjadwal berbasis tanggal jatuh tempo seperti FSRS. RWKV memperkirakan sendiri kapan kartu yang salah harus muncul lagi; mengosongkan langkah menyerahkan waktu itu sepenuhnya kepadanya |
+| Ulasan minimum per hari | Bawaan 40; kami tidak menyarankan di bawah 25 | RWKV hanya memperbarui perkiraannya dari jawaban baru. Misalnya, tepat setelah menuntaskan timbunan, ia mungkin hanya menampilkan sekitar satu dua lusin kartu per hari; jika Anda menjawab terlalu sedikit, RWKV mungkin tidak sepenuhnya diperbarui, sehingga kartu berikutnya juga tidak muncul. Menjawab minimal 25–50 kartu dengan recall terendah setiap hari memberinya sampel baru, dan kartu yang perlu diulas mulai bermunculan |

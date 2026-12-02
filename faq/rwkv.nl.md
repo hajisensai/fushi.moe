@@ -1,6 +1,6 @@
 ---
-title: "Wat maakt RWKV-planning beter? Waarom blijven kaarten terugkomen en stapelen de herhalingen zich op?"
-description: "RWKV is de standaardplanner van Fushi-herhaling. Hij voorspelt het onthouden duidelijk beter dan FSRS en SM-2 en heeft geen training van parameters nodig. Kaarten die de hele dag blijven rondgaan, geen ruimte voor nieuwe kaarten, duizenden herhalingen vlak na het overschakelen: bijna altijd staat de beoogde retentie te hoog (bijvoorbeeld de standaard 90% van Anki overgenomen). Dit artikel legt uit waarom en wat je moet aanpassen."
+title: "Wat maakt RWKV-planning beter? Waarom stapelen de herhalingen zich op?"
+description: "RWKV is de standaardplanner van Fushi-herhaling. Hij voorspelt het onthouden duidelijk beter dan FSRS en SM-2 en heeft geen training van parameters nodig. Dit artikel legt uit waarom en wat je moet aanpassen."
 category: "Herhalen & kaarten maken"
 order: 55.6
 date: 2026-11-30
@@ -42,7 +42,7 @@ De standaard van Fushi is een kleiner model uit dezelfde lijn, afgestemd op gehe
 De nadelen, eerlijk gezegd:
 
 - Herhaalkaarten **hebben geen vaste vervaldatum**; wanneer ze verschijnen verschuift met je algehele toestand, dus „hoeveel morgen” is minder duidelijk dan bij FSRS.
-- **Beoogde retentie betekent iets anders dan in FSRS, en je FSRS-instelling overnemen kan de herhalingen in zeer korte tijd laten exploderen** — de meeste vragen hieronder komen hieruit voort.
+- **Beoogde retentie betekent iets anders dan in FSRS, en je FSRS-instelling overnemen kan de herhalingen in zeer korte tijd laten exploderen**. Het herstelt zich echter vanzelf na een paar dagen normaal herhalen; het is prima om vandaag niet klaar te zijn, je hoeft niet alle kaarten in één dag door te werken.
 - **Nauwkeurige voorspellingen betekenen geen minder herhalingen.** De benchmark meet alleen hoe goed elk algoritme raadt, dus RWKV kan zijn score niet verhogen door extra herhalingen in te plannen. Het belooft ook geen minder herhalingen dan FSRS, en er bestaat geen omrekening als „RWKV op 80% is gelijk aan FSRS op 80%”.
 
 ## Hoe beslist RWKV welke kaarten het toont?
@@ -55,30 +55,19 @@ Begrijp dit en de rest van de pagina volgt vanzelf:
 4. Standaard geldt **eerst herhalingen, dan nieuwe kaarten**: nieuwe kaarten komen pas als de herhalingen op zijn.
 5. „Herhalingen per dag” is het stoppunt van vandaag, standaard geteld in antwoorden.
 
-De sleutel is punt 1: de schatting van het onthouden door RWKV **begint niet op 100% om daarna af te nemen.** Zelfs direct na een goed antwoord schat het het onthouden dicht bij je werkelijke slagingspercentage voor kaarten als deze.
+## Een paar kaarten onthoud ik gewoon niet. Wat moet ik doen?
 
-## Dezelfde twaalf kaarten komen de hele dag terug en ik kom nooit bij nieuwe kaarten. Waarom?
-
-Bijna altijd omdat **je beoogde retentie hoger is dan je werkelijke slagingspercentage voor die kaarten**.
-
-Wat je kunt doen:
-
-1. **Zet de beoogde retentie op 60–80%.** Het voordeel van 90% is vooral psychologisch: je komt zelden een kaart tegen die je niet kunt oproepen, dus je vraagt je minder af of er iets mis is met je geheugen of met de app. Maar bij het herhalen twee tot vier van de tien kaarten niet weten is normaal en hoort zo te zijn — dat is precies het juiste moment om te herhalen. Als je elke kaart onthoudt, herhaal je te vroeg en besteed je meer tijd dan nodig.
-2. **Zet „Nieuwe kaarten en herhalingen” op „Gemengd” of „Nieuw eerst”** (stapelinstellingen), zodat er ook op dagen met veel herhalingen nieuwe kaarten komen. RWKV-stapels korten nieuwe kaarten niet in vanwege de herhaallast; ze tonen altijd het volledige aantal van „Nieuwe kaarten per dag”.
-3. **Zie „Herhalingen per dag” als het stoppunt van vandaag**: stop als je het haalt en laat de rest voor morgen. Schakel „Daglimiet voor herhalingen negeren” niet in.
-4. Voor die ene kaart die je gewoon niet kunt onthouden: **Opschorten** of **Verwijderen**. Elke stapel heeft een paar kaarten die nooit blijven hangen; dat is normaal en overkomt iedereen.
+Pak ze resoluut aan: **Opschorten** of **Verwijderen**, en blijf er niet tegen vechten.
 
 ## Komt het doordat ik alleen „Goed” druk en nooit „Makkelijk”?
 
 **In principe niet.** RWKV leert van je eigen knopgewoonten: als je alleen „Opnieuw” en „Goed” gebruikt, leest het je via die twee knoppen. Daarom biedt Fushi „Knoppen ‘Moeilijk’ en ‘Makkelijk’ verbergen” — met maar twee knoppen werken is helemaal prima. De regel is: **druk „Goed” als je het wist, „Opnieuw” als je het niet wist.** Druk niet op „Makkelijk” alleen om een kaart kwijt te raken; dan overschat het je. Gebruik evenmin „Moeilijk” in plaats van „Opnieuw”: „Moeilijk” betekent dat je het met moeite wist. Als je „Moeilijk” indrukt terwijl je de kaart eigenlijk niet wist, denkt het model dat je het onthouden had.
 
-De echte reden dat kaarten blijven terugkomen staat in de vorige paragraaf.
-
 ## Ik druk vaak op „Opnieuw”. Denkt RWKV dat ik slecht ben en overspoelt het me met herhalingen?
 
 Half waar. Naast elke kaart houdt RWKV ook de hele stapel en je recente algehele prestaties bij. Veel „Opnieuw” in één stapel vertelt het dat de stapel over het algemeen moeilijk is, dus **het onthouden van de andere kaarten in die stapel wordt ook lager geschat**, meer kaarten vallen onder het doel en de herhalingen nemen toe.
 
-Het straft je niet; het schat eerlijk in dat je kans om deze kaarten nu goed te hebben laag is. Druk „Opnieuw” als je het fout hebt. „Goed” drukken om de werklast te verminderen maakt zijn schattingen onjuist en je mist kaarten precies wanneer ze herhaald moeten worden. Over de werklast zelf: zie de vorige paragraaf.
+Het straft je niet; het schat eerlijk in dat je kans om deze kaarten nu goed te hebben laag is. Druk „Opnieuw” als je het fout hebt. „Goed” drukken om de werklast te verminderen maakt zijn schattingen onjuist en je mist kaarten precies wanneer ze herhaald moeten worden.
 
 ## Bij FSRS zijn twee keer „Goed” genoeg om een kaart voor de dag af te ronden. Waarom toont RWKV hem na vier of vijf nog?
 
@@ -88,7 +77,7 @@ Op het moment van afstuderen begint de vergeetcurve van FSRS op 100%: het houdt 
 
 RWKV gebruikt geen stappen. Het schat eerlijk in hoe waarschijnlijk het is dat je de kaart iets later nog goed hebt. Zolang die schatting onder het doel ligt, kan de kaart nog dezelfde dag terugkomen (telkens met minstens 5 andere antwoorden en 30 seconden ertussen). Als je hem na vier of vijf keer „Goed” nog ziet, betekent dat dat je hem, voor zover het kan beoordelen, echt nog niet beheerst.
 
-De kern van het probleem is dus niet het algoritme maar die paar kaarten: te moeilijk, te veel op andere kaarten lijkend, of met een zwakke voorbeeldzin. In plaats van de beoogde retentie steeds verder te verlagen, pak je de kaarten aan — **Opschorten** of **Verwijderen**, of maak ze opnieuw met een beter voorbeeld. Houd de beoogde retentie op 60–80%.
+De kern van het probleem is dus niet het algoritme maar die paar kaarten: te moeilijk, te veel op andere kaarten lijkend, of met een zwakke voorbeeldzin. Pak de kaarten aan — **Opschorten** of **Verwijderen**, of maak ze opnieuw met een beter voorbeeld. Houd de beoogde retentie op 60–80%.
 
 Verder wordt voor RWKV-stapels aangeraden om **Leerstappen** en **Herleerstappen** leeg te laten en RWKV te laten beslissen wanneer een foute kaart terugkeert; stapels die stappen uit een Anki-preset hebben meegenomen, tonen een waarschuwing in de instellingen.
 
@@ -99,7 +88,7 @@ RWKV **negeert de oude vervaldata**. Op het moment dat je overschakelt, komen al
 Wat je kunt doen:
 
 - Verlaag eerst de beoogde retentie naar 60–80%; het aantal daalt meteen.
-- Houd de daglimiet voor herhalingen aan (standaard 200 antwoorden), **schakel „Daglimiet voor herhalingen negeren” niet in** en stop elke dag als je de limiet haalt. De achterstand is in een paar dagen weg, en de kaarten vooraan zijn altijd degene die je het meest waarschijnlijk vergeet.
+- Houd de daglimiet voor herhalingen aan (standaard 200 antwoorden) en stop elke dag als je de limiet haalt. De achterstand is in een paar dagen weg, en de kaarten vooraan zijn altijd degene die je het meest waarschijnlijk vergeet.
 - „Minimum aantal herhalingen per dag” (standaard 40 voor nieuwe stapels) vult herhalingen aan wanneer RWKV denkt dat je alles weet; het heeft niets te maken met een plotselinge vloed.
 
 ## Het aantal verschuldigde kaarten verandert na elk antwoord en gaat soms omhoog. Waarom?
@@ -148,10 +137,9 @@ Nee. RWKV-stapels houden de FSRS-7-geheugentoestand en vervaldatum van elke kaar
 
 ## Aanbevolen instellingen in één oogopslag
 
-| Instelling (stapelinstellingen) | Aanbeveling |
-|---|---|
-| Beoogde retentie | 60–80%; niet de standaard 90% van Anki |
-| Nieuwe kaarten en herhalingen | Veel herhalingen maar je wilt gestage nieuwe kaarten: „Gemengd” of „Nieuw eerst” |
-| Herhalingen per dag | Zie het als het stoppunt van vandaag; schakel „Daglimiet voor herhalingen negeren” niet in |
-| Leerstappen / Herleerstappen | Leeg laten |
-| Minimum aantal herhalingen per dag | Standaard 40; zet op 0 als je geen aanvulling wilt wanneer je alles weet |
+| Instelling (stapelinstellingen) | Aanbeveling | Waarom |
+|---|---|---|
+| Beoogde retentie | 60–80%; niet de standaard 90% van Anki | Staat het doel te hoog, dan komen dezelfde kaarten steeds terug. Bij hetzelfde kennisniveau kost een iets lager doel over het geheel minder moeite, maar zet het niet te laag: vergeet je te veel, dan kost het onthouden van elke kaart veel tijd en gaat het uiteindelijk langzamer |
+| Herhalingen per dag | Standaard 200 antwoorden, 10 keer de standaard nieuwe kaarten per dag (20); stel het in zoals je zelf wilt | Het aantal te herhalen kaarten van RWKV verandert terwijl je antwoordt; als er steeds kaarten onder het doel zakken, ga je zonder limiet misschien eindeloos door. Stop als je de limiet haalt en laat de rest voor later; je hoeft niet alle kaarten in één dag door te werken |
+| Leerstappen / Herleerstappen | Leeg laten | Stappen zijn een vaste regel: antwoord vaak genoeg en de kaart studeert af. Ze worden meestal alleen gebruikt door planners op basis van vervaldatum, zoals FSRS. RWKV schat zelf in wanneer een gemiste kaart terug moet komen; laat je de stappen leeg, dan geef je dat moment volledig aan hem over |
+| Minimum aantal herhalingen per dag | Standaard 40; we raden aan niet onder 25 te gaan | RWKV werkt zijn schattingen alleen bij op basis van nieuwe antwoorden. Direct na het wegwerken van een achterstand toont het bijvoorbeeld misschien maar een dozijn of twee kaarten per dag; beantwoord je er te weinig, dan wordt RWKV mogelijk niet volledig bijgewerkt en komen latere kaarten ook niet boven. Als je dagelijks minstens 25–50 kaarten met de laagste herinnering beantwoordt, krijgt het een verse steekproef en komen de kaarten die herhaald moeten worden langzaam door |

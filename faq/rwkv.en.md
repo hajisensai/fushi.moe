@@ -1,6 +1,6 @@
 ---
-title: "What makes RWKV scheduling better? Why do cards keep coming back and reviews pile up?"
-description: "RWKV is Fushi review's default scheduler. It predicts recall clearly better than FSRS and SM-2, and it needs no parameter training. Cards looping all day, no room for new cards, thousands of reviews right after switching: almost always the target retention is set too high (for example copying Anki's default 90%). This article explains why and what to change."
+title: "What makes RWKV scheduling better? What if reviews explode?"
+description: "RWKV is Fushi review's default scheduler. It predicts recall clearly better than FSRS and SM-2, and it needs no parameter training. This article explains why and what to change."
 category: "Review & card creation"
 order: 55.6
 date: 2026-11-30
@@ -42,7 +42,7 @@ Fushi's default is a smaller model from the same line, sized to save memory on p
 The costs, stated plainly:
 
 - Review cards **have no fixed due date**; when they show up shifts with your overall state, so "how many tomorrow" is less obvious than with FSRS.
-- **Target retention means something different than in FSRS, and copying your FSRS setting can make reviews explode within a very short time** — most of the questions below come from this.
+- **Target retention means something different than in FSRS, and copying your FSRS setting can make reviews explode within a very short time**. It recovers on its own after a few days of normal reviewing, though; it's fine not to finish today, you don't need to get through every card in one day.
 - **Accurate predictions don't mean fewer reviews.** The benchmark only measures how well each algorithm guesses, so RWKV can't raise its score by scheduling extra reviews. It also doesn't promise fewer reviews than FSRS, and there is no conversion like "RWKV at 80% equals FSRS at 80%".
 
 ## How does RWKV decide which cards to show?
@@ -55,30 +55,19 @@ Get this and the rest of the page follows:
 4. By default it is **reviews first, then new cards**: new cards come only after the reviews run out.
 5. "Reviews per day" is today's stopping point, counted in answers by default.
 
-The key is point 1: RWKV's recall estimate **does not start at 100% and decay**. Even right after you answer correctly, it estimates recall near your real pass rate on cards like this.
+## There are a few cards I just can't remember. What should I do?
 
-## The same dozen cards keep coming back all day and I never get to new cards. Why?
-
-Almost always because **your target retention is higher than your real pass rate on those cards**.
-
-What to do:
-
-1. **Set the target retention to 60–80%.** The benefit of 90% is mostly psychological: you rarely meet a card you can't recall, so you're less likely to wonder whether something is wrong with your memory or with the app. But failing to recall two to four cards in ten at review time is normal, and it should happen — that is exactly the right moment to review. If you remember every single card, you're reviewing too early and spending more time than you need to.
-2. **Set "New cards and reviews" to "Mixed" or "New first"** (deck settings) so new cards still come out on heavy review days. RWKV decks don't cut new cards for review load; they always show the full "New cards per day".
-3. **Treat "Reviews per day" as today's stopping point**: stop when you hit it and leave the rest for tomorrow. Don't turn on "Ignore the daily review limit".
-4. For the odd card you just can't remember, **Suspend** or **Delete** it. Every deck has a few cards that never stick; that's normal and happens to everyone.
+Deal with them decisively: **Suspend** or **Delete** them; don't keep fighting them.
 
 ## Is it because I only press "Good" and never "Easy"?
 
 **Basically no.** RWKV learns from your own button habits: if you only ever use "Again" and "Good", it reads you through those two buttons. That's why Fushi offers "Hide ‘Hard’ and ‘Easy’ buttons" — using just two buttons is completely fine. The rule is **press "Good" if you recalled it, "Again" if you didn't**. Don't press "Easy" just to make a card go away; that makes it overestimate you. Likewise, **don't use "Hard" in place of "Again"**: "Hard" means you recalled it with effort. Pressing it when you actually failed makes the model think you remembered.
 
-The real reason cards keep coming back is in the previous section.
-
 ## I press "Again" a lot. Does RWKV think I'm bad and drown me in reviews?
 
 Half right. Besides each card, RWKV also tracks the whole deck and your recent overall performance. Lots of "Again" in one deck tells it the deck is generally hard, so **the recall of other cards in that deck is estimated lower too**, more cards fall below the target, and reviews go up.
 
-It isn't punishing you; it's estimating honestly that your chance of getting these cards right is low right now. Press "Again" when you fail. Pressing "Good" to cut the workload makes its estimates wrong, and you'll miss cards exactly when they need reviewing. For the workload itself, see the previous section.
+It isn't punishing you; it's estimating honestly that your chance of getting these cards right is low right now. Press "Again" when you fail. Pressing "Good" to cut the workload makes its estimates wrong, and you'll miss cards exactly when they need reviewing.
 
 ## With FSRS two "Good"s end a card for the day. Why does RWKV keep showing it after four or five?
 
@@ -88,7 +77,7 @@ At the moment it graduates, FSRS's forgetting curve starts at 100%: it doesn't c
 
 RWKV doesn't use steps. It estimates honestly how likely you are to still get the card right a little later. As long as that estimate is under the target, the card can come back the same day (at least 5 other answers and 30 seconds apart each time). Still seeing it after four or five "Good"s means that, as far as it can tell, you really haven't got it yet.
 
-So the root of the problem isn't the algorithm; it's those few cards: too hard, too similar to other cards, or a weak example sentence. Rather than lowering the target retention again and again, deal with the cards — **Suspend** or **Delete** them, or remake them with a better example. Keep the target retention at 60–80%.
+So the root of the problem isn't the algorithm; it's those few cards: too hard, too similar to other cards, or a weak example sentence. Deal with the cards — **Suspend** or **Delete** them, or remake them with a better example. Keep the target retention at 60–80%.
 
 Also, for RWKV decks it's recommended to leave **Learning steps** and **Relearning steps** empty and let RWKV decide when a failed card returns; decks that brought steps over from an Anki preset show a warning in settings.
 
@@ -99,7 +88,7 @@ RWKV **ignores the old due dates**. The moment you switch, every review card wit
 What to do:
 
 - First lower the target retention to 60–80%; the number drops right away.
-- Keep the daily review limit (200 answers by default), **don't turn on "Ignore the daily review limit"**, and stop each day when you hit it. The backlog clears in a few days, and the cards at the front are always the ones you're most likely to forget.
+- Keep the daily review limit (200 answers by default), and stop each day when you hit it. The backlog clears in a few days, and the cards at the front are always the ones you're most likely to forget.
 - "Minimum reviews per day" (40 by default for new decks) tops reviews up when RWKV thinks you remember everything; it's unrelated to a sudden flood.
 
 ## The due count changes after every answer, and sometimes goes up. Why?
@@ -148,10 +137,9 @@ No. RWKV decks keep every card's FSRS-7 memory state and due date up to date in 
 
 ## Recommended settings at a glance
 
-| Setting (deck settings) | Recommendation |
-|---|---|
-| Target retention | 60–80%; don't use Anki's default 90% |
-| New cards and reviews | Heavy reviews but you want steady new cards: "Mixed" or "New first" |
-| Reviews per day | Treat it as today's stopping point; don't turn on "Ignore the daily review limit" |
-| Learning steps / Relearning steps | Leave empty |
-| Minimum reviews per day | Default 40; set 0 if you don't want top-ups when you remember everything |
+| Setting (deck settings) | Recommendation | Why |
+|---|---|---|
+| Target retention | 60–80%; don't use Anki's default 90% | Set the target too high and the same cards keep coming back. For the same level of knowledge, a somewhat lower target is less effort overall, but don't push it too low: forget too much and every card takes a long time to recall, which ends up slower. |
+| Reviews per day | Default 200 answers, 10× the default new cards per day (20); set it however you like | RWKV's due count changes as you answer; if cards keep dropping below the target, without a cap you might keep going forever. Stop when you hit the limit and leave the rest for later; you don't need to get through every card in one day. |
+| Learning steps / Relearning steps | Leave empty | Steps are a fixed rule: answer enough times and the card graduates. They're generally only used by due-date schedulers like FSRS. RWKV estimates when a failed card should come back on its own; leaving steps empty hands that timing entirely to it |
+| Minimum reviews per day | Default 40; we don't recommend going below 25 | RWKV only updates its estimates from new answers. Right after clearing a backlog, for example, it may show just a dozen or two cards a day; answering too few may not fully refresh RWKV, so later cards don't surface either. Answering at least 25–50 lowest-recall cards a day gives it a fresh sample, and the cards that need review start coming through |

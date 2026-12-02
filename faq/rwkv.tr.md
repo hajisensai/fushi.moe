@@ -1,6 +1,6 @@
 ---
-title: "RWKV zamanlaması neden daha iyi? Kartlar neden sürekli geri geliyor ve tekrarlar neden birikiyor?"
-description: "RWKV, Fushi tekrarının varsayılan zamanlayıcısıdır. Hatırlamayı FSRS ve SM-2'den belirgin biçimde daha iyi tahmin eder ve parametre eğitimi gerektirmez. Kartların gün boyu dönüp durması, yeni kartlara yer kalmaması, geçişten hemen sonra binlerce tekrar çıkması: neredeyse her zaman hedef hatırlama oranı fazla yüksek ayarlanmıştır (örneğin Anki'nin varsayılan %90'ı kopyalanmıştır). Bu makale nedenini ve neyi değiştirmeniz gerektiğini anlatır."
+title: "RWKV zamanlaması neden daha iyi? Tekrarlar neden birikiyor?"
+description: "RWKV, Fushi tekrarının varsayılan zamanlayıcısıdır. Hatırlamayı FSRS ve SM-2'den belirgin biçimde daha iyi tahmin eder ve parametre eğitimi gerektirmez. Bu makale nedenini ve neyi değiştirmeniz gerektiğini anlatır."
 category: "Tekrar ve kart oluşturma"
 order: 55.6
 date: 2026-11-30
@@ -42,7 +42,7 @@ Fushi'nin varsayılanı, aynı ailenin telefonlarda bellek tasarrufu için boyut
 Bedeller, açıkça:
 
 - Tekrar kartlarının **sabit bir son tarihi yoktur**; ne zaman çıkacakları genel durumunuzla değişir, dolayısıyla “yarın kaç tane” FSRS'ye göre daha az belirgindir.
-- **Hedef hatırlama oranı FSRS'dekinden farklı bir anlama gelir ve FSRS ayarınızı kopyalamak tekrarların çok kısa sürede patlamasına yol açabilir** — aşağıdaki soruların çoğu bundan kaynaklanır.
+- **Hedef hatırlama oranı FSRS'dekinden farklı bir anlama gelir ve FSRS ayarınızı kopyalamak tekrarların çok kısa sürede patlamasına yol açabilir**. Yine de birkaç gün normal tekrar yapınca kendiliğinden toparlanır; bugün bitirememeniz sorun değil, tüm kartları tek günde bitirmeniz gerekmez.
 - **Doğru tahmin, daha az tekrar demek değildir.** Kıyaslama yalnızca her algoritmanın ne kadar iyi tahmin ettiğini ölçer; bu yüzden RWKV fazladan tekrar planlayarak puanını yükseltemez. FSRS'den daha az tekrar vaat etmez ve “%80'deki RWKV, %80'deki FSRS'ye eşittir” gibi bir dönüşüm de yoktur.
 
 ## RWKV hangi kartları göstereceğine nasıl karar verir?
@@ -55,30 +55,19 @@ Bunu anlarsanız sayfanın geri kalanı yerine oturur:
 4. Varsayılan olarak **önce tekrarlar, sonra yeni kartlar** gelir: yeni kartlar ancak tekrarlar bitince çıkar.
 5. “Günlük tekrar” bugünün durma noktasıdır ve varsayılan olarak cevap sayısıyla sayılır.
 
-Anahtar nokta 1'dir: RWKV'nin hatırlama tahmini **%100'den başlayıp azalmaz**. Doğru cevap verdikten hemen sonra bile hatırlamayı, bu tür kartlardaki gerçek başarı oranınıza yakın tahmin eder.
+## Hiç aklımda kalmayan birkaç kart var. Ne yapmalıyım?
 
-## Aynı on iki kart bütün gün geri geliyor ve yeni kartlara hiç sıra gelmiyor. Neden?
-
-Neredeyse her zaman **hedef hatırlama oranınızın bu kartlardaki gerçek başarı oranınızdan yüksek olması** yüzündendir.
-
-Ne yapmalı:
-
-1. **Hedef hatırlama oranını %60–80 yapın.** %90'ın yararı çoğunlukla psikolojiktir: hatırlayamadığınız bir karta nadiren rastlarsınız, bu yüzden hafızanızda ya da uygulamada bir sorun olup olmadığını daha az merak edersiniz. Ancak tekrar sırasında on kartın ikisini ila dördünü hatırlayamamak normaldir ve olmalıdır — tam da tekrar için doğru andır. Her kartı hatırlıyorsanız çok erken tekrar ediyor ve gerekenden fazla zaman harcıyorsunuz demektir.
-2. **“Yeni kartlar ve tekrarlar” ayarını “Karışık” veya “Önce yeniler” yapın** (deste ayarları); böylece tekrarın yoğun olduğu günlerde de yeni kartlar çıkmaya devam eder. RWKV desteleri tekrar yükü yüzünden yeni kartları kesmez; her zaman “Günlük yeni kart” sayısının tamamını gösterir.
-3. **“Günlük tekrar” ayarını bugünün durma noktası olarak görün**: ona ulaşınca durun, kalanı yarına bırakın. “Günlük tekrar sınırını yok say” seçeneğini açmayın.
-4. Bir türlü hatırlayamadığınız tek tük kart için **Askıya al** veya **Sil** kullanın. Her destede hiç oturmayan birkaç kart vardır; bu normaldir ve herkesin başına gelir.
+Kararlı davranın: **Askıya alın** veya **silin**, onlarla boğuşup durmayın.
 
 ## Sadece “İyi”ye basıp hiç “Kolay”a basmadığım için mi?
 
 **Temelde hayır.** RWKV kendi düğme alışkanlıklarınızdan öğrenir: yalnızca “Tekrar” ve “İyi” kullanıyorsanız sizi bu iki düğme üzerinden okur. Fushi'nin “‘Zor’ ve ‘Kolay’ düğmelerini gizle” seçeneğini sunmasının nedeni budur — yalnızca iki düğme kullanmak tamamen sorunsuzdur. Kural şudur: **hatırladıysanız “İyi”, hatırlamadıysanız “Tekrar”**. Kart gitsin diye “Kolay”a basmayın; bu, sizi olduğundan iyi sanmasına yol açar. Aynı şekilde, **“Zor”u “Tekrar” yerine kullanmayın**: “Zor”, kartı güçlükle hatırladığınız anlamına gelir. Kartı aslında hatırlayamadığınızda “Zor”a basarsanız, model hatırladığınızı düşünür.
 
-Kartların geri gelmesinin asıl nedeni önceki bölümdedir.
-
 ## Çok “Tekrar”a basıyorum. RWKV kötü olduğumu düşünüp beni tekrarlara boğuyor mu?
 
 Yarı yarıya doğru. RWKV her karta ek olarak tüm desteyi ve son genel performansınızı da izler. Bir destede çok “Tekrar”, ona destenin genel olarak zor olduğunu söyler; böylece **o destedeki diğer kartların hatırlaması da daha düşük tahmin edilir**, daha fazla kart hedefin altına düşer ve tekrarlar artar.
 
-Sizi cezalandırmıyor; bu kartları şu an doğru bilme şansınızın düşük olduğunu dürüstçe tahmin ediyor. Yanlış yaptığınızda “Tekrar”a basın. Yükü azaltmak için “İyi”ye basmak tahminlerini bozar ve kartları tam da tekrar gerektirdiği anda kaçırırsınız. İş yükünün kendisi için önceki bölüme bakın.
+Sizi cezalandırmıyor; bu kartları şu an doğru bilme şansınızın düşük olduğunu dürüstçe tahmin ediyor. Yanlış yaptığınızda “Tekrar”a basın. Yükü azaltmak için “İyi”ye basmak tahminlerini bozar ve kartları tam da tekrar gerektirdiği anda kaçırırsınız.
 
 ## FSRS'de iki “İyi” bir kartı o gün için bitiriyor. RWKV neden dört beşten sonra bile gösteriyor?
 
@@ -88,7 +77,7 @@ Mezun olduğu anda FSRS'nin unutma eğrisi %100'den başlar: kartın zor olup ol
 
 RWKV adım kullanmaz. Kartı biraz sonra hâlâ doğru bilme olasılığınızı dürüstçe tahmin eder. Bu tahmin hedefin altında olduğu sürece kart aynı gün geri gelebilir (her seferinde en az 5 başka cevap ve 30 saniye arayla). Dört beş “İyi”den sonra hâlâ görüyorsanız, anlayabildiği kadarıyla onu henüz gerçekten bilmiyorsunuz demektir.
 
-Yani sorunun kökü algoritma değil, şu birkaç kart: fazla zor, diğer kartlara fazla benzer ya da zayıf bir örnek cümleli. Hedef hatırlama oranını tekrar tekrar düşürmek yerine kartlarla ilgilenin — **Askıya alın** veya **silin**, ya da daha iyi bir örnekle yeniden yapın. Hedef hatırlama oranını %60–80'de tutun.
+Yani sorunun kökü algoritma değil, şu birkaç kart: fazla zor, diğer kartlara fazla benzer ya da zayıf bir örnek cümleli. Kartlarla ilgilenin — **Askıya alın** veya **silin**, ya da daha iyi bir örnekle yeniden yapın. Hedef hatırlama oranını %60–80'de tutun.
 
 Ayrıca RWKV desteleri için **Öğrenme adımları** ve **Yeniden öğrenme adımları** alanlarını boş bırakmanız ve yanlış yapılan kartın ne zaman döneceğine RWKV'nin karar vermesine izin vermeniz önerilir; Anki ön ayarından adım taşıyan desteler ayarlarda bir uyarı gösterir.
 
@@ -99,7 +88,7 @@ RWKV **eski son tarihleri yok sayar**. Geçtiğiniz anda, hatırlaması hedefin 
 Ne yapmalı:
 
 - Önce hedef hatırlama oranını %60–80'e düşürün; sayı hemen azalır.
-- Günlük tekrar sınırını (varsayılan 200 cevap) koruyun, **“Günlük tekrar sınırını yok say” seçeneğini açmayın** ve her gün sınıra ulaşınca durun. Birikim birkaç günde erir ve kuyruğun başındaki kartlar her zaman unutma ihtimaliniz en yüksek olanlardır.
+- Günlük tekrar sınırını (varsayılan 200 cevap) koruyun ve her gün sınıra ulaşınca durun. Birikim birkaç günde erir ve kuyruğun başındaki kartlar her zaman unutma ihtimaliniz en yüksek olanlardır.
 - “Günlük minimum tekrar” (yeni desteler için varsayılan 40), RWKV her şeyi hatırladığınızı düşündüğünde tekrarları tamamlar; ani bir yığılmayla ilgisi yoktur.
 
 ## Vadesi gelen sayısı her cevaptan sonra değişiyor, bazen de artıyor. Neden?
@@ -148,10 +137,9 @@ Hayır. RWKV desteleri her kartın FSRS-7 bellek durumunu ve son tarihini arka p
 
 ## Önerilen ayarlar bir bakışta
 
-| Ayar (deste ayarları) | Öneri |
-|---|---|
-| Hedef hatırlama oranı | %60–80; Anki'nin varsayılan %90'ını kullanmayın |
-| Yeni kartlar ve tekrarlar | Tekrarlar yoğun ama düzenli yeni kart istiyorsanız: “Karışık” veya “Önce yeniler” |
-| Günlük tekrar | Bugünün durma noktası olarak görün; “Günlük tekrar sınırını yok say” seçeneğini açmayın |
-| Öğrenme adımları / Yeniden öğrenme adımları | Boş bırakın |
-| Günlük minimum tekrar | Varsayılan 40; her şeyi hatırlayınca tamamlama istemiyorsanız 0 yapın |
+| Ayar (deste ayarları) | Öneri | Neden |
+|---|---|---|
+| Hedef hatırlama oranı | %60–80; Anki'nin varsayılan %90'ını kullanmayın | Hedef çok yüksek olursa aynı kartlar sürekli geri gelir. Aynı bilgi düzeyinde biraz daha düşük bir hedef toplamda daha az çaba demektir, ama çok da düşürmeyin: çok unutursanız her kartı hatırlamak uzun sürer ve sonuçta daha yavaş olur |
+| Günlük tekrar | Varsayılan 200 cevap, günlük yeni kart varsayılanının (20) 10 katı; istediğiniz gibi ayarlayabilirsiniz | RWKV'nin bekleyen tekrar sayısı cevapladıkça değişir; kartlar hedefin altına düşmeye devam ederse sınır olmadan sonsuza dek devam edebilirsiniz. Sınıra ulaşınca durun, kalanı sonraya bırakın; tüm kartları tek günde bitirmeniz gerekmez |
+| Öğrenme adımları / Yeniden öğrenme adımları | Boş bırakın | Adımlar sabit bir kuraldır: yeterince cevaplarsanız kart mezun olur. Genellikle yalnızca FSRS gibi vade tarihine göre planlayanlarda kullanılır. RWKV yanlış cevaplanan kartın ne zaman geri gelmesi gerektiğini kendisi tahmin eder; adımları boş bırakmak bu zamanlamayı tamamen ona devreder |
+| Günlük minimum tekrar | Varsayılan 40; 25'in altına inmenizi önermiyoruz | RWKV tahminlerini yalnızca yeni cevaplara göre günceller. Örneğin birikmiş tekrarları yeni bitirdiyseniz günde yalnızca bir iki düzine kart gösterebilir; çok az cevap verirseniz RWKV tam olarak yenilenmeyebilir ve sonraki kartlar da ortaya çıkmaz. Her gün hatırlama oranı en düşük en az 25–50 kartı cevaplamak ona taze bir örnek verir ve tekrarı gereken kartlar gelmeye başlar |

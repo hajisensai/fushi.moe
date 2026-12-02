@@ -1,6 +1,6 @@
 ---
-title: "Qu'est-ce qui rend la planification RWKV meilleure ? Pourquoi les cartes reviennent-elles sans cesse et les révisions s'accumulent-elles ?"
-description: "RWKV est le planificateur par défaut de la révision de Fushi. Il prédit le rappel nettement mieux que FSRS et SM-2 et n'a besoin d'aucun entraînement de paramètres. Des cartes qui tournent en boucle toute la journée, pas de place pour de nouvelles cartes, des milliers de révisions juste après le changement : presque toujours, la rétention cible est réglée trop haut (par exemple en recopiant les 90 % par défaut d'Anki). Cet article explique pourquoi et ce qu'il faut changer."
+title: "Qu'est-ce qui rend la planification RWKV meilleure ? Pourquoi les révisions s'accumulent-elles ?"
+description: "RWKV est le planificateur par défaut de la révision de Fushi. Il prédit le rappel nettement mieux que FSRS et SM-2 et n'a besoin d'aucun entraînement de paramètres. Cet article explique pourquoi et ce qu'il faut changer."
 category: "Révision et création de cartes"
 order: 55.6
 date: 2026-11-30
@@ -42,7 +42,7 @@ Le modèle par défaut de Fushi est un modèle plus petit de la même famille, d
 Les inconvénients, dits franchement :
 
 - Les cartes de révision **n'ont pas d'échéance fixe** ; le moment où elles apparaissent varie avec votre état global, donc « combien demain » est moins évident qu'avec FSRS.
-- **La rétention cible n'a pas le même sens qu'avec FSRS, et recopier votre réglage FSRS peut faire exploser les révisions en très peu de temps** — la plupart des questions ci-dessous viennent de là.
+- **La rétention cible n'a pas le même sens qu'avec FSRS, et recopier votre réglage FSRS peut faire exploser les révisions en très peu de temps**. Cela se rétablit pourtant de soi-même après quelques jours de révisions normales ; ce n'est pas grave de ne pas finir aujourd'hui, inutile de venir à bout de toutes les cartes en un jour.
 - **Des prédictions précises ne veulent pas dire moins de révisions.** Le benchmark ne mesure que la qualité des prédictions de chaque algorithme, donc RWKV ne peut pas améliorer son score en planifiant des révisions en plus. Il ne promet pas non plus moins de révisions que FSRS, et il n'existe pas de conversion du type « RWKV à 80 % équivaut à FSRS à 80 % ».
 
 ## Comment RWKV décide-t-il quelles cartes afficher ?
@@ -55,30 +55,19 @@ Comprenez ceci et le reste de la page en découle :
 4. Par défaut, c'est **les révisions d'abord, puis les nouvelles cartes** : les nouvelles cartes n'arrivent qu'une fois les révisions épuisées.
 5. « Révisions par jour » est le point d'arrêt du jour, compté par défaut en réponses.
 
-La clé est le point 1 : l'estimation de rappel de RWKV **ne part pas de 100 % pour décroître.** Même juste après une bonne réponse, il estime un rappel proche de votre taux de réussite réel sur des cartes de ce type.
+## Quelques cartes refusent de rester en mémoire. Que faire ?
 
-## Les mêmes douze cartes reviennent toute la journée et je n'atteins jamais les nouvelles. Pourquoi ?
-
-Presque toujours parce que **votre rétention cible est plus haute que votre taux de réussite réel sur ces cartes**.
-
-Que faire :
-
-1. **Réglez la rétention cible entre 60 et 80 %.** L'intérêt des 90 % est surtout psychologique : vous rencontrez rarement une carte que vous ne retrouvez pas, donc vous vous demandez moins si quelque chose cloche avec votre mémoire ou avec l'appli. Mais ne pas se rappeler deux à quatre cartes sur dix pendant la révision est normal, et c'est bien ce qui doit arriver : c'est exactement le bon moment pour réviser. Si vous vous souvenez de chaque carte, vous révisez trop tôt et vous passez plus de temps que nécessaire.
-2. **Réglez « Nouvelles cartes et révisions » sur « Mixte » ou « Nouvelles d'abord »** (réglages du paquet) pour que de nouvelles cartes sortent encore les jours de grosses révisions. Les paquets RWKV ne réduisent pas les nouvelles cartes à cause de la charge de révision ; ils affichent toujours le total de « Nouvelles cartes par jour ».
-3. **Considérez « Révisions par jour » comme le point d'arrêt du jour** : arrêtez-vous quand vous l'atteignez et laissez le reste pour demain. N'activez pas « Ignorer la limite quotidienne de révisions ».
-4. Pour la carte que vous n'arrivez vraiment pas à retenir, **Suspendre** ou **Supprimer**. Chaque paquet a quelques cartes qui ne tiennent jamais ; c'est normal et cela arrive à tout le monde.
+Réglez le problème sans hésiter : **Suspendre** ou **Supprimer**, sans vous acharner dessus.
 
 ## Est-ce parce que je n'appuie que sur « Bien » et jamais sur « Facile » ?
 
 **En gros, non.** RWKV apprend de vos propres habitudes de boutons : si vous n'utilisez que « À revoir » et « Bien », il vous lit à travers ces deux boutons. C'est pourquoi Fushi propose « Masquer les boutons « Difficile » et « Facile » » : n'utiliser que deux boutons est tout à fait correct. La règle : **« Bien » si vous vous en souveniez, « À revoir » sinon**. N'appuyez pas sur « Facile » juste pour faire disparaître une carte ; cela lui fait vous surestimer. De même, **n'utilisez pas « Difficile » à la place de « À revoir »** : « Difficile » signifie que vous vous en souveniez, mais avec effort. Si vous appuyez sur « Difficile » alors que vous avez réellement échoué à vous rappeler la carte, le modèle croira que vous vous en souveniez.
 
-La vraie raison pour laquelle les cartes reviennent est dans la section précédente.
-
 ## J'appuie souvent sur « À revoir ». RWKV pense-t-il que je suis mauvais et me noie-t-il sous les révisions ?
 
 À moitié vrai. En plus de chaque carte, RWKV suit aussi le paquet entier et vos résultats globaux récents. Beaucoup de « À revoir » dans un paquet lui indiquent que le paquet est globalement difficile, donc **le rappel des autres cartes de ce paquet est aussi estimé plus bas**, plus de cartes passent sous la cible et les révisions augmentent.
 
-Il ne vous punit pas ; il estime honnêtement que vos chances de réussir ces cartes sont faibles en ce moment. Appuyez sur « À revoir » quand vous échouez. Appuyer sur « Bien » pour réduire la charge fausse ses estimations, et des cartes vous échapperont précisément quand elles ont besoin d'être révisées. Pour la charge elle-même, voir la section précédente.
+Il ne vous punit pas ; il estime honnêtement que vos chances de réussir ces cartes sont faibles en ce moment. Appuyez sur « À revoir » quand vous échouez. Appuyer sur « Bien » pour réduire la charge fausse ses estimations, et des cartes vous échapperont précisément quand elles ont besoin d'être révisées.
 
 ## Avec FSRS, deux « Bien » terminent une carte pour la journée. Pourquoi RWKV l'affiche-t-il encore après quatre ou cinq ?
 
@@ -88,7 +77,7 @@ Au moment où elle est diplômée, la courbe d'oubli de FSRS commence à 100 % :
 
 RWKV n'utilise pas d'étapes. Il estime honnêtement la probabilité que vous réussissiez encore la carte un peu plus tard. Tant que cette estimation est sous la cible, la carte peut revenir le même jour (à chaque fois au moins 5 autres réponses et 30 secondes d'écart). La voir encore après quatre ou cinq « Bien » signifie que, d'après lui, vous ne la maîtrisez vraiment pas encore.
 
-La racine du problème n'est donc pas l'algorithme, mais ces quelques cartes : trop difficiles, trop proches d'autres cartes, ou avec une phrase d'exemple faible. Plutôt que de baisser sans cesse la rétention cible, occupez-vous des cartes — **Suspendre** ou **Supprimer**, ou les refaire avec un meilleur exemple. Gardez la rétention cible entre 60 et 80 %.
+La racine du problème n'est donc pas l'algorithme, mais ces quelques cartes : trop difficiles, trop proches d'autres cartes, ou avec une phrase d'exemple faible. Occupez-vous des cartes — **Suspendre** ou **Supprimer**, ou les refaire avec un meilleur exemple. Gardez la rétention cible entre 60 et 80 %.
 
 Par ailleurs, pour les paquets RWKV, il est recommandé de laisser les **Étapes d'apprentissage** et les **Étapes de réapprentissage** vides et de laisser RWKV décider quand une carte ratée revient ; les paquets qui ont repris des étapes d'un préréglage Anki affichent un avertissement dans les réglages.
 
@@ -99,7 +88,7 @@ RWKV **ignore les anciennes échéances**. Au moment où vous changez, toutes le
 Que faire :
 
 - Commencez par baisser la rétention cible à 60–80 % ; le nombre baisse aussitôt.
-- Gardez la limite quotidienne de révisions (200 réponses par défaut), **n'activez pas « Ignorer la limite quotidienne de révisions »** et arrêtez-vous chaque jour quand vous l'atteignez. L'arriéré se résorbe en quelques jours, et les cartes en tête sont toujours celles que vous risquez le plus d'oublier.
+- Gardez la limite quotidienne de révisions (200 réponses par défaut) et arrêtez-vous chaque jour quand vous l'atteignez. L'arriéré se résorbe en quelques jours, et les cartes en tête sont toujours celles que vous risquez le plus d'oublier.
 - « Révisions minimales par jour » (40 par défaut pour les nouveaux paquets) complète les révisions quand RWKV pense que vous vous souvenez de tout ; cela n'a rien à voir avec un afflux soudain.
 
 ## Le nombre à réviser change après chaque réponse, et monte parfois. Pourquoi ?
@@ -148,10 +137,9 @@ Non. Les paquets RWKV tiennent à jour en arrière-plan l'état de mémoire FSRS
 
 ## Réglages recommandés en un coup d'œil
 
-| Réglage (réglages du paquet) | Recommandation |
-|---|---|
-| Rétention cible | 60–80 % ; pas les 90 % par défaut d'Anki |
-| Nouvelles cartes et révisions | Beaucoup de révisions mais vous voulez des nouvelles cartes régulières : « Mixte » ou « Nouvelles d'abord » |
-| Révisions par jour | À traiter comme le point d'arrêt du jour ; n'activez pas « Ignorer la limite quotidienne de révisions » |
-| Étapes d'apprentissage / Étapes de réapprentissage | Laisser vides |
-| Révisions minimales par jour | 40 par défaut ; mettez 0 si vous ne voulez pas de complément quand vous vous souvenez de tout |
+| Réglage (réglages du paquet) | Recommandation | Pourquoi |
+|---|---|---|
+| Rétention cible | 60–80 % ; pas les 90 % par défaut d'Anki | Si la cible est trop haute, les mêmes cartes reviennent sans cesse. À niveau de connaissance égal, une cible un peu plus basse demande globalement moins d'effort, mais ne la baissez pas trop : si vous oubliez trop, chaque carte demande longtemps à revenir, et c'est finalement plus lent |
+| Révisions par jour | 200 réponses par défaut, soit 10 fois les nouvelles cartes par jour par défaut (20) ; réglez-le comme bon vous semble | Le nombre de cartes dues de RWKV change à chaque réponse ; si des cartes passent sans cesse sous la cible, sans plafond vous pourriez continuer indéfiniment. Arrêtez-vous en atteignant la limite et laissez le reste pour plus tard ; inutile de venir à bout de toutes les cartes en un jour |
+| Étapes d'apprentissage / Étapes de réapprentissage | Laisser vides | Les étapes sont une règle fixe : répondez assez de fois et la carte est acquise. Elles ne servent en général qu'aux planificateurs à date d'échéance comme FSRS. RWKV estime lui-même quand une carte échouée doit revenir ; laisser les étapes vides lui confie entièrement ce moment |
+| Révisions minimales par jour | 40 par défaut ; nous déconseillons de descendre sous 25 | RWKV ne met à jour ses estimations qu'à partir de nouvelles réponses. Juste après avoir résorbé un arriéré, par exemple, il peut n'afficher qu'une douzaine ou une vingtaine de cartes par jour ; si vous répondez trop peu, RWKV peut ne pas être entièrement actualisé et les cartes suivantes ne ressortent pas non plus. Répondre chaque jour à au moins 25 à 50 cartes au rappel le plus bas lui fournit un échantillon frais, et les cartes à réviser se mettent à ressortir |

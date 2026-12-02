@@ -1,6 +1,6 @@
 ---
-title: "Lập lịch RWKV tốt hơn ở điểm nào? Vì sao thẻ cứ quay lại và lượt ôn tập chất đống?"
-description: "RWKV là bộ lập lịch mặc định của chức năng ôn tập trong Fushi. Nó dự đoán khả năng nhớ tốt hơn rõ rệt so với FSRS và SM-2, và không cần huấn luyện tham số. Thẻ cứ lặp cả ngày, không còn chỗ cho thẻ mới, vừa chuyển đã có hàng nghìn lượt ôn tập: gần như luôn là do tỷ lệ ghi nhớ mục tiêu đặt quá cao (ví dụ sao chép mức 90% mặc định của Anki). Bài viết này giải thích lý do và cần đổi gì."
+title: "Lập lịch RWKV tốt hơn ở điểm nào? Vì sao lượt ôn tập chất đống?"
+description: "RWKV là bộ lập lịch mặc định của chức năng ôn tập trong Fushi. Nó dự đoán khả năng nhớ tốt hơn rõ rệt so với FSRS và SM-2, và không cần huấn luyện tham số. Bài viết này giải thích lý do và cần đổi gì."
 category: "Ôn tập và tạo thẻ"
 order: 55.6
 date: 2026-11-30
@@ -42,7 +42,7 @@ Mặc định của Fushi là một mô hình nhỏ hơn cùng dòng, được c
 Cái giá phải trả, nói thẳng:
 
 - Thẻ ôn tập **không có ngày đến hạn cố định**; lúc xuất hiện thay đổi theo trạng thái chung của bạn, nên “ngày mai bao nhiêu thẻ” khó thấy trước hơn so với FSRS.
-- **Tỷ lệ ghi nhớ mục tiêu mang nghĩa khác so với trong FSRS, và sao chép thiết lập FSRS của bạn có thể khiến lượt ôn tập bùng nổ chỉ trong thời gian rất ngắn** — phần lớn các câu hỏi dưới đây xuất phát từ đây.
+- **Tỷ lệ ghi nhớ mục tiêu mang nghĩa khác so với trong FSRS, và sao chép thiết lập FSRS của bạn có thể khiến lượt ôn tập bùng nổ chỉ trong thời gian rất ngắn**. Tuy nhiên, nó tự phục hồi sau vài ngày ôn tập bình thường; hôm nay chưa ôn xong cũng không sao, bạn không cần ôn hết mọi thẻ trong một ngày.
 - **Dự đoán chính xác không có nghĩa là ít lượt ôn tập hơn.** Bộ đánh giá chỉ đo mỗi thuật toán đoán giỏi đến đâu, nên RWKV không thể nâng điểm bằng cách xếp thêm lượt ôn. Nó cũng không hứa sẽ ít lượt ôn hơn FSRS, và không có phép quy đổi kiểu “RWKV ở 80% bằng FSRS ở 80%”.
 
 ## RWKV quyết định hiển thị thẻ nào như thế nào?
@@ -55,30 +55,19 @@ Hiểu điều này thì phần còn lại của trang sẽ rõ:
 4. Theo mặc định là **ôn tập trước, thẻ mới sau**: thẻ mới chỉ đến khi hết lượt ôn tập.
 5. “Lượt ôn tập mỗi ngày” là điểm dừng của hôm nay, mặc định tính theo số câu trả lời.
 
-Mấu chốt là điểm 1: ước lượng khả năng nhớ của RWKV **không bắt đầu từ 100% rồi giảm dần**. Ngay cả sau khi bạn vừa trả lời đúng, nó vẫn ước lượng khả năng nhớ gần với tỷ lệ đạt thực tế của bạn trên những thẻ như vậy.
+## Có vài thẻ tôi mãi không nhớ nổi. Phải làm sao?
 
-## Cùng một chục thẻ cứ quay lại cả ngày và tôi không bao giờ tới được thẻ mới. Vì sao?
-
-Gần như luôn là vì **tỷ lệ ghi nhớ mục tiêu của bạn cao hơn tỷ lệ đạt thực tế của bạn trên những thẻ đó**.
-
-Cần làm gì:
-
-1. **Đặt tỷ lệ ghi nhớ mục tiêu ở mức 60–80%.** Lợi ích của 90% chủ yếu là tâm lý: bạn hiếm khi gặp thẻ không nhớ nổi, nên ít tự hỏi trí nhớ hay ứng dụng có vấn đề gì không. Nhưng việc không nhớ được hai đến bốn thẻ trong mười thẻ lúc ôn tập là bình thường, và nên như thế — đó chính là thời điểm đúng để ôn. Nếu bạn nhớ mọi thẻ, nghĩa là bạn đang ôn quá sớm và tốn nhiều thời gian hơn mức cần thiết.
-2. **Đặt “Thẻ mới và ôn tập” thành “Trộn lẫn” hoặc “Thẻ mới trước”** (cài đặt bộ thẻ) để thẻ mới vẫn xuất hiện vào những ngày nhiều lượt ôn. Các bộ thẻ RWKV không cắt thẻ mới vì khối lượng ôn tập; chúng luôn hiển thị đủ “Thẻ mới mỗi ngày”.
-3. **Coi “Lượt ôn tập mỗi ngày” là điểm dừng của hôm nay**: chạm mức đó thì dừng, phần còn lại để mai. Đừng bật “Bỏ qua giới hạn ôn tập hằng ngày”.
-4. Với những thẻ lẻ tẻ bạn không tài nào nhớ nổi, hãy **Tạm ngưng** hoặc **Xóa**. Bộ thẻ nào cũng có vài thẻ không bao giờ thấm; điều đó bình thường và ai cũng gặp.
+Xử lý dứt khoát: **Tạm ngưng** hoặc **Xóa** chúng, đừng cố vật lộn mãi với chúng.
 
 ## Có phải vì tôi chỉ bấm “Tốt” mà không bao giờ bấm “Dễ”?
 
 **Về cơ bản là không.** RWKV học từ thói quen bấm nút của chính bạn: nếu bạn chỉ dùng “Lại” và “Tốt”, nó đọc bạn qua hai nút đó. Đó là lý do Fushi có tùy chọn “Ẩn nút ‘Khó’ và ‘Dễ’” — chỉ dùng hai nút là hoàn toàn ổn. Quy tắc là: **nhớ được thì bấm “Tốt”, không nhớ thì bấm “Lại”**. Đừng bấm “Dễ” chỉ để thẻ biến mất; làm vậy khiến nó đánh giá bạn quá cao. Tương tự, **đừng dùng “Khó” thay cho “Lại”**: “Khó” nghĩa là bạn nhớ được nhưng phải cố gắng. Nếu bạn bấm “Khó” khi thực ra bạn không nhớ được thẻ, mô hình sẽ nghĩ rằng bạn đã nhớ.
 
-Nguyên nhân thật sự khiến thẻ quay lại nằm ở phần trước.
-
 ## Tôi bấm “Lại” rất nhiều. RWKV có cho rằng tôi kém rồi dìm tôi trong lượt ôn tập không?
 
 Đúng một nửa. Ngoài từng thẻ, RWKV còn theo dõi cả bộ thẻ và thành tích chung gần đây của bạn. Nhiều “Lại” trong một bộ thẻ cho nó biết bộ thẻ này nhìn chung khó, nên **khả năng nhớ của các thẻ khác trong bộ thẻ đó cũng được ước lượng thấp hơn**, nhiều thẻ rơi xuống dưới mục tiêu hơn, và lượt ôn tập tăng lên.
 
-Nó không trừng phạt bạn; nó đang ước lượng trung thực rằng lúc này khả năng bạn trả lời đúng những thẻ đó là thấp. Hãy bấm “Lại” khi bạn không nhớ. Bấm “Tốt” để giảm khối lượng sẽ làm ước lượng của nó sai, và bạn sẽ bỏ lỡ thẻ đúng lúc chúng cần được ôn. Về khối lượng ôn tập, xem phần trước.
+Nó không trừng phạt bạn; nó đang ước lượng trung thực rằng lúc này khả năng bạn trả lời đúng những thẻ đó là thấp. Hãy bấm “Lại” khi bạn không nhớ. Bấm “Tốt” để giảm khối lượng sẽ làm ước lượng của nó sai, và bạn sẽ bỏ lỡ thẻ đúng lúc chúng cần được ôn.
 
 ## Với FSRS, hai lần “Tốt” là xong một thẻ trong ngày. Vì sao RWKV vẫn hiển thị sau bốn năm lần?
 
@@ -88,7 +77,7 @@ Ngay lúc tốt nghiệp, đường cong quên của FSRS bắt đầu từ 100%
 
 RWKV không dùng các bước. Nó ước lượng trung thực khả năng bạn còn trả lời đúng thẻ ấy một lát sau. Chừng nào ước lượng đó còn dưới mục tiêu, thẻ có thể quay lại ngay trong ngày (mỗi lần cách ít nhất 5 câu trả lời khác và 30 giây). Vẫn thấy thẻ sau bốn năm lần “Tốt” nghĩa là, theo đánh giá của nó, bạn thật sự chưa thuộc.
 
-Vậy gốc rễ không nằm ở thuật toán mà ở vài thẻ đó: quá khó, quá giống thẻ khác, hoặc câu ví dụ yếu. Thay vì hạ tỷ lệ ghi nhớ mục tiêu hết lần này đến lần khác, hãy xử lý thẻ — **Tạm ngưng** hoặc **Xóa** chúng, hoặc làm lại với ví dụ tốt hơn. Giữ tỷ lệ ghi nhớ mục tiêu ở mức 60–80%.
+Vậy gốc rễ không nằm ở thuật toán mà ở vài thẻ đó: quá khó, quá giống thẻ khác, hoặc câu ví dụ yếu. Hãy xử lý thẻ — **Tạm ngưng** hoặc **Xóa** chúng, hoặc làm lại với ví dụ tốt hơn. Giữ tỷ lệ ghi nhớ mục tiêu ở mức 60–80%.
 
 Ngoài ra, với bộ thẻ RWKV nên để trống **Các bước học** và **Các bước học lại** để RWKV quyết định lúc nào thẻ trả lời sai quay lại; những bộ thẻ mang các bước từ một preset của Anki sẽ hiện cảnh báo trong cài đặt.
 
@@ -99,7 +88,7 @@ RWKV **bỏ qua các ngày đến hạn cũ**. Ngay lúc bạn chuyển, mọi t
 Cần làm gì:
 
 - Trước hết hạ tỷ lệ ghi nhớ mục tiêu xuống 60–80%; con số giảm ngay.
-- Giữ giới hạn ôn tập hằng ngày (mặc định 200 câu trả lời), **đừng bật “Bỏ qua giới hạn ôn tập hằng ngày”**, và mỗi ngày dừng khi chạm giới hạn. Phần tồn đọng sẽ hết sau vài ngày, và các thẻ ở đầu hàng luôn là những thẻ bạn dễ quên nhất.
+- Giữ giới hạn ôn tập hằng ngày (mặc định 200 câu trả lời), và mỗi ngày dừng khi chạm giới hạn. Phần tồn đọng sẽ hết sau vài ngày, và các thẻ ở đầu hàng luôn là những thẻ bạn dễ quên nhất.
 - “Lượt ôn tập tối thiểu mỗi ngày” (mặc định 40 cho bộ thẻ mới) bù thêm lượt ôn khi RWKV cho rằng bạn nhớ hết; nó không liên quan đến việc ồ ạt xuất hiện đột ngột.
 
 ## Số thẻ đến hạn thay đổi sau mỗi câu trả lời, và đôi khi còn tăng lên. Vì sao?
@@ -148,10 +137,9 @@ Không. Các bộ thẻ RWKV luôn giữ trạng thái trí nhớ FSRS-7 và ng�
 
 ## Các thiết lập khuyến nghị trong một bảng
 
-| Thiết lập (cài đặt bộ thẻ) | Khuyến nghị |
-|---|---|
-| Tỷ lệ ghi nhớ mục tiêu | 60–80%; đừng dùng mức 90% mặc định của Anki |
-| Thẻ mới và ôn tập | Nhiều lượt ôn nhưng muốn thẻ mới đều đặn: “Trộn lẫn” hoặc “Thẻ mới trước” |
-| Lượt ôn tập mỗi ngày | Coi là điểm dừng của hôm nay; đừng bật “Bỏ qua giới hạn ôn tập hằng ngày” |
-| Các bước học / Các bước học lại | Để trống |
-| Lượt ôn tập tối thiểu mỗi ngày | Mặc định 40; đặt 0 nếu không muốn bù thêm khi bạn nhớ hết |
+| Thiết lập (cài đặt bộ thẻ) | Khuyến nghị | Vì sao |
+|---|---|---|
+| Tỷ lệ ghi nhớ mục tiêu | 60–80%; đừng dùng mức 90% mặc định của Anki | Đặt mục tiêu quá cao thì cùng một nhóm thẻ sẽ cứ quay lại. Với cùng mức nắm vững, mục tiêu thấp hơn một chút nhìn tổng thể lại đỡ tốn sức, nhưng đừng hạ quá thấp: quên quá nhiều thì mỗi thẻ phải nghĩ rất lâu, rốt cuộc lại chậm hơn |
+| Lượt ôn tập mỗi ngày | Mặc định 200 câu trả lời, gấp 10 lần số thẻ mới mỗi ngày mặc định (20); bạn muốn đặt thế nào cũng được | Số thẻ đến hạn của RWKV thay đổi theo từng câu trả lời; nếu thẻ cứ tụt xuống dưới mục tiêu, không có giới hạn thì bạn có thể ôn mãi không dừng. Chạm giới hạn thì dừng, phần còn lại để sau; bạn không cần ôn hết mọi thẻ trong một ngày |
+| Các bước học / Các bước học lại | Để trống | Các bước là quy tắc cố định: trả lời đủ số lần là thẻ tốt nghiệp. Thường chỉ các bộ lập lịch theo ngày đến hạn như FSRS mới dùng. RWKV tự ước tính khi nào thẻ trả lời sai nên quay lại; để trống các bước là giao hoàn toàn thời điểm đó cho nó |
+| Lượt ôn tập tối thiểu mỗi ngày | Mặc định 40; không khuyến nghị đặt dưới 25 | RWKV chỉ cập nhật đánh giá dựa trên các câu trả lời mới. Chẳng hạn, ngay sau khi dọn xong lượng tồn đọng, nó có thể chỉ đưa ra mười mấy hai chục thẻ mỗi ngày; trả lời quá ít thì RWKV có thể chưa được làm mới đầy đủ, nên các thẻ sau cũng không xuất hiện. Mỗi ngày trả lời ít nhất 25–50 thẻ có tỷ lệ nhớ thấp nhất sẽ cho nó một mẫu mới, và những thẻ cần ôn sẽ dần hiện ra |
