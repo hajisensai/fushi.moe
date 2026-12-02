@@ -1,5 +1,5 @@
 ---
-title: "What makes RWKV scheduling better? Why do reviews pile up?"
+title: "What makes RWKV scheduling better? What if reviews explode?"
 description: "RWKV is Fushi review's default scheduler. It predicts recall clearly better than FSRS and SM-2, and it needs no parameter training. This article explains why and what to change."
 category: "Review & card creation"
 order: 55.6
@@ -140,6 +140,6 @@ No. RWKV decks keep every card's FSRS-7 memory state and due date up to date in 
 | Setting (deck settings) | Recommendation | Why |
 |---|---|---|
 | Target retention | 60–80%; don't use Anki's default 90% | Set the target too high and the same cards keep coming back. For the same level of knowledge, a somewhat lower target is less effort overall, but don't push it too low: forget too much and every card takes a long time to recall, which ends up slower. |
-| Reviews per day | Default 200 answers, 10× the default new cards per day (20); if you change the new card limit, scale this by the same ratio | RWKV's due count changes as you answer; if cards keep dropping below the target, without a cap you might keep going forever. Stop when you hit the limit and leave the rest for later; you don't need to get through every card in one day. |
+| Reviews per day | Default 200 answers, 10× the default new cards per day (20); set it however you like | RWKV's due count changes as you answer; if cards keep dropping below the target, without a cap you might keep going forever. Stop when you hit the limit and leave the rest for later; you don't need to get through every card in one day. |
 | Learning steps / Relearning steps | Leave empty | Steps are a fixed rule: answer enough times and the card graduates. They're generally only used by due-date schedulers like FSRS. RWKV estimates when a failed card should come back on its own; leaving steps empty hands that timing entirely to it |
-| Minimum reviews per day | Default 40, one fifth of the daily review limit. Until you've done this many reviews today, it tops up from the lowest-recall cards even when every card is above the target; set it to `0` if you don't want that | RWKV only updates its estimates from new answers. Right after clearing a backlog, for example, it may show just a dozen or two cards a day; answering too few may not fully refresh RWKV, so later cards don't surface either. Answering at least 25–50 lowest-recall cards a day gives it a fresh sample, and the cards that need review start coming through |
+| Minimum reviews per day | Default 40; we don't recommend going below 30 | RWKV only updates its estimates from new answers. Right after clearing a backlog, for example, it may show just a dozen or two cards a day; answering too few may not fully refresh RWKV, so later cards don't surface either. Answering at least 25–50 lowest-recall cards a day gives it a fresh sample, and the cards that need review start coming through |
