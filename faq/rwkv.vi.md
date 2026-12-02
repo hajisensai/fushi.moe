@@ -148,9 +148,9 @@ Không. Các bộ thẻ RWKV luôn giữ trạng thái trí nhớ FSRS-7 và ng�
 
 ## Các thiết lập khuyến nghị trong một bảng
 
-| Thiết lập (cài đặt bộ thẻ) | Khuyến nghị |
-|---|---|
-| Tỷ lệ ghi nhớ mục tiêu | 60–80%; đừng dùng mức 90% mặc định của Anki |
-| Lượt ôn tập mỗi ngày | Mặc định 200 câu trả lời, gấp 10 lần số thẻ mới mỗi ngày mặc định (20); nếu đổi giới hạn thẻ mới, hãy điều chỉnh mục này theo cùng tỷ lệ |
-| Các bước học / Các bước học lại | Để trống |
-| Lượt ôn tập tối thiểu mỗi ngày | Mặc định 40, bằng một phần năm giới hạn ôn tập hằng ngày. Cho đến khi hôm nay bạn ôn đủ số này, hệ thống sẽ bù từ những thẻ có tỷ lệ nhớ thấp nhất dù mọi thẻ đều trên mục tiêu; đặt `0` nếu bạn không muốn vậy |
+| Thiết lập (cài đặt bộ thẻ) | Khuyến nghị | Vì sao |
+|---|---|---|
+| Tỷ lệ ghi nhớ mục tiêu | 60–80%; đừng dùng mức 90% mặc định của Anki | Khả năng nhớ của RWKV không bắt đầu từ 100% rồi giảm dần; ngay sau khi trả lời đúng, nó cũng chỉ nằm gần tỷ lệ đạt thực tế của bạn. Đặt mục tiêu cao hơn mức đó thì thẻ vừa trả lời vẫn dưới mục tiêu, cùng một nhóm thẻ cứ quay lại và lượng ôn tập bùng nổ. Quên hai đến bốn phần mười khi ôn là nhịp bình thường |
+| Lượt ôn tập mỗi ngày | Mặc định 200 câu trả lời, gấp 10 lần số thẻ mới mỗi ngày mặc định (20); nếu đổi giới hạn thẻ mới, hãy điều chỉnh mục này theo cùng tỷ lệ | Mỗi thẻ mới sau đó đều kéo theo các lượt ôn. Giữ giới hạn ôn tập ở mức gấp 10 lần giới hạn thẻ mới giúp bạn tiêu hóa được cả thẻ mới lẫn các lượt ôn mà chúng mang lại. Chạm giới hạn thì dừng: thẻ ra theo tỷ lệ nhớ từ thấp đến cao, nên phần bị cắt là những thẻ bạn ít có khả năng quên nhất |
+| Các bước học / Các bước học lại | Để trống | Các bước là quy tắc cố định: trả lời đủ số lần là thẻ tốt nghiệp. RWKV tự ước tính khi nào thẻ trả lời sai nên quay lại; để trống các bước là giao hoàn toàn thời điểm đó cho nó |
+| Lượt ôn tập tối thiểu mỗi ngày | Mặc định 40, bằng một phần năm giới hạn ôn tập hằng ngày. Cho đến khi hôm nay bạn ôn đủ số này, hệ thống sẽ bù từ những thẻ có tỷ lệ nhớ thấp nhất dù mọi thẻ đều trên mục tiêu; đặt `0` nếu bạn không muốn vậy | Khi hạ tỷ lệ ghi nhớ mục tiêu, có ngày có thể không thẻ nào dưới mục tiêu. Đặt mức sàn thì mỗi ngày bạn vẫn ôn một ít thẻ dễ quên nhất; chỉ lấy một phần năm giới hạn nên việc bù thẻ không tốn nhiều thời gian |

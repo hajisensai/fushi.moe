@@ -148,9 +148,9 @@ No. I mazzi RWKV mantengono aggiornati in background lo stato di memoria FSRS-7 
 
 ## Impostazioni consigliate in sintesi
 
-| Impostazione (impostazioni del mazzo) | Consiglio |
-|---|---|
-| Ritenzione obiettivo | 60–80%; non usare il 90% predefinito di Anki |
-| Ripassi al giorno | 200 risposte per impostazione predefinita, 10 volte le carte nuove al giorno predefinite (20); se cambi il limite delle carte nuove, scala questo valore nella stessa proporzione |
-| Passi di apprendimento / Passi di riapprendimento | Lasciare vuoti |
-| Ripassi minimi al giorno | Predefinito 40, un quinto del limite giornaliero di ripassi. Finché oggi non hai fatto questo numero di ripassi, integra con le schede a richiamo più basso anche se tutte sono sopra l'obiettivo; imposta `0` se non lo vuoi |
+| Impostazione (impostazioni del mazzo) | Consiglio | Perché |
+|---|---|---|
+| Ritenzione obiettivo | 60–80%; non usare il 90% predefinito di Anki | Il richiamo di RWKV non parte dal 100% per poi calare; anche subito dopo una risposta corretta si colloca vicino al tuo tasso di successo reale. Se imposti l'obiettivo più in alto, le schede appena risposte restano sotto l'obiettivo, lo stesso gruppo ritorna di continuo e i ripassi esplodono. Dimenticare da due a quattro schede su dieci al ripasso è il ritmo normale |
+| Ripassi al giorno | 200 risposte per impostazione predefinita, 10 volte le carte nuove al giorno predefinite (20); se cambi il limite delle carte nuove, scala questo valore nella stessa proporzione | Ogni scheda nuova porta ripassi in seguito. Tenere il limite di ripassi a 10 volte quello delle carte nuove ti permette di assorbire sia le carte nuove sia i ripassi che portano. Fermati quando lo raggiungi: le schede escono dal richiamo più basso al più alto, quindi ciò che viene tagliato è ciò che hai meno probabilità di dimenticare |
+| Passi di apprendimento / Passi di riapprendimento | Lasciare vuoti | I passi sono una regola fissa: rispondi abbastanza volte e la scheda si laurea. RWKV stima da sé quando una scheda sbagliata deve tornare; lasciare i passi vuoti gli affida del tutto questo momento |
+| Ripassi minimi al giorno | Predefinito 40, un quinto del limite giornaliero di ripassi. Finché oggi non hai fatto questo numero di ripassi, integra con le schede a richiamo più basso anche se tutte sono sopra l'obiettivo; imposta `0` se non lo vuoi | Con una ritenzione obiettivo più bassa, in certi giorni può non esserci nessuna scheda sotto l'obiettivo. Un minimo ti fa comunque ripassare alcune delle schede che hai più probabilità di dimenticare; a un quinto del limite, le integrazioni non richiedono molto tempo |

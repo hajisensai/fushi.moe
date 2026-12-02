@@ -148,9 +148,9 @@ No. Los mazos RWKV mantienen al día en segundo plano el estado de memoria FSRS-
 
 ## Ajustes recomendados de un vistazo
 
-| Ajuste (ajustes del mazo) | Recomendación |
-|---|---|
-| Retención objetivo | 60–80 %; no uses el 90 % predeterminado de Anki |
-| Repasos por día | 200 respuestas por defecto, 10 veces las tarjetas nuevas por día predeterminadas (20); si cambias el límite de tarjetas nuevas, escala este con la misma proporción |
-| Pasos de aprendizaje / Pasos de reaprendizaje | Déjalos vacíos |
-| Repasos mínimos al día | 40 por defecto, una quinta parte del límite diario de repasos. Hasta que hayas hecho esa cantidad de repasos hoy, se completa con las tarjetas de menor recuerdo aunque todas estén por encima del objetivo; pon `0` si no lo quieres |
+| Ajuste (ajustes del mazo) | Recomendación | Por qué |
+|---|---|---|
+| Retención objetivo | 60–80 %; no uses el 90 % predeterminado de Anki | El recuerdo de RWKV no empieza en 100 % y decae; incluso justo después de una respuesta correcta se sitúa cerca de tu tasa real de aciertos. Si pones el objetivo por encima, las tarjetas que acabas de responder siguen por debajo, el mismo grupo vuelve una y otra vez y los repasos se disparan. Olvidar de dos a cuatro de cada diez al repasar es el ritmo normal |
+| Repasos por día | 200 respuestas por defecto, 10 veces las tarjetas nuevas por día predeterminadas (20); si cambias el límite de tarjetas nuevas, escala este con la misma proporción | Cada tarjeta nueva trae repasos después. Mantener el límite de repasos en 10 veces el de tarjetas nuevas permite absorber tanto las tarjetas nuevas como los repasos que generan. Para al alcanzarlo: las tarjetas salen de menor a mayor recuerdo, así que lo que se recorta es lo que menos probablemente olvidarás |
+| Pasos de aprendizaje / Pasos de reaprendizaje | Déjalos vacíos | Los pasos son una regla fija: responde suficientes veces y la tarjeta se gradúa. RWKV estima por su cuenta cuándo debe volver una tarjeta fallada; dejar los pasos vacíos le entrega ese momento por completo |
+| Repasos mínimos al día | 40 por defecto, una quinta parte del límite diario de repasos. Hasta que hayas hecho esa cantidad de repasos hoy, se completa con las tarjetas de menor recuerdo aunque todas estén por encima del objetivo; pon `0` si no lo quieres | Con una retención objetivo más baja, algunos días puede no haber ninguna tarjeta por debajo del objetivo. Un mínimo hace que sigas repasando algunas de las tarjetas que más probablemente olvidarás; con una quinta parte del límite, completar no lleva mucho tiempo |

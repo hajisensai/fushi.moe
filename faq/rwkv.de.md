@@ -148,9 +148,9 @@ Nein. RWKV-Stapel halten den FSRS-7-Gedächtniszustand und die Fälligkeit jeder
 
 ## Empfohlene Einstellungen im Überblick
 
-| Einstellung (Stapeleinstellungen) | Empfehlung |
-|---|---|
-| Ziel-Behaltensrate | 60–80 %; nicht Ankis Standard von 90 % |
-| Wiederholungen pro Tag | Standard 200 Antworten, das Zehnfache der standardmäßigen neuen Karten pro Tag (20); ändere das Limit für neue Karten, skaliere diesen Wert im gleichen Verhältnis |
-| Lernschritte / Neulernschritte | Leer lassen |
-| Mindestwiederholungen pro Tag | Standard 40, ein Fünftel des täglichen Wiederholungslimits. Bis du heute so viele Wiederholungen gemacht hast, wird aus den Karten mit der niedrigsten Abrufwahrscheinlichkeit aufgefüllt, auch wenn alle Karten über dem Ziel liegen; setze auf `0`, wenn du das nicht willst |
+| Einstellung (Stapeleinstellungen) | Empfehlung | Warum |
+|---|---|---|
+| Ziel-Behaltensrate | 60–80 %; nicht Ankis Standard von 90 % | Die Abrufwahrscheinlichkeit von RWKV startet nicht bei 100 % und fällt dann ab; selbst direkt nach einer richtigen Antwort liegt sie nahe deiner echten Erfolgsquote. Setzt du das Ziel darüber, liegen gerade beantwortete Karten weiter darunter, dieselbe Gruppe kommt immer wieder und die Wiederholungen explodieren. Dass du bei zwei bis vier von zehn Karten nicht mehr weißt, ist der normale Rhythmus |
+| Wiederholungen pro Tag | Standard 200 Antworten, das Zehnfache der standardmäßigen neuen Karten pro Tag (20); ändere das Limit für neue Karten, skaliere diesen Wert im gleichen Verhältnis | Jede neue Karte bringt später Wiederholungen mit. Hältst du das Wiederholungslimit beim Zehnfachen des Limits für neue Karten, kannst du neue Karten und die dazugehörigen Wiederholungen gemeinsam bewältigen. Hör auf, wenn du es erreichst: Die Karten kommen nach niedrigster Abrufwahrscheinlichkeit zuerst, abgeschnitten wird also, was du am wenigsten wahrscheinlich vergisst |
+| Lernschritte / Neulernschritte | Leer lassen | Schritte sind eine feste Regel: Antworte oft genug, und die Karte schließt ab. RWKV schätzt selbst, wann eine falsch beantwortete Karte wiederkommen soll; lässt du die Schritte leer, überlässt du diesen Zeitpunkt ganz ihm |
+| Mindestwiederholungen pro Tag | Standard 40, ein Fünftel des täglichen Wiederholungslimits. Bis du heute so viele Wiederholungen gemacht hast, wird aus den Karten mit der niedrigsten Abrufwahrscheinlichkeit aufgefüllt, auch wenn alle Karten über dem Ziel liegen; setze auf `0`, wenn du das nicht willst | Bei niedrigerer Ziel-Behaltensrate gibt es Tage, an denen keine Karte unter dem Ziel liegt. Eine Untergrenze sorgt dafür, dass du trotzdem ein paar der Karten wiederholst, die du am ehesten vergisst; bei einem Fünftel des Limits kostet das Auffüllen nicht viel Zeit |

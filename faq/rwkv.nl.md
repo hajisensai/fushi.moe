@@ -148,9 +148,9 @@ Nee. RWKV-stapels houden de FSRS-7-geheugentoestand en vervaldatum van elke kaar
 
 ## Aanbevolen instellingen in één oogopslag
 
-| Instelling (stapelinstellingen) | Aanbeveling |
-|---|---|
-| Beoogde retentie | 60–80%; niet de standaard 90% van Anki |
-| Herhalingen per dag | Standaard 200 antwoorden, 10 keer de standaard nieuwe kaarten per dag (20); als je de limiet voor nieuwe kaarten wijzigt, schaal je deze in dezelfde verhouding mee |
-| Leerstappen / Herleerstappen | Leeg laten |
-| Minimum aantal herhalingen per dag | Standaard 40, een vijfde van de daglimiet voor herhalingen. Totdat je vandaag zoveel herhalingen hebt gedaan, wordt aangevuld met de kaarten met de laagste herinnering, ook als alle kaarten boven het doel liggen; zet op `0` als je dat niet wilt |
+| Instelling (stapelinstellingen) | Aanbeveling | Waarom |
+|---|---|---|
+| Beoogde retentie | 60–80%; niet de standaard 90% van Anki | De herinnering van RWKV begint niet bij 100% om dan te dalen; zelfs direct na een goed antwoord ligt ze in de buurt van je echte slagingspercentage. Zet je het doel daarboven, dan liggen net beantwoorde kaarten nog steeds eronder, komt dezelfde groep steeds terug en ontploffen de herhalingen. Twee tot vier van de tien vergeten bij het herhalen is het normale ritme |
+| Herhalingen per dag | Standaard 200 antwoorden, 10 keer de standaard nieuwe kaarten per dag (20); als je de limiet voor nieuwe kaarten wijzigt, schaal je deze in dezelfde verhouding mee | Elke nieuwe kaart brengt later herhalingen met zich mee. Als je de herhaallimiet op 10 keer de limiet voor nieuwe kaarten houdt, kun je zowel de nieuwe kaarten als de herhalingen die ze meebrengen verwerken. Stop als je de limiet haalt: kaarten komen met de laagste herinnering eerst, dus wat wegvalt is wat je het minst waarschijnlijk vergeet |
+| Leerstappen / Herleerstappen | Leeg laten | Stappen zijn een vaste regel: antwoord vaak genoeg en de kaart studeert af. RWKV schat zelf in wanneer een gemiste kaart terug moet komen; laat je de stappen leeg, dan geef je dat moment volledig aan hem over |
+| Minimum aantal herhalingen per dag | Standaard 40, een vijfde van de daglimiet voor herhalingen. Totdat je vandaag zoveel herhalingen hebt gedaan, wordt aangevuld met de kaarten met de laagste herinnering, ook als alle kaarten boven het doel liggen; zet op `0` als je dat niet wilt | Bij een lagere beoogde retentie zijn er dagen zonder kaart onder het doel. Een ondergrens zorgt dat je toch een paar van de kaarten herhaalt die je het meest waarschijnlijk vergeet; bij een vijfde van de limiet kost aanvullen weinig tijd |

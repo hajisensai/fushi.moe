@@ -148,9 +148,9 @@ Tidak. Dek RWKV terus memperbarui status ingatan FSRS-7 dan tanggal jatuh tempo 
 
 ## Pengaturan yang disarankan sekilas
 
-| Pengaturan (pengaturan dek) | Rekomendasi |
-|---|---|
-| Retensi target | 60–80%; jangan pakai 90% bawaan Anki |
-| Ulasan per hari | Bawaan 200 jawaban, 10 kali kartu baru per hari bawaan (20); jika Anda mengubah batas kartu baru, skalakan nilai ini dengan rasio yang sama |
-| Langkah belajar / Langkah belajar ulang | Biarkan kosong |
-| Ulasan minimum per hari | Bawaan 40, seperlima dari batas ulasan harian. Sebelum Anda menyelesaikan sebanyak ini ulasan hari ini, ia menambah dari kartu dengan recall terendah meskipun semua kartu di atas target; atur `0` jika tidak ingin itu |
+| Pengaturan (pengaturan dek) | Rekomendasi | Mengapa |
+|---|---|---|
+| Retensi target | 60–80%; jangan pakai 90% bawaan Anki | Recall RWKV tidak mulai dari 100% lalu menurun; bahkan tepat setelah jawaban benar, nilainya berada di dekat tingkat lulus Anda yang sebenarnya. Jika target ditetapkan di atasnya, kartu yang baru dijawab tetap di bawah target, kelompok yang sama terus kembali, dan ulasan meledak. Lupa dua sampai empat dari sepuluh saat mengulas adalah ritme yang normal |
+| Ulasan per hari | Bawaan 200 jawaban, 10 kali kartu baru per hari bawaan (20); jika Anda mengubah batas kartu baru, skalakan nilai ini dengan rasio yang sama | Setiap kartu baru membawa ulasan di kemudian hari. Menjaga batas ulasan di 10 kali batas kartu baru memungkinkan Anda menyerap kartu baru sekaligus ulasan yang menyertainya. Berhenti saat mencapainya: kartu keluar dari recall terendah dulu, jadi yang terpotong adalah yang paling kecil kemungkinan Anda lupakan |
+| Langkah belajar / Langkah belajar ulang | Biarkan kosong | Langkah adalah aturan tetap: jawab cukup kali, maka kartu lulus. RWKV memperkirakan sendiri kapan kartu yang salah harus muncul lagi; mengosongkan langkah menyerahkan waktu itu sepenuhnya kepadanya |
+| Ulasan minimum per hari | Bawaan 40, seperlima dari batas ulasan harian. Sebelum Anda menyelesaikan sebanyak ini ulasan hari ini, ia menambah dari kartu dengan recall terendah meskipun semua kartu di atas target; atur `0` jika tidak ingin itu | Dengan retensi target yang lebih rendah, beberapa hari mungkin tidak ada kartu di bawah target. Batas bawah membuat Anda tetap mengulas beberapa kartu yang paling mungkin Anda lupakan; pada seperlima batas, tambahan tidak memakan banyak waktu |

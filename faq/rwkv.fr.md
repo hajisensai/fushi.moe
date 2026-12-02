@@ -148,9 +148,9 @@ Non. Les paquets RWKV tiennent à jour en arrière-plan l'état de mémoire FSRS
 
 ## Réglages recommandés en un coup d'œil
 
-| Réglage (réglages du paquet) | Recommandation |
-|---|---|
-| Rétention cible | 60–80 % ; pas les 90 % par défaut d'Anki |
-| Révisions par jour | 200 réponses par défaut, soit 10 fois les nouvelles cartes par jour par défaut (20) ; si vous changez la limite de nouvelles cartes, ajustez celle-ci dans le même rapport |
-| Étapes d'apprentissage / Étapes de réapprentissage | Laisser vides |
-| Révisions minimales par jour | 40 par défaut, soit un cinquième de la limite quotidienne de révisions. Tant que vous n'avez pas fait ce nombre de révisions aujourd'hui, le complément est pris parmi les cartes au rappel le plus bas, même si toutes sont au-dessus de la cible ; mettez `0` si vous ne le voulez pas |
+| Réglage (réglages du paquet) | Recommandation | Pourquoi |
+|---|---|---|
+| Rétention cible | 60–80 % ; pas les 90 % par défaut d'Anki | Le rappel de RWKV ne part pas de 100 % pour décroître ; même juste après une bonne réponse, il se situe près de votre taux de réussite réel. Si la cible est au-dessus, les cartes que vous venez de répondre restent sous la cible, le même lot revient sans cesse et les révisions explosent. Oublier deux à quatre cartes sur dix à la révision est le rythme normal |
+| Révisions par jour | 200 réponses par défaut, soit 10 fois les nouvelles cartes par jour par défaut (20) ; si vous changez la limite de nouvelles cartes, ajustez celle-ci dans le même rapport | Chaque nouvelle carte apporte des révisions plus tard. Garder la limite de révisions à 10 fois la limite de nouvelles cartes permet d'absorber à la fois les nouvelles cartes et les révisions qu'elles entraînent. Arrêtez-vous en l'atteignant : les cartes sortent du rappel le plus bas au plus haut, ce qui est coupé est donc ce que vous risquez le moins d'oublier |
+| Étapes d'apprentissage / Étapes de réapprentissage | Laisser vides | Les étapes sont une règle fixe : répondez assez de fois et la carte est acquise. RWKV estime lui-même quand une carte échouée doit revenir ; laisser les étapes vides lui confie entièrement ce moment |
+| Révisions minimales par jour | 40 par défaut, soit un cinquième de la limite quotidienne de révisions. Tant que vous n'avez pas fait ce nombre de révisions aujourd'hui, le complément est pris parmi les cartes au rappel le plus bas, même si toutes sont au-dessus de la cible ; mettez `0` si vous ne le voulez pas | Avec une rétention cible plus basse, certains jours aucune carte n'est sous la cible. Un plancher vous fait quand même réviser quelques-unes des cartes que vous risquez le plus d'oublier ; à un cinquième de la limite, le complément ne prend pas beaucoup de temps |

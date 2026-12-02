@@ -148,9 +148,9 @@ Não. Os baralhos RWKV mantêm atualizados em segundo plano o estado de memória
 
 ## Configurações recomendadas num relance
 
-| Configuração (configurações do baralho) | Recomendação |
-|---|---|
-| Retenção desejada | 60–80%; não use os 90% padrão do Anki |
-| Revisões por dia | Padrão 200 respostas, 10 vezes os cartões novos por dia padrão (20); se mudar o limite de cartões novos, ajuste este na mesma proporção |
-| Etapas de aprendizado / Etapas de reaprendizado | Deixe vazio |
-| Mínimo de revisões por dia | Padrão 40, um quinto do limite diário de revisões. Até fazer essa quantidade de revisões hoje, ele complementa com os cartões de menor recall, mesmo que todos estejam acima da meta; defina `0` se não quiser isso |
+| Configuração (configurações do baralho) | Recomendação | Por quê |
+|---|---|---|
+| Retenção desejada | 60–80%; não use os 90% padrão do Anki | A recordação do RWKV não começa em 100% e decai; mesmo logo após uma resposta certa, ela fica perto da sua taxa real de acerto. Se você põe a meta acima disso, os cartões que acabou de responder continuam abaixo dela, o mesmo lote volta sem parar e as revisões explodem. Esquecer de dois a quatro em cada dez na revisão é o ritmo normal |
+| Revisões por dia | Padrão 200 respostas, 10 vezes os cartões novos por dia padrão (20); se mudar o limite de cartões novos, ajuste este na mesma proporção | Cada cartão novo traz revisões depois. Manter o limite de revisões em 10 vezes o de cartões novos permite absorver tanto os cartões novos quanto as revisões que eles trazem. Pare ao atingi-lo: os cartões saem do menor para o maior recall, então o que é cortado é o que você tem menos chance de esquecer |
+| Etapas de aprendizado / Etapas de reaprendizado | Deixe vazio | As etapas são uma regra fixa: responda vezes suficientes e o cartão se gradua. O RWKV estima por conta própria quando um cartão errado deve voltar; deixar as etapas vazias entrega esse momento totalmente a ele |
+| Mínimo de revisões por dia | Padrão 40, um quinto do limite diário de revisões. Até fazer essa quantidade de revisões hoje, ele complementa com os cartões de menor recall, mesmo que todos estejam acima da meta; defina `0` se não quiser isso | Com uma retenção desejada menor, alguns dias podem não ter nenhum cartão abaixo da meta. Um mínimo faz você continuar revisando alguns dos cartões que mais provavelmente esquecerá; com um quinto do limite, os complementos não tomam muito tempo |

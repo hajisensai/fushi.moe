@@ -148,9 +148,9 @@ No. RWKV decks keep every card's FSRS-7 memory state and due date up to date in 
 
 ## Recommended settings at a glance
 
-| Setting (deck settings) | Recommendation |
-|---|---|
-| Target retention | 60–80%; don't use Anki's default 90% |
-| Reviews per day | Default 200 answers, 10× the default new cards per day (20); if you change the new card limit, scale this by the same ratio |
-| Learning steps / Relearning steps | Leave empty |
-| Minimum reviews per day | Default 40, one fifth of the daily review limit. Until you've done this many reviews today, it tops up from the lowest-recall cards even when every card is above the target; set it to `0` if you don't want that |
+| Setting (deck settings) | Recommendation | Why |
+|---|---|---|
+| Target retention | 60–80%; don't use Anki's default 90% | RWKV's recall doesn't start at 100% and decay; even right after a correct answer it sits near your real pass rate. Set the target above that and cards you just answered are still below it, so the same batch keeps coming back and reviews explode. Forgetting two to four in ten at review time is the normal rhythm |
+| Reviews per day | Default 200 answers, 10× the default new cards per day (20); if you change the new card limit, scale this by the same ratio | Every new card brings reviews later. Keeping the review limit at 10× the new card limit lets you absorb both the new cards and the reviews they bring. Stop when you hit it: cards come out lowest recall first, so what gets cut is what you're least likely to forget |
+| Learning steps / Relearning steps | Leave empty | Steps are a fixed rule: answer enough times and the card graduates. RWKV estimates when a failed card should come back on its own; leaving steps empty hands that timing entirely to it |
+| Minimum reviews per day | Default 40, one fifth of the daily review limit. Until you've done this many reviews today, it tops up from the lowest-recall cards even when every card is above the target; set it to `0` if you don't want that | With a lower target retention, some days may have no card below the target. A floor keeps you reviewing a few of the cards you're most likely to forget; at one fifth of the limit, the top-ups don't take much time |
