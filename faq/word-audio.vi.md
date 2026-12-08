@@ -61,7 +61,7 @@ Khi không tìm thấy gì, "Không có âm thanh khả dụng" xuất hiện b�
 
 ### Đọc bằng giọng tổng hợp (TTS) là phương án cuối
 
-Khi cả âm thanh cục bộ lẫn trực tuyến đều không có từ đó, Fushi chuyển sang chuyển văn bản thành giọng nói (TTS) để tạo cách phát âm, và thẻ cũng dùng nó. Mặc định dùng **Giọng hệ thống** (bộ máy đọc tích hợp của từng nền tảng); trong nhóm "Phát âm dự phòng" tại **Cài đặt → Mô hình → Tổng hợp giọng nói (TTS)**, bạn có thể chọn giọng khác đã thiết lập trong "Giọng đọc to", hoặc "Không dùng TTS", và đặt riêng "Tốc độ giọng dự phòng". Với giọng trực tuyến, văn bản của mục từ được gửi đến dịch vụ đó. Giọng tổng hợp không thể sánh với bản ghi thật, đặc biệt cao độ (pitch accent) có thể lệch, nên chỉ xem là phương án dự phòng.
+Khi cả âm thanh cục bộ lẫn trực tuyến đều không có từ đó, Fushi chuyển sang chuyển văn bản thành giọng nói (TTS) để tạo cách phát âm, và thẻ cũng dùng nó. Mặc định dùng **Giọng hệ thống** (bộ máy đọc tích hợp của từng nền tảng); trong nhóm "Phát âm dự phòng" tại **Cài đặt → Tạo thẻ**, bạn có thể chọn giọng khác đã thiết lập trong "Giọng đọc to", hoặc "Không dùng TTS", và đặt riêng "Tốc độ giọng dự phòng". Với giọng trực tuyến, văn bản của mục từ được gửi đến dịch vụ đó. Giọng tổng hợp không thể sánh với bản ghi thật, đặc biệt cao độ (pitch accent) có thể lệch, nên chỉ xem là phương án dự phòng.
 
 ## Âm thanh từ vựng vào thẻ như thế nào
 

@@ -61,7 +61,7 @@ Quando non si trova nulla, accanto all'altoparlante compare «Nessun audio dispo
 
 ### Sintesi vocale come ultima risorsa
 
-Quando né l'audio locale né quello online hanno la parola, Fushi ripiega sulla sintesi vocale (TTS) per generare la pronuncia, e la usano anche le schede. Per impostazione predefinita usa la **Voce di sistema** (il motore vocale integrato di ciascuna piattaforma); nel gruppo «Ripiego per la pronuncia» in **Impostazioni → Modelli → Sintesi vocale (TTS)** puoi scegliere un'altra voce configurata in «Voci di lettura», oppure «Non usare il TTS», e impostare una «Velocità della voce di riserva» separata. Con una voce online, il testo della voce viene inviato a quel servizio. Le letture sintetizzate non reggono il confronto con le registrazioni reali (in particolare l'accento tonale può essere sbagliato), quindi consideralo solo un ripiego.
+Quando né l'audio locale né quello online hanno la parola, Fushi ripiega sulla sintesi vocale (TTS) per generare la pronuncia, e la usano anche le schede. Per impostazione predefinita usa la **Voce di sistema** (il motore vocale integrato di ciascuna piattaforma); nel gruppo «Ripiego per la pronuncia» in **Impostazioni → Creazione schede** puoi scegliere un'altra voce configurata in «Voci di lettura», oppure «Non usare il TTS», e impostare una «Velocità della voce di riserva» separata. Con una voce online, il testo della voce viene inviato a quel servizio. Le letture sintetizzate non reggono il confronto con le registrazioni reali (in particolare l'accento tonale può essere sbagliato), quindi consideralo solo un ripiego.
 
 ## Come l'audio della parola arriva sulle schede
 
