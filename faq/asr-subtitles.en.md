@@ -1,6 +1,6 @@
 ---
 title: "My anime / video has no Japanese subtitles — can speech recognition generate them?"
-description: "Yes. Subtitle menu → \"Subtitle workbench\" → \"Generate subtitles\" in Fushi's player runs an on-device speech model over the whole episode and produces text subtitles you can tap to look up words and mine Anki cards from. Nothing is uploaded; the first run downloads a model (about 160 MB for the light Japanese one), and it works on all five platforms — not only on local videos but also on online streams, web videos, DVD / Blu-ray and files outside the library."
+description: "Yes. Subtitle menu → \"Subtitle workbench\" → \"Generate subtitles\" in Fushi's player runs an on-device speech model over the whole episode and produces text subtitles you can tap to look up words and mine Anki cards from. Nothing is uploaded; the first run downloads a model (about 625 MB for the Japanese video model), and it works on all five platforms — not only on local videos but also on online streams, web videos, DVD / Blu-ray and files outside the library."
 category: "Video"
 order: 83
 date: 2026-11-30
@@ -40,7 +40,7 @@ If burned-in Chinese subtitles are in the way, the "Subtitle mask" in the "Burne
 
 Models are split by language; you only download the ones you use:
 
-- **Japanese** uses ReazonSpeech's k2-v2 model, a dedicated Japanese model. Phones and computers without a usable GPU run the int8-quantized version, about 160 MB in total; on Windows with a usable GPU the fp32 version is used, whose encoder alone is about 590 MB.
+- **Japanese** video uses NVIDIA Parakeet TDT-CTC 0.6B ja, a dedicated Japanese model: on anime and other audio mixed with music and sound effects, its reading error rate is roughly half of ReazonSpeech's. Phones and computers without a usable GPU run the int8-quantized version, about 625 MB; on Windows with a GPU that has at least 4 GB of video memory the fp32 version is used, about 2.5 GB. ReazonSpeech's k2-v2 (about 160 MB as int8) is the Japanese model for clean speech such as audiobooks.
 - **English, Mandarin, Cantonese, Korean, Russian, Vietnamese and Thai** each have a dedicated model.
 - **German, Spanish, French, Italian, Dutch, Portuguese, Turkish, Indonesian and Arabic** share one multilingual model (Omnilingual, on the order of 1 GB) — wide coverage, but less accurate per language than a dedicated model; the panel marks it "Large — best on a desktop GPU".
 
@@ -76,6 +76,27 @@ Practical tips:
 - On Blu-rays / films with several audio tracks, switch the player to the Japanese track first; Fushi transcribes the currently selected audio track;
 - Before mining, check that the line matches what you heard; if there's a wrong character, fix it in the card editor before saving rather than memorizing a recognition error;
 - Lines in a generated subtitle are cut by speech pauses, so their lengths differ from a human-made subtitle — that's normal.
+
+## What does MOSS under "Japanese video subtitles" do?
+
+Before the speech model can transcribe an episode, the audio has to be cut into short pieces. This step is called **segmentation**. You choose how it's done under **Settings → On-device models → Japanese video subtitles**, and the generate panel has the same **Segmentation** choice:
+
+- **Sliding window**: cuts the audio into fixed 15-second windows. It works on every device, but the cuts ignore who is speaking and where a sentence ends;
+- **MOSS**: a separate model, MOSS-Transcribe-Diarize (run through audio.cpp), listens to the whole episode first and splits it into sentences labelled by speaker; the Japanese video model, Parakeet, then transcribes them one by one. The text MOSS heard itself is kept as a second draft that AI proofreading compares against when it's on;
+- **Auto** (the default): uses MOSS when this computer can run it and the MOSS files are already downloaded, otherwise the sliding window, and the panel says why MOSS wasn't used (for example "MOSS not available: the MOSS model is not downloaded"). If you pick **MOSS** explicitly and it can't run, generation stops with an error instead of quietly falling back.
+
+MOSS isn't limited to Japanese: it segments both choices under **Language** in the generate panel, **Japanese** and **Mandarin**. For Mandarin, the lines MOSS cuts are transcribed by the X-ASR zipformer model instead of Parakeet.
+
+Why it's worth it: in tests on 12 anime episodes, switching from the sliding window to MOSS segmentation was the biggest single accuracy gain (the reading error rate before AI proofreading dropped from about 14% to about 11%), and lines break where the dialogue does.
+
+Which devices can use it:
+
+- **Windows with an NVIDIA graphics card**: RTX 20 series or newer with driver R580 or newer; Auto runs it on CUDA;
+- **Linux (x64)**: when a GPU is detected, Auto runs it on Vulkan;
+- On Windows with an AMD or Intel graphics card you can pick Vulkan manually under **MOSS backend** (not tested), or CPU;
+- **macOS, Android and iOS** don't have MOSS and always use the sliding window. When the generation runs on a paired host (the panel says "Runs on …"), whether MOSS is used depends on that host's graphics card.
+
+MOSS is a separate download and doesn't come with the speech recognition model: tap **Download MOSS** under **Settings → On-device models → Japanese video subtitles**, or under **Segmentation** in the generate panel. On Windows with CUDA it's about 2 GB including the CUDA runtime; with Vulkan or CPU about 1.2 GB. If you stop using it, **Delete MOSS files** frees the space.
 
 ## Already have a subtitle that's just out of sync? Use "Retime"
 
