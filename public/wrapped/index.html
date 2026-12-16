@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Fushi 年度总结 · 你的一年，泡在日语里</title>
+<meta name="description" content="把 Fushi 的备份拖进来，在浏览器本地回放你这一年的日语沉浸：时长、字数、年度作品、打卡日历、查词与制卡，最后生成一张分享卡片。文件不会上传。">
+<meta property="og:title" content="Fushi Wrapped · 你的一年，泡在日语里">
+<meta property="og:description" content="在浏览器本地读取 Fushi 备份，回放你的年度日语沉浸。">
+<meta property="og:image" content="https://fushi.moe/fushi-icon.png">
+<meta name="theme-color" content="#FFE45C">
+<meta name="color-scheme" content="light">
+<link rel="icon" href="../fushi-icon.png">
+<link rel="stylesheet" href="./wrapped.css">
+<script type="module" src="./js/app.js"></script>
+</head>
+<body>
+<header class="bar">
+  <a class="brand" href="./" aria-label="Fushi Wrapped">
+    <img src="../fushi-icon.png" alt="" width="36" height="36">
+    <span class="brand-name">Fushi</span>
+    <span class="brand-tag">WRAPPED</span>
+  </a>
+  <span class="bar-spacer"></span>
+  <label class="lang-pick">
+    <span class="sr-only">Language</span>
+    <select id="lang-select"></select>
+  </label>
+  <a class="bar-link" href="../" data-i18n="nav.home">fushi.moe</a>
+</header>
+
+<main id="landing">
+  <section class="hero">
+    <div class="hero-copy">
+      <p class="kicker"><span class="dot"></span><span data-i18n="hero.kicker">FUSHI WRAPPED</span> <b class="kicker-year" id="hero-year">2026</b></p>
+      <h1 class="hero-title">
+        <span data-i18n="hero.title1">你的一年，</span><br>
+        <span data-i18n="hero.title2">泡在</span><mark class="hl hl-pink" data-i18n="hero.title3">日语</mark><span data-i18n="hero.title4">里。</span>
+      </h1>
+      <p class="hero-sub" data-i18n="hero.sub"></p>
+      <p class="privacy-badge"><span aria-hidden="true">🔒</span> <span data-i18n="privacy"></span></p>
+    </div>
+    <div class="hero-art" aria-hidden="true">
+      <div class="tile tile-a"><b>1,247</b><span>h</span></div>
+      <div class="tile tile-b"><span class="tile-kana">読</span></div>
+      <div class="tile tile-c"><b>5.3M</b><span>字</span></div>
+      <div class="tile tile-d"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+      <div class="tile tile-e">★</div>
+    </div>
+  </section>
+
+  <div class="marquee" aria-hidden="true"><div class="marquee-track">
+    <span>読む ✦ 観る ✦ 聴く ✦ 調べる ✦ 覚える ✦ 読む ✦ 観る ✦ 聴く ✦ 調べる ✦ 覚える ✦ </span><span>読む ✦ 観る ✦ 聴く ✦ 調べる ✦ 覚える ✦ 読む ✦ 観る ✦ 聴く ✦ 調べる ✦ 覚える ✦ </span>
+  </div></div>
+
+  <section class="drop-wrap" id="drop-section">
+    <div class="drop" id="drop">
+      <div class="drop-idle" id="drop-idle">
+        <div class="drop-icon" aria-hidden="true">↗</div>
+        <h2 class="drop-title" data-i18n="open.title"></h2>
+        <p class="drop-hint" data-i18n="open.hint"></p>
+        <div class="pick-row">
+          <span class="pick-label" data-i18n="ready.year"></span>
+          <div class="chips" id="idle-year-chips"></div>
+        </div>
+        <div class="drop-actions">
+          <button class="btn btn-pink btn-big" id="open" type="button"></button>
+          <button class="btn btn-ghost" id="demo" type="button" data-i18n="open.demo"></button>
+        </div>
+      </div>
+      <div class="drop-busy" id="drop-busy" hidden>
+        <div class="spinner" id="wait-spinner" aria-hidden="true"><i></i><i></i><i></i></div>
+        <p role="status" id="wait-text"></p>
+        <p class="drop-hint" id="wait-help" hidden><span data-i18n="wait.help"></span> <a href="/download" data-i18n="wait.download"></a></p>
+        <div class="drop-actions">
+          <button class="btn btn-pink" id="retry" type="button" data-i18n="wait.retry" hidden></button>
+          <button class="btn btn-ghost" id="cancel" type="button" data-i18n="wait.cancel"></button>
+        </div>
+      </div>
+      <div class="drop-ready" id="drop-ready" hidden>
+        <h2 class="drop-title" data-i18n="ready.title"></h2>
+        <div class="pick-row">
+          <span class="pick-label" data-i18n="ready.year"></span>
+          <div class="chips" id="year-chips"></div>
+        </div>
+        <div class="drop-actions">
+          <button class="btn btn-pink btn-big" id="go" type="button"></button>
+          <button class="btn btn-ghost" id="again" type="button" data-i18n="ready.again"></button>
+        </div>
+      </div>
+      <p class="drop-error" id="drop-error" role="alert" hidden></p>
+    </div>
+  </section>
+
+  <section class="steps">
+    <h2 class="section-title" data-i18n="steps.title"></h2>
+    <ol class="step-list">
+      <li class="step step-lemon"><span class="step-no">1</span><h3 data-i18n="steps.1.title"></h3><p data-i18n="steps.1.body"></p></li>
+      <li class="step step-blue"><span class="step-no">2</span><h3 data-i18n="steps.2.title"></h3><p data-i18n="steps.2.body"></p></li>
+      <li class="step step-lime"><span class="step-no">3</span><h3 data-i18n="steps.3.title"></h3><p data-i18n="steps.3.body"></p></li>
+    </ol>
+  </section>
+
+  <section class="faq">
+    <h2 class="section-title" data-i18n="faq.title"></h2>
+    <details><summary data-i18n="faq.1.q"></summary><p data-i18n="faq.1.a"></p></details>
+    <details><summary data-i18n="faq.2.q"></summary><p data-i18n="faq.2.a"></p></details>
+    <details><summary data-i18n="faq.3.q"></summary><p data-i18n="faq.3.a"></p></details>
+  </section>
+
+  <footer class="foot"><span>© Fushi</span><span data-i18n="footer"></span></footer>
+</main>
+
+<div class="story-layer" id="story" hidden>
+  <button class="story-side story-prev" id="story-prev" type="button" aria-label="Previous">←</button>
+  <div class="story-frame" id="story-frame">
+    <div class="story-progress" id="story-progress"></div>
+    <div class="story-top">
+      <span class="story-brand">FUSHI WRAPPED <b id="story-year"></b></span>
+      <span class="story-demo" id="story-demo" hidden></span>
+      <button class="story-icon" id="story-pause" type="button">❚❚</button>
+      <button class="story-icon" id="story-close" type="button">✕</button>
+    </div>
+    <div class="story-slide" id="story-slide" aria-live="polite"></div>
+    <div class="story-tap story-tap-prev" id="tap-prev"></div>
+    <div class="story-tap story-tap-next" id="tap-next"></div>
+  </div>
+  <button class="story-side story-next" id="story-next" type="button" aria-label="Next">→</button>
+</div>
+</body>
+</html>
