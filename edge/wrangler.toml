@@ -50,3 +50,12 @@ class_name = "DownloadStats"
 [[migrations]]
 tag = "v1"
 new_sqlite_classes = ["DownloadStats"]
+
+# 年度总结分享链接（/api/wrapped，src/wrapped-share.ts）。默认不上传，只存用户主动上传的那份。
+[[durable_objects.bindings]]
+name = "WRAPPED_SHARES"
+class_name = "WrappedShares"
+
+[[migrations]]
+tag = "v2"
+new_sqlite_classes = ["WrappedShares"]

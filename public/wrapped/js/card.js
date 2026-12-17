@@ -103,18 +103,42 @@ function loadIcon() {
   return iconPromise;
 }
 
+/** 每块画布最近一次重画的序号：异步画完的顺序可能乱，只贴最新的那次。 */
+const drawSeq = new WeakMap();
+
+/** data URL → Image（失败给 null，卡片照画，只是没头像）。 */
+function loadImage(src) {
+  if (!src) return Promise.resolve(null);
+  return new Promise((resolve) => {
+    const img = new Image();
+    img.onload = () => resolve(img);
+    img.onerror = () => resolve(null);
+    img.src = src;
+  });
+}
+
 export function hoursText(ms) {
   const h = ms / 3600000;
   return h >= 100 ? fmt(Math.round(h)) : fmt(h, 1);
 }
 
-/** @param {HTMLCanvasElement} canvas */
-export async function drawCard(canvas, s) {
+/**
+ * @param {HTMLCanvasElement} canvas
+ * @param {object} s payload.summarize 的结果
+ * @param {{ name?: string, avatar?: string }} [who] 署名：昵称写在年份右边，头像换掉右上角的 Fushi 图标
+ */
+export async function drawCard(canvas, s, who = {}) {
+  // 先在离屏画布上画完再一次性贴上：改昵称时连续重画，不让预览闪成半张。
+  const out = canvas;
+  const seq = (drawSeq.get(out) ?? 0) + 1;
+  drawSeq.set(out, seq);
+  canvas = document.createElement('canvas');
   canvas.width = W;
   canvas.height = H;
   const ctx = canvas.getContext('2d');
   await document.fonts?.ready;
-  const icon = await loadIcon();
+  const [icon, avatar] = await Promise.all([loadIcon(), loadImage(who.avatar)]);
+  const name = (who.name || '').trim();
 
   // 底：奶油色 + 点阵
   ctx.fillStyle = C.paper;
@@ -129,13 +153,48 @@ export async function drawCard(canvas, s) {
   ctx.fillText('FUSHI WRAPPED', 104, 128);
   ctx.font = `900 150px ${DISPLAY}`;
   ctx.fillText(String(s.year), 98, 258);
-  if (icon) {
+  const yearRight = 98 + ctx.measureText(String(s.year)).width;
+  if (avatar) {
+    block(ctx, 828, 96, 152, 152, C.white, { r: 34, shadow: 8, rot: 6 });
+    ctx.save();
+    ctx.translate(904, 172);
+    ctx.rotate((6 * Math.PI) / 180);
+    roundRect(ctx, -70, -70, 140, 140, 28);
+    ctx.clip();
+    ctx.drawImage(avatar, -70, -70, 140, 140);
+    ctx.restore();
+    ctx.save();
+    ctx.translate(904, 172);
+    ctx.rotate((6 * Math.PI) / 180);
+    roundRect(ctx, -76, -76, 152, 152, 34);
+    ctx.lineWidth = 7;
+    ctx.strokeStyle = C.ink;
+    ctx.stroke();
+    ctx.restore();
+  } else if (icon) {
     block(ctx, 840, 104, 136, 136, C.white, { r: 30, shadow: 8, rot: 6 });
     ctx.save();
     ctx.translate(908, 172);
     ctx.rotate((6 * Math.PI) / 180);
     ctx.drawImage(icon, -52, -52, 104, 104);
     ctx.restore();
+  }
+  if (name) {
+    // 年份右边、图标左边那块：右对齐，放不下就缩字号，再放不下截断。
+    const right = 810;
+    const maxW = right - (yearRight + 28);
+    ctx.textAlign = 'right';
+    let size = fit(ctx, name, maxW, 54, SANS);
+    let text = name;
+    if (size <= 30) {
+      size = 30;
+      ctx.font = `900 ${size}px ${SANS}`;
+      while (text.length > 1 && ctx.measureText(text + '…').width > maxW) text = [...text].slice(0, -1).join('');
+      text += '…';
+    }
+    ctx.font = `900 ${size}px ${SANS}`;
+    ctx.fillText(text, right, 252);
+    ctx.textAlign = 'left';
   }
 
   // 称号贴纸
@@ -224,6 +283,11 @@ export async function drawCard(canvas, s) {
   ctx.fillText(s.peakHour >= 0 ? t('card.peak', { h: s.peakHour }) : '', W - 60, H - 48);
   ctx.textAlign = 'left';
   ctx.textBaseline = 'alphabetic';
+
+  if (drawSeq.get(out) !== seq) return; // 期间又发起了一次重画，以那次为准
+  out.width = W;
+  out.height = H;
+  out.getContext('2d').drawImage(canvas, 0, 0);
 }
 
 function durationText(ms) {

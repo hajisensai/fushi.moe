@@ -9,9 +9,12 @@ import { handleStars } from './stars';
 import { handleSiteForAgents } from './agent';
 import { handlePack } from './pack';
 import { originUrl } from './origins';
+import { handleWrappedShare, WRAPPED_API } from './wrapped-share';
+import { shareStoreFrom } from './wrapped-share-object';
 
 // Durable Object 类必须从 Worker 入口导出，wrangler.toml 的 class_name 才找得到它。
 export { DownloadStats } from './download-stats-object';
+export { WrappedShares } from './wrapped-share-object';
 
 /**
  * 兜底代理：不走熔断、不走权重、不读缓存，直接把请求扔给 GitHub 侧。
@@ -95,6 +98,17 @@ export default {
           waitUntil,
           counter: downloadCounterFrom(env),
           githubSnapshot: githubSnapshotFrom(env),
+        });
+      }
+
+      // 年度总结分享链接：只有用户在总结页主动点「上传」才会写入（wrapped-share.ts）。
+      if (
+        url.hostname === settings.canonicalHost &&
+        (url.pathname === WRAPPED_API || url.pathname.startsWith(WRAPPED_API + '/'))
+      ) {
+        return await handleWrappedShare(request, url, {
+          store: shareStoreFrom(env),
+          canonicalHost: settings.canonicalHost,
         });
       }
 

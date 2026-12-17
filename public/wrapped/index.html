@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Fushi 年度总结 · 你的一年，泡在日语里</title>
-<meta name="description" content="在 Fushi 里一键生成：回放你这一年读过的字、看过的番、查过的词，最后拿走一张能分享的卡片。数据在你的设备上统计，不经过服务器。">
+<meta name="description" content="在 Fushi 里一键生成：回放你这一年读过的字、看过的番、查过的词，最后拿走一张能分享的卡片。数据在你的设备上统计，默认不上传。">
 <meta property="og:title" content="Fushi Wrapped · 你的一年，泡在日语里">
 <meta property="og:description" content="Fushi 在你的设备上统计这一年，回放你的年度日语沉浸。">
 <meta property="og:image" content="https://fushi.moe/fushi-icon.png">
@@ -59,10 +59,6 @@
         <div class="drop-icon" aria-hidden="true">↗</div>
         <h2 class="drop-title" data-i18n="open.title"></h2>
         <p class="drop-hint" data-i18n="open.hint"></p>
-        <div class="pick-row">
-          <span class="pick-label" data-i18n="ready.year"></span>
-          <div class="chips" id="idle-year-chips"></div>
-        </div>
         <div class="drop-actions">
           <button class="btn btn-pink btn-big" id="open" type="button"></button>
           <button class="btn btn-ghost" id="demo" type="button" data-i18n="open.demo"></button>
@@ -122,8 +118,6 @@
       <button class="story-icon" id="story-close" type="button">✕</button>
     </div>
     <div class="story-slide" id="story-slide" aria-live="polite"></div>
-    <div class="story-tap story-tap-prev" id="tap-prev"></div>
-    <div class="story-tap story-tap-next" id="tap-next"></div>
   </div>
   <button class="story-side story-next" id="story-next" type="button" aria-label="Next">→</button>
 </div>
