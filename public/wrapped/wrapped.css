@@ -37,7 +37,8 @@ body {
   -webkit-font-smoothing: antialiased;
   overflow-x: hidden;
 }
-body.story-open { overflow: hidden; }
+body.story-open { overflow: hidden; overscroll-behavior: none; }
+html:has(body.story-open) { overscroll-behavior: none; }
 .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
 button, select { font: inherit; color: inherit; }
 a { color: inherit; }
@@ -249,6 +250,8 @@ a { color: inherit; }
   border: var(--bw) solid var(--ink); border-radius: 26px; box-shadow: 10px 10px 0 #000;
   transition: background .45s ease, color .45s ease;
   user-select: none; -webkit-user-select: none;
+  /* 点按 / 滑动 / 按住都由 story.js 自己判：不让浏览器拿横滑去做「返回」或滚动。 */
+  touch-action: none;
 }
 .story-progress { position: absolute; z-index: 5; top: 12px; left: 14px; right: 14px; display: flex; gap: 5px; }
 .story-progress span { flex: 1; height: 7px; border: 2px solid var(--fg, var(--ink)); border-radius: 99px; background: rgba(255, 255, 255, 0.55); overflow: hidden; }
@@ -270,11 +273,7 @@ a { color: inherit; }
   background: var(--white); border: var(--bw) solid var(--ink); border-radius: 50%; box-shadow: 4px 4px 0 #000;
 }
 .story-side:disabled { opacity: .3; cursor: default; }
-.story-tap { position: absolute; z-index: 3; top: 70px; bottom: 0; }
-.story-tap-prev { left: 0; width: 32%; }
-.story-tap-next { right: 0; width: 68%; }
 .story-slide { position: absolute; inset: 0; padding: 86px 24px 26px; display: flex; flex-direction: column; }
-.story-frame.final .story-tap { display: none; }
 @media (max-width: 640px) {
   .story-layer { gap: 0; background: var(--ink); }
   .story-side { display: none; }
@@ -364,7 +363,11 @@ a { color: inherit; }
 .word-card .word { font-family: var(--display); font-weight: 900; font-size: clamp(40px, 8vh, 72px); line-height: 1.05; margin-top: 4px; word-break: break-all; }
 .duo { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-top: 18px; }
 .duo > div { padding: 14px; border: var(--bw) solid var(--ink); border-radius: 16px; box-shadow: var(--shadow-sm); background: var(--white); color: var(--ink); }
-.duo .s-mid { font-size: clamp(30px, 5vh, 46px); word-break: break-all; }
+.duo > div { min-width: 0; }
+.duo .s-mid { font-size: clamp(30px, 5vh, 46px); }
+/* 滚动的数字：等宽数字 + 不折行，宽度由 story.js fitBig 按最终值定死。 */
+[data-count] { font-variant-numeric: tabular-nums; }
+.s-big:has([data-count]), .s-mid:has([data-count]) { white-space: nowrap; overflow: hidden; }
 .duo span { font-weight: 800; }
 
 .quote {
@@ -378,7 +381,52 @@ a { color: inherit; }
 .end-card canvas { max-height: 100%; max-width: 100%; border: var(--bw) solid var(--ink); border-radius: 16px; box-shadow: var(--shadow); background: var(--paper); }
 .end-actions { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 14px; position: relative; z-index: 4; }
 .end-actions .btn { font-size: 15px; padding: 11px 10px; }
-.end-actions .btn-pink { grid-column: span 2; }
+.end-actions .btn { text-align: center; text-decoration: none; }
+.end-actions > :last-child:nth-child(odd) { grid-column: span 2; }
+.end-actions .btn-lemon, .btn-lemon { background: var(--lemon); }
+
+/* 分享面板：故事框里的底部抽屉 */
+.share-sheet {
+  position: absolute; inset: 0; z-index: 8; display: flex; align-items: flex-end;
+  background: rgba(17, 17, 17, .45); touch-action: pan-y; user-select: text; -webkit-user-select: text;
+  animation: fade .2s ease;
+}
+.sheet-card {
+  width: 100%; max-height: 92%; overflow: auto; padding: 18px 18px calc(18px + env(safe-area-inset-bottom));
+  background: var(--paper); color: var(--ink); border-top: var(--bw) solid var(--ink); border-radius: 22px 22px 0 0;
+  animation: rise .25s cubic-bezier(.2, .9, .3, 1);
+}
+@keyframes fade { from { opacity: 0; } }
+@keyframes rise { from { transform: translateY(40px); } }
+.sheet-head { display: flex; align-items: center; justify-content: space-between; margin-bottom: 12px; }
+.sheet-head h3 { margin: 0; font-family: var(--display); font-weight: 900; font-size: 24px; }
+.who { display: flex; gap: 14px; align-items: center; }
+.who-avatar { cursor: pointer; flex: none; }
+.who-img {
+  display: grid; place-items: center; width: 72px; height: 72px; font-size: 30px; font-weight: 900;
+  background: var(--white) center / cover no-repeat; border: var(--bw) solid var(--ink); border-radius: 18px; box-shadow: 3px 3px 0 var(--ink);
+}
+.who-fields { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 8px; }
+.who-name {
+  width: 100%; padding: 10px 12px; font: inherit; font-weight: 800; font-size: 17px; color: var(--ink);
+  background: var(--white); border: var(--bw) solid var(--ink); border-radius: 12px;
+}
+.who-row { display: flex; gap: 8px; flex-wrap: wrap; }
+.mini { cursor: pointer; padding: 5px 10px; font-weight: 800; font-size: 13px; background: var(--white); border: 2px solid var(--ink); border-radius: 8px; }
+.mini[hidden] { display: none; }
+.sheet-note { margin: 12px 0 0; font-size: 13px; line-height: 1.55; font-weight: 600; }
+.sheet-warn { padding: 10px 12px; background: var(--white); border: 2px dashed var(--ink); border-radius: 12px; }
+.sheet-link { margin-top: 4px; }
+.sheet-btn { display: block; width: 100%; margin-top: 12px; font-size: 16px; padding: 12px; }
+.sheet-btn:disabled { opacity: .6; cursor: progress; }
+.sheet-msg { margin: 10px 0 0; font-weight: 800; font-size: 14px; }
+.link-box input {
+  width: 100%; margin-top: 12px; padding: 10px 12px; font-family: var(--mono); font-size: 14px; color: var(--ink);
+  background: var(--white); border: var(--bw) solid var(--ink); border-radius: 12px;
+}
+.sheet-actions { display: grid; grid-template-columns: repeat(auto-fit, minmax(0, 1fr)); gap: 10px; margin-top: 10px; }
+.sheet-actions .btn { font-size: 15px; padding: 11px 10px; }
+.linkish { margin-top: 12px; padding: 4px 0; background: none; border: 0; font-weight: 800; font-size: 13px; text-decoration: underline; cursor: pointer; }
 
 .tap-hint {
   position: absolute; z-index: 2; right: 18px; bottom: 18px; font-family: var(--mono); font-size: 14px; font-weight: 700;

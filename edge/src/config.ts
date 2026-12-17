@@ -1,4 +1,5 @@
 import type { DownloadStats } from './download-stats-object';
+import type { WrappedShares } from './wrapped-share-object';
 import { normalizeBasePath, type OriginSpec } from './origins';
 
 export interface Env {
@@ -33,6 +34,8 @@ export interface Env {
   MIRROR?: R2Bucket;
   /** 站内下载计数（单实例 SQLite Durable Object）。未绑定时下载照常，只是不计。 */
   DOWNLOAD_STATS?: DurableObjectNamespace<DownloadStats>;
+  /** 年度总结分享链接（单实例 SQLite Durable Object）。未绑定时 /api/wrapped 回 503。 */
+  WRAPPED_SHARES?: DurableObjectNamespace<WrappedShares>;
   /** GitHub REST 的只读 token（wrangler secret，不进 wrangler.toml）。未认证请求的限流按
    *  Worker 共享出口 IP 算，和全球其它 Worker 抢 60 次/小时；带上它改按 token 计 5000 次/小时。
    *  只用来读公开仓库的 releases / star 数，缺省时照旧匿名请求。 */

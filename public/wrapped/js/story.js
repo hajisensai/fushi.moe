@@ -1,12 +1,22 @@
 /*
- * 年度回放：一屏一个故事，点右侧前进、左侧后退，键盘 ← → / 空格，按住暂停。
- * 每屏 7 秒自动翻，最后一屏（分享卡片）不自动走。
+ * 年度回放：一屏一个故事，点右侧前进、左侧后退，左右滑动翻页，键盘 ← → / 空格，按住暂停。
+ * 每屏 7 秒自动翻，最后一屏（分享卡片）不自动走、进度条直接满格。
+ *
+ * 手势全部自己处理（故事框 touch-action: none）：不然横滑会被浏览器当成「返回 / 前进」
+ * 手势或页面滚动抢走，手指一动还会触发 pointercancel，把「按住暂停」永远卡在暂停上。
  */
 
 import { t, fmt, fmtDate } from './i18n.js';
 import { drawCard, heatLevels, hoursText } from './card.js';
+import { openShareSheet } from './share.js';
 
 const DURATION = 7000;
+/** 横向位移超过这么多、且明显比纵向大，算一次滑动。 */
+const SWIPE_PX = 48;
+/** 位移不超过这么多、按下不超过这么久，算一次点按；更久是「按住暂停」，松手不翻页。 */
+const TAP_PX = 12;
+const TAP_MS = 450;
+const TOP_BAND_PX = 70;
 const CAT_COLOR = {
   novel: 'var(--pink)', manga: 'var(--orange)', pdf: 'var(--violet)', video: 'var(--blue)',
   game: 'var(--lime)', music: 'var(--mint)', review: 'var(--lemon)', other: 'var(--white)',
@@ -30,7 +40,8 @@ function durationShort(ms) {
   return h ? `${fmt(h)}${t('unit.h')} ${m}${t('unit.m')}` : `${m}${t('unit.m')}`;
 }
 
-function buildSlides(s) {
+function buildSlides(s, mode) {
+  const shared = mode === 'shared';
   const slides = [];
   const hoursTotal = s.totalMs / 3600000;
 
@@ -39,8 +50,8 @@ function buildSlides(s) {
     html: () => `
       <span class="s-label" ${inn()}>${s.year}</span>
       <div class="s-spacer"></div>
-      <div class="sticker big bg-pink" ${inn(-4)}>${esc(s.profileName ? t('s.intro.hey', { name: s.profileName }) : t('s.intro.heyAnon'))}</div>
-      <h2 class="s-big" style="font-size:clamp(52px,9vh,88px)" ${inn()}>${esc(t('s.intro.title', { year: s.year }))}</h2>
+      <div class="sticker big bg-pink" ${inn(-4)}>${esc(shared ? t('s.intro.sharedBy') : s.profileName ? t('s.intro.hey', { name: s.profileName }) : t('s.intro.heyAnon'))}</div>
+      <h2 class="s-big" style="font-size:clamp(52px,9vh,88px)" ${inn()}>${esc(shared ? t('s.intro.titleShared', { name: s.profileName || t('s.intro.someone'), year: s.year }) : t('s.intro.title', { year: s.year }))}</h2>
       <p class="s-sub" ${inn()}>${esc(t('s.intro.sub', { days: fmt(s.activeDays), hours: fmt(Math.round(hoursTotal)), chars: fmt(s.chars) }))}</p>
       <div class="s-spacer"></div>
       <span class="tap-hint">${esc(t('story.tapHint'))} →</span>`,
@@ -240,20 +251,32 @@ function buildSlides(s) {
   slides.push({
     bg: 'var(--paper)', final: true,
     html: () => `
-      <span class="s-label" ${inn()}>${esc(t('s.end.label', { year: s.year }))}</span>
+      <span class="s-label" ${inn()}>${esc(shared ? t('s.end.labelShared', { year: s.year }) : t('s.end.label', { year: s.year }))}</span>
       <div class="end-card" ${inn()}><canvas id="share-canvas" width="1080" height="1920" role="img" aria-label="Fushi Wrapped ${s.year}"></canvas></div>
       <div class="end-actions">
         <button class="btn btn-pink" type="button" data-act="save">${esc(t('s.end.save'))}</button>
+        ${shared
+          ? `<a class="btn btn-lemon" href="./">${esc(t('s.end.mine'))}</a>`
+          : `<button class="btn btn-lemon" type="button" data-act="share">${esc(t('s.end.share'))}</button>`}
         <button class="btn" type="button" data-act="replay">${esc(t('s.end.replay'))}</button>
-        <button class="btn" type="button" data-act="new">${esc(t('s.end.new'))}</button>
+        ${shared ? '' : `<button class="btn" type="button" data-act="new">${esc(t('s.end.new'))}</button>`}
       </div>`,
     after: async (el, story) => {
       const canvas = el.querySelector('#share-canvas');
-      await drawCard(canvas, s);
+      const redraw = () => drawCard(canvas, s, story.identity);
+      await redraw();
       const save = el.querySelector('[data-act="save"]');
       save.addEventListener('click', () => saveCard(canvas, s.year, save));
       el.querySelector('[data-act="replay"]').addEventListener('click', () => story.go(0));
-      el.querySelector('[data-act="new"]').addEventListener('click', () => story.close(true));
+      el.querySelector('[data-act="new"]')?.addEventListener('click', () => story.close(true));
+      el.querySelector('[data-act="share"]')?.addEventListener('click', () => {
+        openShareSheet(story.frame, {
+          raw: story.raw,
+          demo: story.demo,
+          identity: story.identity,
+          onIdentity: (me) => { story.identity = me; if (canvas.isConnected) redraw(); },
+        });
+      });
     },
   });
 
@@ -280,9 +303,12 @@ async function saveCard(canvas, year, button) {
   setTimeout(() => { button.textContent = label; }, 1800);
 }
 
-/** 大数字按最终值量宽，放不下就等比缩字号（滚动计数时宽度只会更小）。 */
+/**
+ * 会滚动的数字按最终值量宽，放不下就等比缩字号。配合 CSS 的 nowrap + 等宽数字：
+ * 滚动中的中间值不会比最终值宽，也就不会一会儿一行、一会儿折成两行，把下面的方块顶得来回跳。
+ */
 function fitBig(root) {
-  for (const el of root.querySelectorAll('.s-big')) {
+  for (const el of root.querySelectorAll('.s-big, .s-mid')) {
     if (!el.querySelector('[data-count]')) continue;
     el.dataset.fs ??= el.style.fontSize; // 幻灯片自带的 clamp 字号
     el.style.fontSize = el.dataset.fs;
@@ -291,6 +317,12 @@ function fitBig(root) {
     if (need <= avail) continue;
     const size = parseFloat(getComputedStyle(el).fontSize);
     el.style.fontSize = Math.floor((size * avail) / need) + 'px';
+  }
+  // 「查词 / 制卡」并排的两个数字用同一个字号，不然一大一小。
+  for (const duo of root.querySelectorAll('.duo')) {
+    const nums = [...duo.querySelectorAll('.s-mid')];
+    const min = Math.min(...nums.map((el) => parseFloat(getComputedStyle(el).fontSize)));
+    for (const el of nums) el.style.fontSize = min + 'px';
   }
 }
 
@@ -313,6 +345,11 @@ function animateCounts(root) {
   }
 }
 
+/** 按钮、输入框、分享面板上的手势不归翻页管。 */
+function isControl(target) {
+  return !!target?.closest?.('button, a, input, label, select, textarea, .share-sheet');
+}
+
 export class Story {
   constructor({ onClose }) {
     this.layer = document.getElementById('story');
@@ -327,21 +364,44 @@ export class Story {
     this.elapsed = 0;
     this.last = 0;
     this.raf = 0;
+    this.ptr = null;
+    /** 打开故事时带进来：app 原始载荷（上传用）、是否示例、署名。 */
+    this.raw = null;
+    this.demo = false;
+    this.identity = { name: '', avatar: '' };
 
-    document.getElementById('tap-prev').addEventListener('click', () => this.go(this.index - 1));
-    document.getElementById('tap-next').addEventListener('click', () => this.go(this.index + 1));
     document.getElementById('story-prev').addEventListener('click', () => this.go(this.index - 1));
     document.getElementById('story-next').addEventListener('click', () => this.go(this.index + 1));
     document.getElementById('story-close').addEventListener('click', () => this.close(false));
     this.pauseBtn.addEventListener('click', () => this.setPaused(!this.paused));
-    // 按住暂停（和各家「故事」一样），松手继续。
-    for (const el of [document.getElementById('tap-prev'), document.getElementById('tap-next')]) {
-      el.addEventListener('pointerdown', () => { this.held = true; });
-      el.addEventListener('pointerup', () => { this.held = false; });
-      el.addEventListener('pointerleave', () => { this.held = false; });
-    }
+    // 点按 / 滑动 / 按住暂停，都在故事框上统一判（见文件头）。
+    this.frame.addEventListener('pointerdown', (e) => {
+      if (e.button > 0 || !e.isPrimary || isControl(e.target)) return;
+      this.ptr = { id: e.pointerId, x: e.clientX, y: e.clientY, t: performance.now() };
+      this.held = true;
+    });
+    const end = (e, cancelled) => {
+      const p = this.ptr;
+      if (!p || p.id !== e.pointerId) return;
+      this.ptr = null;
+      this.held = false;
+      if (cancelled) return;
+      const dx = e.clientX - p.x;
+      const dy = e.clientY - p.y;
+      if (Math.abs(dx) >= SWIPE_PX && Math.abs(dx) > Math.abs(dy) * 1.2) {
+        this.go(this.index + (dx < 0 ? 1 : -1));
+        return;
+      }
+      const r = this.frame.getBoundingClientRect();
+      // 顶部那条（进度条 + 品牌 + 按钮）不算翻页区，免得点偏了误翻。
+      if (Math.hypot(dx, dy) <= TAP_PX && performance.now() - p.t <= TAP_MS && !this.slides?.[this.index]?.final && p.y - r.top > TOP_BAND_PX) {
+        this.go(this.index + (e.clientX - r.left < r.width * 0.32 ? -1 : 1));
+      }
+    };
+    this.frame.addEventListener('pointerup', (e) => end(e, false));
+    this.frame.addEventListener('pointercancel', (e) => end(e, true));
     this.onKey = (e) => {
-      if (this.layer.hidden) return;
+      if (this.layer.hidden || isControl(e.target)) return;
       if (e.key === 'ArrowRight' || (e.key === ' ' && e.target === document.body)) { e.preventDefault(); this.go(this.index + 1); }
       else if (e.key === 'ArrowLeft') { e.preventDefault(); this.go(this.index - 1); }
       else if (e.key === 'Escape') this.close(false);
@@ -351,8 +411,15 @@ export class Story {
     document.addEventListener('visibilitychange', () => { this.last = performance.now(); });
   }
 
-  open(summary, { demo = false } = {}) {
-    this.slides = buildSlides(summary);
+  /**
+   * @param {object} summary payload.summarize 的结果
+   * @param {{ demo?: boolean, mode?: 'own'|'shared', raw?: string|null, identity?: {name:string,avatar:string} }} opts
+   */
+  open(summary, { demo = false, mode = 'own', raw = null, identity = { name: '', avatar: '' } } = {}) {
+    this.demo = demo;
+    this.raw = raw;
+    this.identity = identity;
+    this.slides = buildSlides(summary, mode);
     document.getElementById('story-year').textContent = summary.year;
     const demoTag = document.getElementById('story-demo');
     demoTag.hidden = !demo;
@@ -391,9 +458,12 @@ export class Story {
     this.index = i;
     this.elapsed = 0;
     const slide = this.slides[i];
+    this.frame.querySelector('.share-sheet')?.remove();
+    // 最后一屏不自动走，它那一格直接满格——不然永远停在空格上，像是卡住了。
     [...this.progress.children].forEach((span, k) => {
-      span.classList.toggle('done', k < i);
-      span.firstChild.style.width = k < i ? '100%' : '0';
+      const full = k < i || (k === i && !!slide.final);
+      span.classList.toggle('done', full);
+      span.firstChild.style.width = full ? '100%' : '0';
     });
     this.frame.style.setProperty('--bg', slide.bg);
     this.frame.style.setProperty('--fg', slide.fg || 'var(--ink)');
@@ -412,6 +482,7 @@ export class Story {
 
   close(pickNew) {
     cancelAnimationFrame(this.raf);
+    this.frame.querySelector('.share-sheet')?.remove();
     this.layer.hidden = true;
     document.body.classList.remove('story-open');
     this.slideEl.innerHTML = '';

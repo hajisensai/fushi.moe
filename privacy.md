@@ -77,6 +77,10 @@ Feedback is used only to investigate and fix problems and is visible only to the
 
 Nothing is uploaded until you register with an email verification code. The verification code is delivered by our email provider (Resend); the server keeps only an irreversible hash of your email address, never the address itself. Once registered, the following is uploaded and shown publicly on the leaderboard: your nickname and avatar; the titles, authors, covers and finish dates of works you have finished or are reading; characters read and time spent per work; and characters read per day. Individual works can be marked as not public, and your profile can be limited to friends. Deleting your account in the app deletes all of this data from the server.
 
+## Year in Review Share Links (Optional)
+
+The year-in-review page at fushi.moe/wrapped is computed by the app on your device and handed to your browser after the “#” in the link, which browsers never send to any server. Nothing is uploaded unless you tap “Upload & get link” on its last slide. Only then is that recap — the yearly totals and the work titles it shows, plus the nickname and avatar you entered — stored on fushi.moe (Cloudflare), and anyone with the link can view it. Each share is kept for 400 days; you can delete it at any time from the same page on the device that created it, and the link stops working immediately. Your IP address is stored only as a one-way hash, for a per-day upload limit, and that record is removed after two days.
+
 ## Error Logging (Opt-In)
 
 Fushi includes an optional error log upload feature. When you choose to send an error report, the following is transmitted to a self-hosted server operated by the developer:

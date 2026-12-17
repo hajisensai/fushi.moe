@@ -3,19 +3,28 @@
  *
  * 打开 fushi://wrapped?year=&return=<本页>；Fushi 在本机汇总那一年，再用浏览器打开
  * <本页>#d=<载荷>（payload.js）。# 后的内容不会发给服务器，读完立刻从地址栏抹掉。
- * 全程不发任何网络请求（除了本页自己的静态资源）。
+ * 默认不发任何网络请求（除了本页自己的静态资源）。只有用户在最后一页主动点「上传并生成链接」
+ * 才会把这份载荷 POST 给 /api/wrapped（share.js）；别人打开 ?s=<id> 时从那里取回来回放。
  */
 
 import { LANGS, detectLang, setLang, t } from './i18n.js';
 import { decodePayload, summarize, yearsOf, PayloadError } from './payload.js';
 import { Story } from './story.js';
 import { demoPayload } from './demo.js';
+import { fetchShare, loadIdentity, ShareError } from './share.js';
 
 const $ = (id) => document.getElementById(id);
-const thisYear = new Date().getFullYear();
+const now = new Date();
+const thisYear = now.getFullYear();
+/**
+ * 还没拿到数据时生成哪一年：1 月还在回顾去年，其余月份是今年。不再在首屏摆年份按钮——
+ * 「2025」突然出现在 2026 年的页面上只会让人困惑；app 回传后，它真正有数据的年份
+ * （payload.years）会出现在「拿到了」那块里，想看别的年份从那里切。
+ */
+const defaultYear = now.getMonth() === 0 ? thisYear - 1 : thisYear;
 
-/** payload：app 回传的（或示例）；pickYear：还没拿到数据时选的年份。 */
-const state = { payload: null, demo: false, pickYear: thisYear, waitTimer: 0, giveUpTimer: 0, waitYear: thisYear };
+/** payload：app 回传的（或示例）；raw：它原样的 `#d=` 值（上传分享时用）。 */
+const state = { payload: null, raw: null, demo: false, pickYear: defaultYear, waitTimer: 0, giveUpTimer: 0, waitYear: defaultYear };
 
 /** 等 app 回跳的上限：过了就不再转圈，改成「没等到」+ 再试一次（旧版 app 会静默忽略这条链接）。 */
 const GIVE_UP_MS = 20000;
@@ -23,7 +32,7 @@ const GIVE_UP_MS = 20000;
 function applyI18n() {
   for (const el of document.querySelectorAll('[data-i18n]')) el.textContent = t(el.dataset.i18n);
   document.title = t('meta.title');
-  $('hero-year').textContent = thisYear;
+  $('hero-year').textContent = defaultYear;
   renderIdle();
   if (state.payload && !state.demo) renderReady();
 }
@@ -96,11 +105,6 @@ function launch(year) {
 }
 
 function renderIdle() {
-  const years = [thisYear, thisYear - 1];
-  $('idle-year-chips').replaceChildren(...years.map((y) => chip(String(y), y === state.pickYear, () => {
-    state.pickYear = y;
-    renderIdle();
-  })));
   $('open').textContent = t('open.button', { year: state.pickYear });
 }
 
@@ -113,12 +117,13 @@ function renderReady() {
 }
 
 function startStory() {
-  story.open(summarize(state.payload), { demo: state.demo });
+  const summary = summarize(state.payload);
+  story.open(summary, { demo: state.demo, raw: state.raw, identity: loadIdentity(summary.profileName) });
 }
 
 const story = new Story({
   onClose: (pickNew) => {
-    if (state.demo) { state.payload = null; state.demo = false; show('idle'); }
+    if (state.demo) { state.payload = null; state.raw = null; state.demo = false; show('idle'); }
     if (pickNew) launch(state.payload ? state.payload.y : state.pickYear);
     $('drop-section').scrollIntoView({ block: 'center' });
   },
@@ -133,6 +138,7 @@ async function takeHash() {
   try {
     const payload = await decodePayload(m[1]);
     state.payload = payload;
+    state.raw = m[1];
     state.demo = false;
     state.pickYear = payload.y;
     renderReady();
@@ -151,12 +157,40 @@ async function takeHash() {
   }
 }
 
+/** 别人分享的链接 ?s=<id>：取回那份载荷，以「看别人的」模式回放（不能再上传 / 重新生成）。 */
+async function takeShared() {
+  const id = new URLSearchParams(location.search).get('s');
+  if (!id) return false;
+  setError('');
+  show('busy');
+  $('wait-help').hidden = true;
+  $('retry').hidden = true;
+  $('wait-spinner').hidden = false;
+  $('wait-text').textContent = t('shared.loading');
+  try {
+    const rec = await fetchShare(id);
+    const payload = await decodePayload(rec.d);
+    const summary = summarize(payload);
+    // 署名以分享者填的为准；他没填就不显示 app 里的 Profile 名。
+    summary.profileName = rec.name || '';
+    show('idle');
+    story.open(summary, { mode: 'shared', identity: { name: rec.name || '', avatar: rec.avatar || '' } });
+  } catch (e) {
+    console.error(e);
+    show('idle');
+    const code = e instanceof ShareError ? e.code : e instanceof PayloadError ? e.code : 'shareLoad';
+    setError(t('err.' + code));
+  }
+  return true;
+}
+
 function initActions() {
   $('open').addEventListener('click', () => launch(state.pickYear));
   $('retry').addEventListener('click', () => launch(state.waitYear));
   $('cancel').addEventListener('click', () => show(state.payload ? 'ready' : 'idle'));
   $('demo').addEventListener('click', () => {
-    state.payload = demoPayload(thisYear);
+    state.payload = demoPayload(defaultYear);
+    state.raw = null;
     state.demo = true;
     startStory();
   });
@@ -169,4 +203,5 @@ function initActions() {
 initLang();
 applyI18n();
 initActions();
-takeHash();
+if (location.hash.startsWith('#d=')) takeHash();
+else takeShared();
