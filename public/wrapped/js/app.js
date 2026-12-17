@@ -116,9 +116,10 @@ function renderReady() {
   $('go').textContent = t('ready.go', { year: p.y });
 }
 
-function startStory() {
+async function startStory() {
   const summary = summarize(state.payload);
-  story.open(summary, { demo: state.demo, raw: state.raw, identity: loadIdentity(summary.profileName) });
+  const identity = await loadIdentity(summary.profileName, summary.leaderboard);
+  story.open(summary, { demo: state.demo, raw: state.raw, identity });
 }
 
 const story = new Story({
