@@ -116,9 +116,10 @@ function renderReady() {
   $('go').textContent = t('ready.go', { year: p.y });
 }
 
-function startStory() {
+async function startStory() {
   const summary = summarize(state.payload);
-  story.open(summary, { demo: state.demo, raw: state.raw, identity: loadIdentity(summary.profileName) });
+  const identity = await loadIdentity(summary.profileName, summary.leaderboard);
+  story.open(summary, { demo: state.demo, raw: state.raw, identity });
 }
 
 const story = new Story({
@@ -149,7 +150,7 @@ async function takeHash() {
       return;
     }
     show('ready');
-    startStory();
+    await startStory();
   } catch (e) {
     console.error(e);
     show('idle');
@@ -192,9 +193,9 @@ function initActions() {
     state.payload = demoPayload(defaultYear);
     state.raw = null;
     state.demo = true;
-    startStory();
+    void startStory();
   });
-  $('go').addEventListener('click', startStory);
+  $('go').addEventListener('click', () => void startStory());
   $('again').addEventListener('click', () => launch(state.payload.y));
   // 浏览器复用这个标签页回跳时只是改了片段、不重新加载。
   window.addEventListener('hashchange', takeHash);

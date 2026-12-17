@@ -253,6 +253,8 @@ a { color: inherit; }
   /* 点按 / 滑动 / 按住都由 story.js 自己判：不让浏览器拿横滑去做「返回」或滚动。 */
   touch-action: none;
 }
+/* 打开时把焦点移进来（story.js open），不然焦点留在首页按钮上，方向键 / 空格翻不了页。 */
+.story-frame:focus { outline: none; }
 .story-progress { position: absolute; z-index: 5; top: 12px; left: 14px; right: 14px; display: flex; gap: 5px; }
 .story-progress span { flex: 1; height: 7px; border: 2px solid var(--fg, var(--ink)); border-radius: 99px; background: rgba(255, 255, 255, 0.55); overflow: hidden; }
 .story-progress span b { display: block; height: 100%; width: 0; background: var(--fg, var(--ink)); }
@@ -428,11 +430,69 @@ a { color: inherit; }
 .sheet-actions .btn { font-size: 15px; padding: 11px 10px; }
 .linkish { margin-top: 12px; padding: 4px 0; background: none; border: 0; font-weight: 800; font-size: 13px; text-decoration: underline; cursor: pointer; }
 
+/* 排行榜账户（app 里登录了才有） */
+.lb-row {
+  display: flex; align-items: center; gap: 10px; margin-top: 14px; padding: 10px 12px;
+  background: var(--lemon); border: 2px solid var(--ink); border-radius: 12px; box-shadow: 3px 3px 0 var(--ink);
+}
+.lb-badge { font-size: 22px; line-height: 1; }
+.lb-text { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 2px; line-height: 1.2; }
+.lb-text small { font-size: 12px; font-weight: 700; }
+.lb-text b { font-weight: 900; font-size: 16px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.lb-row .mini { flex: none; color: var(--ink); text-decoration: none; }
+.lb-reset { display: block; margin-top: 2px; }
+.btn-lb { background: var(--mint); }
+
 .tap-hint {
   position: absolute; z-index: 2; right: 18px; bottom: 18px; font-family: var(--mono); font-size: 14px; font-weight: 700;
   padding: 8px 12px; background: var(--white); color: var(--ink); border: 2px solid var(--ink); border-radius: 8px; animation: nudge 1.4s ease-in-out infinite;
 }
 @keyframes nudge { 50% { transform: translateX(6px); } }
+
+/* ── 桌面宽屏：横向舞台 + 左右两栏（story.js WIDE / splitWide，媒体查询两边保持一致） ── */
+@media (min-width: 1100px) and (min-aspect-ratio: 5/4) {
+  .hero { grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr); }
+  .hero-title { font-size: clamp(60px, 5.2vw, 92px); }
+
+  .story-frame { width: min(calc(100vw - 200px), 1320px); height: min(88vh, 820px); }
+  .story-progress { left: 22px; right: 22px; top: 16px; }
+  .story-top { left: 22px; right: 22px; top: 36px; }
+  .story-slide { padding: 96px clamp(40px, 4.5vw, 72px) 40px; cursor: pointer; }
+  .story-frame.final .story-slide { cursor: default; }
+  /* 没拆栏的屏（开场 / 时长 / 高光）：一栏居中，别横贯整块屏。 */
+  .story-slide:not(.split) { padding-inline: max(48px, calc((100% - 860px) / 2)); }
+  .story-slide.split { flex-direction: row; gap: clamp(36px, 4.5vw, 72px); }
+  .s-col { min-width: 0; display: flex; flex-direction: column; }
+  .s-text { flex: 1 1 0; }
+  .s-art { flex: 1.25 1 0; justify-content: center; }
+  .s-art > :first-child { margin-top: 0; }
+  .split .s-big { font-size: clamp(64px, 13vh, 128px); }
+  .split .book-stack { max-height: 58vh; gap: 6px; }
+  .split .book-stack i { width: 20px; height: 72px; }
+  .split .mix { gap: 16px; }
+  .split .mix-row { grid-template-columns: 84px 1fr auto; font-size: 18px; }
+  .split .mix-bar { height: 40px; }
+  .split .top-list { margin-top: 0; gap: 14px; }
+  .split .top-item { padding: 14px 16px; grid-template-columns: 48px 1fr; gap: 14px; }
+  .split .top-rank { width: 48px; height: 48px; }
+  .split .top-title { font-size: 19px; }
+  .split .top-meta { font-size: 13px; }
+  .split .cal { gap: 10px 14px; padding: 16px; }
+  .split .hours { height: 46vh; gap: 5px; }
+  .split .word-card .word { font-size: clamp(48px, 9vh, 88px); }
+  .split .quote { font-size: clamp(28px, 4.4vh, 42px); padding: 28px 30px; }
+  /* 最后一屏：卡片在右边按高度撑满，左边是操作；署名面板停在左边，不挡卡片（改名字时卡片实时重画）。 */
+  .final .split .s-art, .story-slide.split:has(.end-card) .s-art { flex: 0 0 auto; }
+  .story-slide.split:has(.end-card) .s-text { flex: 1 1 0; justify-content: center; }
+  .story-slide.split:has(.end-card) .s-label { position: absolute; top: 96px; }
+  .story-slide.split .end-card { margin-top: 0; height: 100%; }
+  .story-slide.split .end-actions { max-width: 520px; width: 100%; gap: 12px; }
+  .story-slide.split .end-actions .btn { font-size: 17px; padding: 14px 12px; }
+  .story-frame.final .share-sheet { inset: 84px auto 28px clamp(40px, 4.5vw, 72px); width: min(540px, 48%); align-items: center; background: none; }
+  .story-frame.final .sheet-card {
+    max-height: 100%; padding: 20px 22px; border: var(--bw) solid var(--ink); border-radius: 22px; box-shadow: var(--shadow);
+  }
+}
 
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation-duration: 1ms !important; animation-iteration-count: 1 !important; transition-duration: 1ms !important; }

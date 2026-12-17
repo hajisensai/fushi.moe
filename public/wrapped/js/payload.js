@@ -51,6 +51,24 @@ function utcDateKey(ms) {
   return `${d.getUTCFullYear()}-${pad(d.getUTCMonth() + 1)}-${pad(d.getUTCDate())}`;
 }
 
+/** 只认 https 绝对地址（拿去做 href / img src，不让 javascript: 之类混进来）。 */
+function httpsUrl(v) {
+  try { const u = new URL(str(v)); return u.protocol === 'https:' ? u.href : ''; } catch { return ''; }
+}
+
+/**
+ * `lb` = app 里登录的排行榜账户 [id, 昵称, 编号, 头像地址, 主页地址]；没登录时缺席 → null。
+ * @returns {{ id: string, nickname: string, tag: string, avatar: string, url: string } | null}
+ */
+export function leaderboardOf(p) {
+  const lb = arr(p.lb);
+  const id = str(lb[0]);
+  const nickname = str(lb[1]).trim().slice(0, 32);
+  const url = httpsUrl(lb[4]);
+  if (!id || !nickname || !url) return null;
+  return { id, nickname, tag: `${nickname}#${String(Math.trunc(n(lb[2]))).padStart(4, '0')}`, avatar: httpsUrl(lb[3]), url };
+}
+
 /** 载荷里有学习数据的年份（新 → 旧，字符串）。 */
 export function yearsOf(p) {
   const years = arr(p.years).map(String);
@@ -102,10 +120,14 @@ export function summarize(p) {
   const fc = arr(p.fc);
   const tm = arr(p.tm);
   const name = str(p.name);
+  const leaderboard = leaderboardOf(p);
+  const profileName = name && !/^(default|默认|預設|デフォルト)$/i.test(name) ? name : '';
 
   return {
     year,
-    profileName: name && !/^(default|默认|預設|デフォルト)$/i.test(name) ? name : '',
+    // 登录了排行榜就用排行榜昵称打招呼（官网分享出去的也是这个名字）。
+    profileName: leaderboard ? leaderboard.nickname : profileName,
+    leaderboard,
     totalMs: n(totalMs), chars: n(chars), pages: n(pages),
     activeDays: active.filter(Boolean).length, daysInYear: days.length,
     lookups: n(p.lk), cards: n(p.cd), favWords: n(p.fw), favSentences: n(p.fs),

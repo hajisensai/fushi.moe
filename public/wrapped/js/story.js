@@ -17,6 +17,15 @@ const SWIPE_PX = 48;
 const TAP_PX = 12;
 const TAP_MS = 450;
 const TOP_BAND_PX = 70;
+/**
+ * 桌面宽屏：故事框改成横向舞台，每屏拆成左（标签 / 大数字 / 贴纸 / 说明）右（图表 / 列表 / 卡片）两栏。
+ * 与 wrapped.css 里同名媒体查询保持一致。
+ */
+const WIDE = matchMedia('(min-width: 1100px) and (min-aspect-ratio: 5/4)');
+/** 放进右栏的「图」：按原顺序搬过去。引文那屏不拆（一句话整屏居中更好看）。 */
+const VISUAL = '.book-stack, .mix, .top-list, .cal, .hours, .hours-axis, .bento, .word-card, .end-card';
+/** 左栏得有这些里的一样才拆栏；只剩一个小标签的（高光时刻）就整屏居中排。 */
+const TEXTUAL = '.s-big, .s-mid, .s-title, .s-sub, .sticker, .duo, .end-actions';
 const CAT_COLOR = {
   novel: 'var(--pink)', manga: 'var(--orange)', pdf: 'var(--violet)', video: 'var(--blue)',
   game: 'var(--lime)', music: 'var(--mint)', review: 'var(--lemon)', other: 'var(--white)',
@@ -260,6 +269,7 @@ function buildSlides(s, mode) {
           : `<button class="btn btn-lemon" type="button" data-act="share">${esc(t('s.end.share'))}</button>`}
         <button class="btn" type="button" data-act="replay">${esc(t('s.end.replay'))}</button>
         ${shared ? '' : `<button class="btn" type="button" data-act="new">${esc(t('s.end.new'))}</button>`}
+        ${s.leaderboard ? `<a class="btn btn-lb" href="${esc(s.leaderboard.url)}" target="_blank" rel="noopener">🏆 ${esc(t(shared ? 's.end.lbShared' : 's.end.lbMine'))}</a>` : ''}
       </div>`,
     after: async (el, story) => {
       const canvas = el.querySelector('#share-canvas');
@@ -274,6 +284,7 @@ function buildSlides(s, mode) {
           raw: story.raw,
           demo: story.demo,
           identity: story.identity,
+          leaderboard: s.leaderboard,
           onIdentity: (me) => { story.identity = me; if (canvas.isConnected) redraw(); },
         });
       });
@@ -307,6 +318,22 @@ async function saveCard(canvas, year, button) {
  * 会滚动的数字按最终值量宽，放不下就等比缩字号。配合 CSS 的 nowrap + 等宽数字：
  * 滚动中的中间值不会比最终值宽，也就不会一会儿一行、一会儿折成两行，把下面的方块顶得来回跳。
  */
+/** 宽屏时把一屏拆成两栏（窄屏不动：手机上原本的上下顺序就是设计）。 */
+function splitWide(slideEl) {
+  slideEl.classList.remove('split');
+  if (!WIDE.matches) return;
+  const kids = [...slideEl.children];
+  const visuals = kids.filter((el) => el.matches(VISUAL));
+  if (!visuals.length || !kids.some((el) => !el.matches(VISUAL) && el.matches(TEXTUAL))) return;
+  const text = document.createElement('div');
+  const art = document.createElement('div');
+  text.className = 's-col s-text';
+  art.className = 's-col s-art';
+  for (const el of kids) (el.matches(VISUAL) ? art : el.classList.contains('tap-hint') ? null : text)?.append(el);
+  slideEl.prepend(text, art);
+  slideEl.classList.add('split');
+}
+
 function fitBig(root) {
   for (const el of root.querySelectorAll('.s-big, .s-mid')) {
     if (!el.querySelector('[data-count]')) continue;
@@ -408,6 +435,13 @@ export class Story {
     };
     document.addEventListener('keydown', this.onKey);
     window.addEventListener('resize', () => { if (!this.layer.hidden) fitBig(this.slideEl); });
+    // 跨过宽屏断点（拖窗口、转屏）就按新布局重排当前这屏；分享面板里没存的输入会随之关掉。
+    WIDE.addEventListener('change', () => {
+      if (this.layer.hidden) return;
+      const elapsed = this.elapsed;
+      this.go(this.index);
+      this.elapsed = elapsed;
+    });
     document.addEventListener('visibilitychange', () => { this.last = performance.now(); });
   }
 
@@ -471,6 +505,7 @@ export class Story {
     seq = 0;
     this.slideEl.classList.remove('go');
     this.slideEl.innerHTML = slide.html();
+    splitWide(this.slideEl);
     void this.slideEl.offsetWidth; // 重启入场动画
     this.slideEl.classList.add('go');
     fitBig(this.slideEl);
