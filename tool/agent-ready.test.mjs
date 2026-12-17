@@ -6,7 +6,7 @@ import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { SITE } from '../.vitepress/theme/lang-routes.mjs';
 import { SKILLS_SCHEMA, skillMeta, skillsIndex } from './build_agent_skills.mjs';
-import { htmlToMarkdown, pageUrl } from './build_markdown.mjs';
+import { htmlToMarkdown, isMarkdownPage, pageUrl } from './build_markdown.mjs';
 
 const HERE = dirname(fileURLToPath(import.meta.url));
 const ROOT = join(HERE, '..');
@@ -18,6 +18,13 @@ test('Markdown 副本：地址按 cleanUrls 还原', () => {
   assert.equal(pageUrl('zh-cn/index.html'), SITE + '/zh-cn/');
   assert.equal(pageUrl('download.html'), SITE + '/download');
   assert.equal(pageUrl('faq/anki.en.html'), SITE + '/faq/anki.en');
+});
+
+test('Markdown 副本：只转站点页面，跳过 404、首页素材与 public/ 里的脚本应用（wrapped 年度总结）', () => {
+  for (const rel of ['index.html', 'zh-cn/index.html', 'download.html', 'faq/anki.en.html']) assert.ok(isMarkdownPage(rel), rel);
+  for (const rel of ['404.html', 'demo/x.html', 'preview/a.html', 'overview/b.html', 'wrapped/index.html', 'wrapped.css', 'faq/anki.en.md']) {
+    assert.ok(!isMarkdownPage(rel), rel + ' 不该有 Markdown 副本');
+  }
 });
 
 test('Markdown 副本：取 article.prose，去页壳与脚本，站内链接转绝对地址，带 frontmatter', () => {

@@ -21,8 +21,15 @@ import { faqPath, llmsFullTxt, preferredArticles } from './seo.mjs';
 const HERE = dirname(fileURLToPath(import.meta.url));
 const DIST = join(HERE, '..', '.vitepress', 'dist');
 
-/** 不是页面的 HTML：404 页，以及首页 demo / 预览 / 概览目录下的素材。 */
-const SKIP = /^(404\.html|demo\/|preview\/|overview\/)/;
+/**
+ * 不转 Markdown 的 HTML：404 页、首页 demo / 预览 / 概览目录下的素材，以及 public/ 里手写的浏览器应用
+ * （wrapped/ 年度总结：正文全由脚本按语言填进 data-i18n 占位，静态 HTML 只剩页壳；要唤起 app 才有内容，对 agent 没有可读正文）。
+ * 边缘 Worker 取不到副本时照常回 HTML。
+ */
+const SKIP = /^(404\.html|demo\/|preview\/|overview\/|wrapped\/)/;
+
+/** @param {string} rel dist 里的相对路径 @returns {boolean} 是否给它写 Markdown 副本 */
+export const isMarkdownPage = (rel) => rel.endsWith('.html') && !SKIP.test(rel);
 
 /** @param {string} dir @param {string[]} [acc] @returns {string[]} dir 下全部文件的绝对路径 */
 function walk(dir, acc = []) {
@@ -117,7 +124,7 @@ export function main() {
   const td = converter();
   const pages = walk(DIST)
     .map((p) => relative(DIST, p).split(sep).join('/'))
-    .filter((rel) => rel.endsWith('.html') && !SKIP.test(rel))
+    .filter(isMarkdownPage)
     .sort((a, b) => a.localeCompare(b));
   let bytes = 0;
   for (const rel of pages) {
