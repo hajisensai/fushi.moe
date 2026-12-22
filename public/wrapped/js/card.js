@@ -3,7 +3,7 @@
  * 用 Canvas 2D 自己画，不截 DOM：页面上的预览就是这张画布本身，保存的图与看到的一模一样。
  */
 
-import { t, fmt } from './i18n.js';
+import { lang, t, fmt } from './i18n.js';
 
 const W = 1080;
 const H = 1920;
@@ -136,6 +136,8 @@ export async function drawCard(canvas, s, who = {}) {
   canvas.width = W;
   canvas.height = H;
   const ctx = canvas.getContext('2d');
+  ctx.direction = lang() === 'ar' ? 'rtl' : 'ltr'; // 只影响混排顺序；对齐一律写死 left / right
+  ctx.textAlign = 'left';
   await document.fonts?.ready;
   const [icon, avatar] = await Promise.all([loadIcon(), loadImage(who.avatar)]);
   const name = (who.name || '').trim();
@@ -280,7 +282,9 @@ export async function drawCard(canvas, s, who = {}) {
   ctx.fillText('fushi.moe/wrapped', 60, H - 48);
   ctx.textAlign = 'right';
   ctx.fillStyle = C.white;
-  ctx.fillText(s.peakHour >= 0 ? t('card.peak', { h: s.peakHour }) : '', W - 60, H - 48);
+  const peak = s.peakHour >= 0 ? t('card.peak', { h: s.peakHour }) : '';
+  fit(ctx, peak, 540, 34, MONO, 700);
+  ctx.fillText(peak, W - 60, H - 48);
   ctx.textAlign = 'left';
   ctx.textBaseline = 'alphabetic';
 

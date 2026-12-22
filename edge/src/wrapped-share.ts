@@ -5,7 +5,7 @@ import type { SqlLike } from './download-stats';
  *
  * 默认不上传：年度总结页把 app 回传的载荷放在 `#` 后面，只在浏览器里用。只有用户在最后一页
  * 主动点「上传并生成链接」才会走到这里——存一份载荷（+ 可选的昵称和头像），换回一个短 id，
- * 分享链接是 https://fushi.moe/wrapped/?s=<id>。
+ * 分享链接是 https://fushi.moe/wrapped/?s=<id>（带语言前缀的 /zh-cn/wrapped/ 等同理）。
  *
  *   POST   /api/wrapped          {d, name?, avatar?} → 201 {id, key}
  *   GET    /api/wrapped/<id>     → 200 {d, name, avatar, created}

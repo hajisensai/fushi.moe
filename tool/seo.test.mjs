@@ -47,7 +47,7 @@ test('JSON-LD：</ 被转义；首页不编造评分；文章带面包屑', () =
 
 test('sitemap：语言路由页带全部 hreflang，常见问题按 slug 互挂，草稿不收，地址不重复', () => {
   const routes = langRouteEntries();
-  assert.equal(routes.length, PAGES.length * LANGS.length);
+  assert.equal(routes.length, (PAGES.length + 1) * LANGS.length); // + 年度总结
   for (const e of routes) {
     assert.equal(e.alternates.length, LANGS.length + 1);
     assert.equal(e.alternates.at(-1)[0], 'x-default');

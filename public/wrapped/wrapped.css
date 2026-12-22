@@ -60,7 +60,9 @@ a { color: inherit; }
   padding: 3px 8px; background: var(--ink); color: var(--lemon); border-radius: 6px; transform: rotate(-3deg);
 }
 .bar-spacer { flex: 1; }
+.lang-pick { min-width: 0; }
 .lang-pick select {
+  max-width: 100%; text-overflow: ellipsis;
   appearance: none; cursor: pointer;
   padding: 7px 30px 7px 12px; font-weight: 700;
   border: var(--bw) solid var(--ink); border-radius: 10px; background: var(--white);
@@ -245,7 +247,9 @@ a { color: inherit; }
   --bg: var(--lemon);
   --fg: var(--ink);
   position: relative; overflow: hidden;
-  height: min(94vh, 860px); width: min(calc(min(94vh, 860px) * 9 / 16), 100vw);
+  --k: 1; /* 内容放大倍数，story.js fitScale 按框的大小写入 */
+  --vh: calc(1vh / var(--k)); /* zoom 会把 vh 也放大，图表高度用它抵掉 */
+  height: 94vh; width: min(calc(94vh * 9 / 16), 100vw);
   background: var(--bg); color: var(--fg);
   border: var(--bw) solid var(--ink); border-radius: 26px; box-shadow: 10px 10px 0 #000;
   transition: background .45s ease, color .45s ease;
@@ -253,6 +257,8 @@ a { color: inherit; }
   /* 点按 / 滑动 / 按住都由 story.js 自己判：不让浏览器拿横滑去做「返回」或滚动。 */
   touch-action: none;
 }
+/* 内容整体等比放大，进度条 / 按钮 / 面板跟着一起。 */
+.story-progress, .story-top, .story-slide, .story-frame > .share-sheet { zoom: var(--k); }
 /* 打开时把焦点移进来（story.js open），不然焦点留在首页按钮上，方向键 / 空格翻不了页。 */
 .story-frame:focus { outline: none; }
 .story-progress { position: absolute; z-index: 5; top: 12px; left: 14px; right: 14px; display: flex; gap: 5px; }
@@ -270,6 +276,12 @@ a { color: inherit; }
   cursor: pointer; width: 36px; height: 36px; display: grid; place-items: center; font-weight: 900; font-size: 14px;
   background: var(--white); color: var(--ink); border: var(--bw) solid var(--ink); border-radius: 10px; box-shadow: 2px 2px 0 var(--ink);
 }
+.story-lang {
+  position: relative; height: 36px; display: flex; align-items: center; gap: 6px; padding: 0 10px; font-weight: 800; font-size: 13px;
+  background: var(--white); color: var(--ink); border: var(--bw) solid var(--ink); border-radius: 10px; box-shadow: 2px 2px 0 var(--ink);
+}
+.story-lang select { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; cursor: pointer; }
+.story-lang:focus-within { outline: 3px solid var(--blue); outline-offset: 3px; }
 .story-side {
   cursor: pointer; width: 56px; height: 56px; flex: none; font-size: 24px; font-weight: 900;
   background: var(--white); border: var(--bw) solid var(--ink); border-radius: 50%; box-shadow: 4px 4px 0 #000;
@@ -278,12 +290,15 @@ a { color: inherit; }
 .story-slide { position: absolute; inset: 0; padding: 86px 24px 26px; display: flex; flex-direction: column; }
 @media (max-width: 640px) {
   .story-layer { gap: 0; background: var(--ink); }
-  .story-side { display: none; }
+  .story-side, .story-lang span { display: none; }
+  .story-lang { padding: 0 6px; }
   .story-frame { height: 100dvh; width: 100vw; border: 0; border-radius: 0; box-shadow: none; }
   .story-slide { padding-top: calc(86px + env(safe-area-inset-top)); padding-bottom: calc(22px + env(safe-area-inset-bottom)); }
   .story-progress { top: calc(12px + env(safe-area-inset-top)); }
   .story-top { top: calc(30px + env(safe-area-inset-top)); }
 }
+
+main { overflow-x: clip; } /* 斜放的跑马灯两头伸出屏幕 */
 
 /* 幻灯片里的积木 */
 .s-label {
@@ -314,15 +329,21 @@ a { color: inherit; }
 }
 @keyframes pop { to { opacity: 1; transform: translateY(0) rotate(var(--rot, 0deg)) scale(1); } }
 
-.book-stack { display: flex; flex-wrap: wrap-reverse; gap: 4px; align-content: flex-start; margin-top: 18px; max-height: 26vh; overflow: hidden; }
+.book-stack { display: flex; flex-wrap: wrap-reverse; gap: 4px; align-content: flex-start; margin-top: 18px; max-height: calc(26 * var(--vh)); overflow: hidden; }
 .book-stack i { width: 14px; height: 52px; border: 2px solid var(--ink); border-radius: 3px; }
 
-.mix { display: flex; flex-direction: column; gap: 10px; margin-top: 18px; }
-.mix-row { display: grid; grid-template-columns: 68px 1fr auto; align-items: center; gap: 10px; font-weight: 900; }
+.mix { display: grid; grid-template-columns: minmax(68px, auto) 1fr auto; gap: 10px; margin-top: 18px; }
+.mix-row { display: grid; grid-column: 1 / -1; grid-template-columns: subgrid; align-items: center; gap: 10px; font-weight: 900; }
 .mix-bar { height: 30px; border: var(--bw) solid var(--ink); border-radius: 8px; background: rgba(255, 255, 255, .45); overflow: hidden; }
-.mix-bar b { display: block; height: 100%; border-right: var(--bw) solid var(--ink); width: 0; transition: width 1s cubic-bezier(.2, .9, .3, 1) .3s; }
+.mix-bar b { display: block; height: 100%; border-inline-end: var(--bw) solid var(--ink); width: 0; transition: width 1s cubic-bezier(.2, .9, .3, 1) .3s; }
 .story-slide.go .mix-bar b { width: var(--w); }
-.mix-val { font-family: var(--mono); font-size: 14px; min-width: 64px; text-align: right; }
+.mix-val { font-family: var(--mono); font-size: 14px; min-width: 64px; text-align: end; }
+/* 手机：名称和时长一行，条形单独一行，长语言也留得出条形的长度。 */
+@media (max-width: 640px) {
+  .mix { grid-template-columns: 1fr auto; }
+  .mix-row { row-gap: 4px; }
+  .mix-bar { grid-row: 2; grid-column: 1 / -1; height: 24px; }
+}
 
 .top-list { list-style: none; padding: 0; margin: 16px 0 0; display: flex; flex-direction: column; gap: 10px; }
 .top-item {
@@ -345,7 +366,7 @@ a { color: inherit; }
 .cal-grid i.l1 { background: #c9f27a; } .cal-grid i.l2 { background: var(--lime); } .cal-grid i.l3 { background: #57c23a; } .cal-grid i.l4 { background: #1f7a2a; }
 .cal-grid i.out { visibility: hidden; }
 
-.hours { display: flex; align-items: flex-end; gap: 3px; height: 22vh; margin-top: 18px; padding: 10px 10px 0; background: var(--white); border: var(--bw) solid var(--ink); border-radius: 14px; box-shadow: var(--shadow-sm); }
+.hours { display: flex; align-items: flex-end; gap: 3px; height: calc(22 * var(--vh)); margin-top: 18px; padding: 10px 10px 0; background: var(--white); border: var(--bw) solid var(--ink); border-radius: 14px; box-shadow: var(--shadow-sm); }
 .hours i { flex: 1; background: var(--ink); border-radius: 3px 3px 0 0; height: 0; transition: height .8s cubic-bezier(.2, .9, .3, 1); transition-delay: calc(var(--i) * 20ms + 200ms); }
 .story-slide.go .hours i { height: var(--h); }
 .hours i.peak { background: var(--pink); border: 2px solid var(--ink); border-bottom: 0; }
@@ -417,6 +438,7 @@ a { color: inherit; }
 .mini { cursor: pointer; padding: 5px 10px; font-weight: 800; font-size: 13px; background: var(--white); border: 2px solid var(--ink); border-radius: 8px; }
 .mini[hidden] { display: none; }
 .sheet-note { margin: 12px 0 0; font-size: 13px; line-height: 1.55; font-weight: 600; }
+.avatar-fail { padding: 8px 12px; background: var(--orange); border: 2px solid var(--ink); border-radius: 12px; }
 .sheet-warn { padding: 10px 12px; background: var(--white); border: 2px dashed var(--ink); border-radius: 12px; }
 .sheet-link { margin-top: 4px; }
 .sheet-btn { display: block; width: 100%; margin-top: 12px; font-size: 16px; padding: 12px; }
@@ -454,23 +476,24 @@ a { color: inherit; }
   .hero { grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr); }
   .hero-title { font-size: clamp(60px, 5.2vw, 92px); }
 
-  .story-frame { width: min(calc(100vw - 200px), 1320px); height: min(88vh, 820px); }
+  /* 占满窗口（两侧留翻页按钮）；超宽屏按高度限宽，不拉成一条。 */
+  .story-frame { width: min(calc(100vw - 176px), calc((100vh - 48px) * 1.9)); height: calc(100vh - 48px); }
   .story-progress { left: 22px; right: 22px; top: 16px; }
   .story-top { left: 22px; right: 22px; top: 36px; }
   .story-slide { padding: 96px clamp(40px, 4.5vw, 72px) 40px; cursor: pointer; }
   .story-frame.final .story-slide { cursor: default; }
-  /* 没拆栏的屏（开场 / 时长 / 高光）：一栏居中，别横贯整块屏。 */
-  .story-slide:not(.split) { padding-inline: max(48px, calc((100% - 860px) / 2)); }
+  /* 没拆栏的屏（开场 / 时长 / 高光）：一栏居中，内容再放大一档，把整块屏撑起来。 */
+  .story-slide:not(.split) { zoom: calc(var(--k) * 1.35); padding: 72px max(36px, calc((100% - 860px) / 2)) 30px; }
   .story-slide.split { flex-direction: row; gap: clamp(36px, 4.5vw, 72px); }
   .s-col { min-width: 0; display: flex; flex-direction: column; }
   .s-text { flex: 1 1 0; }
   .s-art { flex: 1.25 1 0; justify-content: center; }
   .s-art > :first-child { margin-top: 0; }
   .split .s-big { font-size: clamp(64px, 13vh, 128px); }
-  .split .book-stack { max-height: 58vh; gap: 6px; }
-  .split .book-stack i { width: 20px; height: 72px; }
+  .split .book-stack { max-height: calc(58 * var(--vh)); gap: 6px; }
+  .split .book-stack i { zoom: 1.9; }
   .split .mix { gap: 16px; }
-  .split .mix-row { grid-template-columns: 84px 1fr auto; font-size: 18px; }
+  .split .mix-row { font-size: 18px; }
   .split .mix-bar { height: 40px; }
   .split .top-list { margin-top: 0; gap: 14px; }
   .split .top-item { padding: 14px 16px; grid-template-columns: 48px 1fr; gap: 14px; }
@@ -478,23 +501,36 @@ a { color: inherit; }
   .split .top-title { font-size: 19px; }
   .split .top-meta { font-size: 13px; }
   .split .cal { gap: 10px 14px; padding: 16px; }
-  .split .hours { height: 46vh; gap: 5px; }
+  .split .hours { height: calc(46 * var(--vh)); gap: 5px; }
   .split .word-card .word { font-size: clamp(48px, 9vh, 88px); }
   .split .quote { font-size: clamp(28px, 4.4vh, 42px); padding: 28px 30px; }
   /* 最后一屏：卡片在右边按高度撑满，左边是操作；署名面板停在左边，不挡卡片（改名字时卡片实时重画）。 */
   .final .split .s-art, .story-slide.split:has(.end-card) .s-art { flex: 0 0 auto; }
-  .story-slide.split:has(.end-card) .s-text { flex: 1 1 0; justify-content: center; }
-  .story-slide.split:has(.end-card) .s-label { position: absolute; top: 96px; }
+  .story-slide.split:has(.end-card) .s-text { position: relative; flex: 0 1 660px; justify-content: center; }
+  .story-slide.split:has(.end-card) { justify-content: center; }
+  .story-slide.split:has(.end-card) .s-label {
+    font-family: var(--display); font-weight: 900; font-size: clamp(34px, 3.6vw, 52px); line-height: 1.15; letter-spacing: -0.02em; text-transform: none;
+    padding: 14px 22px; border-radius: 18px; background: var(--lemon); box-shadow: var(--shadow); margin-bottom: 26px;
+  }
+  /* 分享面板占左栏：开着时藏掉底下的标题和按钮。 */
+  .s-text:has(> .share-sheet) > :not(.share-sheet) { visibility: hidden; }
   .story-slide.split .end-card { margin-top: 0; height: 100%; }
-  .story-slide.split .end-actions { max-width: 520px; width: 100%; gap: 12px; }
-  .story-slide.split .end-actions .btn { font-size: 17px; padding: 14px 12px; }
-  .story-frame.final .share-sheet { inset: 84px auto 28px clamp(40px, 4.5vw, 72px); width: min(540px, 48%); align-items: center; background: none; }
+  .story-slide.split .end-actions { width: 100%; gap: 16px; }
+  .story-slide.split .end-actions .btn { font-size: 20px; padding: 20px 14px; }
+  .s-text > .share-sheet { align-items: center; background: none; cursor: default; }
   .story-frame.final .sheet-card {
-    max-height: 100%; padding: 20px 22px; border: var(--bw) solid var(--ink); border-radius: 22px; box-shadow: var(--shadow);
+    max-height: 100%; padding: 26px 28px; border: var(--bw) solid var(--ink); border-radius: 22px; box-shadow: var(--shadow);
   }
 }
 
+/* ── 从右到左的语言（阿拉伯语）：文字反向，翻页方向、进度条、时间轴和日历仍从左到右 ── */
+[dir="rtl"] :is(.story-layer, .marquee, .cal, .hours, .hours-axis, .hero-art) { direction: ltr; }
+[dir="rtl"] :is(.story-slide, .share-sheet) { direction: rtl; }
+[dir="rtl"] .link-box input { direction: ltr; }
+/* 字距会把阿拉伯字母的连写拆开。 */
+[dir="rtl"] * { letter-spacing: 0 !important; }
+
 @media (prefers-reduced-motion: reduce) {
-  *, *::before, *::after { animation-duration: 1ms !important; animation-iteration-count: 1 !important; transition-duration: 1ms !important; }
+  *, *::before, *::after { animation-duration: 1ms !important; animation-iteration-count: 1 !important; transition: none !important; animation-delay: 0s !important; }
   .story-slide [data-in] { opacity: 1; transform: none; }
 }

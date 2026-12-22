@@ -26,7 +26,7 @@ const DIST = join(HERE, '..', '.vitepress', 'dist');
  * （wrapped/ 年度总结：正文全由脚本按语言填进 data-i18n 占位，静态 HTML 只剩页壳；要唤起 app 才有内容，对 agent 没有可读正文）。
  * 边缘 Worker 取不到副本时照常回 HTML。
  */
-const SKIP = /^(404\.html|demo\/|preview\/|overview\/|wrapped\/)/;
+const SKIP = /^(404\.html|demo\/|preview\/|overview\/|(?:[a-z-]+\/)?wrapped\/)/;
 
 /** @param {string} rel dist 里的相对路径 @returns {boolean} 是否给它写 Markdown 副本 */
 export const isMarkdownPage = (rel) => rel.endsWith('.html') && !SKIP.test(rel);

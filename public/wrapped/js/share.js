@@ -7,10 +7,10 @@
  * 用户在分享面板里
  * 主动点「上传并生成链接」，才把 app 回传的那份载荷（原样的 `#d=` 值）连同署名 POST 给
  * /api/wrapped（edge/src/wrapped-share.ts），换回 id 和删除口令；口令只存在本机。
- * 链接形如 https://fushi.moe/wrapped/?s=<id>。
+ * 链接形如 https://fushi.moe/zh-cn/wrapped/?s=<id>（分享者当前的语言）。
  */
 
-import { t } from './i18n.js';
+import { lang, t, wrappedPath } from './i18n.js';
 
 const API = '/api/wrapped';
 const ME_KEY = 'fushi-wrapped-me';
@@ -19,8 +19,9 @@ export const SHARE_TTL_DAYS = 400;
 const AVATAR_PX = 160;
 
 /**
- * @typedef {{ name: string, avatar: string, lb?: string }} Identity
- *   avatar 是 data URL 或空串；lb = 这份署名对应的排行榜账户 id（没登录为空）
+ * @typedef {{ name: string, avatar: string, lb?: string, noAvatar?: boolean }} Identity
+ *   avatar 是 data URL 或空串；lb = 这份署名对应的排行榜账户 id（没登录为空）；
+ *   noAvatar = 用户自己点了移除（区别于「没取到」：没取到的下次还要再取）
  * @typedef {{ id: string, nickname: string, tag: string, avatar: string, url: string }} Leaderboard
  */
 
@@ -40,28 +41,29 @@ function writeJson(key, value) {
  */
 export async function loadIdentity(profileName = '', lb = null) {
   const me = readJson(ME_KEY, null);
-  const saved = me && typeof me === 'object' ? { name: String(me.name ?? ''), avatar: String(me.avatar ?? ''), lb: String(me.lb ?? '') } : null;
+  const saved = me && typeof me === 'object' ? { name: String(me.name ?? ''), avatar: String(me.avatar ?? ''), lb: String(me.lb ?? ''), noAvatar: me.noAvatar === true } : null;
   if (lb) {
-    if (saved && saved.lb === lb.id) return saved;
-    return leaderboardIdentity(lb);
+    if (!saved || saved.lb !== lb.id) return leaderboardIdentity(lb);
+    if (!avatarMissing(saved, lb)) return saved;
+    return { ...saved, avatar: (await leaderboardIdentity(lb)).avatar };
   }
   return saved ? { ...saved, lb: '' } : { name: profileName, avatar: '', lb: '' };
 }
+
+/** 排行榜账户有头像、用户也没主动移除，手里却没有：上次没取到。 */
+const avatarMissing = (me, lb) => !me.avatar && !me.noAvatar && !!lb.avatar;
 
 /** 排行榜资料 → 署名；头像载不到（离线 / 超时）就留空，不挡着开故事。 @returns {Promise<Identity>} */
 export async function leaderboardIdentity(lb) {
   let avatar = '';
   if (lb.avatar) {
-    avatar = await Promise.race([
-      avatarFromUrl(lb.avatar).catch(() => ''),
-      new Promise((r) => setTimeout(() => r(''), 4000)),
-    ]);
+    avatar = await avatarFromUrl(lb.avatar).catch((e) => { console.warn('leaderboard avatar', e); return ''; });
   }
   return { name: lb.nickname, avatar, lb: lb.id };
 }
 
 /** @param {Identity} me */
-export function saveIdentity(me) { writeJson(ME_KEY, { name: me.name, avatar: me.avatar, lb: me.lb || '' }); }
+export function saveIdentity(me) { writeJson(ME_KEY, { name: me.name, avatar: me.avatar, lb: me.lb || '', noAvatar: !!me.noAvatar }); }
 
 function squareDataUrl(img) {
   const side = Math.min(img.naturalWidth, img.naturalHeight);
@@ -75,33 +77,37 @@ function squareDataUrl(img) {
   return c.toDataURL('image/jpeg', 0.85);
 }
 
-function loadImg(src, crossOrigin) {
+function loadImg(src) {
   return new Promise((resolve, reject) => {
     const i = new Image();
-    if (crossOrigin) i.crossOrigin = 'anonymous';
     i.onload = () => resolve(i);
     i.onerror = reject;
     i.src = src;
   });
 }
 
-/** 排行榜头像（跨源，服务端带 CORS）→ 同样的 160px data URL：上传分享时也能原样带上。 */
+/**
+ * 排行榜头像（跨源，服务端带 CORS）→ 同样的 160px data URL：上传分享时也能原样带上。
+ * 绕过 HTTP 缓存：图片是 immutable 一年，浏览器里可能存着服务端加 CORS 头之前的那份，用它会一直失败。
+ */
 export async function avatarFromUrl(url) {
-  return squareDataUrl(await loadImg(url, true));
+  const res = await fetch(url, { mode: 'cors', credentials: 'omit', cache: 'reload', signal: AbortSignal.timeout(6000) });
+  if (!res.ok) throw new Error('HTTP ' + res.status);
+  return avatarFromFile(await res.blob());
 }
 
 /** 选中的图片 → 居中裁成正方形、缩到 160px 的 JPEG data URL（约 10 KB）。 */
 export async function avatarFromFile(file) {
   const url = URL.createObjectURL(file);
   try {
-    return squareDataUrl(await loadImg(url, false));
+    return squareDataUrl(await loadImg(url));
   } finally {
     URL.revokeObjectURL(url);
   }
 }
 
 export function shareUrl(id) {
-  return location.origin + location.pathname.replace(/index\.html$/, '') + '?s=' + encodeURIComponent(id);
+  return location.origin + wrappedPath(lang()) + '?s=' + encodeURIComponent(id);
 }
 
 /** 同一份载荷 + 同一个署名，只记一条：换署名后可以「更新链接」。 */
@@ -169,8 +175,8 @@ export async function fetchShare(id) {
 const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 
 /**
- * 在故事框里弹出分享面板。
- * @param {HTMLElement} frame
+ * 弹出分享面板。
+ * @param {HTMLElement} frame 放面板的容器：窄屏是整个故事框，宽屏是最后一屏的左栏
  * @param {{ raw: string|null, demo: boolean, identity: Identity, leaderboard?: Leaderboard|null, onIdentity: (me: Identity) => void }} opts
  */
 export function openShareSheet(frame, opts) {
@@ -203,6 +209,7 @@ export function openShareSheet(frame, opts) {
         <span class="lb-text"><small>${esc(t('share.lbBound'))}</small><b>${esc(lb.tag)}</b></span>
         <a class="mini" href="${esc(lb.url)}" target="_blank" rel="noopener">${esc(t('share.lbProfile'))}</a>
       </div>` : ''}
+      <p class="sheet-note avatar-fail" role="status" hidden>${esc(t('share.avatarFail'))}</p>
       <p class="sheet-note">${esc(t(lb ? 'share.lbNote' : 'share.localNote'))}</p>
       ${lb ? `<button class="linkish lb-reset" type="button" data-act="lb-reset">${esc(t('share.lbUse'))}</button>` : ''}
       <div class="sheet-link"></div>
@@ -220,6 +227,7 @@ export function openShareSheet(frame, opts) {
     imgEl.style.backgroundImage = me.avatar ? `url("${me.avatar}")` : '';
     imgEl.textContent = me.avatar ? '' : '+';
     clearBtn.hidden = !me.avatar;
+    sheet.querySelector('.avatar-fail').hidden = !(lb && avatarMissing(me, lb));
   };
   const changed = () => {
     saveIdentity(me);
@@ -261,11 +269,15 @@ export function openShareSheet(frame, opts) {
     }
     if (act === 'close') sheet.remove();
     else if (act === 'pick') file.click();
-    else if (act === 'clear') { me.avatar = ''; paintAvatar(); changed(); }
+    else if (act === 'clear') { me.avatar = ''; me.noAvatar = true; paintAvatar(); changed(); }
     else if (act === 'lb-reset') {
+      const button = e.target.closest('button');
+      button.disabled = true;
       const fresh = await leaderboardIdentity(lb);
+      button.disabled = false;
       me.name = fresh.name;
       me.avatar = fresh.avatar;
+      me.noAvatar = false;
       nameEl.value = me.name;
       paintAvatar();
       changed();
@@ -296,7 +308,7 @@ export function openShareSheet(frame, opts) {
     const f = file.files?.[0];
     file.value = '';
     if (!f) return;
-    try { me.avatar = await avatarFromFile(f); } catch { return; }
+    try { me.avatar = await avatarFromFile(f); me.noAvatar = false; } catch { return; }
     paintAvatar();
     changed();
   });

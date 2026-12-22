@@ -6,7 +6,7 @@
  * 手势或页面滚动抢走，手指一动还会触发 pointercancel，把「按住暂停」永远卡在暂停上。
  */
 
-import { t, fmt, fmtDate } from './i18n.js';
+import { capital, fmt, fmtDate, monthName, t, weekdayName } from './i18n.js';
 import { drawCard, heatLevels, hoursText } from './card.js';
 import { openShareSheet } from './share.js';
 
@@ -23,7 +23,7 @@ const TOP_BAND_PX = 70;
  */
 const WIDE = matchMedia('(min-width: 1100px) and (min-aspect-ratio: 5/4)');
 /** 放进右栏的「图」：按原顺序搬过去。引文那屏不拆（一句话整屏居中更好看）。 */
-const VISUAL = '.book-stack, .mix, .top-list, .cal, .hours, .hours-axis, .bento, .word-card, .end-card';
+const VISUAL = '.book-stack, .mix, .top-list, .cal, .hours-box, .bento, .word-card, .end-card';
 /** 左栏得有这些里的一样才拆栏；只剩一个小标签的（高光时刻）就整屏居中排。 */
 const TEXTUAL = '.s-big, .s-mid, .s-title, .s-sub, .sticker, .duo, .end-actions';
 const CAT_COLOR = {
@@ -125,7 +125,7 @@ function buildSlides(s, mode) {
     const items = s.top.map((m, i) => `
       <li class="top-item" ${inn(i % 2 ? 1 : -1)}>
         <span class="top-rank" style="background:${rankColors[i]}">${i + 1}</span>
-        <div><div class="top-title">${esc(m.title || '—')}</div>
+        <div><div class="top-title" dir="auto">${esc(m.title || '—')}</div>
         <div class="top-meta">${esc(t('cat.' + m.cat))} · ${esc(durationShort(m.ms))}${m.chars ? ' · ' + fmt(m.chars) + ' ' + esc(t('unit.chars')) : ''}</div></div>
       </li>`).join('');
     slides.push({
@@ -171,11 +171,11 @@ function buildSlides(s, mode) {
       bg: 'var(--violet)',
       html: () => `
         <span class="s-label" ${inn()}>${esc(t('s.rhythm.label'))}</span>
-        <div ${inn()}><div class="hours">${bars}</div><div class="hours-axis"><span>0</span><span>6</span><span>12</span><span>18</span><span>23</span></div></div>
+        <div class="hours-box" ${inn()}><div class="hours">${bars}</div><div class="hours-axis"><span>0</span><span>6</span><span>12</span><span>18</span><span>23</span></div></div>
         <div class="s-spacer"></div>
         <div class="sticker big bg-lemon" style="font-size:clamp(40px,7vh,64px)" ${inn(-3)}>${esc(t('persona.' + s.persona))}</div>
         <p class="s-sub" ${inn()}>${esc(t('s.rhythm.peak', { h: s.peakHour }))}</p>
-        <p class="s-sub" style="margin-top:6px" ${inn()}>${esc(t('s.rhythm.weekday', { d: t('weekday')[wd] }))}</p>
+        <p class="s-sub" style="margin-top:6px" ${inn()}>${esc(capital(t('s.rhythm.weekday', { d: weekdayName(wd) })))}</p>
         <div class="s-spacer"></div>`,
     });
   }
@@ -189,7 +189,7 @@ function buildSlides(s, mode) {
         <div class="bento">
           <div class="wide bg-white" ${inn(-1)}><h4>${esc(t('s.best.day'))}</h4><div class="s-mid">${esc(fmtDate(s.bestDay.date))}</div><p>${esc(durationShort(s.bestDay.ms))}</p></div>
           ${ls ? `<div class="wide bg-lemon" ${inn(1)}><h4>${esc(t('s.best.session'))}</h4><div class="s-mid">${esc(durationShort(ls.ms))}</div><p>${esc(ls.title || t('cat.' + ls.cat))}</p></div>` : ''}
-          ${s.bestMonth >= 0 ? `<div class="wide bg-pink" ${inn(-1)}><h4>${esc(t('s.best.month'))}</h4><div class="s-mid">${esc(t('month')[s.bestMonth])}</div><p>${esc(durationShort(s.months[s.bestMonth]))}</p></div>` : ''}
+          ${s.bestMonth >= 0 ? `<div class="wide bg-pink" ${inn(-1)}><h4>${esc(t('s.best.month'))}</h4><div class="s-mid">${esc(monthName(s.bestMonth))}</div><p>${esc(durationShort(s.months[s.bestMonth]))}</p></div>` : ''}
         </div>
         <div class="s-spacer"></div>`,
     });
@@ -225,7 +225,7 @@ function buildSlides(s, mode) {
           ${fc.reading && fc.reading !== fc.expr ? `<div class="ruby" style="margin-top:12px">${esc(fc.reading)}</div>` : '<div style="height:12px"></div>'}
           <div class="word">${esc(fc.expr)}</div>
           <p class="top-meta" style="margin:8px 0 0">${esc(fmtDate(fc.d))}${fc.t ? ' · ' + esc(fc.t) : ''}</p></div>` : ''}
-        ${s.topMinedTitle && s.topMinedTitle.count > 1 ? `<p class="s-sub" ${inn()}>${esc(t('s.words.topTitle', { t: s.topMinedTitle.title, n: fmt(s.topMinedTitle.count) }))}</p>` : ''}
+        ${s.topMinedTitle && s.topMinedTitle.count > 1 ? `<p class="s-sub" ${inn()}>${esc(t('s.words.topTitle', { t: '\u2068' + s.topMinedTitle.title + '\u2069', n: fmt(s.topMinedTitle.count) }))}</p>` : ''}
         <div class="s-spacer"></div>`,
     });
   }
@@ -250,7 +250,7 @@ function buildSlides(s, mode) {
       html: () => `
         <span class="s-label" ${inn()}>${esc(t('s.quote.label'))}</span>
         <div class="s-spacer"></div>
-        <blockquote class="quote" ${inn(-1)}>「${esc(s.quote.text)}」</blockquote>
+        <blockquote class="quote" dir="ltr" ${inn(-1)}>「${esc(s.quote.text)}」</blockquote>
         ${s.quote.t ? `<p class="quote-src" ${inn()}>— ${esc(s.quote.t)}</p>` : ''}
         <div class="s-spacer"></div>
         ${s.favSentences > 1 ? `<p class="s-sub" ${inn()}>${esc(t('s.quote.count', { n: fmt(s.favSentences) }))}</p>` : ''}`,
@@ -265,7 +265,7 @@ function buildSlides(s, mode) {
       <div class="end-actions">
         <button class="btn btn-pink" type="button" data-act="save">${esc(t('s.end.save'))}</button>
         ${shared
-          ? `<a class="btn btn-lemon" href="./">${esc(t('s.end.mine'))}</a>`
+          ? `<a class="btn btn-lemon" href="${esc(location.pathname)}">${esc(t('s.end.mine'))}</a>`
           : `<button class="btn btn-lemon" type="button" data-act="share">${esc(t('s.end.share'))}</button>`}
         <button class="btn" type="button" data-act="replay">${esc(t('s.end.replay'))}</button>
         ${shared ? '' : `<button class="btn" type="button" data-act="new">${esc(t('s.end.new'))}</button>`}
@@ -274,13 +274,12 @@ function buildSlides(s, mode) {
     after: async (el, story) => {
       const canvas = el.querySelector('#share-canvas');
       const redraw = () => drawCard(canvas, s, story.identity);
-      await redraw();
       const save = el.querySelector('[data-act="save"]');
       save.addEventListener('click', () => saveCard(canvas, s.year, save));
       el.querySelector('[data-act="replay"]').addEventListener('click', () => story.go(0));
       el.querySelector('[data-act="new"]')?.addEventListener('click', () => story.close(true));
       el.querySelector('[data-act="share"]')?.addEventListener('click', () => {
-        openShareSheet(story.frame, {
+        openShareSheet(WIDE.matches ? el.querySelector('.s-text') : story.frame, {
           raw: story.raw,
           demo: story.demo,
           identity: story.identity,
@@ -288,6 +287,7 @@ function buildSlides(s, mode) {
           onIdentity: (me) => { story.identity = me; if (canvas.isConnected) redraw(); },
         });
       });
+      await redraw();
     },
   });
 
@@ -312,6 +312,17 @@ async function saveCard(canvas, year, button) {
   const label = button.textContent;
   button.textContent = '✓ ' + t('s.end.saved');
   setTimeout(() => { button.textContent = label; }, 1800);
+}
+
+/** 内容按这个尺寸的故事框设计；框更大时整体等比放大（k），不让大屏上只剩一小块内容。 */
+const DESIGN = { wide: [1320, 820], tall: [484, 860] };
+
+/** 算出放大倍数写进 --k，wrapped.css 用它做 zoom。手机全屏（≤640px）不放大。 */
+function fitScale(frame) {
+  const [w, h] = WIDE.matches ? DESIGN.wide : DESIGN.tall;
+  const k = innerWidth <= 640 ? 1 : Math.max(1, Math.min(frame.clientWidth / w, frame.clientHeight / h));
+  frame.style.setProperty('--k', k.toFixed(3));
+  return k;
 }
 
 /**
@@ -344,6 +355,14 @@ function fitBig(root) {
     if (need <= avail) continue;
     const size = parseFloat(getComputedStyle(el).fontSize);
     el.style.fontSize = Math.floor((size * avail) / need) + 'px';
+  }
+  // 贴纸按内容定宽：长单词（德语的称号之类）折不了行，超出那一栏就缩字号。
+  for (const el of root.querySelectorAll('.sticker.big')) {
+    el.dataset.fs ??= el.style.fontSize;
+    el.style.fontSize = el.dataset.fs;
+    const box = getComputedStyle(el.parentElement);
+    const avail = el.parentElement.clientWidth - parseFloat(box.paddingLeft) - parseFloat(box.paddingRight) - 10;
+    if (el.offsetWidth > avail) el.style.fontSize = Math.floor((parseFloat(getComputedStyle(el).fontSize) * (avail - 42)) / (el.offsetWidth - 42)) + 'px';
   }
   // 「查词 / 制卡」并排的两个数字用同一个字号，不然一大一小。
   for (const duo of root.querySelectorAll('.duo')) {
@@ -392,6 +411,7 @@ export class Story {
     this.last = 0;
     this.raf = 0;
     this.ptr = null;
+    this.scale = 1;
     /** 打开故事时带进来：app 原始载荷（上传用）、是否示例、署名。 */
     this.raw = null;
     this.demo = false;
@@ -421,7 +441,7 @@ export class Story {
       }
       const r = this.frame.getBoundingClientRect();
       // 顶部那条（进度条 + 品牌 + 按钮）不算翻页区，免得点偏了误翻。
-      if (Math.hypot(dx, dy) <= TAP_PX && performance.now() - p.t <= TAP_MS && !this.slides?.[this.index]?.final && p.y - r.top > TOP_BAND_PX) {
+      if (Math.hypot(dx, dy) <= TAP_PX && performance.now() - p.t <= TAP_MS && !this.slides?.[this.index]?.final && p.y - r.top > TOP_BAND_PX * this.scale) {
         this.go(this.index + (e.clientX - r.left < r.width * 0.32 ? -1 : 1));
       }
     };
@@ -434,7 +454,7 @@ export class Story {
       else if (e.key === 'Escape') this.close(false);
     };
     document.addEventListener('keydown', this.onKey);
-    window.addEventListener('resize', () => { if (!this.layer.hidden) fitBig(this.slideEl); });
+    window.addEventListener('resize', () => { if (this.layer.hidden) return; this.scale = fitScale(this.frame); fitBig(this.slideEl); });
     // 跨过宽屏断点（拖窗口、转屏）就按新布局重排当前这屏；分享面板里没存的输入会随之关掉。
     WIDE.addEventListener('change', () => {
       if (this.layer.hidden) return;
@@ -453,14 +473,14 @@ export class Story {
     this.demo = demo;
     this.raw = raw;
     this.identity = identity;
+    this.summary = summary;
+    this.mode = mode;
     this.slides = buildSlides(summary, mode);
     document.getElementById('story-year').textContent = summary.year;
-    const demoTag = document.getElementById('story-demo');
-    demoTag.hidden = !demo;
-    demoTag.textContent = t('demo.badge');
-    document.getElementById('story-close').setAttribute('aria-label', t('story.close'));
+    document.getElementById('story-demo').hidden = !demo;
     this.progress.innerHTML = this.slides.map(() => '<span><b></b></span>').join('');
     this.layer.hidden = false;
+    this.scale = fitScale(this.frame);
     document.body.classList.add('story-open');
     this.setPaused(false);
     this.go(0);
@@ -479,6 +499,18 @@ export class Story {
     };
     this.raf = requestAnimationFrame(loop);
     this.frame.focus?.();
+  }
+
+  /** 换了语言：按新文案重建各屏，停在原来那一屏；分享面板开着就重新打开。 */
+  relabel() {
+    if (this.layer.hidden) return;
+    const elapsed = this.elapsed;
+    const sheetOpen = !!this.frame.querySelector('.share-sheet');
+    this.slides = buildSlides(this.summary, this.mode);
+    this.setPaused(this.paused);
+    this.go(this.index);
+    this.elapsed = elapsed;
+    if (sheetOpen) this.slideEl.querySelector('[data-act="share"]')?.click();
   }
 
   setPaused(p) {

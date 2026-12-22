@@ -7,7 +7,7 @@
  * 才会把这份载荷 POST 给 /api/wrapped（share.js）；别人打开 ?s=<id> 时从那里取回来回放。
  */
 
-import { LANGS, detectLang, setLang, t } from './i18n.js';
+import { LANGS, detectLang, rememberBack, rememberLang, setLang, sitePath, t, wrappedPath } from './i18n.js';
 import { decodePayload, summarize, yearsOf, PayloadError } from './payload.js';
 import { Story } from './story.js';
 import { demoPayload } from './demo.js';
@@ -30,20 +30,53 @@ const state = { payload: null, raw: null, demo: false, pickYear: defaultYear, wa
 const GIVE_UP_MS = 20000;
 
 function applyI18n() {
-  for (const el of document.querySelectorAll('[data-i18n]')) el.textContent = t(el.dataset.i18n);
+  for (const el of document.querySelectorAll('[data-i18n]')) {
+    const text = t(el.dataset.i18n);
+    if (text !== el.dataset.i18n) el.textContent = text; // 字典没取到就留着构建时烤好的文字
+  }
+  for (const el of document.querySelectorAll('[data-i18n-label]')) el.setAttribute('aria-label', t(el.dataset.i18nLabel));
+  for (const el of document.querySelectorAll('[data-page]')) el.href = sitePath(el.dataset.page);
   document.title = t('meta.title');
   $('hero-year').textContent = defaultYear;
   renderIdle();
   if (state.payload && !state.demo) renderReady();
 }
 
-function initLang() {
-  const select = $('lang-select');
-  for (const [code, name] of LANGS) select.append(new Option(name, code));
-  const code = detectLang();
-  setLang(code);
-  select.value = code;
-  select.addEventListener('change', () => { setLang(select.value); applyI18n(); });
+/** 顶栏和故事框里各有一个语言选择，两个始终同步。 */
+const langSelects = () => document.querySelectorAll('.lang-select');
+
+function syncLangSelects(code) {
+  for (const el of langSelects()) el.value = code;
+  $('story-lang-name').textContent = LANGS.find(([c]) => c === code)[1];
+}
+
+async function initLang() {
+  let shown = detectLang();
+  try {
+    await setLang(shown);
+  } catch (e) {
+    // 字典取不到：页面是构建时按地址烤好的那种语言，照常能看。
+    console.error(e);
+  }
+  for (const select of langSelects()) {
+    for (const [code, name] of LANGS) select.append(new Option(name, code));
+    select.addEventListener('change', async () => {
+      const code = select.value;
+      try {
+        if (!await setLang(code)) return;
+      } catch (e) {
+        console.error(e);
+        syncLangSelects(shown);
+        return;
+      }
+      shown = code;
+      rememberLang(code);
+      syncLangSelects(code);
+      applyI18n();
+      story.relabel();
+    });
+  }
+  syncLangSelects(shown);
 }
 
 function show(panel) {
@@ -69,9 +102,12 @@ function chip(label, pressed, onClick) {
   return b;
 }
 
-/** 回跳地址：本页目录（不带 index.html / query / 片段），与 app 的白名单对齐。 */
+/**
+ * 回跳地址：固定用无前缀的 /wrapped/。app 的白名单只认它，带语言前缀的会被改回正式站默认地址；
+ * 回来后按 rememberBack 记下的语言换回 /zh-cn/wrapped/ 这类地址。
+ */
 function returnUrl() {
-  return location.origin + location.pathname.replace(/index\.html$/, '');
+  return location.origin + wrappedPath('en');
 }
 
 /** 唤起 Fushi 汇总 [year]。页面一直没被切走就提示去下载 / 更新。 */
@@ -101,6 +137,7 @@ function launch(year) {
     $('wait-help').firstElementChild.textContent = t('wait.timeoutHelp');
     $('retry').hidden = false;
   }, GIVE_UP_MS);
+  rememberBack();
   location.href = `fushi://wrapped?year=${year}&return=${encodeURIComponent(returnUrl())}`;
 }
 
@@ -201,7 +238,7 @@ function initActions() {
   window.addEventListener('hashchange', takeHash);
 }
 
-initLang();
+await initLang();
 applyI18n();
 initActions();
 if (location.hash.startsWith('#d=')) takeHash();
