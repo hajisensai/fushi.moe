@@ -5,9 +5,9 @@
  */
 import { spawn } from 'node:child_process';
 import { createServer } from 'node:http';
-import { existsSync, mkdirSync, mkdtempSync, readFileSync, rmSync, statSync, writeFileSync } from 'node:fs';
+import { mkdirSync, mkdtempSync, readFileSync, readdirSync, rmSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
-import { dirname, extname, join, normalize } from 'node:path';
+import { dirname, extname, join, relative, sep } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { deflateRawSync } from 'node:zlib';
 import { LANGS, WRAPPED_PAGE, routeFor } from '../.vitepress/theme/lang-routes.mjs';
@@ -32,11 +32,19 @@ const check = (name, ok, detail = '') => {
 };
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 
+// 先列出 dist 里的全部文件，请求路径只用来查表、不拼成磁盘路径，所以读不到 dist 以外的东西
+const FILES = new Map();
+for (const entry of readdirSync(DIST, { recursive: true, withFileTypes: true })) {
+  if (!entry.isFile()) continue;
+  const file = join(entry.parentPath, entry.name);
+  const url = '/' + relative(DIST, file).split(sep).join('/');
+  FILES.set(url, file);
+  if (entry.name === 'index.html') FILES.set(url.slice(0, -'index.html'.length), file);
+}
+
 const server = createServer((req, res) => {
-  const p = decodeURIComponent(new URL(req.url, ORIGIN).pathname);
-  let file = normalize(join(DIST, p));
-  if (file.startsWith(DIST) && existsSync(file) && statSync(file).isDirectory()) file = join(file, 'index.html');
-  if (!file.startsWith(DIST) || !existsSync(file)) { res.writeHead(404).end(); return; }
+  const file = FILES.get(decodeURIComponent(new URL(req.url, ORIGIN).pathname));
+  if (!file) { res.writeHead(404).end(); return; }
   res.writeHead(200, { 'content-type': MIME[extname(file)] || 'application/octet-stream' }).end(readFileSync(file));
 });
 await new Promise((r) => server.listen(PORT, '127.0.0.1', r));
