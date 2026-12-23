@@ -1,7 +1,7 @@
 /*
  * 构建后写 dist/sitemap.xml（public/robots.txt 里的 Sitemap 行指向它）。
  *
- * 收录：三个语言路由页 × 17 种语言（每条带全部 hreflang）、常见问题列表、隐私页，
+ * 收录：四个语言路由页（含年度总结） × 17 种语言（每条带全部 hreflang）、常见问题列表、隐私页，
  * 以及每篇不是草稿的常见问题文章（同 slug 的各语言版本互挂 hreflang，lastmod 取 frontmatter date）。
  * 地址从源文件推出来而不是扫 dist：dist 里还有 404、资源目录、VitePress 的 hashmap，扫出来要再滤一遍。
  * 写完会核对每条地址在 dist 里都有对应的 HTML，防止 sitemap 指向不存在的页。

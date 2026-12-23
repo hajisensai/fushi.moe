@@ -63,7 +63,8 @@ config.mts 给同一篇的各语言版本互挂 hreflang。样板见 `faq/free.m
 
 ## 搜索引擎
 
-- `tool/seo.mjs`（纯函数，`tool/seo.test.mjs` 守）+ `tool/build_sitemap.mjs`：构建时写 `dist/sitemap.xml`——三个语言路由页 × 17 种语言
+- `public/wrapped/`（年度总结，独立页面）：文案在 `public/wrapped/i18n/<code>.json`（17 种，`tool/wrapped-routes.test.mjs` 守），`tool/build_wrapped_routes.mjs` 构建时烤出 `/wrapped/`（英文）与 `/<前缀>/wrapped/`；app 只认回跳到 `/wrapped/`，回来后由页面换到出发时的语言。
+- `tool/seo.mjs`（纯函数，`tool/seo.test.mjs` 守）+ `tool/build_sitemap.mjs`：构建时写 `dist/sitemap.xml`——四个语言路由页（含年度总结） × 17 种语言
   （每条带全部 hreflang + x-default）、`/faq`、`/privacy`、每篇非草稿的常见问题文章（同 slug 各语言互挂 hreflang，`lastmod` 取 `date`）。
   地址从源文件推出，写完核对每条在 dist 里都有 HTML。`public/robots.txt` 的 `Sitemap:` 行指向它（Cloudflare 的托管 robots 规则会拼在前面）。
 - `tool/build_llms.mjs`：构建时写 `dist/llms.txt`（[llmstxt.org](https://llmstxt.org) 格式，给 AI 搜索 / 问答助手）——关键事实、主要页面、

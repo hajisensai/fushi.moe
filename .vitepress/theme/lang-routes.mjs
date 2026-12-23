@@ -39,6 +39,12 @@ export const PREFIX = {
 /** 有语言版本的页面（无前缀的规范路径）。/privacy 只有英文、/faq 下的文章各写各的语言，都不在这里。 */
 export const PAGES = ['/', '/download', '/immersion'];
 
+/**
+ * 年度总结：同样每种语言一份（/zh-cn/wrapped/），但它是不挂 site.js 的独立页面（public/wrapped/），
+ * 站内也没有链接指过去，所以不进 PAGES；由 tool/build_wrapped_routes.mjs 生成。
+ */
+export const WRAPPED_PAGE = '/wrapped/';
+
 export const RTL = { ar: true };
 
 export const OG_LOCALE = {
@@ -64,7 +70,7 @@ const LINK_RE = new RegExp('^(?:/(' + PREFIX_ALTERNATION + ')(?=/|$))?(/[^?#]*)?
 export function routeFor(code, page) {
   const prefix = PREFIX[code];
   if (prefix === undefined) throw new Error('unknown language ' + code);
-  if (!PAGES.includes(page)) throw new Error('page without language routes: ' + page);
+  if (!PAGES.includes(page) && page !== WRAPPED_PAGE) throw new Error('page without language routes: ' + page);
   if (!prefix) return page;
   return page === '/' ? prefix + '/' : prefix + page;
 }

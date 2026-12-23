@@ -7,7 +7,7 @@
  */
 
 import { createHash } from 'node:crypto';
-import { DEFAULT_LANG, LANGS, PAGES, SITE, routeFor } from '../.vitepress/theme/lang-routes.mjs';
+import { DEFAULT_LANG, LANGS, PAGES, SITE, WRAPPED_PAGE, routeFor } from '../.vitepress/theme/lang-routes.mjs';
 
 /** 常见问题文章的语言 → 文件名后缀（原文 zh-CN 没有后缀）：站点的 17 种语言每篇都有。 */
 export { LANGS as FAQ_LANGS } from '../.vitepress/theme/lang-routes.mjs';
@@ -166,10 +166,10 @@ export function sitemapXml(entries) {
     body + '</urlset>\n';
 }
 
-/** 语言路由页（首页 / 下载页 / 沉浸页）× 17 种语言，每条都带全部 hreflang + x-default。 */
+/** 语言路由页（首页 / 下载页 / 沉浸页 / 年度总结）× 17 种语言，每条都带全部 hreflang + x-default。 */
 export function langRouteEntries() {
   const out = [];
-  for (const page of PAGES) {
+  for (const page of [...PAGES, WRAPPED_PAGE]) {
     const alternates = LANGS.map((c) => [c, SITE + routeFor(c, page)]);
     alternates.push(['x-default', SITE + routeFor(DEFAULT_LANG, page)]);
     for (const code of LANGS) out.push({ loc: SITE + routeFor(code, page), alternates });

@@ -1,753 +1,139 @@
 /*
- * 年度总结页的文案。语言判定与站点 site.js 同一套：?lang= → localStorage `fushi-lang`
- * → navigator.languages 第一个支持的；这页只有四种语言，其余退英文。
+ * 年度总结页的语言：文案在 ../i18n/<code>.json（17 种，与站点同集），用到哪种取哪种。
+ *
+ * 判定顺序与站点 site.js 一致：?lang= → 地址里的语言前缀（/zh-cn/wrapped/）→ 记住的选择 → 浏览器语言。
+ * 无前缀的 /wrapped/ 是英文默认路由，也是 app 唯一认得的回跳地址（app 的白名单只放行 /wrapped/），
+ * 所以从 app 跳回来时先看出发前记下的语言（BACK_KEY）。页面显示哪种语言，地址栏就改成哪种的路由。
+ *
+ * 前缀表与 .vitepress/theme/lang-routes.mjs 同一张（tool/wrapped-routes.test.mjs 守两边一致）。
  */
 
 export const LANGS = [
-  ['zh-CN', '简体中文'],
-  ['zh-HK', '繁體中文'],
-  ['en', 'English'],
-  ['ja', '日本語'],
+  ['zh-CN', '简体中文'], ['zh-HK', '繁體中文'], ['en', 'English'], ['ja', '日本語'], ['ko', '한국어'],
+  ['de', 'Deutsch'], ['es', 'Español'], ['fr', 'Français'], ['it', 'Italiano'], ['nl', 'Nederlands'],
+  ['pt-BR', 'Português (Brasil)'], ['ru', 'Русский'], ['tr', 'Türkçe'], ['vi', 'Tiếng Việt'], ['th', 'ไทย'],
+  ['id', 'Bahasa Indonesia'], ['ar', 'العربية'],
 ];
+const DEFAULT = 'en';
+const STORE = 'fushi-lang';
+const BACK_KEY = 'fushi-wrapped-back';
 
-const S = {
-  'zh-CN': {
-    'meta.title': 'Fushi 年度总结 · 你的一年，泡在日语里',
-    'nav.home': 'fushi.moe',
-    'hero.kicker': 'FUSHI WRAPPED',
-    'hero.title1': '你的一年，',
-    'hero.title2': '泡在',
-    'hero.title3': '日语',
-    'hero.title4': '里。',
-    'hero.sub': "在 Fushi 里一键生成：回放你这一年读过的字、看过的番、查过的词，最后拿走一张能分享的卡片。",
-    'privacy': "在你的设备上统计 · 默认不上传",
-    'open.title': "用 Fushi 打开",
-    'open.hint': "点下面的按钮会唤起 Fushi。app 在你的设备上统计这一年，再带着结果跳回这个页面。",
-    'open.button': "用 Fushi 生成 {year} →",
-    'open.demo': "先看看示例 →",
-    'wait.text': "正在等 Fushi 统计…",
-    'wait.help': "没反应？请确认装了最新版 Fushi，再点一次。",
-    'wait.helpLeft': "Fushi 好像已经打开了。统计完会自动用浏览器打开结果页；没出现的话请更新到最新版再试。",
-    'wait.download': "下载 Fushi",
-    'wait.cancel': "取消",
-    'wait.timeout': "没等到 Fushi 的结果",
-    'wait.timeoutHelp': "年度总结需要较新版本的 Fushi，旧版会直接忽略这个请求。更新后再试一次。",
-    'wait.retry': "再试一次",
-    'steps.title': "三步拿到你的年度总结",
-    'steps.1.title': "装好 Fushi",
-    'steps.1.body': "手机、平板、电脑都行，记得更新到最新版。",
-    'steps.2.title': "点「用 Fushi 生成」",
-    'steps.2.body': "浏览器会问要不要打开 Fushi，选允许。app 统计完会自己跳回来。",
-    'steps.3.title': "看回放，存卡片",
-    'steps.3.body': "点屏幕右侧前进、左侧后退，也可以左右滑。最后一页能保存卡片，想发给朋友再生成分享链接。",
-    'faq.title': "常见问题",
-    'faq.1.q': "数据会被上传吗？",
-    'faq.1.a': "默认不会。Fushi 把统计结果放在链接的「#」后面交给浏览器，「#」后的内容浏览器不会发给任何服务器；这个页面读完就从地址栏抹掉。只有你在最后一页点「上传并生成链接」，这份总结（连同你填的昵称和头像）才会存到 fushi.moe，保存 400 天，随时可以在同一处删除。",
-    'faq.2.q': "上锁 / 私密的作品会出现吗？",
-    'faq.2.a': "上锁作品完全不计入。私密作品的时长和字数算进总量，但作品名、收藏句、制卡出处都不会出现在结果里。",
-    'faq.3.q': "数字和 app 里统计中心不一样？",
-    'faq.3.a': "口径与统计中心总览相同：时长、字数按当前 Profile 统计，查词、制卡与收藏是全库计数；复习只在打开了复习模块时计入。",
-    'err.broken': "结果链接不完整，请回到 Fushi 再生成一次。",
-    'err.newer': "这份结果来自更新版的 Fushi，请刷新页面再试。",
-    'err.older': "这份结果来自旧版 Fushi，请更新 app 后再生成一次。",
-    'err.empty': "{year} 年还没有学习记录。用 Fushi 读点、看点东西再来吧，或者换一年看看。",
-    'ready.title': "拿到了！",
-    'ready.year': "选年份",
-    'ready.go': "开始回放 {year} →",
-    'ready.again': "重新生成",
-    'story.close': '关闭',
-    'story.pause': '暂停',
-    'story.play': '播放',
-    'story.tapHint': "点右侧或左滑继续",
-    'unit.h': '小时',
-    'unit.m': '分',
-    'unit.chars': '字',
-    'unit.days': '天',
-    'unit.times': '次',
-    'unit.cards': '张',
-    'unit.cph': '字/小时',
-    's.intro.hey': '嘿，{name}',
-    's.intro.heyAnon': '嘿，',
-    's.intro.title': '这是你的 {year}。',
-    's.intro.sub': '{days} 天、{hours} 小时、{chars} 个字。我们一页一页翻回去。',
-    's.time.label': '今年你一共沉浸了',
-    's.time.movies': '≈ {n} 部两小时的电影',
-    's.time.growth': '比 {year} 年多 {p}%',
-    's.time.shrink': '比 {year} 年少 {p}%',
-    's.chars.label': '你读过的字',
-    's.chars.novels': '≈ {n} 本轻小说',
-    's.chars.pages': '还翻了 {n} 页漫画 / PDF',
-    's.mix.label': '时间都去哪了',
-    's.mix.you': '你是',
-    's.top.label': '年度作品',
-    's.top.sub': '你花时间最多的五部',
-    's.cal.label': '打卡日历',
-    's.cal.days': '有 {n} 天打开了 Fushi',
-    's.cal.streak': '最长连续 {n} 天',
-    's.rhythm.label': '你的节奏',
-    's.rhythm.peak': '你最常在 {h} 点学习',
-    's.rhythm.weekday': '{d}是你的主场',
-    's.best.label': '高光时刻',
-    's.best.day': '最拼的一天',
-    's.best.session': '最长的一次',
-    's.best.month': '最热的月份',
-    's.speed.label': '阅读速度',
-    's.speed.growth': '下半年比上半年快了 {p}%',
-    's.speed.slower': '下半年读得更细了（慢 {p}%）',
-    's.speed.flat': '全年稳定输出',
-    's.words.label': '查词 & 制卡',
-    's.words.lookups': '次查词',
-    's.words.cards': '张卡片',
-    's.words.first': '今年的第一张卡',
-    's.words.topTitle': '在《{t}》里做了 {n} 张卡',
-    's.srs.label': '复习',
-    's.srs.reviews': '次复习',
-    's.srs.retention': '记住率',
-    's.srs.time': '花了 {h} 小时复习',
-    's.quote.label': '你今年收藏的一句话',
-    's.quote.count': '今年一共收藏了 {n} 句',
-    's.end.label': '这就是你的 {year}',
-    's.end.save': '保存图片',
-    's.end.share': '分享',
-    's.end.replay': '重看一遍',
-    's.end.new': "用 Fushi 重新生成",
-    's.end.saved': '已保存',
-    'card.hours': '小时沉浸',
-    'card.chars': '字读过',
-    'card.days': '天打卡',
-    'card.streak': '天最长连续',
-    'card.lookups': '次查词',
-    'card.cards': '张卡片',
-    'card.reviews': '次复习',
-    'card.top': '年度作品',
-    'card.peak': '{h} 点最活跃',
-    'cat.novel': '小说',
-    'cat.manga': '漫画',
-    'cat.pdf': 'PDF',
-    'cat.video': '视频',
-    'cat.game': '游戏',
-    'cat.music': '音乐',
-    'cat.review': '复习',
-    'cat.other': '其他',
-    'persona.early': '早起鸟',
-    'persona.morning': '上午派',
-    'persona.afternoon': '午后派',
-    'persona.evening': '晚间派',
-    'persona.night': '夜猫子',
-    'persona.midnight': '深夜潜水员',
-    'persona.none': '神出鬼没',
-    'arch.bookworm': '书虫',
-    'arch.manga': '漫画脑',
-    'arch.watcher': '追番达人',
-    'arch.gamer': 'Gal 玩家',
-    'arch.listener': '耳朵学派',
-    'arch.reviewer': '复习狂魔',
-    'arch.allrounder': '全能选手',
-    'arch.newcomer': '新朋友',
-    'weekday': ['周一', '周二', '周三', '周四', '周五', '周六', '周日'],
-    'month': ['1 月', '2 月', '3 月', '4 月', '5 月', '6 月', '7 月', '8 月', '9 月', '10 月', '11 月', '12 月'],
-    'date': '{m} 月 {d} 日',
-    'demo.badge': '示例数据',
-    "s.intro.sharedBy": "有人分享了TA的一年",
-    "s.intro.someone": "TA",
-    "s.intro.titleShared": "这是 {name} 的 {year}。",
-    "s.end.labelShared": "{year} 年度总结",
-    "s.end.mine": "生成我的 →",
-    "share.title": "署名与分享",
-    "share.close": "关闭",
-    "share.name": "昵称",
-    "share.namePh": "昵称（可选）",
-    "share.avatarPick": "选头像",
-    "share.avatarClear": "移除头像",
-    "share.localNote": "昵称和头像会画在卡片上，只存在这台设备里。",
-    "share.uploadNote": "想发链接给别人？上传后 fushi.moe 会保存这份总结（含昵称和头像）{days} 天，拿到链接的人都能看到；随时可以在这里删除。不上传的话，数据不会离开你的设备。",
-    "share.upload": "上传并生成链接",
-    "share.uploading": "上传中…",
-    "share.reupload": "昵称或头像改过了，更新链接",
-    "share.copy": "复制链接",
-    "share.copied": "已复制",
-    "share.native": "发送…",
-    "share.delete": "删除这条分享（链接立即失效）",
-    "share.deleted": "已删除。",
-    "share.demo": "示例数据不能生成分享链接。",
-    "share.err": "没成功，请检查网络后再试。",
-    "share.errLimit": "今天上传次数太多了，明天再试。",
-    "share.lbBound": "已关联排行榜账户",
-    "share.lbProfile": "排行榜主页 ↗",
-    "share.lbUse": "用排行榜昵称和头像",
-    "share.lbNote": "昵称和头像取自你在 Fushi 里登录的排行榜账户；可以改，改动只存在这台设备里。",
-    "s.end.lbMine": "我的排行榜主页 ↗",
-    "s.end.lbShared": "TA 的排行榜主页 ↗",
-    "shared.loading": "正在打开分享…",
-    "err.shareGone": "这条分享不存在、已过期或已被删除。",
-    "err.shareLoad": "分享没加载出来，请检查网络后刷新。",
-    'footer': "在浏览器本地生成 · 不点上传就不上传任何数据",
-  },
-  'zh-HK': {
-    'meta.title': 'Fushi 年度總結 · 你的一年，泡在日語裡',
-    'nav.home': 'fushi.moe',
-    'hero.kicker': 'FUSHI WRAPPED',
-    'hero.title1': '你的一年，',
-    'hero.title2': '泡在',
-    'hero.title3': '日語',
-    'hero.title4': '裡。',
-    'hero.sub': "在 Fushi 裡一鍵生成：回放你這一年讀過的字、看過的番、查過的詞，最後拿走一張能分享的卡片。",
-    'privacy': "在你的裝置上統計 · 預設不上傳",
-    'open.title': "用 Fushi 打開",
-    'open.hint': "點下面的按鈕會喚起 Fushi。app 在你的裝置上統計這一年，再帶著結果跳回這個頁面。",
-    'open.button': "用 Fushi 生成 {year} →",
-    'open.demo': "先看看示例 →",
-    'wait.text': "正在等 Fushi 統計…",
-    'wait.help': "沒反應？請確認裝了最新版 Fushi，再點一次。",
-    'wait.helpLeft': "Fushi 好像已經打開了。統計完會自動用瀏覽器打開結果頁；沒出現的話請更新到最新版再試。",
-    'wait.download': "下載 Fushi",
-    'wait.cancel': "取消",
-    'wait.timeout': "沒等到 Fushi 的結果",
-    'wait.timeoutHelp': "年度總結需要較新版本的 Fushi，舊版會直接忽略這個請求。更新後再試一次。",
-    'wait.retry': "再試一次",
-    'steps.title': "三步拿到你的年度總結",
-    'steps.1.title': "裝好 Fushi",
-    'steps.1.body': "手機、平板、電腦都行，記得更新到最新版。",
-    'steps.2.title': "點「用 Fushi 生成」",
-    'steps.2.body': "瀏覽器會問要不要打開 Fushi，選允許。app 統計完會自己跳回來。",
-    'steps.3.title': "看回放，存卡片",
-    'steps.3.body': "點螢幕右側前進、左側後退，也可以左右滑。最後一頁能儲存卡片，想發給朋友再產生分享連結。",
-    'faq.title': "常見問題",
-    'faq.1.q': "數據會被上傳嗎？",
-    'faq.1.a': "預設不會。Fushi 把統計結果放在連結的「#」後面交給瀏覽器，「#」後的內容瀏覽器不會發給任何伺服器；這個頁面讀完就從網址列抹掉。只有你在最後一頁點「上傳並產生連結」，這份總結（連同你填的暱稱和頭像）才會存到 fushi.moe，保存 400 天，隨時可以在同一處刪除。",
-    'faq.2.q': "上鎖 / 私密的作品會出現嗎？",
-    'faq.2.a': "上鎖作品完全不計入。私密作品的時長和字數算進總量，但作品名、收藏句、製卡出處都不會出現在結果裡。",
-    'faq.3.q': "數字和 app 裡統計中心不一樣？",
-    'faq.3.a': "口徑與統計中心總覽相同：時長、字數按目前 Profile 統計，查詞、製卡與收藏是全庫計數；複習只在開啟了複習模組時計入。",
-    'err.broken': "結果連結不完整，請回到 Fushi 再生成一次。",
-    'err.newer': "這份結果來自更新版的 Fushi，請重新整理頁面再試。",
-    'err.older': "這份結果來自舊版 Fushi，請更新 app 後再生成一次。",
-    'err.empty': "{year} 年還沒有學習記錄。用 Fushi 讀點、看點東西再來吧，或者換一年看看。",
-    'ready.title': "拿到了！",
-    'ready.year': "選年份",
-    'ready.go': "開始回放 {year} →",
-    'ready.again': "重新生成",
-    'story.close': '關閉',
-    'story.pause': '暫停',
-    'story.play': '播放',
-    'story.tapHint': "點右側或左滑繼續",
-    'unit.h': '小時',
-    'unit.m': '分',
-    'unit.chars': '字',
-    'unit.days': '天',
-    'unit.times': '次',
-    'unit.cards': '張',
-    'unit.cph': '字/小時',
-    's.intro.hey': '嘿，{name}',
-    's.intro.heyAnon': '嘿，',
-    's.intro.title': '這是你的 {year}。',
-    's.intro.sub': '{days} 天、{hours} 小時、{chars} 個字。我們一頁一頁翻回去。',
-    's.time.label': '今年你一共沉浸了',
-    's.time.movies': '≈ {n} 部兩小時的電影',
-    's.time.growth': '比 {year} 年多 {p}%',
-    's.time.shrink': '比 {year} 年少 {p}%',
-    's.chars.label': '你讀過的字',
-    's.chars.novels': '≈ {n} 本輕小說',
-    's.chars.pages': '還翻了 {n} 頁漫畫 / PDF',
-    's.mix.label': '時間都去哪了',
-    's.mix.you': '你是',
-    's.top.label': '年度作品',
-    's.top.sub': '你花時間最多的五部',
-    's.cal.label': '打卡日曆',
-    's.cal.days': '有 {n} 天打開了 Fushi',
-    's.cal.streak': '最長連續 {n} 天',
-    's.rhythm.label': '你的節奏',
-    's.rhythm.peak': '你最常在 {h} 點學習',
-    's.rhythm.weekday': '{d}是你的主場',
-    's.best.label': '高光時刻',
-    's.best.day': '最拚的一天',
-    's.best.session': '最長的一次',
-    's.best.month': '最熱的月份',
-    's.speed.label': '閱讀速度',
-    's.speed.growth': '下半年比上半年快了 {p}%',
-    's.speed.slower': '下半年讀得更細了（慢 {p}%）',
-    's.speed.flat': '全年穩定輸出',
-    's.words.label': '查詞 & 製卡',
-    's.words.lookups': '次查詞',
-    's.words.cards': '張卡片',
-    's.words.first': '今年的第一張卡',
-    's.words.topTitle': '在《{t}》裡做了 {n} 張卡',
-    's.srs.label': '複習',
-    's.srs.reviews': '次複習',
-    's.srs.retention': '記住率',
-    's.srs.time': '花了 {h} 小時複習',
-    's.quote.label': '你今年收藏的一句話',
-    's.quote.count': '今年一共收藏了 {n} 句',
-    's.end.label': '這就是你的 {year}',
-    's.end.save': '儲存圖片',
-    's.end.share': '分享',
-    's.end.replay': '重看一遍',
-    's.end.new': "用 Fushi 重新生成",
-    's.end.saved': '已儲存',
-    'card.hours': '小時沉浸',
-    'card.chars': '字讀過',
-    'card.days': '天打卡',
-    'card.streak': '天最長連續',
-    'card.lookups': '次查詞',
-    'card.cards': '張卡片',
-    'card.reviews': '次複習',
-    'card.top': '年度作品',
-    'card.peak': '{h} 點最活躍',
-    'cat.novel': '小說',
-    'cat.manga': '漫畫',
-    'cat.pdf': 'PDF',
-    'cat.video': '影片',
-    'cat.game': '遊戲',
-    'cat.music': '音樂',
-    'cat.review': '複習',
-    'cat.other': '其他',
-    'persona.early': '早起鳥',
-    'persona.morning': '上午派',
-    'persona.afternoon': '午後派',
-    'persona.evening': '晚間派',
-    'persona.night': '夜貓子',
-    'persona.midnight': '深夜潛水員',
-    'persona.none': '神出鬼沒',
-    'arch.bookworm': '書蟲',
-    'arch.manga': '漫畫腦',
-    'arch.watcher': '追番達人',
-    'arch.gamer': 'Gal 玩家',
-    'arch.listener': '耳朵學派',
-    'arch.reviewer': '複習狂魔',
-    'arch.allrounder': '全能選手',
-    'arch.newcomer': '新朋友',
-    'weekday': ['週一', '週二', '週三', '週四', '週五', '週六', '週日'],
-    'month': ['1 月', '2 月', '3 月', '4 月', '5 月', '6 月', '7 月', '8 月', '9 月', '10 月', '11 月', '12 月'],
-    'date': '{m} 月 {d} 日',
-    'demo.badge': '示例資料',
-    "s.intro.sharedBy": "有人分享了TA的一年",
-    "s.intro.someone": "TA",
-    "s.intro.titleShared": "這是 {name} 的 {year}。",
-    "s.end.labelShared": "{year} 年度總結",
-    "s.end.mine": "生成我的 →",
-    "share.title": "署名與分享",
-    "share.close": "關閉",
-    "share.name": "暱稱",
-    "share.namePh": "暱稱（可選）",
-    "share.avatarPick": "選頭像",
-    "share.avatarClear": "移除頭像",
-    "share.localNote": "暱稱和頭像會畫在卡片上，只存在這台裝置裡。",
-    "share.uploadNote": "想發連結給別人？上傳後 fushi.moe 會保存這份總結（含暱稱和頭像）{days} 天，拿到連結的人都能看到；隨時可以在這裡刪除。不上傳的話，資料不會離開你的裝置。",
-    "share.upload": "上傳並產生連結",
-    "share.uploading": "上傳中…",
-    "share.reupload": "暱稱或頭像改過了，更新連結",
-    "share.copy": "複製連結",
-    "share.copied": "已複製",
-    "share.native": "傳送…",
-    "share.delete": "刪除這條分享（連結立即失效）",
-    "share.deleted": "已刪除。",
-    "share.demo": "示例數據不能產生分享連結。",
-    "share.err": "沒成功，請檢查網絡後再試。",
-    "share.errLimit": "今天上傳次數太多了，明天再試。",
-    "share.lbBound": "已連結排行榜帳戶",
-    "share.lbProfile": "排行榜主頁 ↗",
-    "share.lbUse": "用排行榜暱稱和頭像",
-    "share.lbNote": "暱稱和頭像取自你在 Fushi 登入的排行榜帳戶；可以改，改動只存在這部裝置。",
-    "s.end.lbMine": "我的排行榜主頁 ↗",
-    "s.end.lbShared": "TA 的排行榜主頁 ↗",
-    "shared.loading": "正在打開分享…",
-    "err.shareGone": "這條分享不存在、已過期或已被刪除。",
-    "err.shareLoad": "分享沒載入出來，請檢查網絡後重新整理。",
-    'footer': "在瀏覽器本機生成 · 不點上傳就不上傳任何資料",
-  },
-  en: {
-    'meta.title': 'Fushi Wrapped · Your year, steeped in Japanese',
-    'nav.home': 'fushi.moe',
-    'hero.kicker': 'FUSHI WRAPPED',
-    'hero.title1': 'Your year,',
-    'hero.title2': 'steeped in',
-    'hero.title3': 'Japanese',
-    'hero.title4': '.',
-    'hero.sub': "One tap in Fushi replays every character you read, every episode you watched and every word you looked up this year — then hands you a card to share.",
-    'privacy': "Counted on your device · not uploaded unless you choose to",
-    'open.title': "Open with Fushi",
-    'open.hint': "The button below launches Fushi. The app tallies your year on your device, then brings the result back to this page.",
-    'open.button': "Make my {year} with Fushi →",
-    'open.demo': "See an example first →",
-    'wait.text': "Waiting for Fushi…",
-    'wait.help': "Nothing happened? Make sure the latest Fushi is installed, then try again.",
-    'wait.helpLeft': "Fushi seems to be open. It will open the result in your browser when it’s done — if it doesn’t, update to the latest version and try again.",
-    'wait.download': "Get Fushi",
-    'wait.cancel': "Cancel",
-    'wait.timeout': "No result from Fushi yet",
-    'wait.timeoutHelp': "Wrapped needs a recent version of Fushi — older versions silently ignore the request. Update, then try again.",
-    'wait.retry': "Try again",
-    'steps.title': "Three steps to your Wrapped",
-    'steps.1.title': "Install Fushi",
-    'steps.1.body': "Phone, tablet or computer — just make sure it’s the latest version.",
-    'steps.2.title': "Tap “Make my year”",
-    'steps.2.body': "Your browser will ask to open Fushi — allow it. The app jumps back here when it’s done.",
-    'steps.3.title': "Watch, then save the card",
-    'steps.3.body': "Tap the right side to go forward, the left to go back, or swipe. Save the card on the last slide — or create a share link to send to friends.",
-    'faq.title': "FAQ",
-    'faq.1.q': "Is my data uploaded?",
-    'faq.1.a': "Not by default. Fushi hands the result to your browser after the “#” in the link, and browsers never send that part to any server; this page wipes it from the address bar as soon as it’s read. Only if you tap “Upload & get link” on the last slide is this recap (with the nickname and avatar you entered) stored on fushi.moe — kept for 400 days, and you can delete it from the same place at any time.",
-    'faq.2.q': "Do locked or private works show up?",
-    'faq.2.a': "Locked works are left out entirely. Private works count toward your totals, but their titles, saved sentences and card sources never appear in the result.",
-    'faq.3.q': "Why don’t the numbers match the Statistics page?",
-    'faq.3.a': "They follow the Statistics overview: time and characters are per profile; lookups, cards and favorites count the whole library; reviews count only when the Review module is on.",
-    'err.broken': "The result link is incomplete. Please generate it again from Fushi.",
-    'err.newer': "This result comes from a newer Fushi. Reload the page and try again.",
-    'err.older': "This result comes from an older Fushi. Update the app and generate it again.",
-    'err.empty': "No study records for {year} yet. Read or watch something in Fushi first, or try another year.",
-    'ready.title': "Got it!",
-    'ready.year': "Year",
-    'ready.go': "Replay {year} →",
-    'ready.again': "Generate again",
-    'story.close': 'Close',
-    'story.pause': 'Pause',
-    'story.play': 'Play',
-    'story.tapHint': "Tap right or swipe to continue",
-    'unit.h': 'h',
-    'unit.m': 'min',
-    'unit.chars': 'chars',
-    'unit.days': 'days',
-    'unit.times': '',
-    'unit.cards': '',
-    'unit.cph': 'chars/h',
-    's.intro.hey': 'Hey, {name}.',
-    's.intro.heyAnon': 'Hey.',
-    's.intro.title': 'This was your {year}.',
-    's.intro.sub': '{days} days, {hours} hours, {chars} characters. Let’s flip back through it.',
-    's.time.label': 'This year you spent',
-    's.time.movies': '≈ {n} two-hour movies',
-    's.time.growth': '{p}% more than {year}',
-    's.time.shrink': '{p}% less than {year}',
-    's.chars.label': 'Characters read',
-    's.chars.novels': '≈ {n} light novels',
-    's.chars.pages': 'plus {n} manga / PDF pages',
-    's.mix.label': 'Where the time went',
-    's.mix.you': 'You are',
-    's.top.label': 'Top of the year',
-    's.top.sub': 'The five you spent the most time with',
-    's.cal.label': 'Your calendar',
-    's.cal.days': 'You opened Fushi on {n} days',
-    's.cal.streak': 'Longest streak: {n} days',
-    's.rhythm.label': 'Your rhythm',
-    's.rhythm.peak': 'You study most at {h}:00',
-    's.rhythm.weekday': '{d} is your day',
-    's.best.label': 'Highlights',
-    's.best.day': 'Biggest day',
-    's.best.session': 'Longest sitting',
-    's.best.month': 'Hottest month',
-    's.speed.label': 'Reading speed',
-    's.speed.growth': '{p}% faster in the second half',
-    's.speed.slower': 'Slower, closer reading in the second half (−{p}%)',
-    's.speed.flat': 'Steady all year',
-    's.words.label': 'Lookups & cards',
-    's.words.lookups': 'lookups',
-    's.words.cards': 'cards mined',
-    's.words.first': 'Your first card this year',
-    's.words.topTitle': '{n} cards from “{t}”',
-    's.srs.label': 'Reviews',
-    's.srs.reviews': 'reviews',
-    's.srs.retention': 'retention',
-    's.srs.time': '{h} hours of reviewing',
-    's.quote.label': 'A line you saved this year',
-    's.quote.count': '{n} lines saved this year',
-    's.end.label': 'That was your {year}',
-    's.end.save': 'Save image',
-    's.end.share': 'Share',
-    's.end.replay': 'Watch again',
-    's.end.new': "Regenerate with Fushi",
-    's.end.saved': 'Saved',
-    'card.hours': 'hours immersed',
-    'card.chars': 'characters read',
-    'card.days': 'active days',
-    'card.streak': 'day streak',
-    'card.lookups': 'lookups',
-    'card.cards': 'cards',
-    'card.reviews': 'reviews',
-    'card.top': 'Top of the year',
-    'card.peak': 'peaks at {h}:00',
-    'cat.novel': 'Novels',
-    'cat.manga': 'Manga',
-    'cat.pdf': 'PDF',
-    'cat.video': 'Video',
-    'cat.game': 'Games',
-    'cat.music': 'Music',
-    'cat.review': 'Reviews',
-    'cat.other': 'Other',
-    'persona.early': 'Early bird',
-    'persona.morning': 'Morning person',
-    'persona.afternoon': 'Afternoon regular',
-    'persona.evening': 'Evening owl',
-    'persona.night': 'Night owl',
-    'persona.midnight': 'Deep-night diver',
-    'persona.none': 'Phantom',
-    'arch.bookworm': 'Bookworm',
-    'arch.manga': 'Manga brain',
-    'arch.watcher': 'Binge watcher',
-    'arch.gamer': 'VN player',
-    'arch.listener': 'All ears',
-    'arch.reviewer': 'Review machine',
-    'arch.allrounder': 'All-rounder',
-    'arch.newcomer': 'Newcomer',
-    'weekday': ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday', 'Sunday'],
-    'month': ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'],
-    'date': '{M} {d}',
-    'demo.badge': 'Example data',
-    "s.intro.sharedBy": "Someone shared their year",
-    "s.intro.someone": "Someone",
-    "s.intro.titleShared": "This is {name}’s {year}.",
-    "s.end.labelShared": "{year} in review",
-    "s.end.mine": "Make mine →",
-    "share.title": "Sign & share",
-    "share.close": "Close",
-    "share.name": "Nickname",
-    "share.namePh": "Nickname (optional)",
-    "share.avatarPick": "Choose avatar",
-    "share.avatarClear": "Remove avatar",
-    "share.localNote": "Your nickname and avatar are drawn on the card and stay on this device.",
-    "share.uploadNote": "Want to send a link? Uploading stores this recap (with nickname and avatar) on fushi.moe for {days} days, and anyone with the link can see it. You can delete it here at any time. If you don’t upload, nothing leaves your device.",
-    "share.upload": "Upload & get link",
-    "share.uploading": "Uploading…",
-    "share.reupload": "Nickname or avatar changed — update link",
-    "share.copy": "Copy link",
-    "share.copied": "Copied",
-    "share.native": "Send…",
-    "share.delete": "Delete this share (link stops working)",
-    "share.deleted": "Deleted.",
-    "share.demo": "Sample data can’t be shared as a link.",
-    "share.err": "That didn’t work. Check your connection and try again.",
-    "share.errLimit": "Too many uploads today. Try again tomorrow.",
-    "share.lbBound": "Linked leaderboard account",
-    "share.lbProfile": "Leaderboard profile ↗",
-    "share.lbUse": "Use leaderboard name & avatar",
-    "share.lbNote": "Name and avatar come from the leaderboard account you're signed in to in Fushi. You can change them; changes stay on this device.",
-    "s.end.lbMine": "My leaderboard profile ↗",
-    "s.end.lbShared": "Their leaderboard profile ↗",
-    "shared.loading": "Opening the shared recap…",
-    "err.shareGone": "This share doesn’t exist, has expired, or was deleted.",
-    "err.shareLoad": "Couldn’t load the share. Check your connection and refresh.",
-    'footer': "Generated in your browser · nothing is uploaded unless you tap Upload",
-  },
-  ja: {
-    'meta.title': 'Fushi 年間まとめ · 日本語にひたった一年',
-    'nav.home': 'fushi.moe',
-    'hero.kicker': 'FUSHI WRAPPED',
-    'hero.title1': 'あなたの一年、',
-    'hero.title2': '',
-    'hero.title3': '日本語',
-    'hero.title4': 'づけ。',
-    'hero.sub': "Fushi でワンタップ。今年読んだ字・観たアニメ・調べた単語を振り返って、最後にシェア用のカードも。",
-    'privacy': "あなたの端末で集計 · 自分で選ばない限りアップロードしません",
-    'open.title': "Fushi で開く",
-    'open.hint': "下のボタンで Fushi が起動します。アプリが端末内で一年分を集計し、結果を持ってこのページに戻ってきます。",
-    'open.button': "Fushi で {year} 年を作る →",
-    'open.demo': "まずはサンプルを見る →",
-    'wait.text': "Fushi の集計を待っています…",
-    'wait.help': "反応がない場合は、最新版の Fushi が入っているか確認してもう一度押してください。",
-    'wait.helpLeft': "Fushi は開いたようです。集計が終わるとブラウザで結果が開きます。開かない場合は最新版に更新してから試してください。",
-    'wait.download': "Fushi をダウンロード",
-    'wait.cancel': "キャンセル",
-    'wait.timeout': "Fushi から結果が届きません",
-    'wait.timeoutHelp': "年間まとめには新しいバージョンの Fushi が必要です。古いバージョンはこのリクエストを無視します。更新してからもう一度お試しください。",
-    'wait.retry': "もう一度",
-    'steps.title': "3 ステップで年間まとめ",
-    'steps.1.title': "Fushi を入れる",
-    'steps.1.body': "スマホ・タブレット・PC どれでも OK。最新版に更新しておいてください。",
-    'steps.2.title': "「Fushi で作る」を押す",
-    'steps.2.body': "ブラウザが Fushi を開くか聞いてくるので許可します。集計が終わると自動で戻ってきます。",
-    'steps.3.title': "振り返って、カードを保存",
-    'steps.3.body': "画面の右側タップで次へ、左側で戻ります。スワイプでも OK。最後のページでカードを保存、友だちに送るならシェアリンクも作れます。",
-    'faq.title': "よくある質問",
-    'faq.1.q': "データはアップロードされますか？",
-    'faq.1.a': "既定ではされません。Fushi は結果をリンクの「#」以降に入れてブラウザに渡します。「#」以降はどのサーバーにも送られず、このページは読み取った直後にアドレスバーから消します。最後のページで「アップロードしてリンクを作る」を押したときだけ、この振り返り（入力したニックネームとアイコンを含む）が fushi.moe に保存されます。保存期間は 400 日で、同じ場所からいつでも削除できます。",
-    'faq.2.q': "ロック中・非公開の作品は出てきますか？",
-    'faq.2.a': "ロック中の作品は一切数えません。非公開の作品は合計の時間・字数には入りますが、作品名・お気に入りの文・カードの出典は結果に出ません。",
-    'faq.3.q': "統計センターの数字と違うのはなぜ？",
-    'faq.3.a': "統計センターの概要と同じ基準です。時間と字数は現在のプロファイル、検索・カード・お気に入りはライブラリ全体の件数、復習は復習モジュールをオンにしている場合だけ数えます。",
-    'err.broken': "結果のリンクが不完全です。Fushi からもう一度作ってください。",
-    'err.newer': "より新しい Fushi で作られた結果です。ページを再読み込みしてください。",
-    'err.older': "古い Fushi で作られた結果です。アプリを更新してもう一度作ってください。",
-    'err.empty': "{year} 年の学習記録はまだありません。Fushi で何か読んだり観たりしてから、または別の年で試してください。",
-    'ready.title': "できました！",
-    'ready.year': "年",
-    'ready.go': "{year} 年を振り返る →",
-    'ready.again': "もう一度作る",
-    'story.close': '閉じる',
-    'story.pause': '一時停止',
-    'story.play': '再生',
-    'story.tapHint': "右側タップかスワイプで次へ",
-    'unit.h': '時間',
-    'unit.m': '分',
-    'unit.chars': '字',
-    'unit.days': '日',
-    'unit.times': '回',
-    'unit.cards': '枚',
-    'unit.cph': '字/時',
-    's.intro.hey': 'やあ、{name}',
-    's.intro.heyAnon': 'やあ。',
-    's.intro.title': 'これがあなたの {year} 年。',
-    's.intro.sub': '{days} 日、{hours} 時間、{chars} 字。一ページずつめくり返そう。',
-    's.time.label': '今年ひたった時間',
-    's.time.movies': '≈ 2 時間の映画 {n} 本分',
-    's.time.growth': '{year} 年より {p}% アップ',
-    's.time.shrink': '{year} 年より {p}% ダウン',
-    's.chars.label': '読んだ文字',
-    's.chars.novels': '≈ ライトノベル {n} 冊分',
-    's.chars.pages': '漫画 / PDF も {n} ページ',
-    's.mix.label': '時間の使いみち',
-    's.mix.you': 'あなたは',
-    's.top.label': '今年の作品',
-    's.top.sub': 'いちばん時間を使った 5 作品',
-    's.cal.label': '学習カレンダー',
-    's.cal.days': 'Fushi を開いた日：{n} 日',
-    's.cal.streak': '最長連続 {n} 日',
-    's.rhythm.label': 'あなたのリズム',
-    's.rhythm.peak': 'いちばん多いのは {h} 時台',
-    's.rhythm.weekday': '{d}があなたの主戦場',
-    's.best.label': 'ハイライト',
-    's.best.day': 'いちばん頑張った日',
-    's.best.session': '最長の一回',
-    's.best.month': 'いちばん熱かった月',
-    's.speed.label': '読書スピード',
-    's.speed.growth': '下半期は上半期より {p}% 速く',
-    's.speed.slower': '下半期はじっくり読書（{p}% ゆっくり）',
-    's.speed.flat': '一年を通して安定',
-    's.words.label': '検索 & カード',
-    's.words.lookups': '回の検索',
-    's.words.cards': '枚のカード',
-    's.words.first': '今年最初のカード',
-    's.words.topTitle': '『{t}』から {n} 枚',
-    's.srs.label': '復習',
-    's.srs.reviews': '回の復習',
-    's.srs.retention': '定着率',
-    's.srs.time': '復習に {h} 時間',
-    's.quote.label': '今年お気に入りにした一文',
-    's.quote.count': '今年は {n} 文をお気に入りに',
-    's.end.label': 'これがあなたの {year} 年',
-    's.end.save': '画像を保存',
-    's.end.share': 'シェア',
-    's.end.replay': 'もう一度見る',
-    's.end.new': "Fushi でもう一度作る",
-    's.end.saved': '保存しました',
-    'card.hours': '時間ひたった',
-    'card.chars': '字読んだ',
-    'card.days': '日学習',
-    'card.streak': '日連続',
-    'card.lookups': '回検索',
-    'card.cards': '枚のカード',
-    'card.reviews': '回復習',
-    'card.top': '今年の作品',
-    'card.peak': '{h} 時台がピーク',
-    'cat.novel': '小説',
-    'cat.manga': '漫画',
-    'cat.pdf': 'PDF',
-    'cat.video': '動画',
-    'cat.game': 'ゲーム',
-    'cat.music': '音楽',
-    'cat.review': '復習',
-    'cat.other': 'その他',
-    'persona.early': '早起き派',
-    'persona.morning': '午前派',
-    'persona.afternoon': '午後派',
-    'persona.evening': '夕方派',
-    'persona.night': '夜ふかし派',
-    'persona.midnight': '深夜ダイバー',
-    'persona.none': '神出鬼没',
-    'arch.bookworm': '本の虫',
-    'arch.manga': '漫画脳',
-    'arch.watcher': 'アニメ廃',
-    'arch.gamer': 'ノベルゲーマー',
-    'arch.listener': '耳で学ぶ派',
-    'arch.reviewer': '復習マシーン',
-    'arch.allrounder': 'オールラウンダー',
-    'arch.newcomer': 'ビギナー',
-    'weekday': ['月曜', '火曜', '水曜', '木曜', '金曜', '土曜', '日曜'],
-    'month': ['1 月', '2 月', '3 月', '4 月', '5 月', '6 月', '7 月', '8 月', '9 月', '10 月', '11 月', '12 月'],
-    'date': '{m} 月 {d} 日',
-    'demo.badge': 'サンプルデータ',
-    "s.intro.sharedBy": "誰かが一年をシェアしました",
-    "s.intro.someone": "だれか",
-    "s.intro.titleShared": "{name} の {year}。",
-    "s.end.labelShared": "{year} の振り返り",
-    "s.end.mine": "自分のを作る →",
-    "share.title": "署名とシェア",
-    "share.close": "閉じる",
-    "share.name": "ニックネーム",
-    "share.namePh": "ニックネーム（任意）",
-    "share.avatarPick": "アイコンを選ぶ",
-    "share.avatarClear": "アイコンを外す",
-    "share.localNote": "ニックネームとアイコンはカードに描かれ、この端末にだけ保存されます。",
-    "share.uploadNote": "リンクで送りたいときは：アップロードすると、この振り返り（ニックネームとアイコンを含む）が fushi.moe に {days} 日間保存され、リンクを知っている人は誰でも見られます。ここからいつでも削除できます。アップロードしなければ、データは端末から出ません。",
-    "share.upload": "アップロードしてリンクを作る",
-    "share.uploading": "アップロード中…",
-    "share.reupload": "ニックネームかアイコンが変わりました — リンクを更新",
-    "share.copy": "リンクをコピー",
-    "share.copied": "コピーしました",
-    "share.native": "送る…",
-    "share.delete": "このシェアを削除（リンクはすぐ無効に）",
-    "share.deleted": "削除しました。",
-    "share.demo": "サンプルデータはリンクにできません。",
-    "share.err": "うまくいきませんでした。接続を確認してもう一度お試しください。",
-    "share.errLimit": "今日のアップロード回数が多すぎます。明日またお試しください。",
-    "share.lbBound": "連携中のランキングアカウント",
-    "share.lbProfile": "ランキングのプロフィール ↗",
-    "share.lbUse": "ランキングの名前とアイコンを使う",
-    "share.lbNote": "名前とアイコンは Fushi でログイン中のランキングアカウントから取っています。変更でき、変更はこの端末にだけ保存されます。",
-    "s.end.lbMine": "自分のランキングページ ↗",
-    "s.end.lbShared": "ランキングのプロフィールを見る ↗",
-    "shared.loading": "シェアを開いています…",
-    "err.shareGone": "このシェアは存在しないか、期限切れか、削除されました。",
-    "err.shareLoad": "シェアを読み込めませんでした。接続を確認して再読み込みしてください。",
-    'footer': "ブラウザ内で生成 · アップロードを押さない限り送信しません",
-  },
-};
+/** 语言 → 路径前缀：小写语言码，英文没有。 */
+export const prefixOf = (code) => (code === DEFAULT ? '' : '/' + code.toLowerCase());
 
-function matchTag(tag) {
-  const t = String(tag || '').toLowerCase();
-  if (!t) return null;
-  if (t.startsWith('zh')) return /hant|tw|hk|mo/.test(t) ? 'zh-HK' : 'zh-CN';
-  for (const [code] of LANGS) if (code.toLowerCase() === t || code.toLowerCase() === t.split('-')[0]) return code;
-  return null;
+const PATH_RE = new RegExp('^(.*?)(?:/(' + LANGS.map(([c]) => c.toLowerCase()).filter((c) => c !== DEFAULT).join('|') + '))?/wrapped(?:/(?:index\\.html)?)?$');
+
+/**
+ * 地址拆成 { base, code }：base 是站点根（正式站是空串，GitHub Pages 镜像是 /fushi.moe），
+ * code 是地址里写明的语言，没写为 null。
+ * @param {string} pathname
+ * @returns {{ base: string, code: string | null }}
+ */
+export function parsePath(pathname) {
+  const m = PATH_RE.exec(pathname);
+  if (!m) return { base: '', code: null };
+  const hit = LANGS.find(([c]) => c.toLowerCase() === m[2]);
+  return { base: m[1], code: hit ? hit[0] : null };
 }
 
+/** 当前站点下，某语言的年度总结页路径。 @param {string} code */
+export const wrappedPath = (code) => parsePath(location.pathname).base + prefixOf(code) + '/wrapped/';
+/** 当前语言的站内页面路径（'/'、'/download'）。 @param {string} page */
+export const sitePath = (page) => parsePath(location.pathname).base + prefixOf(current) + page;
+
+/** @param {string} tag BCP 47 标签 @returns {string | null} */
+export function matchTag(tag) {
+  const s = String(tag || '').toLowerCase();
+  if (!s) return null;
+  if (/^zh\b/.test(s)) return /hant|tw|hk|mo/.test(s) ? 'zh-HK' : 'zh-CN';
+  const hit = LANGS.find(([c]) => c.toLowerCase() === s) || LANGS.find(([c]) => c.toLowerCase().split('-')[0] === s.split('-')[0]);
+  return hit ? hit[0] : null;
+}
+
+function read(key) { try { return localStorage.getItem(key); } catch { return null; } }
+function write(key, value) { try { localStorage.setItem(key, value); } catch { /* 隐私模式：只是记不住 */ } }
+
+/** @returns {string} */
 export function detectLang() {
-  const q = new URLSearchParams(location.search).get('lang');
-  if (q && matchTag(q)) return matchTag(q);
-  try {
-    const stored = localStorage.getItem('fushi-lang');
-    if (stored && stored !== 'auto' && matchTag(stored)) return matchTag(stored);
-  } catch (_) { /* 隐私模式 */ }
-  for (const l of navigator.languages || [navigator.language || 'en']) {
+  const query = matchTag(new URLSearchParams(location.search).get('lang'));
+  if (query) return query;
+  const { code } = parsePath(location.pathname);
+  if (code) return code;
+  const back = location.hash.startsWith('#d=') && matchTag(read(BACK_KEY));
+  if (back) return back;
+  const stored = matchTag(read(STORE));
+  if (stored) return stored;
+  for (const l of navigator.languages || [navigator.language]) {
     const hit = matchTag(l);
     if (hit) return hit;
   }
-  return 'en';
+  return DEFAULT;
 }
 
-let current = 'en';
+/** 访客在菜单里选的语言：与站点其他页共用。 */
+export const rememberLang = (code) => write(STORE, code);
+/** 去唤起 app 之前记下当前语言，跳回 /wrapped/ 时接着用。 */
+export const rememberBack = () => write(BACK_KEY, current);
 
-export function setLang(code) {
-  current = S[code] ? code : 'en';
-  try { localStorage.setItem('fushi-lang', current); } catch (_) { /* 存不了不影响 */ }
-  document.documentElement.lang = current;
+let current = DEFAULT;
+let dict = {};
+const cache = new Map();
+
+function load(code) {
+  if (!cache.has(code)) {
+    const p = fetch(new URL('../i18n/' + code + '.json', import.meta.url)).then((r) => {
+      if (!r.ok) throw new Error('dictionary ' + code + ': HTTP ' + r.status);
+      return r.json();
+    });
+    p.catch(() => cache.delete(code)); // 失败不留着，下次选还能再取
+    cache.set(code, p);
+  }
+  return cache.get(code);
+}
+
+let request = 0;
+/**
+ * 换语言：取字典、改 <html lang/dir>、把地址栏改成该语言的路由。连着换几次以最后一次为准。
+ * @param {string} code
+ * @returns {Promise<boolean>} 是否真的换成了（取不到字典会抛）
+ */
+export async function setLang(code) {
+  const mine = ++request;
+  const next = await load(code);
+  if (mine !== request) return false;
+  current = code;
+  dict = next;
+  document.documentElement.lang = code;
+  document.documentElement.dir = code === 'ar' ? 'rtl' : 'ltr';
+  const url = new URL(location.href);
+  url.searchParams.delete('lang');
+  url.pathname = wrappedPath(code);
+  if (url.href !== location.href) history.replaceState(null, '', url);
+  return true;
 }
 
 export function lang() { return current; }
 
 export function t(key, vars) {
-  let v = S[current][key] ?? S.en[key] ?? key;
-  if (typeof v === 'string' && vars) v = v.replace(/\{(\w+)\}/g, (_, k) => (vars[k] ?? ''));
+  let v = dict[key] ?? key;
+  if (vars) v = v.replace(/\{(\w+)\}/g, (_, k) => (vars[k] ?? ''));
   return v;
 }
 
-const LOCALE = { 'zh-CN': 'zh-CN', 'zh-HK': 'zh-HK', en: 'en-US', ja: 'ja-JP' };
+/** 阿拉伯语也用西式数字：和卡片上的大数字、单位排在一起不乱。 */
+const locale = () => (current === 'ar' ? 'ar-u-nu-latn' : current === 'en' ? 'en-US' : current);
 
 export function fmt(num, digits = 0) {
-  return new Intl.NumberFormat(LOCALE[current], { maximumFractionDigits: digits, minimumFractionDigits: 0 }).format(num);
+  return new Intl.NumberFormat(locale(), { maximumFractionDigits: digits, minimumFractionDigits: 0 }).format(num);
 }
 
+const dateText = (utcMs, options) => new Intl.DateTimeFormat(locale(), { ...options, timeZone: 'UTC' }).format(utcMs);
+/** 句首字母大写（欧洲语言的星期 / 月份名在句中是小写）。 */
+export const capital = (s) => s.charAt(0).toLocaleUpperCase(current) + s.slice(1);
+
 /** 'yyyy-MM-dd' → 本地化日期（不带年份）。 */
-export function fmtDate(key) {
-  const m = +key.slice(5, 7);
-  const d = +key.slice(8, 10);
-  return t('date', { m, d, M: t('month')[m - 1] });
-}
+export const fmtDate = (key) => dateText(Date.parse(key + 'T00:00:00Z'), { month: 'long', day: 'numeric' });
+/** 0 = 一月。 */
+export const monthName = (m) => capital(dateText(Date.UTC(2024, m, 1), { month: 'long' }));
+/** 0 = 周一（2024-01-01 是周一）。 */
+export const weekdayName = (d) => dateText(Date.UTC(2024, 0, 1 + d), { weekday: 'long' });

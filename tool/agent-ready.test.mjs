@@ -22,7 +22,7 @@ test('Markdown 副本：地址按 cleanUrls 还原', () => {
 
 test('Markdown 副本：只转站点页面，跳过 404、首页素材与 public/ 里的脚本应用（wrapped 年度总结）', () => {
   for (const rel of ['index.html', 'zh-cn/index.html', 'download.html', 'faq/anki.en.html']) assert.ok(isMarkdownPage(rel), rel);
-  for (const rel of ['404.html', 'demo/x.html', 'preview/a.html', 'overview/b.html', 'wrapped/index.html', 'wrapped.css', 'faq/anki.en.md']) {
+  for (const rel of ['404.html', 'demo/x.html', 'preview/a.html', 'overview/b.html', 'wrapped/index.html', 'zh-cn/wrapped/index.html', 'wrapped.css', 'faq/anki.en.md']) {
     assert.ok(!isMarkdownPage(rel), rel + ' 不该有 Markdown 副本');
   }
 });

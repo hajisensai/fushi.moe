@@ -5,8 +5,6 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Fushi 年度总结 · 你的一年，泡在日语里</title>
 <meta name="description" content="在 Fushi 里一键生成：回放你这一年读过的字、看过的番、查过的词，最后拿走一张能分享的卡片。数据在你的设备上统计，默认不上传。">
-<meta property="og:title" content="Fushi Wrapped · 你的一年，泡在日语里">
-<meta property="og:description" content="Fushi 在你的设备上统计这一年，回放你的年度日语沉浸。">
 <meta property="og:image" content="https://fushi.moe/fushi-icon.png">
 <meta name="theme-color" content="#FFE45C">
 <meta name="color-scheme" content="light">
@@ -23,16 +21,15 @@
   </a>
   <span class="bar-spacer"></span>
   <label class="lang-pick">
-    <span class="sr-only">Language</span>
-    <select id="lang-select"></select>
+    <select class="lang-select" data-i18n-label="nav.language" aria-label="语言"></select>
   </label>
-  <a class="bar-link" href="../" data-i18n="nav.home">fushi.moe</a>
+  <a class="bar-link" href="/" data-page="/">fushi.moe</a>
 </header>
 
 <main id="landing">
   <section class="hero">
     <div class="hero-copy">
-      <p class="kicker"><span class="dot"></span><span data-i18n="hero.kicker">FUSHI WRAPPED</span> <b class="kicker-year" id="hero-year">2026</b></p>
+      <p class="kicker"><span class="dot"></span><span>FUSHI WRAPPED</span> <b class="kicker-year" id="hero-year">2026</b></p>
       <h1 class="hero-title">
         <span data-i18n="hero.title1">你的一年，</span><br>
         <span data-i18n="hero.title2">泡在</span><mark class="hl hl-pink" data-i18n="hero.title3">日语</mark><span data-i18n="hero.title4">里。</span>
@@ -67,7 +64,7 @@
       <div class="drop-busy" id="drop-busy" hidden>
         <div class="spinner" id="wait-spinner" aria-hidden="true"><i></i><i></i><i></i></div>
         <p role="status" id="wait-text"></p>
-        <p class="drop-hint" id="wait-help" hidden><span data-i18n="wait.help"></span> <a href="/download" data-i18n="wait.download"></a></p>
+        <p class="drop-hint" id="wait-help" hidden><span data-i18n="wait.help"></span> <a href="/download" data-page="/download" data-i18n="wait.download"></a></p>
         <div class="drop-actions">
           <button class="btn btn-pink" id="retry" type="button" data-i18n="wait.retry" hidden></button>
           <button class="btn btn-ghost" id="cancel" type="button" data-i18n="wait.cancel"></button>
@@ -108,18 +105,23 @@
 </main>
 
 <div class="story-layer" id="story" hidden>
-  <button class="story-side story-prev" id="story-prev" type="button" aria-label="Previous">←</button>
+  <button class="story-side story-prev" id="story-prev" type="button" data-i18n-label="story.prev" aria-label="上一页">←</button>
   <div class="story-frame" id="story-frame" tabindex="-1">
     <div class="story-progress" id="story-progress"></div>
     <div class="story-top">
       <span class="story-brand">FUSHI WRAPPED <b id="story-year"></b></span>
-      <span class="story-demo" id="story-demo" hidden></span>
+      <span class="story-demo" id="story-demo" data-i18n="demo.badge" hidden></span>
+      <label class="story-lang">
+        <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c5 5 5 13 0 18M12 3c-5 5-5 13 0 18"/></svg>
+        <span id="story-lang-name" aria-hidden="true"></span>
+        <select class="lang-select" data-i18n-label="nav.language" aria-label="语言"></select>
+      </label>
       <button class="story-icon" id="story-pause" type="button">❚❚</button>
-      <button class="story-icon" id="story-close" type="button">✕</button>
+      <button class="story-icon" id="story-close" type="button" data-i18n-label="story.close">✕</button>
     </div>
     <div class="story-slide" id="story-slide" aria-live="polite"></div>
   </div>
-  <button class="story-side story-next" id="story-next" type="button" aria-label="Next">→</button>
+  <button class="story-side story-next" id="story-next" type="button" data-i18n-label="story.next" aria-label="下一页">→</button>
 </div>
 </body>
 </html>
