@@ -268,7 +268,7 @@ body {
   color: var(--ink);
 }
 .site-footer-legal a { text-decoration: underline; text-underline-offset: 3px; }
-/* 底栏社区链接只放图标（与顶栏同一份 svg）；文字链保留「怎么开始」「下载」。 */
+/* 底栏社区链接只放图标（与顶栏同一份 svg）；文字链保留「怎么开始」「下载」「相关项目」。 */
 .site-footer-links a.site-footer-ico { display: inline-flex; align-items: center; vertical-align: middle; }
 .site-footer-links a.site-footer-ico svg { width: 18px; height: 18px; fill: currentColor; display: block; }
 .site-footer-sponsor {
@@ -391,7 +391,7 @@ html.i18n-pending body { visibility: hidden; }
  * </nav>
  * …
  * <a class="site-totop" href="#top">↑</a>   ← 页面末尾，/site.js 按滚动距离显隐
- * 底栏：<nav class="site-footer-links">怎么开始 · 常见问题 · 下载 · GitHub/Discord 两个图标（a.site-footer-ico）</nav>
+ * 底栏：<nav class="site-footer-links">怎么开始 · 常见问题 · 下载 · 相关项目 · GitHub/Discord 两个图标（a.site-footer-ico）</nav>
  * Layout.vue 里 logo 链接与回顶钮带 vp-raw（VitePress 路由放行：首页是静态页不在它的路由表里；
  * 其余站内链接在 VitePress 页之间走客户端路由，不整页刷新）。
  *
