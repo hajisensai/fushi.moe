@@ -1,6 +1,6 @@
 ---
 title: "Animemin / videomun Japonca altyazısı yok — konuşma tanıma bunları oluşturabilir mi?"
-description: "Evet. Fushi oynatıcısında altyazı menüsü → “Altyazı tezgâhı” → “Altyazı oluştur”, tüm bölüm üzerinde cihazdaki bir konuşma modelini çalıştırır ve dokunarak sözcük arayabileceğiniz, Anki kartı oluşturabileceğiniz metin altyazıları üretir. Hiçbir şey yüklenmez; ilk çalıştırmada bir model indirilir (hafif Japonca model için yaklaşık 160 MB) ve beş platformun hepsinde çalışır — yalnızca yerel videolarda değil, çevrimiçi akışlarda, web videolarında, DVD / Blu-ray'de ve kütüphane dışındaki dosyalarda da."
+description: "Evet. Fushi oynatıcısında altyazı menüsü → “Altyazı tezgâhı” → “Altyazı oluştur”, tüm bölüm üzerinde cihazdaki bir konuşma modelini çalıştırır ve dokunarak sözcük arayabileceğiniz, Anki kartı oluşturabileceğiniz metin altyazıları üretir. Hiçbir şey yüklenmez; ilk çalıştırmada bir model indirilir (Japonca video modeli için yaklaşık 625 MB) ve beş platformun hepsinde çalışır — yalnızca yerel videolarda değil, çevrimiçi akışlarda, web videolarında, DVD / Blu-ray'de ve kütüphane dışındaki dosyalarda da."
 category: "Video"
 order: 83
 date: 2026-11-30
@@ -40,7 +40,7 @@ Görüntüye gömülü Çince altyazılar engel oluyorsa, **Ayarlar → Video �
 
 Modeller dile göre ayrılmıştır; yalnızca kullandıklarınızı indirirsiniz:
 
-- **Japonca**, Japonca'ya özel bir model olan ReazonSpeech'in k2-v2 modelini kullanır. Kullanılabilir GPU'su olmayan telefonlar ve bilgisayarlar int8 nicemlenmiş sürümü çalıştırır; toplam yaklaşık 160 MB'dir. Kullanılabilir GPU'lu Windows'ta yalnızca kodlayıcısı yaklaşık 590 MB olan fp32 sürümü kullanılır.
+- **Japonca** video, Japonca'ya özel bir model olan NVIDIA Parakeet TDT-CTC 0.6B ja'yı kullanır: anime gibi müzik ve ses efektleriyle karışık seslerde okuma hata oranı ReazonSpeech'inkinin kabaca yarısıdır. Kullanılabilir GPU'su olmayan telefonlar ve bilgisayarlar int8 nicemlenmiş sürümü çalıştırır, yaklaşık 625 MB'dir; en az 4 GB video belleğine sahip bir GPU'lu Windows'ta fp32 sürümü kullanılır, yaklaşık 2,5 GB'dir. ReazonSpeech'in k2-v2 modeli (int8 olarak yaklaşık 160 MB), sesli kitaplar gibi temiz konuşma için Japonca modeldir.
 - **İngilizce, Mandarin, Kantonca, Korece, Rusça, Vietnamca ve Tayca**'nın her birinin özel bir modeli vardır.
 - **Almanca, İspanyolca, Fransızca, İtalyanca, Felemenkçe, Portekizce, Türkçe, Endonezce ve Arapça** tek bir çok dilli modeli paylaşır (Omnilingual, 1 GB civarı) — geniş kapsam, ancak dil başına özel modelden daha az doğru; panel bunu “Büyük — masaüstü GPU'sunda en iyisi” olarak işaretler.
 
@@ -76,6 +76,27 @@ Pratik ipuçları:
 - Birden çok ses parçalı Blu-ray / filmlerde önce oynatıcıyı Japonca parçaya geçirin; Fushi o anda seçili ses parçasını yazıya döker;
 - Kart oluşturmadan önce satırın duyduğunuzla eşleştiğini kontrol edin; yanlış bir karakter varsa tanıma hatasını ezberlemek yerine kaydetmeden önce kart düzenleyicide düzeltin;
 - Oluşturulan bir altyazıdaki satırlar konuşma aralarına göre kesilir, bu yüzden uzunlukları insan yapımı bir altyazıdan farklıdır — bu normaldir.
+
+## “Japonca video altyazıları” altındaki MOSS ne işe yarar?
+
+Konuşma modeli bir bölümü yazıya dökmeden önce sesin kısa parçalara bölünmesi gerekir. Bu adıma **bölümleme** denir. Nasıl yapılacağını **Ayarlar → Modeller → Japonca video altyazıları** altında seçersiniz; oluşturma panelinde de aynı **Bölümleme** seçimi vardır:
+
+- **Kayan pencere**: sesi sabit 15 saniyelik pencerelere böler. Her cihazda çalışır, ancak kesimler kimin konuştuğunu ve cümlenin nerede bittiğini umursamaz;
+- **MOSS**: ayrı bir model olan MOSS-Transcribe-Diarize (audio.cpp ile çalışır) önce bölümün tamamını dinler ve onu konuşmacı etiketli cümlelere ayırır; ardından Japonca video modeli Parakeet bunları tek tek yazıya döker. MOSS'un kendi duyduğu metin ikinci bir taslak olarak saklanır; yapay zekâ düzeltmesi açıksa onunla karşılaştırır;
+- **Otomatik** (varsayılan): bu bilgisayar MOSS'u çalıştırabiliyorsa ve MOSS dosyaları indirilmişse MOSS'u, aksi halde kayan pencereyi kullanır; panel MOSS'un neden kullanılmadığını söyler (örneğin “MOSS kullanılamıyor: MOSS modeli indirilmedi”). **MOSS**'u açıkça seçerseniz ve çalışamazsa, oluşturma sessizce başka bir yönteme geçmek yerine hatayla durur.
+
+MOSS yalnızca Japonca için değildir: oluşturma panelindeki **Dil** seçeneğinin ikisini de, **Japonca** ve **Mandarin Çincesi**'ni bölümler. Mandarin Çincesi'nde MOSS'un kestiği cümleleri Parakeet yerine X-ASR zipformer modeli yazıya döker.
+
+Neden değer: 12 anime bölümünde yapılan testlerde kayan pencereden MOSS bölümlemesine geçmek tek başına en büyük doğruluk kazancı oldu (yapay zekâ düzeltmesinden önceki okuma hata oranı yaklaşık %14'ten yaklaşık %11'e düştü) ve satırlar diyalogun bölündüğü yerden bölünür.
+
+Hangi cihazlar kullanabilir:
+
+- **NVIDIA ekran kartlı Windows**: RTX 20 serisi veya daha yenisi, R580 veya daha yeni sürücüyle; Otomatik bunu CUDA üzerinde çalıştırır;
+- **Linux (x64)**: bir GPU algılandığında Otomatik bunu Vulkan üzerinde çalıştırır;
+- AMD veya Intel ekran kartlı Windows'ta **MOSS arka ucu** altından Vulkan'ı elle seçebilirsiniz (denenmedi) ya da CPU'yu;
+- **macOS, Android ve iOS**'ta MOSS yoktur ve her zaman kayan pencere kullanılır. Oluşturma eşleştirilmiş bir ana makinede çalışıyorsa (panel “… üzerinde çalışır” der), MOSS'un kullanılıp kullanılmayacağı o ana makinenin ekran kartına bağlıdır.
+
+MOSS ayrı bir indirmedir ve konuşma tanıma modeliyle gelmez: **Ayarlar → Modeller → Japonca video altyazıları** altında ya da oluşturma panelindeki **Bölümleme** bölümünde **MOSS'u indir**'e dokunun. CUDA'lı Windows'ta CUDA çalışma zamanı dahil yaklaşık 2 GB, Vulkan veya CPU ile yaklaşık 1,2 GB'dir. Kullanmayı bırakırsanız **MOSS dosyalarını sil** yeri boşaltır.
 
 ## Zaten bir altyazınız var ve sadece senkronu mu kaymış? “Yeniden zamanlama”yı kullanın
 

@@ -1,6 +1,6 @@
 ---
 title: "Meu anime / vídeo não tem legendas em japonês — o reconhecimento de fala pode gerá-las?"
-description: "Sim. No player do Fushi, menu de legendas → “Bancada de legendas” → “Gerar legendas” executa um modelo de fala no próprio dispositivo sobre o episódio inteiro e produz legendas em texto em que você pode tocar para consultar palavras e criar cartões do Anki. Nada é enviado; a primeira execução baixa um modelo (cerca de 160 MB para o japonês leve) e funciona nas cinco plataformas — não só em vídeos locais, mas também em streams online, vídeos da web, DVD / Blu-ray e arquivos fora da biblioteca."
+description: "Sim. No player do Fushi, menu de legendas → “Bancada de legendas” → “Gerar legendas” executa um modelo de fala no próprio dispositivo sobre o episódio inteiro e produz legendas em texto em que você pode tocar para consultar palavras e criar cartões do Anki. Nada é enviado; a primeira execução baixa um modelo (cerca de 625 MB para o modelo de vídeo em japonês) e funciona nas cinco plataformas — não só em vídeos locais, mas também em streams online, vídeos da web, DVD / Blu-ray e arquivos fora da biblioteca."
 category: "Vídeo"
 order: 83
 date: 2026-11-30
@@ -40,7 +40,7 @@ Se legendas chinesas gravadas na imagem atrapalham, a “Máscara de legendas”
 
 Os modelos são divididos por idioma; você baixa apenas os que usa:
 
-- **Japonês** usa o modelo k2-v2 do ReazonSpeech, um modelo dedicado ao japonês. Celulares e computadores sem GPU utilizável executam a versão quantizada em int8, com cerca de 160 MB no total; no Windows com GPU utilizável é usada a versão fp32, cujo codificador sozinho tem cerca de 590 MB.
+- **Japonês** em vídeo usa o NVIDIA Parakeet TDT-CTC 0.6B ja, um modelo dedicado ao japonês: em animes e outros áudios misturados com música e efeitos sonoros, sua taxa de erro de leitura é cerca de metade da do ReazonSpeech. Celulares e computadores sem GPU utilizável executam a versão quantizada em int8, com cerca de 625 MB; no Windows com uma GPU de pelo menos 4 GB de memória de vídeo é usada a versão fp32, com cerca de 2,5 GB. O k2-v2 do ReazonSpeech (cerca de 160 MB em int8) é o modelo de japonês para fala limpa, como audiolivros.
 - **Inglês, mandarim, cantonês, coreano, russo, vietnamita e tailandês** têm cada um um modelo dedicado.
 - **Alemão, espanhol, francês, italiano, holandês, português, turco, indonésio e árabe** compartilham um modelo multilíngue (Omnilingual, da ordem de 1 GB) — ampla cobertura, mas menos preciso por idioma que um modelo dedicado; o painel o marca como “Grande — melhor em uma GPU de desktop”.
 
@@ -76,6 +76,27 @@ Dicas práticas:
 - Em Blu-rays / filmes com várias faixas de áudio, mude primeiro o player para a faixa em japonês; o Fushi transcreve a faixa de áudio atualmente selecionada;
 - Antes de criar o cartão, confira se a linha corresponde ao que você ouviu; se houver um caractere errado, corrija-o no editor de cartões antes de salvar em vez de memorizar um erro de reconhecimento;
 - As linhas de uma legenda gerada são cortadas pelas pausas da fala, então seu comprimento difere de uma legenda feita por humanos — isso é normal.
+
+## O que o MOSS em “Legendas de vídeo em japonês” faz?
+
+Antes que o modelo de fala possa transcrever um episódio, o áudio precisa ser cortado em trechos curtos. Essa etapa se chama **segmentação**. Você escolhe como ela é feita em **Configurações → Modelos → Legendas de vídeo em japonês**, e o painel de geração tem a mesma opção **Segmentação**:
+
+- **Janela deslizante**: corta o áudio em janelas fixas de 15 segundos. Funciona em qualquer dispositivo, mas os cortes ignoram quem está falando e onde a frase termina;
+- **MOSS**: um modelo separado, o MOSS-Transcribe-Diarize (executado via audio.cpp), escuta primeiro o episódio inteiro e o divide em frases marcadas por falante; depois o modelo de vídeo em japonês, o Parakeet, as transcreve uma a uma. O texto que o próprio MOSS ouviu é mantido como um segundo rascunho, com o qual a revisão por IA compara quando está ativada;
+- **Automático** (o padrão): usa o MOSS quando este computador consegue executá-lo e os arquivos do MOSS já foram baixados; caso contrário, usa a janela deslizante, e o painel diz por que o MOSS não foi usado (por exemplo, “MOSS indisponível: o modelo MOSS não foi baixado”). Se você escolher **MOSS** explicitamente e ele não puder ser executado, a geração para com um erro em vez de recorrer silenciosamente a outro método.
+
+O MOSS não se limita ao japonês: ele segmenta as duas opções de **Idioma** no painel de geração, **Japonês** e **Mandarim**. Em mandarim, as frases que o MOSS corta são transcritas pelo modelo X-ASR zipformer em vez do Parakeet.
+
+Por que vale a pena: em testes com 12 episódios de anime, trocar a janela deslizante pela segmentação do MOSS foi o maior ganho de precisão isolado (a taxa de erro de leitura antes da revisão por IA caiu de cerca de 14% para cerca de 11%), e as linhas quebram onde o diálogo quebra.
+
+Quais dispositivos podem usá-lo:
+
+- **Windows com placa de vídeo NVIDIA**: série RTX 20 ou mais recente, com driver R580 ou mais novo; o modo Automático o executa em CUDA;
+- **Linux (x64)**: quando uma GPU é detectada, o modo Automático o executa em Vulkan;
+- No Windows com placa de vídeo AMD ou Intel, você pode escolher Vulkan manualmente em **Backend do MOSS** (não testado), ou CPU;
+- **macOS, Android e iOS** não têm o MOSS e sempre usam a janela deslizante. Quando a geração é executada em um host pareado (o painel diz “Executa em …”), o uso do MOSS depende da placa de vídeo desse host.
+
+O MOSS é um download separado e não acompanha o modelo de reconhecimento de fala: toque em **Baixar MOSS** em **Configurações → Modelos → Legendas de vídeo em japonês**, ou em **Segmentação** no painel de geração. No Windows com CUDA ocupa cerca de 2 GB, incluindo o runtime do CUDA; com Vulkan ou CPU, cerca de 1,2 GB. Se você deixar de usá-lo, **Excluir arquivos do MOSS** libera o espaço.
 
 ## Já tem uma legenda que só está dessincronizada? Use “Reajustar tempo”
 
