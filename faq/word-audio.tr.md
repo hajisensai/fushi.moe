@@ -61,7 +61,7 @@ Hiçbir şey bulunamazsa hoparlörün yanında "Ses mevcut değil" görünür. B
 
 ### Son çare olarak metinden konuşmaya
 
-Ne yerel ne de çevrimiçi ses kelimeyi içeriyorsa Fushi, kelime telaffuzunu üretmek için metinden konuşmaya (TTS) geçer; kartlar da bunu kullanır. Varsayılan olarak **Sistem sesi** (her platformun yerleşik konuşma motoru) kullanılır; **Ayarlar → Modeller → Konuşma sentezi (TTS)** içindeki "Yedek telaffuz" grubunda "Sesli okuma sesleri"nde kurduğunuz başka bir sesi veya "TTS kullanma"yı seçebilir, ayrıca ayrı bir "Yedek ses hızı" belirleyebilirsiniz. Çevrimiçi bir ses kullanırsanız madde metni o hizmete gönderilir. Sentezlenmiş okunuşlar gerçek kayıtların yerini tutmaz; özellikle ton vurgusu (pitch accent) hatalı olabilir, bu yüzden yalnızca yedek olarak görün.
+Ne yerel ne de çevrimiçi ses kelimeyi içeriyorsa Fushi, kelime telaffuzunu üretmek için metinden konuşmaya (TTS) geçer; kartlar da bunu kullanır. Varsayılan olarak **Sistem sesi** (her platformun yerleşik konuşma motoru) kullanılır; **Ayarlar → Kart Oluşturma** içindeki "Yedek telaffuz" grubunda "Sesli okuma sesleri"nde kurduğunuz başka bir sesi veya "TTS kullanma"yı seçebilir, ayrıca ayrı bir "Yedek ses hızı" belirleyebilirsiniz. Çevrimiçi bir ses kullanırsanız madde metni o hizmete gönderilir. Sentezlenmiş okunuşlar gerçek kayıtların yerini tutmaz; özellikle ton vurgusu (pitch accent) hatalı olabilir, bu yüzden yalnızca yedek olarak görün.
 
 ## Kelime sesi kartlara nasıl eklenir
 
